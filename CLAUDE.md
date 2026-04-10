@@ -9,7 +9,7 @@
 
 ---
 
-## ⚡ The Three Commandments (Read Before Every Single Action)
+## The Three Commandments (Read Before Every Single Action)
 
 ### Commandment 1: Docker First, Always
 - Every piece of code, every experiment, every script runs INSIDE the Docker container.
@@ -43,29 +43,18 @@ Always push: code, configs, scripts, results CSVs, figures, this CLAUDE.md, READ
 
 ---
 
-## 🎯 Project Identity
+## Project Identity
 
 **Full Title:** PCR-Bandit: Geometry-Aware Contextual Autotuning of Blackwell CUDA Kernels for Energy-Efficient Point Cloud Registration in Mobile Robotics
 
 **One-Sentence Hypothesis:**
 A lightweight contextual bandit that reads a geometric fingerprint of each incoming LiDAR point cloud and selects the optimal joint configuration of Blackwell-specific CUDA kernel parameters (cluster size, thread block dimensions, shared memory layout, mixed precision) and DVFS settings can navigate the latency-energy Pareto frontier for point cloud registration, enabling real-time operation under mobile robot energy budgets.
 
-**Home Institution:** Texas State University — CS PhD Program
-**Advisor:** Dr. Tsz-Chiu Au
-**Course:** CS HPC (Dr. Apan Qasem)
-**Target Venues (in priority order):**
-1. SC'26 (Supercomputing) — HPC systems angle
-2. ICS'26 (International Conference on Supercomputing) — HPC angle
-3. PPoPP'27 AutoTuning4HPC Workshop — perfect topical fit
-4. ICRA'26 / RA-L — if robotics framing is strengthened
-5. IEEE TPDS — journal fallback
-
-**GitHub Repo:** `https://github.com/[USERNAME]/pcr-bandit`
-*(Update this URL once repo is created)*
+**GitHub Repo:** `https://github.com/MSIChowdhury/CS7331_Project`
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 pcr-bandit/
@@ -130,7 +119,7 @@ pcr-bandit/
 
 ---
 
-## 🐳 Docker Environment
+## Docker Environment
 
 ### Dockerfile Target Spec
 ```dockerfile
@@ -173,7 +162,7 @@ docker run --gpus all --rm pcr-bandit:latest nvidia-smi
 
 ---
 
-## 🔬 Technical Architecture
+## Technical Architecture
 
 ### The Core Innovation (What Makes This Novel)
 
@@ -247,7 +236,7 @@ This has O(d²) per update (d=8), runs in microseconds, provably sublinear regre
 
 ---
 
-## 🗺️ Implementation Phases
+## Implementation Phases
 
 ### Phase A: Data Backbone & Fingerprint Extraction
 **Goal:** Working data pipeline + fingerprint extractor + all baselines running.
@@ -314,7 +303,7 @@ Tasks:
 
 ---
 
-## 📊 Project Status
+## Project Status
 
 **Current Phase:** PHASE A — Scaffolding Complete
 **Last Updated:** 2026-04-09
@@ -388,7 +377,7 @@ src/transfer/arch_transfer.py        ← A100 → RTX 5080 transfer study
 
 ---
 
-## 📈 Experimental Results
+## Experimental Results
 
 *(Claude Code fills this section as experiments complete)*
 
@@ -431,7 +420,7 @@ src/transfer/arch_transfer.py        ← A100 → RTX 5080 transfer study
 
 ---
 
-## ⚠️ Known Issues & Decisions
+## Known Issues & Decisions
 
 ### Open Issues
 *(Claude Code adds here whenever something breaks or is unclear)*
@@ -449,7 +438,7 @@ src/transfer/arch_transfer.py        ← A100 → RTX 5080 transfer study
 
 ---
 
-## 📚 Key References to Cite
+## Key References to Cite
 
 *(Claude Code must never fabricate references. Add new relevant papers here as found.)*
 
@@ -499,7 +488,7 @@ src/transfer/arch_transfer.py        ← A100 → RTX 5080 transfer study
 
 ---
 
-## 🛠️ Coding Standards
+## Coding Standards
 
 ### CUDA Kernels
 ```cuda
@@ -543,7 +532,7 @@ DSMEM tile sizes are 32-byte aligned.
 
 ---
 
-## 🔄 Claude Code Workflow Loop
+## Claude Code Workflow Loop
 
 This is the exact loop Claude Code must follow for EVERY action:
 
@@ -559,10 +548,10 @@ This is the exact loop Claude Code must follow for EVERY action:
    - Update checklist (mark completed tasks with [x])
 6. UPDATE README.md (see README guidelines below).
 7. git add -A && git commit -m "..." && git push origin main
-8. Report to Sameer what was done, what's next, and any decisions that need his input.
+8. Report to the user what was done, what's next, and any decisions that need their input.
 ```
 
-### When to Pause and Ask Sameer
+### When to Pause and Ask
 Always pause and ask before:
 - Deleting any data or results
 - Changing the research hypothesis or scope
@@ -574,25 +563,24 @@ Never pause for: routine coding, standard debugging, updating documentation, com
 
 ---
 
-## 📝 README.md Guidelines
+## README.md Guidelines
 
-The README.md must always look like a top-venue GitHub repo. It must contain:
+The README.md must always look like a top-venue GitHub repo — plain markdown, no HTML tags or centered divs. It must contain:
 
-1. **Title, badges** (build status, paper link when available, license)
+1. **Title** (plain `#` header, no badges clutter)
 2. **One-paragraph abstract** — always current with actual results
 3. **Results figure** — the Pareto frontier plot (or placeholder) — update with real results as produced
 4. **Comparison table** — always current with latest benchmark numbers
-5. **Architecture diagram** — system overview (create as SVG in `results/figures/architecture.svg`)
+5. **Architecture diagram** — system overview (ASCII or reference to `results/figures/architecture.svg`)
 6. **Quick Start** — `docker build` + `docker run` one-liner to reproduce key result
 7. **Citation** — BibTeX entry (even before paper is published, use arXiv format)
-8. **Project Status** — progress bar or checklist matching this CLAUDE.md
-9. **Acknowledgments** — Dr. Apan Qasem (HPC course), Dr. Tsz-Chiu Au (advisor), TXST LEAP2
+8. **Project Status** — checklist matching this CLAUDE.md
 
 Update README.md after every phase completion and every significant result.
 
 ---
 
-## 🖥️ Hardware Reference
+## Hardware Reference
 
 ### Primary Development Machine
 ```
@@ -625,7 +613,7 @@ Access: [Update with SSH config / SLURM details when set up]
 
 ---
 
-## 📦 Dataset Management
+## Dataset Management
 
 ### KITTI Odometry (Primary Benchmark)
 - **Download:** `http://www.cvlibs.net/datasets/kitti/eval_odometry.php`
@@ -659,7 +647,7 @@ results/tables/*.tex
 
 ---
 
-## 🔬 Evaluation Metrics (Exactly How We Measure Everything)
+## Evaluation Metrics (Exactly How We Measure Everything)
 
 ### Registration Quality
 - **RTE** (Relative Translation Error): meters — from KITTI ground truth poses
@@ -688,7 +676,7 @@ results/tables/*.tex
 
 ---
 
-## 🚦 Pre-Submission Checklist
+## Pre-Submission Checklist
 
 Before submitting to any venue, verify ALL of the following:
 
@@ -706,16 +694,14 @@ Before submitting to any venue, verify ALL of the following:
 [ ] Transfer study included (A100 policy → RTX 5080)
 [ ] Roofline models in paper for both architectures
 [ ] All references verified to exist (no hallucinated citations)
-[ ] DR. APAN QASEM acknowledged in acknowledgments
-[ ] DR. TSZ-CHIU AU acknowledged in acknowledgments
-[ ] TXST LEAP2 acknowledged in acknowledgments
+[ ] Cluster (LEAP2 A100) acknowledged for energy experiments
 ```
 
 ---
 
 ---
 
-## 🤝 Collaboration Notes (Claude + Codex)
+## Collaboration Notes (Claude + Codex)
 
 **Claude's Role (Senior Engineer / Architect):**
 - Designs and owns the overall system architecture
@@ -742,3 +728,4 @@ Before submitting to any venue, verify ALL of the following:
 *CLAUDE.md last updated: 2026-04-09*
 *Phase: PHASE A — Scaffolding + README complete, awaiting Docker build*
 *Next action: docker build -t pcr-bandit:latest . → verify GPU → run fingerprint benchmark*
+
