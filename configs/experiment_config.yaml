@@ -1,0 +1,81 @@
+# ============================================================
+# experiment_config.yaml — Dataset Paths and Run Settings
+# ============================================================
+# Used by all evaluation and benchmark scripts.
+# Paths are relative to /workspace inside the Docker container.
+
+dataset:
+  kitti_root: /data/kitti            # mounted read-only volume
+  kitti_sequences:
+    train: [0, 1, 2, 3, 4, 5, 6]
+    eval:  [7, 8, 9, 10]
+
+  synthetic:
+    output_dir: experiments/phase_a_data/clouds/
+    types: [sparse, dense, bimodal, noisy, occluded]
+    n_clouds_per_type: 200
+    n_points_range: [10000, 200000]
+    seed: 42
+
+# ── Output directories ────────────────────────────────────────
+output:
+  results_root: results/
+  csvs_dir:     results/csvs/
+  figures_dir:  results/figures/
+  tables_dir:   results/tables/
+
+  phase_a_dir: experiments/phase_a_data/
+  phase_b_dir: experiments/phase_b_optuna/
+  phase_c_dir: experiments/phase_c_bandit/
+  phase_d_dir: experiments/phase_d_eval/
+
+# ── Benchmark settings ────────────────────────────────────────
+benchmark:
+  n_warmup_runs: 10       # kernel warmup before timing
+  n_timing_runs: 100      # timing runs (report median)
+  icp_max_iters: 50
+  convergence_rmse: 0.01  # ICP convergence threshold (meters)
+
+# ── Evaluation metrics ────────────────────────────────────────
+metrics:
+  # Registration quality
+  rte_threshold_m: 0.25    # acceptable RTE (meters)
+  rre_threshold_deg: 1.0   # acceptable RRE (degrees)
+
+  # Energy (A100 LEAP2 only)
+  energy_idle_duration_s: 5.0   # seconds to measure idle baseline
+
+# ── Phase B: Optuna search settings ──────────────────────────
+optuna:
+  n_trials: 200
+  n_jobs: 1              # parallel trials (keep 1 for reproducibility)
+  sampler: TPESampler    # Tree-structured Parzen Estimator
+  pruner: MedianPruner
+  study_name_rtx5080: pcr_bandit_phase_b_rtx5080
+  study_name_a100:    pcr_bandit_phase_b_a100
+  storage: sqlite:///experiments/phase_b_optuna/optuna.db
+
+# ── Synthetic cloud generation parameters ─────────────────────
+synthetic_clouds:
+  sparse:
+    n_points: 10000
+    distribution: uniform
+    bounds: [-20, 20, -20, 20, -2, 2]  # x/y/z min/max (meters)
+  dense:
+    n_points: 200000
+    distribution: gaussian
+    sigma: [5, 5, 0.5]
+  bimodal:
+    n_points: 80000
+    n_clusters: 2
+    cluster_sigma: [3, 3, 0.3]
+    cluster_centers: [[-10, 0, 0], [10, 0, 0]]
+  noisy:
+    n_points: 120000
+    base_distribution: gaussian
+    noise_fraction: 0.1   # 10% of points are random outliers
+    noise_bounds: [-30, 30, -30, 30, -5, 5]
+  occluded:
+    n_points: 60000
+    distribution: gaussian
+    occlusion_fraction: 0.5   # 50% of hemisphere removed (simulates building occlusion)

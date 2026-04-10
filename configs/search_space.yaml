@@ -1,0 +1,73 @@
+# ============================================================
+# search_space.yaml — Kernel Parameter Action Space
+# ============================================================
+# All tunable parameters and their valid discrete values.
+# Used by: src/autotuner/search_space.py (LinUCB action space)
+#          src/baselines/optuna_static.py (Phase B search)
+#
+# Constraints (documented in CLAUDE.md):
+#   - cluster_size: max 8 (portable Blackwell cluster limit, CUDA spec)
+#   - block_dim_x: must divide N_points cleanly; 128/256 are safe
+#   - voxel_tile_log2: determines DSMEM tile; all sizes must be 32-byte aligned
+#   - precision: 0=FP16, 1=FP8, 2=FP4
+#                FP8/FP4 on sm_100 only; agent LEARNS which is best
+#                FP8 may underperform FP16 on GB203 (arXiv 2507.10789)
+# ============================================================
+
+parameters:
+  cluster_size:
+    type: categorical
+    values: [1, 2, 4, 8]
+    # Constraint: must be 1 on non-Blackwell (A100 does not support clusters > 1)
+    # Dispatcher checks SM version at runtime
+    note: "max portable cluster size per CUDA spec: 8; GB203/RTX5080 tested up to 8"
+
+  block_dim_x:
+    type: categorical
+    values: [128, 256]
+    # 64 excluded: too few warps per block → poor SM occupancy on A100/5080
+    # 512 excluded: exceeds max threads per block for some kernels
+
+  voxel_tile_log2:
+    type: categorical
+    values: [2, 3, 4]
+    # 2 → 4x4x4 = 64 entries × 16 bytes = 1024 bytes DSMEM ✓ 32-byte aligned
+    # 3 → 8x8x8 = 512 entries × 16 bytes = 8192 bytes DSMEM ✓
+    # 4 → 16x16x16 = 4096 entries × 16 bytes = 65536 bytes DSMEM — large but fits in 228KB/SM
+    note: "all tile sizes are multiples of 32 bytes; required by Blackwell DSMEM coalescing"
+
+  precision:
+    type: categorical
+    values: [0, 1, 2]
+    # 0 = FP16  (safe on all targets)
+    # 1 = FP8   (sm_89+ Ada Lovelace / sm_100 Blackwell; may be slower than FP16 on GB203)
+    # 2 = FP4   (sm_100 Blackwell ONLY; new 5th-gen Tensor Cores)
+    note: "bandit LEARNS precision per geometry; do not hardcode FP8 assumption"
+
+  voxel_size_cm:
+    type: categorical
+    values: [10, 25, 50]
+    # 10 → 0.1m (dense urban KITTI, high resolution)
+    # 25 → 0.25m (balanced, most KITTI sequences)
+    # 50 → 0.5m (sparse highway, fast lookup)
+    note: "in centimeters to avoid float dict keys; convert with /100.0"
+
+  max_iters:
+    type: categorical
+    values: [20, 50]
+    # 20: fast, good for high-quality initial alignment (fingerprint indicates low entropy)
+    # 50: conservative, for high-entropy / noisy clouds
+
+# ── Derived statistics ────────────────────────────────────────
+# Total action space: 4 × 2 × 3 × 3 × 3 × 2 = 432 configs
+# This is manageable for LinUCB (O(d²) per update, d=8)
+# Full Optuna search over all 432 configs: 200 trials in Phase B
+total_actions: 432
+
+# ── DVFS parameters (LEAP2 A100 only) ────────────────────────
+dvfs:
+  enabled: false  # set to true on LEAP2 for co-optimization
+  # A100 DVFS levels (MHz); RTX 5080 has limited consumer-grade control
+  core_clocks_mhz: [765, 1065, 1215, 1410]   # A100 typical range
+  memory_clocks_mhz: [1215]                   # A100 memory usually locked
+  note: "DVFS optimization only on LEAP2 A100; RTX 5080 consumer DVFS excluded"

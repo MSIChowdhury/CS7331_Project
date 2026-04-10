@@ -1,0 +1,58 @@
+# ============================================================
+# bandit_config.yaml — LinUCB Bandit Hyperparameters
+# ============================================================
+# Used by: src/autotuner/bandit.py
+
+bandit:
+  algorithm: LinUCB_disjoint
+  # Exploration coefficient: higher = more exploration
+  # α = 1.0 is standard LinUCB default
+  # Tune α if bandit converges too slowly or too greedily
+  alpha: 1.0
+
+  # Context (fingerprint) dimension — must match fingerprint_cpu.py output
+  context_dim: 8
+
+  # Regularization: A_a initialized to delta * I (prevents singular matrix)
+  delta: 1.0e-3
+
+  # Reward weights (swept in Phase C for Pareto frontier)
+  # alpha_w + beta_w should sum to ~1.0 for interpretability
+  reward_alpha_w: 0.5   # latency weight
+  reward_beta_w: 0.5    # energy weight
+
+  # Policy overhead budget (microseconds, NOT milliseconds)
+  # Full budget: 0.5ms = fingerprint (0.3ms) + bandit select (0.2ms)
+  select_budget_us: 200.0
+
+# ── Training settings ──────────────────────────────────────────
+training:
+  # Total training steps (each step = one ICP call + bandit update)
+  n_steps: 10000
+
+  # Warm-up: random action selection for first N steps (builds priors)
+  warmup_steps: 200
+
+  # Checkpoint every N steps
+  checkpoint_interval: 1000
+  checkpoint_dir: experiments/phase_c_bandit/checkpoints/
+
+  # KITTI sequences for training (never use 07-10)
+  train_sequences: [0, 1, 2, 3, 4, 5, 6]
+  eval_sequences:  [7, 8, 9, 10]   # held-out; only for Phase D
+
+  # Shuffle frames within each epoch
+  shuffle: true
+  seed: 42
+
+# ── Platform-specific reward settings ────────────────────────
+platform:
+  # Set to true ONLY when running on LEAP2 A100
+  # Controls whether energy term is included in reward
+  energy_reliable: false
+
+  # Platform identifier (for logging and result labeling)
+  name: rtx5080   # or: a100_leap2
+
+  # NVML device index
+  device_idx: 0

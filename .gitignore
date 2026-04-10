@@ -205,3 +205,51 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# ============================================================
+# PCR-Bandit Project — Project-Specific Rules
+# ============================================================
+
+# LiDAR data — NEVER commit
+*.bin
+*.pcd
+*.ply
+/data/
+/experiments/phase_a_data/clouds/
+/experiments/phase_b_optuna/checkpoints/
+/experiments/phase_c_bandit/checkpoints/
+
+# Model weights — NEVER commit (unless tiny C++ policy headers)
+*.pth
+*.pt
+*.onnx
+
+# CUDA/C++ build artifacts
+*.o
+*.a
+*.d
+*.fatbin
+*.cubin
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+_build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Keep empty result directories tracked
+!results/csvs/.gitkeep
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+!experiments/phase_a_data/.gitkeep
+!experiments/phase_b_optuna/.gitkeep
+!experiments/phase_c_bandit/.gitkeep
+!experiments/phase_d_eval/.gitkeep
