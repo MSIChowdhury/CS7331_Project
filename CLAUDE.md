@@ -318,10 +318,12 @@ Tasks:
 
 **Current Phase:** PHASE A — Scaffolding Complete
 **Last Updated:** 2026-04-09
-**Last Action:** Initial full project scaffolding created (all dirs, Dockerfile, CMakeLists.txt,
-  configs, source stubs for all modules, README, scripts, .gitignore)
-**Next Action:** Build Docker image → verify GPU access → implement fingerprint_cpu.py benchmark
-  → implement KITTI loader test → Phase A Task 8 (verify <0.5ms budget)
+**Last Action:** Full publication-quality README.md written per CLAUDE.md guidelines (title/badges,
+  abstract, results table, ASCII architecture, tech innovation table, fingerprint table, hardware
+  targets, Quick Start, repo structure, phase checklist, action space table, metrics, citation,
+  acknowledgments). Architecture SVG created at results/figures/architecture.svg.
+**Next Action:** Build Docker image → verify GPU access → run fingerprint_cpu.py benchmark
+  → verify <0.5ms latency budget on 9800X3D
 
 ### Phase Completion Tracker
 ```
@@ -738,5 +740,5 @@ Before submitting to any venue, verify ALL of the following:
 ---
 
 *CLAUDE.md last updated: 2026-04-09*
-*Phase: PHASE A — Scaffolding complete, awaiting Docker build*
+*Phase: PHASE A — Scaffolding + README complete, awaiting Docker build*
 *Next action: docker build -t pcr-bandit:latest . → verify GPU → run fingerprint benchmark*

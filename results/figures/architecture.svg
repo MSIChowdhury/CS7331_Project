@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" font-family="'Segoe UI', Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="620" fill="#0d1117" rx="12"/>
+
+  <!-- Title -->
+  <text x="450" y="38" text-anchor="middle" font-size="16" font-weight="bold" fill="#e6edf3">PCR-Bandit System Architecture</text>
+  <text x="450" y="56" text-anchor="middle" font-size="11" fill="#8b949e">Geometry-Aware Contextual Autotuning of Blackwell CUDA Kernels</text>
+
+  <!-- ── Input ───────────────────────────────────────────── -->
+  <rect x="320" y="76" width="260" height="44" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+  <text x="450" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#58a6ff">LiDAR Frame (N points)</text>
+  <text x="450" y="111" text-anchor="middle" font-size="10" fill="#8b949e">KITTI Velodyne .bin · x, y, z, intensity</text>
+
+  <!-- Arrow: Input → Fingerprint -->
+  <line x1="450" y1="120" x2="450" y2="146" stroke="#30363d" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ── Fingerprint Box ───────────────────────────────── -->
+  <rect x="160" y="146" width="580" height="110" rx="8" fill="#161b22" stroke="#1f6feb" stroke-width="1.5"/>
+  <rect x="160" y="146" width="580" height="24" rx="8" fill="#1f6feb" opacity="0.25"/>
+  <rect x="160" y="158" width="580" height="12" rx="0" fill="#1f6feb" opacity="0.25"/>
+  <text x="284" y="163" text-anchor="middle" font-size="11" font-weight="bold" fill="#79c0ff">Geometric Fingerprint Extractor</text>
+  <text x="700" y="163" text-anchor="middle" font-size="10" fill="#8b949e">CPU · AMD Ryzen 9 9800X3D</text>
+
+  <!-- Fingerprint features grid -->
+  <text x="176" y="185" font-size="10" fill="#e6edf3">8-dim feature vector  x ∈ ℝ⁸  (normalized [0,1])</text>
+
+  <!-- Feature pills -->
+  <g font-size="9.5" fill="#8b949e">
+    <!-- Row 1 -->
+    <rect x="176" y="192" width="108" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="230" y="204" text-anchor="middle" fill="#e6edf3">[0] density_mean</text>
+
+    <rect x="294" y="192" width="100" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="344" y="204" text-anchor="middle" fill="#e6edf3">[1] density_std</text>
+
+    <rect x="404" y="192" width="104" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="456" y="204" text-anchor="middle" fill="#e6edf3">[2] local_entropy</text>
+
+    <rect x="518" y="192" width="104" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="570" y="204" text-anchor="middle" fill="#e6edf3">[3] centroid_x</text>
+
+    <rect x="632" y="192" width="96" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="680" y="204" text-anchor="middle" fill="#e6edf3">[4] centroid_y</text>
+
+    <!-- Row 2 -->
+    <rect x="176" y="216" width="108" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="230" y="228" text-anchor="middle" fill="#e6edf3">[5] centroid_z</text>
+
+    <rect x="294" y="216" width="100" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="344" y="228" text-anchor="middle" fill="#e6edf3">[6] cluster_ratio</text>
+
+    <rect x="404" y="216" width="104" height="18" rx="4" fill="#21262d" stroke="#30363d"/>
+    <text x="456" y="228" text-anchor="middle" fill="#e6edf3">[7] bbox_volume</text>
+  </g>
+
+  <text x="176" y="248" font-size="10" fill="#3fb950">Budget: &lt; 0.5ms total  ·  3D V-Cache benefits irregular spatial queries</text>
+
+  <!-- Arrow: Fingerprint → Bandit -->
+  <line x1="450" y1="256" x2="450" y2="282" stroke="#30363d" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="468" y="273" font-size="9" fill="#8b949e">context x ∈ ℝ⁸</text>
+
+  <!-- ── LinUCB Bandit Box ──────────────────────────────── -->
+  <rect x="160" y="282" width="580" height="106" rx="8" fill="#161b22" stroke="#f0883e" stroke-width="1.5"/>
+  <rect x="160" y="282" width="580" height="24" rx="8" fill="#f0883e" opacity="0.2"/>
+  <rect x="160" y="294" width="580" height="12" rx="0" fill="#f0883e" opacity="0.2"/>
+  <text x="300" y="299" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffa657">LinUCB Contextual Bandit</text>
+  <text x="680" y="299" text-anchor="middle" font-size="10" fill="#8b949e">disjoint · 432 actions</text>
+
+  <text x="176" y="320" font-size="10.5" fill="#e6edf3" font-style="italic">a* = argmax_a  [ θ_a^T x  +  α · √(x^T A_a⁻¹ x) ]</text>
+  <text x="176" y="337" font-size="9.5" fill="#8b949e">exploit: θ_a^T x      explore: α · confidence ellipsoid</text>
+
+  <!-- Action space pills -->
+  <g font-size="9" fill="#8b949e">
+    <rect x="176" y="345" width="90" height="16" rx="3" fill="#21262d" stroke="#f0883e" stroke-width="0.8"/>
+    <text x="221" y="356" text-anchor="middle" fill="#ffa657">cluster_size 1–8</text>
+
+    <rect x="274" y="345" width="82" height="16" rx="3" fill="#21262d" stroke="#f0883e" stroke-width="0.8"/>
+    <text x="315" y="356" text-anchor="middle" fill="#ffa657">block_dim 128/256</text>
+
+    <rect x="364" y="345" width="88" height="16" rx="3" fill="#21262d" stroke="#f0883e" stroke-width="0.8"/>
+    <text x="408" y="356" text-anchor="middle" fill="#ffa657">FP4 / FP8 / FP16</text>
+
+    <rect x="460" y="345" width="88" height="16" rx="3" fill="#21262d" stroke="#f0883e" stroke-width="0.8"/>
+    <text x="504" y="356" text-anchor="middle" fill="#ffa657">voxel_tile 4/8/16</text>
+
+    <rect x="556" y="345" width="76" height="16" rx="3" fill="#21262d" stroke="#f0883e" stroke-width="0.8"/>
+    <text x="594" y="356" text-anchor="middle" fill="#ffa657">voxel_size (m)</text>
+
+    <rect x="640" y="345" width="88" height="16" rx="3" fill="#21262d" stroke="#f0883e" stroke-width="0.8"/>
+    <text x="684" y="356" text-anchor="middle" fill="#ffa657">max_iters 20/50</text>
+  </g>
+
+  <text x="176" y="379" font-size="9.5" fill="#3fb950">O(d²) per update · d=8 · &lt;0.2ms inference · formal O(d√T log T) regret bound</text>
+
+  <!-- Arrow: Bandit → Kernel -->
+  <line x1="450" y1="388" x2="450" y2="414" stroke="#30363d" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="468" y="405" font-size="9" fill="#8b949e">config a*</text>
+
+  <!-- ── Voxel ICP Kernel Box ───────────────────────────── -->
+  <rect x="160" y="414" width="580" height="116" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="160" y="414" width="580" height="24" rx="8" fill="#3fb950" opacity="0.2"/>
+  <rect x="160" y="426" width="580" height="12" rx="0" fill="#3fb950" opacity="0.2"/>
+  <text x="340" y="431" text-anchor="middle" font-size="11" font-weight="bold" fill="#56d364">Cluster-Aware Voxel ICP CUDA Kernel</text>
+  <text x="660" y="431" text-anchor="middle" font-size="10" fill="#8b949e">sm_100 | sm_80</text>
+
+  <!-- Two-column layout inside kernel box -->
+  <!-- Left: DSMEM design -->
+  <rect x="172" y="440" width="268" height="78" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="306" y="455" text-anchor="middle" font-size="10" font-weight="bold" fill="#56d364">DSMEM Voxel Tile Design</text>
+  <text x="182" y="470" font-size="9.5" fill="#e6edf3">Thread Block Cluster → owns 3D partition</text>
+  <text x="182" y="484" font-size="9.5" fill="#e6edf3">Neighbor voxels via DSMEM exchange</text>
+  <text x="182" y="498" font-size="9.5" fill="#e6edf3">32-byte aligned tiles (coalesced reads)</text>
+  <text x="182" y="511" font-size="9.5" fill="#3fb950">No pointer-chasing · No L2 thrashing</text>
+
+  <!-- Right: Precision -->
+  <rect x="452" y="440" width="276" height="78" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="590" y="455" text-anchor="middle" font-size="10" font-weight="bold" fill="#56d364">Adaptive Precision Selection</text>
+  <text x="462" y="470" font-size="9.5" fill="#e6edf3">FP16 — safe, all targets (default)</text>
+  <text x="462" y="484" font-size="9.5" fill="#e6edf3">FP8  — sm_89+; may be slower on GB203</text>
+  <text x="462" y="498" font-size="9.5" fill="#e6edf3">FP4  — sm_100 Blackwell only (new)</text>
+  <text x="462" y="511" font-size="9.5" fill="#3fb950">Bandit learns — never hardcoded</text>
+
+  <!-- ── Outputs / Reward ──────────────────────────────── -->
+  <!-- Latency output -->
+  <line x1="310" y1="530" x2="250" y2="566" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="160" y="566" width="180" height="38" rx="6" fill="#21262d" stroke="#30363d"/>
+  <text x="250" y="582" text-anchor="middle" font-size="10" font-weight="bold" fill="#e6edf3">Latency (ms)</text>
+  <text x="250" y="596" text-anchor="middle" font-size="9" fill="#8b949e">cudaEvent_t · 100-run median</text>
+
+  <!-- Energy output -->
+  <line x1="590" y1="530" x2="650" y2="566" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="560" y="566" width="180" height="38" rx="6" fill="#21262d" stroke="#30363d"/>
+  <text x="650" y="582" text-anchor="middle" font-size="10" font-weight="bold" fill="#e6edf3">Energy (mJ)</text>
+  <text x="650" y="596" text-anchor="middle" font-size="9" fill="#8b949e">NVML counter · A100 only</text>
+
+  <!-- Reward merge -->
+  <line x1="340" y1="585" x2="400" y2="603" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="560" y1="585" x2="500" y2="603" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="370" y="600" width="160" height="16" rx="4" fill="#1f6feb" opacity="0.3" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="450" y="611" text-anchor="middle" font-size="9.5" fill="#79c0ff">r = −(α·latency + β·energy)</text>
+
+  <!-- Reward feedback arrow back to bandit (curved) -->
+  <path d="M 450 616 Q 820 616 820 335 Q 820 288 740 288" fill="none" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrblue)"/>
+  <text x="830" y="450" font-size="9" fill="#58a6ff" transform="rotate(-90 830 450)">LinUCB Update: A_a += xx^T, b_a += r·x</text>
+
+  <!-- ── Defs ─────────────────────────────────────────── -->
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#30363d"/>
+    </marker>
+    <marker id="arrblue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+</svg>
