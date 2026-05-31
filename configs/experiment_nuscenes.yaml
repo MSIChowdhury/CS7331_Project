@@ -1,0 +1,19 @@
+# nuScenes settings for post-course cross-sensor checks.
+
+dataset:
+  name: nuscenes
+  root: /data/nuscenes
+  version: v1.0-mini
+  max_scenes: 50
+  lidar_channel: LIDAR_TOP
+  camera_channel: CAM_FRONT
+
+outputs:
+  csvs_dir: results/csvs
+  figures_dir: results/figures
+  phase_dir: experiments/phase_f_cross_dataset
+
+benchmark:
+  warmup_runs: 10
+  measure_runs: 100
+  aggregate_energy_frames: 200

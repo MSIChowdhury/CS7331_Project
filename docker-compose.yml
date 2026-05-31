@@ -1,21 +1,10 @@
-# ============================================================
-# PCR-Bandit docker-compose.yml
-# Usage:
-#   docker compose up -d          # start dev container
-#   docker compose exec dev bash  # interactive shell
-#   docker compose down           # stop
-# ============================================================
-
-version: "3.9"
-
 services:
   dev:
-    image: pcr-bandit:latest
+    image: blackwell-study:latest
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: pcr-bandit-dev
-    # GPU passthrough (requires nvidia-container-toolkit)
+    container_name: blackwell-study-dev
     deploy:
       resources:
         reservations:
@@ -24,19 +13,17 @@ services:
               count: all
               capabilities: [gpu]
     volumes:
-      # Source code — live-editable from host
       - .:/workspace
-      # KITTI dataset — read-only; set KITTI_PATH on host
       - ${KITTI_PATH:-/data/kitti}:/data/kitti:ro
-      # Results persist across container restarts
+      - ${NUSCENES_PATH:-/data/nuscenes}:/data/nuscenes:ro
+      - /sys/class/powercap:/sys/class/powercap:ro
       - ./results:/workspace/results
       - ./experiments:/workspace/experiments
     environment:
-      - PYTHONPATH=/workspace/src
+      - PYTHONPATH=/workspace
       - CUDA_VISIBLE_DEVICES=0
     working_dir: /workspace
     stdin_open: true
     tty: true
-    # Resource limits (adjust for your hardware)
     shm_size: "4gb"
     command: bash

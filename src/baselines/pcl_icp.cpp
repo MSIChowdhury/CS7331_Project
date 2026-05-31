@@ -4,10 +4,10 @@
  * Implements standard Point Cloud Library (PCL) ICP as Baseline 1.
  *
  * Why this baseline:
- *   - Represents the state-of-practice for ROS2 robotics stacks
- *   - CPU-only: demonstrates the performance gap we're closing
+ *   - Represents a common CPU ICP reference point
+ *   - CPU-only: provides a guardrail for registration quality and latency scale
  *   - Uses PCL's kd-tree NN search (the pointer-chasing approach
- *     we replace with DSMEM voxel grids)
+ *     the study contrasts with DSMEM voxel grids)
  *
  * Compile inside Docker:
  *   g++ -O3 -std=c++17 pcl_icp.cpp \
@@ -26,6 +26,7 @@
 #include <pcl/registration/icp.h>
 #include <pcl/filters/voxel_grid.h>
 
+#include <algorithm>
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
@@ -45,7 +46,7 @@ struct ICPResult {
     int    frame_idx;
     int    n_points_src;
     int    n_points_tgt;
-    double latency_ms;      // wall-clock kernel time
+    double latency_ms;      // CPU baseline wall time
     float  fitness_score;   // PCL ICP fitness (lower = better)
     bool   converged;
     float  rotation[9];
@@ -126,7 +127,7 @@ ICPResult runPCLICP(
 // ── CSV writer ────────────────────────────────────────────────
 void writeCSVHeader(std::ofstream& f) {
     f << "method,sequence,frame_idx,n_points_src,n_points_tgt,"
-      << "latency_ms,fitness_score,converged\n";
+      << "observed_latency_ms,fitness_score,converged\n";
 }
 
 void writeCSVRow(std::ofstream& f, const ICPResult& r) {
