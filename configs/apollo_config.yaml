@@ -1,0 +1,34 @@
+layer_features:
+  feature_dim: 32
+
+history_encoder:
+  hidden_dim: 64
+  n_heads: 4
+  n_layers: 2
+
+policy:
+  state_dim: 12
+  hidden_dims:
+    - 128
+    - 64
+
+training:
+  algorithm: reinforce
+  learning_rate: 0.0003
+  gamma: 0.99
+  constraint_budgets:
+    - 0.1
+    - 0.2
+    - 0.5
+    - 1.0
+    - 2.0
+  hardware_targets:
+    - latency
+    - energy
+  seeds_per_setting: 10
+  train_networks:
+    - yolov9c
+    - yolov10m
+  transfer_networks:
+    - yolov11m
+    - goldyolo_l

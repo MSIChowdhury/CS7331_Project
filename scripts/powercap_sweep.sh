@@ -1,34 +1,53 @@
 #!/usr/bin/env bash
-# Host-only power-cap sweep for RQ1.
-# Requires sudo permission for nvidia-smi -pl on many systems.
-
 set -euo pipefail
 
-DEVICE_INDEX="${DEVICE_INDEX:-0}"
-LEVELS="${LEVELS:-150 200 250 300 350 400}"
-OUTPUT_DIR="${OUTPUT_DIR:-experiments/phase_b_characterization}"
-BENCHMARK_CMD="${BENCHMARK_CMD:-bash scripts/run_all.sh B_POWER}"
+usage() {
+  cat <<'USAGE'
+Usage: sudo bash scripts/powercap_sweep.sh --command "CMD" [--levels "150 200 250 300 350 400"] [--dry-run]
 
-mkdir -p "$OUTPUT_DIR"
-
-ORIGINAL_LIMIT="$(nvidia-smi -i "$DEVICE_INDEX" --query-gpu=power.limit --format=csv,noheader,nounits | head -n 1 | tr -d ' ')"
-
-restore_power_limit() {
-  if [[ -n "${ORIGINAL_LIMIT:-}" ]]; then
-    sudo nvidia-smi -i "$DEVICE_INDEX" -pl "$ORIGINAL_LIMIT" >/dev/null
-  fi
+Runs a host-side NVIDIA power-cap sweep. This is intentionally host-side because
+changing power limits requires nvidia-smi permissions.
+USAGE
 }
-trap restore_power_limit EXIT
+
+COMMAND=""
+LEVELS="150 200 250 300 350 400"
+DRY_RUN=0
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --command)
+      COMMAND="$2"
+      shift 2
+      ;;
+    --levels)
+      LEVELS="$2"
+      shift 2
+      ;;
+    --dry-run)
+      DRY_RUN=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+
+[[ -n "$COMMAND" ]] || { usage >&2; exit 2; }
 
 for watts in $LEVELS; do
-  echo "Setting GPU $DEVICE_INDEX power limit to ${watts}W"
-  sudo nvidia-smi -i "$DEVICE_INDEX" -pl "$watts" >/dev/null
-  sleep 5
-  LOG_PATH="$OUTPUT_DIR/powercap_${watts}W.log"
-  CSV_PATH="$OUTPUT_DIR/powercap_${watts}W.csv"
-  {
-    echo "power_watts,benchmark_command"
-    echo "${watts},\"${BENCHMARK_CMD}\""
-  } > "$CSV_PATH"
-  $BENCHMARK_CMD | tee "$LOG_PATH"
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "nvidia-smi -pl $watts"
+    echo "$COMMAND"
+  else
+    nvidia-smi -pl "$watts"
+    eval "$COMMAND"
+  fi
 done

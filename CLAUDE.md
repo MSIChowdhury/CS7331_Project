@@ -93,8 +93,8 @@ Tertiary:  DATE 2026 (hardware-software co-design)
            CVPR 2026 workshop on Efficient Deep Learning
 ```
 
-**GitHub:** `https://github.com/[USERNAME]/apollo-precision`
-*(Update once created)*
+**GitHub:** `https://github.com/MSIChowdhury/CS7331_Project`
+*(Current remote; rename to apollo-precision later if desired)*
 
 ---
 
@@ -1389,17 +1389,18 @@ These are §3.3–3.6 of the paper.
 
 ## 📊 Project Status
 
-**Current Phase:** NOT STARTED
-**Last Updated:** [Claude Code updates after every action]
-**Last Action:** Full CLAUDE.md written — characterization study + APOLLO,
-                 three findings, three APOLLO components, full pipeline
-**Next Action:** Create GitHub repo → Dockerfile → build →
-                 verify FP4 support (torch.float4_e2m1fn on sm_100) →
-                 download COCO → run FP16 baselines
+**Current Phase:** Phase A — setup scaffold in progress
+**Last Updated:** 2026-06-12T07:10:09-05:00
+**Last Action:** Pulled the new APOLLO CLAUDE.md, removed the old LiDAR/ICP
+                 scaffold, and replaced it with the APOLLO Docker/config/script,
+                 Python package, paper, test, and README scaffold.
+**Next Action:** Build `apollo:latest` → verify CUDA 12.8 and FP4 support
+                 (`torch.float4_e2m1fn` on sm_100) inside Docker →
+                 download COCO → download network weights → run FP16 baselines
 
 ### Phase Checklist
 ```
-Phase A: Setup + Baselines           [ ] 0/11 tasks ← Start here
+Phase A: Setup + Baselines           [~] 2/11 tasks ← Start here
 Phase B: Characterization Study      [ ] 0/16 tasks ← Core course work
 Phase C: Greedy Tuner                [ ] 0/8  tasks ← Course deliverable ends
 Phase D: APOLLO Framework            [ ] 0/10 tasks ← Paper, post-course
@@ -1409,8 +1410,8 @@ Phase F: Paper Assembly              [ ] 0/7  tasks ← Paper
 
 ### Environment Status
 ```
-GitHub repo created:                  [ ] No
-Docker image built:                   [ ] No
+GitHub repo created:                  [x] Yes — https://github.com/MSIChowdhury/CS7331_Project
+Docker image built:                   [ ] No — Dockerfile written; base image not pulled locally
 CUDA 12.8 verified:                   [ ] No
 RTX 5080 visible in Docker:           [ ] No
 FP4 (torch.float4_e2m1fn) verified:   [ ] No  ← CRITICAL, check first
@@ -1425,6 +1426,7 @@ NVML energy counter verified:         [ ] No
 ncu (Nsight Compute) available:       [ ] No
 FP16 baselines match published ±0.3:  [ ] No
 minival calibration r > 0.95:         [ ] No
+Host RTX 5080 visible via nvidia-smi: [x] Yes — RTX 5080, driver 580.159.03
 ```
 
 ---
@@ -1514,9 +1516,13 @@ across ≥2 networks**
 ### Open Issues
 - [ ] FP4 PyTorch support: verify `torch.float4_e2m1fn` on sm_100 — if
       unavailable in PyTorch 2.4, fall back to CUTLASS FP4 kernels directly
+- [ ] Docker image build: `nvidia/cuda:12.8.0-devel-ubuntu22.04` is not present
+      locally; build requires pulling the base image and installing PyTorch cu128
 - [ ] Gold-YOLO-L: Huawei repo may require custom installation — test in Docker
 - [ ] RAPL path: probe after first Docker run, record here
 - [ ] ncu availability: check if Docker has access or needs host binary
+- [ ] License choice: placeholder `LICENSE` is all-rights-reserved until Sameer
+      chooses a distribution license
 
 ### Closed Decisions
 
@@ -1535,6 +1541,8 @@ across ≥2 networks**
 | Course deliverable | Phases A–C only | Full characterization + greedy tuner is complete HPC contribution |
 | APOLLO scope | Phases D–F, post-course | Keeps course deliverable tractable; APOLLO is paper extension |
 | Finding gates | Quantitative thresholds pre-specified | Prevents HARKing (hypothesizing after results known) |
+| Old scaffold | Deleted LiDAR ICP implementation | New project is COCO object-detection precision tuning; old kernels/loaders/policy code were not reusable |
+| Scaffold validation | Lightweight smoke tests before long experiments | Prevents launching dataset/GPU runs before Docker, weights, and FP4 support are verified |
 
 ---
 
@@ -1715,7 +1723,7 @@ Paper/Report
 
 ---
 
-*Last updated: [Claude Code sets this timestamp after every action]*
-*Phase: INITIALIZATION*
-*Next: Create GitHub repo → Dockerfile → build →
-       verify FP4 support → download COCO → run FP16 baselines*
+*Last updated: 2026-06-12T07:10:09-05:00*
+*Phase: Phase A scaffold migration*
+*Next: Build apollo:latest → verify FP4 support → download COCO →
+       download weights → run FP16 baselines*

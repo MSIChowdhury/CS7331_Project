@@ -1,150 +1,125 @@
-# A Study of Geometry-Aware Adaptive Kernel Configuration for LiDAR Perception on Blackwell GPUs
+# APOLLO: Adaptive Policy for On-the-fly Layer-Level Optimization
 
 ![Status](https://img.shields.io/badge/status-initialization-lightgrey)
 ![Hardware](https://img.shields.io/badge/GPU-RTX%205080%20GB203-green)
 ![CUDA](https://img.shields.io/badge/CUDA-12.8-blue)
 
-An empirical study of whether LiDAR point cloud geometry predicts the best CUDA kernel configuration for ICP on NVIDIA Blackwell GPUs.
+APOLLO is a characterization study and precision-tuning framework for FP4/FP8 CNN object detection on NVIDIA Blackwell GPUs.
 
 ## Abstract
 
-LiDAR-based perception is a core workload in autonomous robots and vehicles. Point cloud registration algorithms such as ICP have variable computational cost depending on scene geometry: sparse open spaces process cheaply, while dense cluttered scenes are more expensive. GPU libraries usually use static kernel configurations tuned for average-case inputs. This study measures how Blackwell primitives such as Distributed Shared Memory, FP4/FP8 Tensor Core paths, and cluster launch configuration behave on spatial workloads, then investigates whether an 8-dimensional geometric fingerprint can guide a lightweight online policy.
+This project studies how FP4 and FP8 precision affect modern CNN-based object detectors on Blackwell GB203 hardware. The course-scope work characterizes detection quality, latency, energy, and sensitivity behavior across YOLOv9-C, YOLOv10-M, YOLOv11-M, and Gold-YOLO-L. The paper-scope APOLLO framework uses the resulting findings to motivate multi-metric constraints, hardware-in-the-loop measurement, and history-conditioned tuning.
 
-The project is organized around four research questions: Blackwell hardware characterization for LiDAR ICP, learnability of the performance landscape, online LinUCB policy behavior, and an exploratory visual-context correlation study.
+## The Three Findings
 
-## Key Findings
-
-- RQ1: Pending. Phase B will report latency, p95, bandwidth utilization, L2 hit rate, GPU energy, precision behavior, roofline position, and power-cap Pareto curves.
-- RQ2: Pending. Phase C will report whether geometric fingerprints predict optimal configuration better than the 1/108 random baseline.
-- RQ3: Pending. Phase D will report LinUCB latency, regret, overhead, and quality guard metrics on held-out KITTI sequences 07-10.
-- RQ4: Pending. Phase E will report whether CLIP visual context correlates with geometric features enough to justify follow-up work.
+1. **Metric alignment:** mAP can understate recall and specificity degradation under FP4. Phase B tests whether recall or specificity drops exceed `1.5x` the mAP delta across layer types in at least two networks.
+2. **FLOPs proxy failure:** FLOPs-predicted speedup may not explain measured Blackwell FP4 speedup. Phase B tests whether a linear FLOPs-to-speedup model has `R2 < 0.65`.
+3. **Inter-layer interactions:** Quantizing one layer may change neighboring-layer sensitivity. Phase B tests whether at least `20%` of measured residual/fusion pairs shift by more than `15%`.
 
 ## Main Results
 
-Empirical results have not been produced yet. Tables are kept in the final schema so every script writes compatible rows.
+Results have not been produced yet. Every experiment writes rows using the shared `ResultRow` schema in `src/common.py`.
 
-| Method | Latency (ms) | p95 (ms) | GPU energy (mJ) | BW util (%) | FLOP util (%) | FPS @ 200W | RTE (m) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| PCL CPU ICP | - | - | - | - | - | - | - |
-| VAN-ICP | - | - | - | - | - | - | - |
-| Static Optuna | - | - | - | - | - | - | - |
-| Random policy | - | - | - | - | - | - | - |
-| LinUCB-geo | - | - | - | - | - | - | - |
+| Method | Network | mAP drop | Recall drop | Specificity drop | FPS gain | Energy drop |
+|---|---|---:|---:|---:|---:|---:|
+| TensorRT AMP | YOLOv9-C | - | - | - | - | - |
+| Greedy-MM | YOLOv9-C | - | - | - | - | - |
+| TensorRT AMP | YOLOv11-M | - | - | - | - | - |
+| Greedy-MM | YOLOv11-M | - | - | - | - | - |
 
 ## Figures
 
-- Performance landscape: `results/figures/performance_landscape.pdf` after Phase B.
-- Roofline model: `results/figures/roofline.pdf` after Phase B.
-- Power-cap Pareto: `results/figures/pareto_power.pdf` after Phase B.
-- Fingerprint distributions: `results/figures/fingerprint_distributions.pdf` after Phase A.
+- Sensitivity heatmap: `results/figures/sensitivity_heatmap.pdf`
+- Metric alignment: `results/figures/finding1_metric_alignment.pdf`
+- FLOPs proxy analysis: `results/figures/finding2_flops_proxy.pdf`
+- Interaction heatmap: `results/figures/finding3_interactions.pdf`
+- Power Pareto: `results/figures/pareto_power.pdf`
+
+## System Architecture
+
+APOLLO tunes precision as a sequential decision process. It starts from FP16, proposes a layer/precision candidate, measures real detection and hardware metrics on the RTX 5080, checks multi-metric constraints, accepts or rolls back the assignment, then uses the growing history to score the next candidate.
 
 ## Quick Start
 
-Requirements: Docker, NVIDIA Container Toolkit, NVIDIA driver 565 or newer, and CUDA 12.8-compatible hardware.
+Requirements: Docker, NVIDIA Container Toolkit, NVIDIA driver 565 or newer, CUDA 12.8-compatible Blackwell hardware, and dataset mounts.
 
 ```bash
-docker build -t blackwell-study:latest .
+docker build -t apollo:latest .
 
-docker run --gpus all --rm blackwell-study:latest nvidia-smi
+docker run --gpus all --rm apollo:latest nvidia-smi
 
 docker run --gpus all --rm -it \
   -v $(pwd):/workspace \
+  -v /path/to/coco:/data/coco:ro \
+  -v /path/to/objects365:/data/objects365:ro \
   -v /path/to/kitti:/data/kitti:ro \
-  -v /path/to/nuscenes:/data/nuscenes:ro \
   -v /sys/class/powercap:/sys/class/powercap:ro \
-  --name blackwell-study-dev \
-  blackwell-study:latest bash
+  --name apollo-dev \
+  apollo:latest bash
 ```
 
 Inside the container:
 
 ```bash
-cmake -B build -GNinja -DCMAKE_CUDA_ARCHITECTURES=100
-ninja -C build
-
-bash scripts/run_all.sh A
+bash scripts/run_study.sh --config configs/experiment_config.yaml
 ```
 
 ## Datasets
 
-KITTI Odometry is required for the course-scope study. Download Velodyne scans, left color images, and poses for sequences 00-10 from the KITTI Odometry site. Mount the dataset read-only at `/data/kitti`.
+COCO 2017 is the primary dataset for Phase A-C. Mount it at `/data/coco` with `val2017/`, optional `test2017/`, and `annotations/`.
 
 ```bash
-python scripts/download_kitti.py --sequences 00 01 02 03 04 05 06 07 08 09 10
+bash scripts/download_coco.sh --root /data/coco --dry-run
 ```
 
-nuScenes mini and 3DMatch are paper-extension workloads. They are scaffolded but not required for the course deliverable.
+Objects365 validation and KITTI object detection are paper-extension datasets for generalization experiments.
 
 ```bash
-python scripts/download_nuscenes.py --version v1.0-mini
-python scripts/download_3dmatch.py
+bash scripts/download_objects365.sh --root /data/objects365 --dry-run
+bash scripts/download_kitti.sh --root /data/kitti --dry-run
 ```
 
-Raw `.bin`, `.pcd`, `.ply`, checkpoints, and downloaded datasets are intentionally excluded from git. Result CSVs, figures, tables, configs, and scripts are committed.
+Network weights are expected under `/workspace/weights` unless changed in `configs/experiment_config.yaml`.
+
+```bash
+bash scripts/download_weights.sh --root weights --dry-run
+```
 
 ## Repository Structure
 
 ```text
-.
-├── CLAUDE.md
-├── README.md
-├── Dockerfile
-├── docker-compose.yml
-├── CMakeLists.txt
-├── configs/
-│   ├── search_space.yaml
-│   ├── policy_config.yaml
-│   ├── experiment_kitti.yaml
-│   ├── experiment_nuscenes.yaml
-│   └── powercap_levels.yaml
-├── experiments/
-│   ├── phase_a_setup/
-│   ├── phase_b_characterization/
-│   ├── phase_c_landscape/
-│   ├── phase_d_policy/
-│   └── phase_e_visual/
-├── results/
-│   ├── csvs/
-│   ├── figures/
-│   └── tables/
-├── scripts/
-│   ├── download_kitti.py
-│   ├── download_nuscenes.py
-│   ├── download_3dmatch.py
-│   ├── powercap_sweep.sh
-│   ├── run_all.sh
-│   └── setup.sh
-└── src/
-    ├── analysis/
-    ├── baselines/
-    ├── data/
-    ├── fingerprint/
-    ├── kernels/
-    ├── metrics/
-    ├── policy/
-    └── search/
+src/study/       Characterization study code
+src/apollo/      APOLLO policy, history encoder, tuner, and training loop
+src/metrics/     Detection, specificity, miss-rate, hardware, sensitivity metrics
+src/networks/    YOLOv9-C, YOLOv10-M, YOLOv11-M, Gold-YOLO-L loaders
+src/precision/   Precision assignment, calibration, and restore helpers
+src/baselines/   Greedy, TensorRT AMP, and random baselines
+src/data/        COCO, Objects365, and KITTI detection loaders
 ```
 
 ## Project Status
 
 ```text
-Phase A: Setup + Workload         [~] 4/11 tasks
-Phase B: RQ1 Characterization     [ ] 0/12 tasks
-Phase C: RQ2 Learnability         [ ] 0/7 tasks
-Phase D: RQ3 Online Policy        [ ] 0/11 tasks
-Phase E: RQ4 Visual Exploratory   [ ] 0/7 tasks
-Phase F: Paper + Cross-Dataset    [ ] 0/6 tasks
+Phase A: Setup + Baselines           [ ] 0/11 tasks
+Phase B: Characterization Study      [ ] 0/16 tasks
+Phase C: Greedy Tuner                [ ] 0/8 tasks
+Phase D: APOLLO Framework            [ ] 0/10 tasks
+Phase E: Full Evaluation             [ ] 0/8 tasks
+Phase F: Paper Assembly              [ ] 0/7 tasks
 ```
 
-See `CLAUDE.md` for the detailed phase checklist and current project memory.
+See `CLAUDE.md` for the full operating manual, phase checklist, study findings table, and known decisions.
 
 ## Citation
 
 ```bibtex
-@misc{blackwell_lidar_study_2026,
-  title  = {A Study of Geometry-Aware Adaptive Kernel Configuration for
-            LiDAR Perception on Blackwell GPUs},
+@misc{apollo_precision_2026,
+  title  = {APOLLO: Adaptive Policy for On-the-fly Layer-Level Optimization},
   author = {Chowdhury, Sameer M. I.},
   year   = {2026}
 }
 ```
+
+## License
+
+License pending. Do not redistribute datasets or model weights through this repository.

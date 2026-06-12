@@ -1,10 +1,10 @@
 services:
   dev:
-    image: blackwell-study:latest
+    image: apollo:latest
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: blackwell-study-dev
+    container_name: apollo-dev
     deploy:
       resources:
         reservations:
@@ -14,8 +14,9 @@ services:
               capabilities: [gpu]
     volumes:
       - .:/workspace
+      - ${COCO_PATH:-/data/coco}:/data/coco:ro
+      - ${OBJECTS365_PATH:-/data/objects365}:/data/objects365:ro
       - ${KITTI_PATH:-/data/kitti}:/data/kitti:ro
-      - ${NUSCENES_PATH:-/data/nuscenes}:/data/nuscenes:ro
       - /sys/class/powercap:/sys/class/powercap:ro
       - ./results:/workspace/results
       - ./experiments:/workspace/experiments
@@ -25,5 +26,5 @@ services:
     working_dir: /workspace
     stdin_open: true
     tty: true
-    shm_size: "4gb"
+    shm_size: "8gb"
     command: bash

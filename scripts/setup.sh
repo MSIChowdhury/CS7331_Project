@@ -1,59 +1,45 @@
 #!/usr/bin/env bash
-# Build the Docker image and verify the Blackwell study environment.
-
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE_TAG="blackwell-study:latest"
-CONTAINER_NAME="blackwell-study-dev"
+usage() {
+  cat <<'USAGE'
+Usage: bash scripts/setup.sh [--config PATH]
 
-echo "Blackwell LiDAR study setup"
-echo "Repo: $REPO_ROOT"
+Creates expected local output directories and validates the APOLLO scaffold.
+Run inside the apollo:latest container.
+USAGE
+}
 
-if ! command -v docker >/dev/null 2>&1; then
-  echo "[ERROR] Docker not found. Install Docker and NVIDIA Container Toolkit."
-  exit 1
-fi
+CONFIG="configs/experiment_config.yaml"
 
-if ! docker info >/dev/null 2>&1; then
-  echo "[ERROR] Docker daemon is not running."
-  exit 1
-fi
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --config)
+      CONFIG="$2"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
 
-echo "[1/4] Building Docker image: $IMAGE_TAG"
-docker build -t "$IMAGE_TAG" "$REPO_ROOT"
+[[ -f "$CONFIG" ]] || { echo "Missing config: $CONFIG" >&2; exit 1; }
 
-echo "[2/4] Verifying GPU visibility inside container"
-docker run --gpus all --rm "$IMAGE_TAG" nvidia-smi
+mkdir -p \
+  results/csvs results/figures results/tables \
+  experiments/phase_a_setup \
+  experiments/phase_b_study \
+  experiments/phase_c_greedy \
+  experiments/phase_d_apollo_training/trajectories \
+  experiments/phase_e_evaluation \
+  weights
 
-echo "[3/4] Checking Python packages"
-docker run --gpus all --rm -i -v "$REPO_ROOT":/workspace -e PYTHONPATH=/workspace "$IMAGE_TAG" python - <<'PY'
-import numpy
-import optuna
-import pandas
-import pynvml
-import torch
-
-print("numpy", numpy.__version__)
-print("pandas", pandas.__version__)
-print("optuna", optuna.__version__)
-print("torch", torch.__version__, "cuda", torch.cuda.is_available())
-print("pynvml OK")
-if torch.cuda.is_available():
-    print("GPU", torch.cuda.get_device_name(0))
-    print("SM", torch.cuda.get_device_capability(0))
-PY
-
-echo "[4/4] Probing RAPL paths mounted from host"
-docker run --rm -v /sys/class/powercap:/sys/class/powercap:ro "$IMAGE_TAG" \
-  bash -lc 'find /sys/class/powercap -maxdepth 3 -type f -name energy_uj -o -name energy_pkg 2>/dev/null | sort || true'
-
-echo "Setup complete."
-echo "Interactive shell:"
-echo "docker run --gpus all --rm -it \\"
-echo "  -v \$(pwd):/workspace \\"
-echo "  -v /path/to/kitti:/data/kitti:ro \\"
-echo "  -v /path/to/nuscenes:/data/nuscenes:ro \\"
-echo "  -v /sys/class/powercap:/sys/class/powercap:ro \\"
-echo "  --name $CONTAINER_NAME \\"
-echo "  $IMAGE_TAG bash"
+python -m compileall -q src tests
+echo "APOLLO scaffold setup complete using $CONFIG"

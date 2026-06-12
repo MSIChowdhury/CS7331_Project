@@ -1,11 +1,10 @@
-# Host-side power-cap sweep for RQ1.
-# Run with scripts/powercap_sweep.sh on the host because nvidia-smi -pl may require sudo.
+levels_watts:
+  - 150
+  - 200
+  - 250
+  - 300
+  - 350
+  - 400
 
-device_index: 0
-levels_watts: [150, 200, 250, 300, 350, 400]
-settle_seconds: 5
-benchmark_command:
-  - bash
-  - scripts/run_all.sh
-  - B_POWER
-output_dir: experiments/phase_b_characterization
+metric: fps_and_energy_per_inference
+output_pattern: experiments/phase_b_study/powercap_{watts}W.csv
