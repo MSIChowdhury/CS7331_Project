@@ -93,8 +93,8 @@ Tertiary:  DATE 2026 (hardware-software co-design)
            CVPR 2026 workshop on Efficient Deep Learning
 ```
 
-**GitHub:** `https://github.com/MSIChowdhury/CS7331_Project`
-*(Current remote; rename to apollo-precision later if desired)*
+**GitHub:** `https://github.com/[USERNAME]/apollo-precision`
+*(Update once created)*
 
 ---
 
@@ -936,80 +936,213 @@ energy_per_pass_mj = active_mj / 200
 
 ---
 
-## 🔬 Baselines
+## 🔬 Reference Points and Baselines
 
-### Internal Baselines
+**Critical distinction — read before writing any experiment code:**
 
-**Study baselines (Phase B — test individual study claims):**
+```
+STUDY (Phases A–C):
+  Uses REFERENCE POINTS — not competitors.
+  Reference points are coordinate anchors that make measurements
+  interpretable. You do not beat a reference point. You measure
+  relative to it. Language: "FP4 achieves X× throughput relative
+  to FP16" — never "FP4 outperforms FP16."
 
-| ID | Baseline | Purpose |
-|---|---|---|
-| I0 | Full FP16 | Absolute baseline, all metrics |
-| I1 | Full FP8 | Uniform lower precision |
-| I2 | Full FP4 | Uniform lowest precision |
-| I3 | Layer type oracle | Best possible per-layer-type assignment |
-| I4 | Layer identity oracle | Best possible per-layer assignment (ceiling) |
+APOLLO (Phases C–E):
+  Uses COMPETITIVE BASELINES — systems you compare against.
+  Baselines are existing tools that solve the same problem.
+  Language: "APOLLO achieves X% more throughput than TensorRT
+  within the same accuracy constraint."
 
-**APOLLO baselines (Phase E — test APOLLO components):**
-
-| ID | Ablation | Finding tested |
-|---|---|---|
-| A0 | Random assignment | Lower bound |
-| A1 | Greedy sensitivity (mAP only) | Finding 1 — mAP insufficient |
-| A2 | Greedy sensitivity (multi-metric) | Finding 1 baseline |
-| A3 | APOLLO — hardware loop removed, FLOPs proxy | Finding 2 |
-| A4 | APOLLO — history encoder removed | Finding 3 |
-| A5 | APOLLO — multi-metric constraint → mAP only | Finding 1 |
-| **A6** | **APOLLO full** | **All three findings addressed** |
+Never mix these two categories. A reviewer who sees TensorRT
+cited in the study section will immediately flag it as a
+category error — TensorRT produces assignments, the study
+does not. Keep them strictly separated.
+```
 
 ---
 
-### External Baselines
+### Study Reference Points (Phase B Only)
+
+These are anchors, not competitors. Every measurement in the study
+is expressed as a delta from one of these three points.
+Do not frame any result as "beating" a reference point.
+
+**R0 — Full FP16 (Universal Anchor)**
+Every per-layer measurement is expressed as a delta from FP16.
+Without this anchor, raw numbers have no context.
+"FP4 achieves 2.3× throughput for large pointwise convolutions
+but only 1.1× for depthwise convolutions" is meaningful.
+"FP4 achieves 223 TFLOPS" is not.
+
+Language rule: always write `throughput_gain` as
+`measured_fps / fp16_fps` and `map_delta` as
+`fp16_map - measured_map`. FP16 is the coordinate origin.
+
+**R1 — Full FP8 (Intermediate Reference)**
+FP8 was introduced on Hopper and represents the current
+state of the art for sub-16-bit inference on prior-generation
+hardware. All FP4 findings must be contextualized against FP8.
+A layer that gains 1.8× over FP16 via FP4 but only 1.05×
+over FP8 is a very different story from one that gains 1.8×
+over both. FP8 is the stepping stone that gives FP4 findings
+their significance.
+
+**R2 — Full FP4 Uniform (Range Ceiling/Floor)**
+Quantizing every layer uniformly to FP4 defines the maximum
+possible throughput gain and the maximum possible accuracy loss
+simultaneously. It shows the full range the study operates in.
+Per-layer sensitivity findings sit between R0 (no gain, no loss)
+and R2 (maximum gain, maximum loss). Without R2 the reader
+cannot assess how much of the theoretical maximum your
+sensitivity-guided assignment recovers.
+
+**R3 — Layer-Type Oracle (Analytical Upper Bound)**
+For each layer type (pointwise, depthwise, head, etc.), assign
+the best precision tier found by the sensitivity sweep for
+that type uniformly across all layers of that type. This oracle
+knows which layer types are safe in aggregate but not which
+individual layer instances are safe. Comparing greedy assignment
+to this oracle shows whether per-layer granularity is worth
+the measurement cost vs. a simpler type-level rule.
+
+**R4 — Layer-Identity Oracle (Absolute Ceiling)**
+For each individual layer, assign the best precision tier found
+by exhaustive measurement. This is the ceiling — the best any
+automatic method could theoretically achieve with perfect
+knowledge. Comparing APOLLO to this oracle bounds how much
+room for improvement remains.
+
+---
+
+### The Study's Primary Characterization Table
+
+This table is the heart of the characterization study.
+No competitive baseline is needed to make it useful or novel.
+It is generated in Phase B and forms §3 of the paper.
+
+```
+Layer Type          | FP16→FP8 (R1)         | FP16→FP4 (R2)
+                    | mAP↓ | Recall↓ | FPS↑  | mAP↓ | Recall↓ | FPS↑
+────────────────────────────────────────────────────────────────────────
+Stem (3×3, 3→32)    |      |         |       |      |         |
+Depthwise (3×3)     |      |         |       |      |         |
+Pointwise (1×1)     |      |         |       |      |         |
+SE module (FC)      |      |         |       |      |         |
+Detection head (cls)|      |         |       |      |         |
+Detection head (reg)|      |         |       |      |         |
+PSA neck (attn)     |      |         |       |      |         |
+GD Gather           |      |         |       |      |         |
+GD Distribute       |      |         |       |      |         |
+────────────────────────────────────────────────────────────────────────
+Full network (R1/R2)|      |         |       |      |         |
+```
+
+All values are means across all four networks.
+Per-network breakdown saved in full CSV — table shows aggregate.
+This table answers RQ1 without any competitive baseline.
+
+---
+
+### External Analytical Comparisons for the Study
+
+These are not run head-to-head in Phase B. They are cited
+analytically to establish what was previously known and where
+the study's findings are new. Include one paragraph each
+in §2 Background of the paper.
+
+**TensorRT's internal sensitivity heuristic**
+TensorRT uses a built-in per-layer sensitivity analysis to
+drive its automatic mixed precision. You do not compare against
+TensorRT as a system in Phase B — you compare your measured
+sensitivity scores to the layers TensorRT's heuristic would
+choose. If TensorRT's choices align with your measured findings,
+that validates your methodology. If they diverge — if TensorRT
+would quantize a layer your study identifies as sensitive
+(because FLOPs proxy misled it) — that is Finding 2 in action.
+This is an analytical comparison using TensorRT's documented
+heuristic rules, not a runtime benchmark.
+
+**Published FP8 characterization on Hopper (H100)**
+Several papers characterized FP8 behavior on H100 Tensor Cores.
+Cite these to establish what was previously known about sub-16-bit
+precision behavior on the prior architecture generation. Your
+study's contribution is the first FP4 characterization for
+object detection networks on Blackwell GB203. The comparison
+is temporal and architectural — "prior work characterized FP8
+on Hopper; we characterize FP4 on Blackwell and find..."
+No runtime comparison is needed.
+
+---
+
+### APOLLO Competitive Baselines (Phases C and E Only)
+
+These are the systems APOLLO is compared against.
+They are irrelevant to the characterization study.
+Do not reference them in Phase B code or results.
+
+**Internal APOLLO ablations (Phase E — tests the three findings):**
+
+| ID | Variant | Component removed | Finding tested |
+|---|---|---|---|
+| A0 | Random assignment | Everything | Lower bound |
+| A1 | Greedy (mAP only) | Multi-metric constraint | Finding 1 |
+| A2 | Greedy (multi-metric) | History + hardware loop | Findings 2+3 |
+| A3 | APOLLO − hardware loop | Real measurement → FLOPs proxy | Finding 2 |
+| A4 | APOLLO − history encoder | In-context adaptation | Finding 3 |
+| A5 | APOLLO − multi-metric | Multi-metric → mAP only | Finding 1 |
+| **A6** | **APOLLO full** | **Nothing** | **All three** |
+
+**External competitive baselines (Phase E):**
 
 **TensorRT Automatic Mixed Precision**
-The practitioner's current best tool. Uses a static per-layer
-sensitivity heuristic built offline. Single-metric (accuracy loss
-only). FLOPs-based hardware estimation. This is the primary
-external comparison — every result table shows APOLLO vs. TensorRT.
-
-Differentiation: TensorRT uses FLOPs proxy (Finding 2 shows this
-is wrong on Blackwell FP4). TensorRT optimizes mAP only (Finding 1
-shows this misses recall/specificity). TensorRT uses static
-assignment (Finding 3 shows interactions require online adaptation).
+Primary external comparison. Every APOLLO result table shows
+APOLLO vs. TensorRT. Differentiation: TensorRT uses FLOPs
+proxy (Finding 2), optimizes mAP only (Finding 1), uses static
+assignment (Finding 3). APOLLO addresses all three.
 
 **Intel Neural Compressor (INC)**
-Open-source mixed precision tool supporting FP8. Does not yet
-support FP4 on Blackwell as of the study date. Include as
-comparison on FP8 experiments. Cite and differentiate for FP4.
+FP8 support only as of study date — no FP4 on Blackwell.
+Include for FP8 experiment comparison. Cite and differentiate
+for FP4 (INC cannot run this experiment).
 
 **Qualcomm AIMET**
-AI Model Efficiency Toolkit. Supports quantization simulation and
-sensitivity analysis. Uses gradient-based methods requiring model
-access. Compare against AIMET's sensitivity analysis specifically —
-show that APOLLO's measurement-based approach finds the same
-sensitive layers without requiring gradient computation.
+Gradient-based sensitivity analysis. Compare assignment quality
+vs. APOLLO's measurement-based approach. Key differentiation:
+AIMET requires gradient access; APOLLO requires only forward
+passes. Gradient access is not always available in deployment.
 
-**HAWQ (Hessian AWare Quantization)**
-*Dong et al., ICCV 2019*
-Uses Hessian trace as sensitivity proxy. Requires second-order
-gradient computation. Compare on assignment quality vs. evaluation
-count. APOLLO should reach equivalent or better assignment quality
-in fewer real evaluations.
+**HAWQ (Hessian AWare Quantization, ICCV 2019)**
+Uses Hessian trace as sensitivity proxy. Compare on assignment
+quality vs. number of evaluations required. APOLLO should reach
+equivalent or better quality in fewer real evaluations because
+Hessian computation is expensive per layer.
 
 ---
 
-### Baseline Summary Table
+### Complete Reference and Baseline Map
 
-| Baseline | Type | FP4 support | Multi-metric | Hardware loop | In-context |
-|---|---|---|---|---|---|
-| Full FP16 | Internal | — | — | — | — |
-| Full FP4 | Internal | ✓ | — | — | — |
-| TensorRT AMP | External | Limited | ✗ | ✗ | ✗ |
-| Intel INC | External | ✗ | ✗ | ✗ | ✗ |
-| AIMET | External | ✗ | ✗ | ✗ | ✗ |
-| HAWQ | External | ✗ | ✗ | ✗ | ✗ |
-| Greedy MM | Internal | ✓ | ✓ | ✓ | ✗ |
-| **APOLLO** | **Proposed** | **✓** | **✓** | **✓** | **✓** |
+```
+PHASE B (Study):
+  R0 FP16 ──────── universal coordinate anchor
+  R1 FP8  ──────── intermediate reference for FP4 findings
+  R2 FP4 uniform ─ range ceiling/floor
+  R3 layer-type oracle ─ type-level upper bound
+  R4 layer-identity oracle ─ absolute ceiling
+
+  Analytical only (cited, not run):
+  TensorRT heuristic rules ─ validates/contradicts Finding 2
+  Prior Hopper FP8 papers ─ establishes novelty of FP4 study
+
+PHASE C (Greedy Tuner):
+  Competitive: TensorRT AMP, Intel INC
+  Internal: A0 (random), A1 (greedy mAP), A2 (greedy MM)
+
+PHASE E (APOLLO):
+  Competitive: TensorRT AMP, Intel INC, AIMET, HAWQ
+  Internal: A0–A5 ablations
+  Proposed:   A6 APOLLO full
+```
 
 ---
 
@@ -1206,6 +1339,15 @@ This is §3.1 of the paper.
 **Course importance:** HIGHEST. This is the primary course contribution.
 Every finding needs quantitative evidence. Spend the most time here.
 
+**SCOPE GATE FOR PHASE B:**
+Phase B uses ONLY reference points R0–R4. TensorRT, AIMET, HAWQ,
+and INC do not appear in Phase B code, results, or CSV files.
+If any Phase B script imports from `src/baselines/`, that is a bug.
+The only valid comparisons in Phase B are:
+  fp16 vs fp8 vs fp4 (uniform)
+  per-layer vs per-type vs per-identity oracle
+TensorRT appears for the first time in Phase C.
+
 **Phase B.1 — Per-Layer Sensitivity Sweep**
 - `[ ]` Implement `sensitivity.py` — per-layer sensitivity measurement
 - `[ ]` Implement `apply.py` — set_layer_precision, restore
@@ -1389,18 +1531,17 @@ These are §3.3–3.6 of the paper.
 
 ## 📊 Project Status
 
-**Current Phase:** Phase A — setup scaffold in progress
-**Last Updated:** 2026-06-12T07:10:09-05:00
-**Last Action:** Pulled the new APOLLO CLAUDE.md, removed the old LiDAR/ICP
-                 scaffold, and replaced it with the APOLLO Docker/config/script,
-                 Python package, paper, test, and README scaffold.
-**Next Action:** Build `apollo:latest` → verify CUDA 12.8 and FP4 support
-                 (`torch.float4_e2m1fn` on sm_100) inside Docker →
-                 download COCO → download network weights → run FP16 baselines
+**Current Phase:** NOT STARTED
+**Last Updated:** [Claude Code updates after every action]
+**Last Action:** Full CLAUDE.md written — characterization study + APOLLO,
+                 three findings, three APOLLO components, full pipeline
+**Next Action:** Create GitHub repo → Dockerfile → build →
+                 verify FP4 support (torch.float4_e2m1fn on sm_100) →
+                 download COCO → run FP16 baselines
 
 ### Phase Checklist
 ```
-Phase A: Setup + Baselines           [~] 2/11 tasks ← Start here
+Phase A: Setup + Baselines           [ ] 0/11 tasks ← Start here
 Phase B: Characterization Study      [ ] 0/16 tasks ← Core course work
 Phase C: Greedy Tuner                [ ] 0/8  tasks ← Course deliverable ends
 Phase D: APOLLO Framework            [ ] 0/10 tasks ← Paper, post-course
@@ -1410,8 +1551,8 @@ Phase F: Paper Assembly              [ ] 0/7  tasks ← Paper
 
 ### Environment Status
 ```
-GitHub repo created:                  [x] Yes — https://github.com/MSIChowdhury/CS7331_Project
-Docker image built:                   [ ] No — Dockerfile written; base image not pulled locally
+GitHub repo created:                  [ ] No
+Docker image built:                   [ ] No
 CUDA 12.8 verified:                   [ ] No
 RTX 5080 visible in Docker:           [ ] No
 FP4 (torch.float4_e2m1fn) verified:   [ ] No  ← CRITICAL, check first
@@ -1426,7 +1567,6 @@ NVML energy counter verified:         [ ] No
 ncu (Nsight Compute) available:       [ ] No
 FP16 baselines match published ±0.3:  [ ] No
 minival calibration r > 0.95:         [ ] No
-Host RTX 5080 visible via nvidia-smi: [x] Yes — RTX 5080, driver 580.159.03
 ```
 
 ---
@@ -1516,19 +1656,17 @@ across ≥2 networks**
 ### Open Issues
 - [ ] FP4 PyTorch support: verify `torch.float4_e2m1fn` on sm_100 — if
       unavailable in PyTorch 2.4, fall back to CUTLASS FP4 kernels directly
-- [ ] Docker image build: `nvidia/cuda:12.8.0-devel-ubuntu22.04` is not present
-      locally; build requires pulling the base image and installing PyTorch cu128
 - [ ] Gold-YOLO-L: Huawei repo may require custom installation — test in Docker
 - [ ] RAPL path: probe after first Docker run, record here
 - [ ] ncu availability: check if Docker has access or needs host binary
-- [ ] License choice: placeholder `LICENSE` is all-rights-reserved until Sameer
-      chooses a distribution license
 
 ### Closed Decisions
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| Project structure | Study → APOLLO | Study motivates APOLLO; APOLLO validates study; inseparable |
+| Study reference points | R0–R4 (FP16, FP8, FP4 uniform, oracles) | Anchors that make measurements interpretable — not competitors. Study does not beat reference points, it measures relative to them. |
+| Study external comparisons | Analytical only (TensorRT heuristic rules, prior Hopper FP8 papers) | Cited in §2 Background to establish novelty — not run as runtime benchmarks in Phase B. Category error to include them in study results tables. |
+| APOLLO competitive baselines | TensorRT, INC, AIMET, HAWQ (Phases C and E only) | Systems solving the same assignment problem — run head-to-head. Irrelevant to Phase B study. |
 | Three findings | Metric alignment, FLOPs proxy, interactions | Each traces to a specific APOLLO design decision |
 | APOLLO Component 1 | Multi-metric constraints | Direct answer to Finding 1 |
 | APOLLO Component 2 | Hardware-in-loop measurement | Direct answer to Finding 2 |
@@ -1541,8 +1679,6 @@ across ≥2 networks**
 | Course deliverable | Phases A–C only | Full characterization + greedy tuner is complete HPC contribution |
 | APOLLO scope | Phases D–F, post-course | Keeps course deliverable tractable; APOLLO is paper extension |
 | Finding gates | Quantitative thresholds pre-specified | Prevents HARKing (hypothesizing after results known) |
-| Old scaffold | Deleted LiDAR ICP implementation | New project is COCO object-detection precision tuning; old kernels/loaders/policy code were not reusable |
-| Scaffold validation | Lightweight smoke tests before long experiments | Prevents launching dataset/GPU runs before Docker, weights, and FP4 support are verified |
 
 ---
 
@@ -1609,10 +1745,20 @@ across ≥2 networks**
 # 5. Every precision operation: save original weights, restore after
 #    (never leave a model in a degraded state)
 # 6. Graceful degradation for energy/RAPL if unavailable
-# 7. Language in logs:
-#    Study:  "Measuring sensitivity of layer X at FP4..."
-#    APOLLO: "APOLLO proposing (layer X, FP4) at step T..."
-#    Finding: "Finding 2 gate: R²=0.61 — CONFIRMED"
+# 7. Reference point vs. baseline language in ALL code:
+#    Phase B (study): use reference point language
+#      CORRECT:   "throughput_gain_vs_fp16", "map_delta_from_fp16"
+#      INCORRECT: "outperforms_fp16", "beats_fp8"
+#      CORRECT log: "Measuring FP4 sensitivity relative to FP16..."
+#      INCORRECT log: "Benchmarking FP4 against FP16..."
+#    Phase C/E (system): use competitive language
+#      CORRECT:   "apollo_vs_tensorrt_fps_gain"
+#      CORRECT log: "Comparing APOLLO against TensorRT AMP..."
+# 8. CSV column names enforce the distinction:
+#    Study CSVs:  "fp16_map", "fp8_map", "fp4_map",
+#                 "fp8_map_delta", "fp4_map_delta"
+#    System CSVs: "tensorrt_map", "apollo_map",
+#                 "apollo_vs_tensorrt_fps_gain"
 ```
 
 ```cuda
@@ -1723,7 +1869,7 @@ Paper/Report
 
 ---
 
-*Last updated: 2026-06-12T07:10:09-05:00*
-*Phase: Phase A scaffold migration*
-*Next: Build apollo:latest → verify FP4 support → download COCO →
-       download weights → run FP16 baselines*
+*Last updated: [Claude Code sets this timestamp after every action]*
+*Phase: INITIALIZATION*
+*Next: Create GitHub repo → Dockerfile → build →
+       verify FP4 support → download COCO → run FP16 baselines*
