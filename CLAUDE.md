@@ -93,8 +93,7 @@ Tertiary:  DATE 2026 (hardware-software co-design)
            CVPR 2026 workshop on Efficient Deep Learning
 ```
 
-**GitHub:** `https://github.com/[USERNAME]/apollo-precision`
-*(Update once created)*
+**GitHub:** `https://github.com/MSIChowdhury/CS7331_Project`
 
 ---
 
@@ -1149,7 +1148,7 @@ PHASE E (APOLLO):
 ## 📁 Repository Structure
 
 ```
-apollo-precision/
+CS7331_Project/
 ├── CLAUDE.md                          ← THIS FILE
 ├── README.md                          ← Always publication-quality
 ├── Dockerfile
@@ -1531,17 +1530,19 @@ These are §3.3–3.6 of the paper.
 
 ## 📊 Project Status
 
-**Current Phase:** NOT STARTED
-**Last Updated:** [Claude Code updates after every action]
-**Last Action:** Full CLAUDE.md written — characterization study + APOLLO,
-                 three findings, three APOLLO components, full pipeline
-**Next Action:** Create GitHub repo → Dockerfile → build →
-                 verify FP4 support (torch.float4_e2m1fn on sm_100) →
-                 download COCO → run FP16 baselines
+**Current Phase:** Phase A — setup scaffold in progress
+**Last Updated:** 2026-06-15T06:24:10-05:00
+**Last Action:** Pulled the new remote CLAUDE.md operating manual,
+                 restored its reference-point/baseline rules, and aligned
+                 project-facing README/script wording to the course-vs-paper
+                 phase boundary; verified diff hygiene and script syntax.
+**Next Action:** Build `apollo:latest` → verify CUDA 12.8 and FP4 support
+                 (`torch.float4_e2m1fn` on sm_100) inside Docker →
+                 download COCO → download network weights → run FP16 baselines
 
 ### Phase Checklist
 ```
-Phase A: Setup + Baselines           [ ] 0/11 tasks ← Start here
+Phase A: Setup + Baselines           [~] 2/11 tasks ← Start here
 Phase B: Characterization Study      [ ] 0/16 tasks ← Core course work
 Phase C: Greedy Tuner                [ ] 0/8  tasks ← Course deliverable ends
 Phase D: APOLLO Framework            [ ] 0/10 tasks ← Paper, post-course
@@ -1551,7 +1552,7 @@ Phase F: Paper Assembly              [ ] 0/7  tasks ← Paper
 
 ### Environment Status
 ```
-GitHub repo created:                  [ ] No
+GitHub repo created:                  [x] Yes
 Docker image built:                   [ ] No
 CUDA 12.8 verified:                   [ ] No
 RTX 5080 visible in Docker:           [ ] No
@@ -1679,6 +1680,7 @@ across ≥2 networks**
 | Course deliverable | Phases A–C only | Full characterization + greedy tuner is complete HPC contribution |
 | APOLLO scope | Phases D–F, post-course | Keeps course deliverable tractable; APOLLO is paper extension |
 | Finding gates | Quantitative thresholds pre-specified | Prevents HARKing (hypothesizing after results known) |
+| Scaffold validation | Lightweight smoke tests before long experiments | Prevents launching dataset/GPU runs before Docker, weights, and FP4 support are verified |
 
 ---
 
@@ -1869,7 +1871,7 @@ Paper/Report
 
 ---
 
-*Last updated: [Claude Code sets this timestamp after every action]*
-*Phase: INITIALIZATION*
-*Next: Create GitHub repo → Dockerfile → build →
-       verify FP4 support → download COCO → run FP16 baselines*
+*Last updated: 2026-06-15T06:24:10-05:00*
+*Phase: Phase A setup scaffold*
+*Next: Build apollo:latest → verify FP4 support → download COCO →
+       download weights → run FP16 baselines*

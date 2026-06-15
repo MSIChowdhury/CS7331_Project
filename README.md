@@ -100,12 +100,12 @@ src/data/        COCO, Objects365, and KITTI detection loaders
 ## Project Status
 
 ```text
-Phase A: Setup + Baselines           [ ] 0/11 tasks
-Phase B: Characterization Study      [ ] 0/16 tasks
-Phase C: Greedy Tuner                [ ] 0/8 tasks
-Phase D: APOLLO Framework            [ ] 0/10 tasks
-Phase E: Full Evaluation             [ ] 0/8 tasks
-Phase F: Paper Assembly              [ ] 0/7 tasks
+Phase A: Setup + Baselines           [~] 2/11 tasks <- Start here
+Phase B: Characterization Study      [ ] 0/16 tasks <- Core course work
+Phase C: Greedy Tuner                [ ] 0/8 tasks  <- Course deliverable ends
+Phase D: APOLLO Framework            [ ] 0/10 tasks <- Paper, post-course
+Phase E: Full Evaluation             [ ] 0/8 tasks  <- Paper
+Phase F: Paper Assembly              [ ] 0/7 tasks  <- Paper
 ```
 
 See `CLAUDE.md` for the full operating manual, phase checklist, study findings table, and known decisions.
