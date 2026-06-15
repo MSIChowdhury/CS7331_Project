@@ -43,6 +43,7 @@ def build_sensitivity_row(
         auc_pr=measured.get("auc_pr", 0.0),
         specificity=measured.get("specificity", 0.0),
         false_positive_rate=measured.get("false_positive_rate", 0.0),
+        fppi=measured.get("fppi", 0.0),
         lamr=measured.get("lamr", 0.0),
         map_delta=map_delta,
         recall_delta=recall_delta,

@@ -879,6 +879,7 @@ class ResultRow:
     auc_pr:           float
     specificity:      float
     false_positive_rate: float
+    fppi:             float
     lamr:             float
 
     # Deltas from FP16 baseline (negative = degradation)
@@ -1531,11 +1532,11 @@ These are §3.3–3.6 of the paper.
 ## 📊 Project Status
 
 **Current Phase:** Phase A — setup scaffold in progress
-**Last Updated:** 2026-06-15T06:24:10-05:00
-**Last Action:** Pulled the new remote CLAUDE.md operating manual,
-                 restored its reference-point/baseline rules, and aligned
-                 project-facing README/script wording to the course-vs-paper
-                 phase boundary; verified diff hygiene and script syntax.
+**Last Updated:** 2026-06-15T06:29:07-05:00
+**Last Action:** Audited the Python and shell scaffold against the new manual;
+                 added absolute FPPI to `ResultRow`, made constraint checks
+                 accept result rows, added Phase B scope-gate coverage, and
+                 added `--output-dir` support to experiment entrypoints.
 **Next Action:** Build `apollo:latest` → verify CUDA 12.8 and FP4 support
                  (`torch.float4_e2m1fn` on sm_100) inside Docker →
                  download COCO → download network weights → run FP16 baselines
@@ -1681,6 +1682,7 @@ across ≥2 networks**
 | APOLLO scope | Phases D–F, post-course | Keeps course deliverable tractable; APOLLO is paper extension |
 | Finding gates | Quantitative thresholds pre-specified | Prevents HARKing (hypothesizing after results known) |
 | Scaffold validation | Lightweight smoke tests before long experiments | Prevents launching dataset/GPU runs before Docker, weights, and FP4 support are verified |
+| FPPI result schema | Store both `fppi` and `fppi_delta` in `ResultRow` | Absolute FPPI is required for reporting and constraints; delta records degradation from FP16. |
 
 ---
 
@@ -1871,7 +1873,7 @@ Paper/Report
 
 ---
 
-*Last updated: 2026-06-15T06:24:10-05:00*
+*Last updated: 2026-06-15T06:29:07-05:00*
 *Phase: Phase A setup scaffold*
 *Next: Build apollo:latest → verify FP4 support → download COCO →
        download weights → run FP16 baselines*

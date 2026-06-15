@@ -61,7 +61,9 @@ docker run --gpus all --rm -it \
 Inside the container:
 
 ```bash
-bash scripts/run_study.sh --config configs/experiment_config.yaml
+bash scripts/run_study.sh \
+  --config configs/experiment_config.yaml \
+  --output-dir experiments
 ```
 
 ## Datasets

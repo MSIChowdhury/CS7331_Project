@@ -53,6 +53,7 @@ class ResultRow:
     auc_pr: float = 0.0
     specificity: float = 0.0
     false_positive_rate: float = 0.0
+    fppi: float = 0.0
     lamr: float = 0.0
     map_delta: float = 0.0
     recall_delta: float = 0.0

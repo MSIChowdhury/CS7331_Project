@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
   cat <<'USAGE'
-Usage: bash scripts/run_study.sh [--config PATH] [--smoke]
+Usage: bash scripts/run_study.sh [--config PATH] [--output-dir PATH] [--smoke]
 
 Runs the course-scope APOLLO study pipeline (Phases A-C).
 --smoke validates imports, config paths, and runtime availability without
@@ -12,12 +12,17 @@ USAGE
 }
 
 CONFIG="configs/experiment_config.yaml"
+OUTPUT_DIR="experiments"
 SMOKE=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --config)
       CONFIG="$2"
+      shift 2
+      ;;
+    --output-dir)
+      OUTPUT_DIR="$2"
       shift 2
       ;;
     --smoke)
@@ -37,6 +42,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 [[ -f "$CONFIG" ]] || { echo "Missing config: $CONFIG" >&2; exit 1; }
+mkdir -p "$OUTPUT_DIR"
+export APOLLO_OUTPUT_DIR="$OUTPUT_DIR"
 
 python - <<'PY'
 from src.data.coco_loader import CocoPaths
@@ -50,7 +57,7 @@ print(f"result_columns={len(ResultRow.csv_header())}")
 PY
 
 if [[ "$SMOKE" -eq 1 ]]; then
-  echo "Study smoke check complete; no experiments were run."
+  echo "Study smoke check complete; output_dir=${APOLLO_OUTPUT_DIR}; no experiments were run."
   exit 0
 fi
 

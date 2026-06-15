@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,15 +37,15 @@ class ConstraintReport:
 
 
 def check_constraints(
-    baseline: dict[str, float],
-    current: dict[str, float],
+    baseline: object,
+    current: object,
     budget: ConstraintBudget | None = None,
 ) -> ConstraintReport:
     budget = budget or ConstraintBudget()
-    map_drop = max(0.0, baseline.get("map_50_95", 0.0) - current.get("map_50_95", 0.0))
-    recall_drop = max(0.0, baseline.get("recall", 0.0) - current.get("recall", 0.0))
-    specificity_drop = max(0.0, baseline.get("specificity", 0.0) - current.get("specificity", 0.0))
-    fppi_increase = max(0.0, current.get("fppi", 0.0) - baseline.get("fppi", 0.0))
+    map_drop = max(0.0, _metric_value(baseline, "map_50_95") - _metric_value(current, "map_50_95"))
+    recall_drop = max(0.0, _metric_value(baseline, "recall") - _metric_value(current, "recall"))
+    specificity_drop = max(0.0, _metric_value(baseline, "specificity") - _metric_value(current, "specificity"))
+    fppi_increase = max(0.0, _metric_value(current, "fppi") - _metric_value(baseline, "fppi"))
     passed = (
         map_drop <= budget.map_drop_max
         and recall_drop <= budget.recall_drop_max
@@ -57,3 +59,14 @@ def check_constraints(
         specificity_drop=specificity_drop,
         fppi_increase=fppi_increase,
     )
+
+
+def _metric_value(metrics: object, key: str, default: float = 0.0) -> float:
+    if isinstance(metrics, Mapping):
+        value: Any = metrics.get(key, default)
+    else:
+        value = getattr(metrics, key, default)
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
