@@ -1,0 +1,43 @@
+{
+  "manifest_sha256": "b92ffb0afcd70c6a15181e26d2e48a9499ff608bd122b304ab690873d7a732a7",
+  "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+  "engine_sha256": {
+    "fp16": "b28b7a641145f2aca3597e12e5cc5414bf959b303dd977461edabd1e366447f1",
+    "int8": "5c16dc0bf68a89058d5c43e9b9d567ea0f964cd6af26c5b69f0bf3d5e5ebe7cb"
+  },
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "smoke": true,
+  "host_platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.35",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "torch_cpu_threads": 1,
+  "gpu_state_before": "name, driver_version, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz], memory.used [MiB]\nNVIDIA GeForce RTX 5080, 580.178.04, 46, 72.86 W, 2730 MHz, 15001 MHz, 3426 MiB",
+  "implementation_sha256": {
+    "/workspace/scripts/run_phase0.py": "018751ddf1545959aa4f17154d74d3da723c2e0cb7caeb651c06bacf06d26e3f",
+    "src/pipeline/__init__.py": "5342c56509f6a1d60921c47e68426278d93b62c730c6385f715cd0f5e931186d",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "src/pipeline/pilot_results.py": "dcd14178edcf49b4b430a0a227a85876df72d30665a3ed1612f656446f0bff1b",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33"
+  },
+  "fp16_relative_l2": 0.0901852548122406,
+  "int8_relative_l2": 0.8161808252334595,
+  "fp32_export_relative_l2": 1.4373806152434554e-05,
+  "accuracy_caveat": "Latency-only pilot. Reduced-precision activation drift is recorded, not interpreted as validated detection quality.",
+  "precision_scope": "backbone_2d only; PFN and head remain FP32 in both conditions",
+  "boundary": "Preloaded raw points -> FOV filter, voxelize, transfer -> PFN+scatter -> TRT backbone -> head+GPU NMS. Disk I/O excluded.",
+  "timing": "Synchronized wall time includes CPU; CUDA events also recorded. Marginal ablations are signed and not assumed additive."
+}

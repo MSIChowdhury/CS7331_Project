@@ -1,74 +1,53 @@
-# ============================================================
-# APOLLO Dockerfile
-# Base: NVIDIA CUDA 12.8 with Blackwell sm_100 support
-# Container image: apollo:latest
-# ============================================================
+# Small download/test image; all data preparation also runs in Docker.
+FROM python:3.11-slim AS data-tools
+RUN pip install --no-cache-dir requests==2.32.3 remotezip==0.12.3 \
+    gdown==5.2.0 pytest==8.3.5 numpy==1.26.4 pillow==11.1.0
+WORKDIR /workspace
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace
 
-FROM nvidia/cuda:12.8.0-devel-ubuntu22.04
+# Phase 0: OpenPCDet PointPillars/KITTI on RTX 5080 (sm_120).
+FROM nvidia/cuda:12.8.1-devel-ubuntu22.04
 
-LABEL maintainer="APOLLO Precision Study <txst>"
-LABEL description="Reproducible environment for APOLLO precision tuning on RTX 5080 GB203"
-
-ENV DEBIAN_FRONTEND=noninteractive
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONPATH=/workspace
-ENV CUDA_ARCHITECTURES=100
-ENV TORCH_CUDA_ARCH_LIST="10.0"
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/workspace:/opt/OpenPCDet \
+    TORCH_CUDA_ARCH_LIST="12.0" CUDA_ARCHITECTURES=120 MAX_JOBS=4
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    software-properties-common \
-    ca-certificates \
-    curl \
-    gnupg \
-    && add-apt-repository -y ppa:deadsnakes/ppa \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends \
-    git \
-    wget \
-    unzip \
-    rsync \
-    build-essential \
-    cmake \
-    ninja-build \
-    pkg-config \
-    python3.11 \
-    python3.11-dev \
-    python3.11-distutils \
+    python3 python3-dev python3-pip git curl ca-certificates \
+    build-essential cmake ninja-build libboost-all-dev \
+    linux-tools-generic hwloc util-linux nsight-compute-2025.1.1 \
     && rm -rf /var/lib/apt/lists/*
-
-RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 100 \
-    && update-alternatives --install /usr/bin/python python /usr/bin/python3.11 100 \
-    && curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11 \
-    && python -m pip install --upgrade pip setuptools wheel
-
-# PyTorch >= 2.4 is required by CLAUDE.md for torch.float4_e2m1fn checks.
-# Keep the index explicit so missing CUDA 12.8 wheels fail during image build
-# instead of silently installing a CPU wheel.
-RUN pip install --no-cache-dir \
-    "torch>=2.4" \
-    torchvision \
+RUN python3 -m pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && ln -s /usr/bin/python3 /usr/local/bin/python
+RUN pip install --no-cache-dir torch==2.7.1 torchvision==0.22.1 \
     --index-url https://download.pytorch.org/whl/cu128
-
 RUN pip install --no-cache-dir \
-    numpy \
-    scipy \
-    pandas \
-    scikit-learn \
-    matplotlib \
-    seaborn \
-    pyyaml \
-    tqdm \
-    pycocotools \
-    ultralytics \
-    optuna \
-    pynvml \
-    nvidia-ml-py3 \
-    transformers \
-    einops \
-    pytest
+    numpy==1.26.4 scipy pandas matplotlib pyyaml pytest \
+    scikit-image scikit-learn numba llvmlite tensorboardX easydict \
+    SharedArray tqdm av2 nuscenes-devkit==1.1.11 spconv-cu126==2.3.8 \
+    onnx==1.17.0 tensorrt-cu12==10.9.0.34 nvidia-ml-py
 
+ARG OPENPCDET_COMMIT=233f849829b6ac19afb8af8837a0246890908755
+RUN git clone https://github.com/open-mmlab/OpenPCDet.git /opt/OpenPCDet \
+    && cd /opt/OpenPCDet && git checkout "$OPENPCDET_COMMIT" \
+    && pip install --no-cache-dir --no-build-isolation .
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir einops kornia==0.6.5 timm==1.0.15 \
+       requests==2.32.3 remotezip==0.12.3 gdown==5.2.0 \
+    && pip install --no-cache-dir torch-scatter==2.1.2 \
+       -f https://data.pyg.org/whl/torch-2.7.0+cu128.html
+# Bypass Ubuntu's perf wrapper, which expects the host kernel's package.
+RUN ln -s "$(find -L /usr/lib/linux-tools -name perf -type f | sort | tail -n 1)" /usr/local/bin/perf \
+    && ln -s /opt/nvidia/nsight-compute/2025.1.1/ncu /usr/local/bin/ncu
 WORKDIR /workspace
 COPY . /workspace
-
+# Import the installed wheel with its compiled CUDA extensions, not the
+# unbuilt source package at /opt/OpenPCDet (kept for pinned model configs).
+ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/workspace
+# Upstream find_packages() omits namespace-only helper directories such as
+# datasets/argo2/argo2_utils, although datasets/__init__.py imports them.
+# Overlay the pinned Python sources without removing installed CUDA binaries.
+RUN cp -a /opt/OpenPCDet/pcdet/. /usr/local/lib/python3.10/dist-packages/pcdet/
 CMD ["bash"]

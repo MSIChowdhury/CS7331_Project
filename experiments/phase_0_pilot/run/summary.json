@@ -1,0 +1,61 @@
+{
+  "fp16": {
+    "mean_frame_median_ms": 6.712492709998514,
+    "stage_marginal_ms": {
+      "pillarize": 3.7740076000272893,
+      "pfn": 0.6804988000340018,
+      "backbone": 0.9347340900421841,
+      "head_nms": 1.4293196900234761
+    },
+    "full_latency_median_ms": 6.812530000388506,
+    "full_latency_p95_ms": 8.867809650587333,
+    "stage_marginal_share_pct": {
+      "pillarize": 56.22363796992674,
+      "pfn": 10.137795740476154,
+      "backbone": 13.925290207762341,
+      "head_nms": 21.293426328708705
+    },
+    "nonadditivity_residual_ms": -0.10606747012843698,
+    "isolated_postprocessing_ms": 0.6422098700068091,
+    "pillarize_plus_postprocessing_share_pct": 65.79102072551936
+  },
+  "int8": {
+    "mean_frame_median_ms": 6.416276220011241,
+    "stage_marginal_ms": {
+      "pillarize": 3.7573180799699912,
+      "pfn": 0.6702345500161755,
+      "backbone": 0.6823758600103247,
+      "head_nms": 1.3899921899928813
+    },
+    "full_latency_median_ms": 6.5561539997816,
+    "full_latency_p95_ms": 8.563853049668069,
+    "stage_marginal_share_pct": {
+      "pillarize": 58.55916969801853,
+      "pfn": 10.445849384193146,
+      "backbone": 10.635076119106499,
+      "head_nms": 21.663534148634987
+    },
+    "nonadditivity_residual_ms": -0.08364445997813164,
+    "isolated_postprocessing_ms": 0.6034143699162087,
+    "pillarize_plus_postprocessing_share_pct": 67.96360225711355
+  },
+  "frames": 50,
+  "compute": {
+    "seconds_per_frame": 0.006564384465004878,
+    "sweep_gpu_hours": 12.034704852508943,
+    "padded_gpu_hours": 30.08676213127236,
+    "padding": 2.5,
+    "frames_per_config": 500,
+    "configs": 4,
+    "tiers": 6,
+    "repeats": 100,
+    "warmup": 10,
+    "ablation_variants": 5,
+    "caveat": "PointPillars/KITTI extrapolation; other backbones may cost more. Padding estimates accuracy, autotuner and profiler passes; it does not include checkpoint training or setup/download time."
+  },
+  "notes": [
+    "Stage values are means of paired per-frame median differences.",
+    "Isolated postprocessing includes filtering and NMS; not pure NMS kernel time.",
+    "Ablation differences need not sum to full latency; signed residual is shown."
+  ]
+}

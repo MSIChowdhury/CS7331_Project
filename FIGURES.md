@@ -1,0 +1,72 @@
+# BMQ — Figure and Table Catalog
+
+Committed items only. Do not add more without revisiting this file.
+Rule: a **figure** exists only when the *shape* of data matters
+(relationship, distribution, composition, trend) — everything else
+is a **table** row. Save figures as `.pdf` + `.png`, caption in
+`results/figures/captions.yaml`, axes labeled with units.
+
+**Abbreviation used below:** TQL = Tabular Q-Learning, the
+reinforcement learning autotuner (kernel-weighted/instance-based,
+no neural network — see `docs/METHODOLOGY.md` for the full RL
+formulation: state, action, reward, and why "tabular" ≠ "not RL").
+
+**Note on the Phase 0 pilot:** `pilot_stage_share.pdf` (PointPillars/
+KITTI, FP16 vs. INT8 only, ~50-100 frames) is proposal-only and
+informal. It is **not** F1 — F1 is the full 4-config, 6-tier version.
+Don't conflate the two.
+
+## Figures (5 committed)
+
+| ID | File | Shows | Evidence for |
+|---|---|---|---|
+| F1 | `stage_share_by_precision.pdf` | Stacked bar: each stage's % time-share, one panel per config (4 panels), one bar per precision tier within each | Central figure — bottleneck migration, backs E2/E3, all configs |
+| F2 | `amdahl_predicted_vs_measured.pdf` | Line/scatter: Amdahl-predicted vs. measured end-to-end speedup, across precision tiers, all 4 configs overlaid (color=config) | **E1 — most important figure in the paper** |
+| F3 | `autotuner_behavior_and_drops_over_sequence.pdf` | 2-panel: (a) which config the rule-based/kernel-TQL autotuner selects per frame across a KITTI sequence, backbone precision annotated; (b) frame-drop events aligned on the same time axis (real-time replay) — shows whether autotuner reactions prevent drops or lag behind them | §6/§7 — shows the autotuner reacting to real conditions AND the closed-loop consequence of that reaction |
+| F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), (c) safety-violation count over time, (d) Q-estimate stability vs. memory size (robustness pt. 7) | §6 — the robustness evidence, covering points 1/3/4/7 |
+| F5 | `cross_config_transfer.pdf` | Bar chart: Q-table trained on Config 1, evaluated (no retraining) on Configs 1/2a/2b/2c (incl. CNN-to-transformer) — reward or oracle-gap %, one bar per config | §6 — the transfer test (robustness point 6) |
+
+## Tables (5 committed)
+
+| ID | File | Content |
+|---|---|---|
+| T1 | `fp16_baseline_reproduction.tex` | Published vs. measured accuracy (dataset-native metric), all 4 configs, delta |
+| T2 | `master_observations_table.tex` | E1 (Amdahl gap %), E2 (bottleneck identity FP16 vs. FP4), E3 (NMS share growth), E4 (cross-config consistency) — one row per config per observation, threshold, measured value, confirmed? |
+| T3 | `autotuner_effectiveness_table.tex` | No-autotuner / uniform-only / rule-based / plain-EMA-TQL / kernel-TQL / oracle / OpenPCDet-default / TensorRT-default — latency, mAP delta, deadline-compliance rate, per config, per precision tier |
+| T4 | `qlearning_robustness_table.tex` | Multi-seed mean±std for key metrics; oracle-gap %; safety-violation raw count; hyperparameter sensitivity (sigma/k/epsilon) numeric backing for F4; convergence checkpoint; explicit plain-EMA vs. kernel-weighted comparison (oracle-gap and convergence speed side by side) |
+| T5 | `hpc_counter_summary.tex` | perf (cache-miss rate, IPC) for CPU stages + Nsight Compute (SM/DRAM throughput %, roofline bound) for GPU backbone, per precision tier — explains E1's gap mechanistically |
+| T6 | `realtime_replay_results.tex` | Frame-drop rate: no-autotuner / rule-based / plain-EMA-TQL / kernel-TQL / oracle, per precision tier, Config 1 at minimum — the closed-loop-relevance validation (§7), separate from batch-mode T3 |
+
+## Explicitly Not Separate Figures (kept in CSVs / prose only)
+
+Per-stage raw latency numbers (in T1/CSV), FPPI/LAMR curves (summary
+number in T2/T3, full curve in CSV), memory/energy raw sweep
+(summarized at FP16/INT4 endpoints only), per-seed individual
+Q-learning runs (aggregated into F4/T4, not shown individually),
+per-precision-tier trend across all internal/external baselines
+(no-autotuner/rule-based/plain-EMA/kernel-TQL/oracle/OpenPCDet/
+TensorRT) — reported as rows in T3 across tiers, not a dedicated
+line-chart figure, consistent with figures being reserved for shape/
+relationship claims and tables for value comparisons.
+
+## Stretch (only if CenterPoint+nuScenes and/or DSVT+nuScenes attempted)
+
+| ID | File | Shows |
+|---|---|---|
+| F6 | `stretch_config_summary.pdf` | F1/F2-style summary for the 4th grid cell |
+
+## Completion Tracker (mirror in `docs/STATUS.md`)
+
+**Note on going from 5 to 6 tables:** T6 (real-time replay) is a
+deliberate, justified addition — it's the specific evidence that
+elevates this project from pure offline characterization toward
+closed-loop relevance for the IROS submission. Not scope creep;
+don't add further items without the same level of justification —
+see `AGENTS.md`'s Scope Discipline section for the general rule this
+follows.
+
+```
+Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
+Committed — Figures: 0/5   Tables: 0/6   Total: 0/11
+Stretch — F6: 0/1
+```

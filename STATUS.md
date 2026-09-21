@@ -1,0 +1,389 @@
+# BMQ — Status
+
+Update this file after every session. `AGENTS.md` stays static.
+
+**Current phase:** Phase 0 measured pilot complete — awaiting Sameer's review
+**Last updated:** 2026-09-21
+**Session result:** Downloaded/verified 100 official KITTI frames and the
+published checkpoint; built Docker environment; passed real CUDA NMS and
+prediction-preserving smoke checks; all 18 unit tests pass. Completed 50
+validation frames × 2 tiers × 6 conditions × 100 measured repetitions,
+plus 10 warmups per condition (60,000 saved measurement pairs).
+Pooled end-to-end median: FP16 6.813 ms, INT8 6.556 ms (3.76% reduction).
+Preprocessing/transfer remains the dominant stage; no identity migration
+in this FP16/INT8 pilot. Planning estimate: 30.09 GPU-hours, uncertain across
+other configurations. INT8 accuracy has not been evaluated; substantial
+activation drift is recorded. Two-page proposal draft compiles but awaits
+pilot review before its pending result/resource statements are finalized.
+Hardware corrections: RTX 5080 reports compute capability 12.0 (sm_120);
+CPU identifies as AMD Ryzen 7 9800X3D, not Ryzen 9.
+
+**Last action:** Saved pilot rows, raw repeats, engine coverage, provenance,
+compute estimate, stage summary, and proposal-only PDF/PNG figure/caption.
+**Next action:** Required Phase 0 result review with Sameer, then finalize the
+proposal. Phase A remains gated on proposal submission and confirmation.
+
+## Phase Checklist
+
+```
+0  Proposal pilot: measured; review/final proposal pending
+   → PROPOSAL SUBMITTED? [ ] No — do not start Phase A until yes
+A  Setup (4 configs, perf/ncu, nuscenes-devkit)  0/9
+B  Characterization — Config 1 (PP+KITTI)        0/9
+B  Characterization — Config 2a (CP+KITTI)       0/6
+B  Characterization — Config 2b (PP+nuScenes)    0/6
+B  Characterization — Config 2c (DSVT+KITTI)     0/6
+B  HPC tooling (perf + Nsight Compute)            0/4
+C  Baselines + pre-declared targets (internal+external)  0/8
+C  Rule-based autotuner (all 4 configs)           0/5
+C  Tabular Q-learning autotuner (Config 1 dev)    0/6
+C  Q-learning robustness (all 7 requirements)     0/7
+C  Plain-EMA vs. kernel-weighted ablation           0/2
+C  Cross-config transfer test                       0/3
+C  Real-time replay validation (frame-drop rate)     0/4
+D  Stretch (CenterPoint+nuScenes)                 0/3
+E  Report (≤10pp, ACM template)                   0/3
+```
+
+## Phase 0 Findings — Proposal Pilot
+
+**Frames used:** 50 KITTI validation frames; 50 separate training frames for
+calibration. Fixed seed 7331; IDs and hashes in
+`experiments/phase_0_pilot/data_manifest.json`.
+
+| Stage | FP16 latency (ms) | FP16 % share | INT8 latency (ms) | INT8 % share |
+|---|---|---|---|---|
+| Pillarize + transfer | 3.7740 | 56.22 | 3.7573 | 58.56 |
+| PFN + scatter | 0.6805 | 10.14 | 0.6702 | 10.45 |
+| Backbone | 0.9347 | 13.93 | 0.6824 | 10.64 |
+| Head + NMS | 1.4293 | 21.29 | 1.3900 | 21.66 |
+
+Stage values are means of paired per-frame median full-minus-ablated wall
+times. Full-pipeline means of frame medians: 6.7125 / 6.4163 ms (4.41%
+reduction). Ablation residuals: -0.1061 / -0.0836 ms; values are not forced
+to add to 100%. Pooled full-pipeline median/p95: FP16 6.8125/8.8678 ms,
+INT8 6.5562/8.5639 ms. Backbone marginal cost falls 27.0%.
+
+**Predicted (see `docs/METHODOLOGY.md` Phase 0):** pillarization+NMS
+combined share rises measurably (e.g. ~20%→35-40%) because those two
+stages are structurally invariant to backbone precision.
+**Actual pillarize + isolated postprocessing share — FP16:** 65.79%
+**INT8:** 67.96%. Postprocessing includes filtering and NMS, not just the
+NMS kernel. Its isolated latency is 0.6422 / 0.6034 ms.
+**Prediction confirmed?** Directionally a modest +2.17 percentage-point
+increase; not the illustrative 20%→35–40% shift. Preprocessing/transfer
+already dominates FP16 and remains dominant at INT8. This is a pilot
+finding only, not a Phase B E1–E4 determination.
+
+**Compute-hour estimate:** 12.03 sweep GPU-hours; **30.09 GPU-hours with
+2.5x padding**. Uses 6.5644 ms mean across full-pipeline frame medians,
+500 frames × 4 configs × 6 tiers × 110 repeats/warmups × 5 conditions.
+Other configs may cost more; setup/download/model training excluded.
+See `experiments/phase_0_pilot/run/compute_estimate.json`. Pending review
+before incorporation into the proposal's Computing Resources section.
+
+**Pilot figure:** `results/figures/pilot_stage_share.pdf` — [x] PDF + PNG + caption
+**Literature-gap table:** [x] drafted in `proposal/proposal.tex` (selected,
+verified comparisons; not an exhaustive novelty claim)
+**Proposal draft:** [x] two-page skeleton compiled; result/resource placeholders
+await required pilot review before finalization
+**Proposal submitted:** [ ] Oct 31 deadline
+
+## Environment
+
+```
+[ ] GitHub repo created
+[x] Docker image builds (`bmq:latest`, CUDA 12.8.1 / PyTorch 2.7.1+cu128 / TensorRT 10.9.0.34)
+[x] RTX 5080 visible in container (compute capability 12.0)
+[x] OpenPCDet installed and importable (233f849; compiled CUDA NMS sanity check passed)
+[x] nuscenes-devkit installed and importable (1.1.11)
+[x] perf, taskset, hwloc available in container (counter permissions not yet tested)
+[x] Nsight Compute (ncu) available in container (profiling permissions not yet tested)
+[x] torch.float4_e2m1fn probed: False (not a blocker for Phase 0 — INT8 only)
+[x] KITTI downloaded (50 val + 50 calibration frames for Phase 0; full val deferred)
+[ ] nuScenes downloaded (Phase B+ only, not needed for Phase 0)
+[ ] RAPL path found: ___________________
+[ ] NVML energy counter verified
+```
+
+## Figures/Tables — see `docs/FIGURES.md` for the full catalog
+
+```
+Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
+Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 0/6   Total: 0/11
+Stretch — F6: 0/1
+```
+
+## Findings (Phase A Onward)
+
+State confirmed/not-confirmed against thresholds in
+`docs/METHODOLOGY.md` — never redefine a threshold after seeing the
+result. Report per config.
+
+**FP16 baseline accuracy (dataset-native metric, published/measured):**
+
+| Config | Metric | Published | Measured | Delta |
+|---|---|---|---|---|
+| PointPillars+KITTI | mAP_3d (mod., Car) | ~77.3 | — | — |
+| CenterPoint+KITTI | mAP_3d (mod., Car) | ~78-81 (varies by config) | — | — |
+| PointPillars+nuScenes | mAP | ~30-34 | — | — |
+| DSVT+KITTI | mAP_3d (mod., Car) | ~85-86 (varies by config) | — | — |
+
+**Observation E1 (Amdahl's Law gap) — backs F2/T2, per config:**
+
+| Config | Precision tier | Amdahl-predicted speedup | Measured speedup | Gap % | Confirmed (gap>15%)? |
+|---|---|---|---|---|---|
+| PP+KITTI | FP4 | — | — | — | — |
+| CP+KITTI | FP4 | — | — | — | — |
+| PP+nuScenes | FP4 | — | — | — | — |
+| DSVT+KITTI | FP4 | — | — | — | — |
+
+**Observation E2 (bottleneck identity change) — backs F1/T2, per config:**
+
+| Config | Bottleneck at FP16 | Bottleneck at FP4 | Changed? |
+|---|---|---|---|
+| PP+KITTI | — | — | — |
+| CP+KITTI | — | — | — |
+| PP+nuScenes | — | — | — |
+| DSVT+KITTI | — | — | — |
+
+**Observation E3 (NMS share growth) — backs F1/T2, per config:**
+
+| Config | NMS latency variance across tiers | NMS % share trend | Confirmed? |
+|---|---|---|---|
+| PP+KITTI | — | — | — |
+| CP+KITTI | — | — | — |
+| PP+nuScenes | — | — | — |
+| DSVT+KITTI | — | — | — |
+
+**Observation E4 (cross-config consistency, incl. CNN-vs-transformer) — synthesis:**
+
+Do E1–E3 hold consistently across all 4 configs? — (report honestly
+even if they diverge — a divergence is itself a finding). The
+PP+KITTI vs. DSVT+KITTI comparison specifically tests whether this
+is a general pipeline property or a CNN-specific one.
+
+**HPC tooling explanation of E1 — backs T5:**
+
+| Config | Precision | SM throughput % | DRAM throughput % | Roofline bound |
+|---|---|---|---|---|
+| PP+KITTI | FP16 | — | — | — |
+| PP+KITTI | FP4 | — | — | — |
+
+**Autotuner effectiveness — backs T3, per config (all internal + external baselines):**
+
+| Config | Autotuner mode | Precision | Latency (ms) | mAP delta | Deadline met? |
+|---|---|---|---|---|---|
+| PP+KITTI | None (floor) | FP4 | — | — | — |
+| PP+KITTI | Uniform-only (floor) | FP4 | — | — | — |
+| PP+KITTI | Rule-based | FP4 | — | — | — |
+| PP+KITTI | Plain-EMA TQL (ablation) | FP4 | — | — | — |
+| PP+KITTI | Kernel-weighted TQL | FP4 | — | — | — |
+| PP+KITTI | Oracle (ceiling) | FP4 | — | — | — |
+| PP+KITTI | OpenPCDet default | FP4 | — | — | — |
+| PP+KITTI | TensorRT default | FP4 | — | — | — |
+
+**Pre-declared targets — backs §5/§6 of the report:**
+
+| Comparison | Target | Result | Met? |
+|---|---|---|---|
+| Rule-based vs. no-autotuner, FP4 | ≥10% latency reduction, mAP drop <1.0 | — | — |
+| Kernel-TQL vs. rule-based | Lower oracle-gap % | — | — |
+| Kernel-TQL vs. plain-EMA TQL | Faster convergence and/or lower oracle-gap | — | — |
+| Any autotuner vs. OpenPCDet/TensorRT default | Meaningful latency recovery, no proportional accuracy loss | — | — |
+
+**Q-learning (reinforcement learning) robustness — backs F4/T4:**
+
+| Requirement | Result |
+|---|---|
+| Multi-seed (n≥5) mean±std reward | — |
+| Held-out eval performance (vs. train-set) | — |
+| Hyperparameter sensitivity (sigma/k/epsilon grid) | — |
+| Safety-violation count (target ~0) | — |
+| Oracle-gap % | — |
+| Convergence speed (# observations to stabilize) | — |
+
+**Cross-config transfer test — backs F5:**
+
+| Trained on | Evaluated on | Performance vs. native-trained | Degrades gracefully or fails? |
+|---|---|---|---|
+| PP+KITTI | PP+KITTI (native) | 100% (baseline) | — |
+| PP+KITTI | CP+KITTI (transfer) | — | — |
+| PP+KITTI | PP+nuScenes (transfer) | — | — |
+| PP+KITTI | DSVT+KITTI (transfer — CNN→transformer, hardest case) | — | — |
+
+**Real-time replay validation — backs F3(b)/T6 (Config 1, minimum):**
+
+**Drop-detection sanity check (must pass before trusting numbers below):**
+Synthetic-slow-config test result: — [ ] passed  [ ] not yet run
+
+| Autotuner mode | Precision | Frame-drop rate | vs. no-autotuner |
+|---|---|---|---|
+| No-autotuner | FP4 | — | baseline |
+| Rule-based | FP4 | — | — |
+| Plain-EMA TQL | FP4 | — | — |
+| Kernel-weighted TQL | FP4 | — | — |
+| Oracle | FP4 | — | — |
+
+**Pre-declared target:** kernel-weighted TQL reduces frame-drop rate
+by ≥50% relative to no-autotuner, at FP4. **Met?** —
+
+## Open Issues
+
+- [ ] RAPL path not yet probed
+- [ ] OpenPCDet version/branch to pin — TBD
+- [ ] DSVT model config/checkpoint to pin (via OpenPCDet model zoo) — TBD
+- [ ] Transformer-specific precision handling for DSVT — QKV/FFN
+      linear projections quantize like conv weights, but LayerNorm
+      may need separate treatment (kept higher precision) similar to
+      how BatchNorm is often handled — verify and report as its own
+      finding, don't assume the conv-based approach transfers directly
+- [ ] nuscenes-devkit version to pin — TBD
+- [ ] FP4/INT4 native kernel support on sm_100 for conv/sparse
+      backbones — TBD (not needed for Phase 0)
+- [ ] CPU NMS reference implementation choice — TBD
+- [ ] perf/ncu availability inside Docker vs. host-binary mount — TBD
+- [ ] Memory buffer cap size and KD-tree rebuild frequency — start at
+      max_size=10,000, rebuild every 100 new observations, tune if
+      query latency or estimate quality suffers
+- [ ] Async producer/consumer harness for real-time replay — genuine
+      new engineering, not a config change. Budget ~1 week. If drop-
+      detection sanity check fails or the harness proves buggy within
+      that budget, fall back to batch-mode-only results and note
+      replay validation as future work rather than letting it
+      displace committed Phase B/C scope.
+- [ ] Per-config decision-table thresholds for the rule-based
+      autotuner may need separate calibration if E1-E3 magnitudes
+      differ meaningfully across configs — check after Phase B
+
+## Decisions Log
+
+Only decisions that constrain future work — not narrative history.
+
+- 2026-09-21 Phase 0 implementation: use the same TensorRT backend for FP16
+  and INT8 backbone comparisons; keep PFN and head in FP32 and original GPU
+  NMS fixed. Record the engine layer inspector output and reject an INT8
+  build with no INT8 convolution. Native INT8 may have FP16 fallback layers;
+  report coverage rather than claiming every operation is INT8.
+- 2026-09-21 Measured hardware correction: Docker `nvidia-smi` reports
+  RTX 5080 compute capability 12.0. Build CUDA extensions for sm_120.
+  Source: https://developer.nvidia.com/cuda/gpus .
+- 2026-09-21 Measurement clarification: include CPU preprocessing and
+  transfers using synchronized wall time alongside CUDA events. PFN includes
+  scatter; head+NMS is not NMS-only. Preserve signed marginal ablation costs
+  and non-additivity instead of forcing them to sum to 100%.
+- 2026-09-21 Compute estimate correction: use mean full-pipeline frame time,
+  explicitly count full + 4 stage ablations and 10 warmups + 100 repeats,
+  then apply the existing 2.5x padding. An average of stage times and omission
+  of the ablation passes would undercount the planned work. Other pipelines'
+  costs remain an extrapolation to revisit after proposal approval.
+- 2026-09-21 Export-validation diagnostic on a calibration frame: FP32
+  TensorRT versus original PyTorch relative L2 was 1.44e-5, supporting graph
+  correctness. Native PyTorch FP16 drift was 3.9%; TensorRT FP16 drift 9.0%;
+  TensorRT INT8 drift 81.6%. These are activation errors, not AP losses.
+  The original implementation's 2% cross-precision export guard was replaced
+  by a matching-precision FP32 graph check (threshold 0.001); reduced-precision
+  drift is retained in metadata. Do not claim INT8 accuracy preservation from
+  this latency-only pilot. Inspector found INT8 inputs/weights in 16 of 19
+  convolution layers. Native execution is verified, quality remains untested.
+- 2026-09-21 The smoke test caught default-stream assumptions in upstream
+  CUDA NMS (`nms_kernel<<<blocks, threads>>>`, no current-stream argument).
+  Keep OpenPCDet on its default stream; use explicit CUDA event dependencies
+  to/from the TensorRT adapter's dedicated stream. Do not move the complete
+  pipeline to a non-default stream without fixing upstream custom operators.
+  The smoke test checks normal-forward equivalence and prediction-preserving
+  ablations before accepting latency measurements.
+
+- Added a standing **Scope Discipline** rule to `AGENTS.md` (before
+  Hard Rules) — a general, forward-looking check for any future
+  addition: state it as one falsifiable sentence, check the
+  literature first, confirm it's real work rather than decorative
+  complexity, default to NOT adding it. This generalizes something
+  that was previously only applied ad hoc, one decision at a time
+  (see every other entry in this log — RL→ILP→pure study→multi-
+  network→multi-config→DSVT→replay all passed this check
+  individually, but the check itself was never written down as a
+  standing rule until now). `docs/METHODOLOGY.md` and
+  `docs/FIGURES.md` both cross-reference it rather than restating it.
+
+- Terminology clarified across all four files: the project explicitly
+  states it uses **reinforcement learning** (spelled out, not just
+  "RL") — specifically Tabular Q-Learning (TQL, now defined as an
+  acronym at first use in METHODOLOGY.md and FIGURES.md). Previously
+  "RL" only appeared when citing prior work or saying "never build
+  deep RL," which left the project's own technique's RL status
+  implicit rather than explicit. Now stated directly: this project
+  DOES use RL — the deliberate choice was tabular/instance-based RL
+  over deep RL, not "no RL at all." "Tabular" describes the value
+  representation, not whether reinforcement learning is happening.
+
+- DSVT promoted from a stretch mention to a full committed 4th
+  config (Tier 2, architecture-class control), on KITTI, at the same
+  depth as the other two Tier 2 controls (full E1-E4 sweep +
+  autotuner cross-config transfer eval, no from-scratch autotuner
+  retraining). Rationale: the project's claim was already architecture-
+  agnostic in principle (the formal title never said "CNN"); DSVT
+  makes that claim testable rather than assumed. This is a genuine
+  scope increase — 4th config, 3rd Tier-2 control — accepted
+  deliberately given "I think we can do it" rather than defaulted
+  into. DSVT+nuScenes added as an additional optional stretch cell.
+  Compute-hour estimate formula updated to `configs = 4`.
+
+- Real-Time Replay Validation added as a committed Phase C addition,
+  time-boxed to ~1 week. Purpose: closes the offline/logged-vs-
+  closed-loop gap that separates a workshop-tier submission from a
+  main-track-caliber one, without requiring a robot or simulator —
+  the minimum viable step, aimed specifically at IROS 2027 (deadline
+  March 1, 2027, confirmed). Batch-mode evaluation is NOT replaced —
+  it remains correct for Observations E1-E4; replay is an additional
+  final validation pass. Drop-detection must pass a synthetic-slow-
+  config sanity check before any frame-drop number is trusted or
+  reported — this is treated with the same seriousness as an
+  Observation threshold, not a minor implementation detail.
+
+- Explicit internal + external baseline structure added, with
+  pre-declared targets (same falsifiability discipline as
+  Observations E1-E4). Internal: no-autotuner, uniform-only,
+  rule-based, plain-EMA-TQL (kept specifically as an ablation to
+  prove the kernel-weighted upgrade was worth it), kernel-TQL,
+  oracle. External: OpenPCDet/TensorRT defaults actually run;
+  HAQ/QuantPipe/QPART/unified-framework/ReSPEC cited only (different
+  domains/systems, not reproduced solo) — same treatment HAWQ-V3 got
+  in the earlier CNN-quantization project.
+
+- Tabular Q-learning upgraded from plain hash-table EMA to
+  kernel-weighted/instance-based estimation (Atkeson/Moore/Schaal
+  1997; Ormoneit & Sen 2002 lineage) — genuinely generalizes to
+  nearby unseen states via distance-weighted k-NN over stored real
+  observations, instead of defaulting unseen exact-states to zero.
+  Still non-parametric: no neural network, no gradient descent.
+  Hyperparameters changed from (alpha, epsilon) to (sigma, k,
+  epsilon). Added 7th robustness requirement: convergence/estimate-
+  stability speed, measured directly rather than only argued
+  theoretically via the 1/alpha EMA memory-length argument.
+
+- Scope expanded per official CS7331 project description: proposal
+  is 1-2 pages (not 2-3/11pt/four-section from an earlier, different
+  course doc), final report ≤10 pages + refs in ACM template, Oct 31
+  deadline confirmed by explicit instruction
+- 3 committed pipeline×dataset configs, one GPU (RTX 5080) throughout
+  — satisfies the course's "multiple benchmarks/configurations"
+  requirement without committing to the full 2×2 grid (4th cell is
+  stretch)
+- Tabular Q-learning promoted from stretch to committed, with 6
+  explicit, non-negotiable robustness requirements (see
+  `docs/METHODOLOGY.md`) — "robust" is a checklist, not a claim
+- Compute resources: local only (RTX 5080 + Ryzen 9 9800X3D), no
+  ACCESS/NRP — Phase 0 pilot's measured latency extrapolates directly
+  to the required GPU-hour estimate, this is why Phase 0 must run
+  before the proposal is written, not just before Phase A
+- HPC tooling added: perf/taskset/hwloc for CPU stages, Nsight
+  Compute for GPU backbone kernels — explains Observation E1
+  mechanistically (compute- vs. memory-bound) rather than just
+  reporting the Amdahl's-Law gap as an unexplained number
+- Terminology: "router" renamed to "autotuner" throughout — same
+  design, positions the work against HAQ/Kernel Tuner/TVM/Bayesian
+  Bits in the paper's background section
+- Backbone precision stays exogenous — the autotuner reacts to it,
+  never chooses it
+- Executing agent is Codex via AGENTS.md

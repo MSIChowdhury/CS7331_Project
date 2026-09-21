@@ -223,6 +223,7 @@ __marimo__/
 !configs/*.json
 
 # Model weights and exported engines - NEVER commit.
+/weights/
 *.pth
 *.pt
 *.ckpt
@@ -248,6 +249,12 @@ cmake_install.cmake
 _build/
 
 # OS
+*.aux
+*.out
+*.fdb_latexmk
+*.fls
+
+# OS
 .DS_Store
 Thumbs.db
 
@@ -260,6 +267,9 @@ Thumbs.db
 # Keep empty result directories tracked
 !results/csvs/.gitkeep
 !results/figures/.gitkeep
+!results/figures/*.png
+!experiments/phase_0_pilot/*.json
+!experiments/phase_0_pilot/**/*.json
 !results/tables/.gitkeep
 !experiments/phase_a_setup/.gitkeep
 !experiments/phase_b_study/.gitkeep
