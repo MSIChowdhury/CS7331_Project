@@ -43,3 +43,8 @@ The short table distinguishes objectives; it does not establish that no prior
 paper studied the exact BMQ combination. Other older references (including
 QuantPipe/QPART) remain unverified by this check. Measured pilot numbers and
 the existing figure are unchanged.
+
+The approved baseline/ablation and resource revision is detailed in
+[EVALUATION_BUDGET.md](EVALUATION_BUDGET.md). The current proposal budgets
+approximately 85 local GPU-reservation hours (81.31 calculated with contingency),
+not the earlier 30.09-hour broad extrapolation. Saved pilot data is unchanged.

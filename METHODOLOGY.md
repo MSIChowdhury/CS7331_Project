@@ -308,6 +308,15 @@ running the comparison, same reasoning as the Observation thresholds.
 
 ### Internal Baselines (All Runnable, All Committed)
 
+**2026-09-23 approved proposal revision:** explicit matched ablations and the
+itemized 85 GPU-reservation-hour planning envelope are specified in
+`proposal/EVALUATION_BUDGET.md`. In addition to the discrete-table and gamma=0
+comparisons, use uniform-neighbor weighting and bottleneck-feature removal to
+test the existing kernel/bottleneck claims. These are controls, not new learning
+algorithms or figure families. The note fixes split, seed, tuning-budget, and
+overhead accounting assumptions; it supersedes the rough 30.09-hour projection
+for current proposal planning, without altering the saved pilot measurements.
+
 | Baseline | Role | What it tests |
 |---|---|---|
 | No-autotuner (fixed CPU NMS, threshold=0.5, any precision) | Floor | Does reacting to bottleneck migration matter at all? |

@@ -4,6 +4,9 @@
 \titlespacing*{\section}{0pt}{1.1ex plus .2ex}{.6ex}
 \usepackage[hidelinks]{hyperref}
 \begin{document}
+\setlength{\topsep}{3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
 \begin{center}
 {\Large\bfseries Bottleneck Migration Under Backbone Quantization\\
 in LiDAR 3D Object Detection Pipelines on Blackwell GPUs}\par
@@ -112,30 +115,54 @@ estimated loss exceeds 1\,pp. Held-out AP evaluates the policy and never supplie
 labels. Unknown states fall back to a validated fixed configuration; safety is
 measured, not guaranteed.
 
-\textbf{Evaluation.} We compare against rules, fixed/default settings, and a
-hindsight sequence reference obeying the same one-knob transitions, over five
-seeds on held-out data. We report hyperparameter sensitivity, accuracy
-violations, reference gaps, estimate stability, controller overhead, and frozen
-zero-shot transfer to all three control configurations. A $\gamma=0$ diagnostic
-against a provisional $\gamma=0.9$ tests whether future credit matters; if myopic
-decisions suffice, we report it. These actions cannot remove preprocessing cost,
-so Part I bounds what Part II can recover. A one-week replay study runs only with
-validated frame-drop accounting; robot-control gains are not claimed.
+\textbf{Baselines and ablations.} We compare against conventional discrete-table
+Q-learning, rule-based control, fixed/no-tuning configurations, and
+OpenPCDet/TensorRT defaults. A hindsight sequence reference obeys the same
+one-knob transitions. Matched ablations replace kernel weights with uniform
+neighbor weights, remove stage timings and bottleneck identity from the state,
+and set $\gamma=0$ instead of provisional $\gamma=0.9$. Together with the discrete
+table, these test state generalization, distance weighting, bottleneck information,
+and future credit. Other settings and data budgets are held fixed; hyperparameter
+sensitivity is evaluated separately.
+
+\textbf{Rigorous evaluation.} Separate training, validation, and final test data
+prevent test-set tuning. Five paired seeds share workload orders and initial
+conditions; report mean and standard deviation, native accuracy, violations,
+reference gaps, and estimate stability. Total latency includes decisions, updates,
+and switching. Zero-shot transfer to all three controls freezes the learner,
+scaling, and quality lookup without target updates or label feedback. Report
+negative ablation results rather than assume every component helps. These actions
+cannot remove preprocessing cost, so Part I bounds Part II's benefit. One-week
+replay requires validated frame-drop accounting; robot-control gains are not claimed.
 
 \section*{Setup, Resources, and Deliverables}
 Runs use an RTX 5080 (16\,GB, sm\_120) and a Ryzen 7 9800X3D in Docker with
 pinned software, recording batch size, CPU/GPU settings, data and checkpoint
 hashes, precision coverage, and raw timings. No ACCESS/NRP allocation is
-requested. Using the pilot mean frame time of 0.0065644\,s, 500 frames, four
-configurations, six tiers, 110 warmup/measured runs, and five full/ablation
-conditions:
+requested. Using the measured pilot mean of 0.0065644\,s per frame, the planning
+budget explicitly includes the additional comparisons and ablations:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Work package & Estimated hours \\
+\midrule
+Characterization: 4 configs, 6 tiers, 500 frames, 110 runs, 5 conditions & 12.03 \\
+Calibration/reference profiling: up to 30 transitions, 100 frames/config/tier & 14.44 \\
+Learning development: 42 settings/variants, 5 seeds, 6 tiers, primary config & 2.87 \\
+Held-out comparison: 10 methods/variants, 5 seeds, 4 configs, 6 tiers & 1.09 \\
+Paced replay: 5 modes, 5 seeds, 6 tiers, 500 frames at 10\,Hz & 2.08 \\
+\bottomrule
+\end{tabularx}
+\end{center}
 \[
- H = \frac{0.0065644\,(500)(4)(6)(110)(5)}{3600}\times 2.5
- =12.03\times2.5\approx30.09\ \text{GPU-hours}.
+ H_{\mathrm{plan}}=2.5(12.03+14.44+2.87+1.09+2.08)
+ \approx81.3\ \text{hours};\quad\text{reserve approximately 85 GPU-hours}.
 \]
-The 2.5$\times$ allowance covers accuracy, controller, and profiling runs; it is
-an estimate, not an upper bound, and will be revisited after setup. Downloads,
-builds, and checkpoint training are excluded. Deliverables are a 20-minute
+Replay includes reserved pacing time. The 2.5$\times$ allowance covers full-split
+accuracy, profiling overhead, reruns, and heavier detectors; it is not an upper
+bound. Revisit after setup; downloads, builds, and checkpoint training are
+excluded. Deliverables are a 20-minute
 presentation and a technical report of workshop-paper quality. As an individual
 project, all tasks are the author's.
 

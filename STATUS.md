@@ -11,8 +11,9 @@ validation frames × 2 tiers × 6 conditions × 100 measured repetitions,
 plus 10 warmups per condition (60,000 saved measurement pairs).
 Pooled end-to-end median: FP16 6.813 ms, INT8 6.556 ms (3.76% reduction).
 Preprocessing/transfer remains the dominant stage; no identity migration
-in this FP16/INT8 pilot. Planning estimate: 30.09 GPU-hours, uncertain across
-other configurations. INT8 accuracy has not been evaluated; substantial
+in this FP16/INT8 pilot. Current itemized planning budget: approximately 85
+GPU-reservation hours (81.31 calculated), uncertain across configurations;
+the original pilot-only extrapolation was 30.09 hours. INT8 accuracy has not been evaluated; substantial
 activation drift is recorded. Following Sameer's approval of the proposal plan,
 the two-page proposal now incorporates the measured results, pilot figure,
 resource estimate, and explicit accuracy/generalization limitations.
@@ -31,7 +32,17 @@ visually checked; clean two-pass LaTeX compilation and 9 Phase 0 tests passed.
 **Next action:** Sameer's final PDF review and submission. No submission performed.
 Phase A remains gated on proposal submission and confirmation.
 
-**Latest proposal revision (user-supplied text):** Replaced proposal/proposal.tex
+**Latest proposal revision (baselines/ablations/budget):** User-approved expansion
+explicitly names discrete-table Q-learning, rules, fixed settings, deployment
+defaults, uniform-weight and feature-removal ablations, and gamma=0 diagnostics.
+Added paired five-seed evaluation and split/transfer controls. The itemized
+subtotal is 32.5257 hours; 2.5x contingency gives 81.3142, rounded to an 85-hour
+local reservation plan. Assumptions are in proposal/EVALUATION_BUDGET.md, not
+new measurements. Existing figure and raw pilot artifacts remain unchanged.
+Proposal compiles to two pages without warnings using reduced layout spacing,
+not a smaller font or figure. No Phase A implementation or experiments started.
+
+**Previous proposal revision (user-supplied text):** Replaced proposal/proposal.tex
 exactly with Sameer's supplied Part I / Part II version, including individual
 project attribution and deliverables. Verified exact source equality to the
 supplied text. Its existing layout compiles to two pages without modification;
@@ -102,12 +113,14 @@ increase; not the illustrative 20%→35–40% shift. Preprocessing/transfer
 already dominates FP16 and remains dominant at INT8. This is a pilot
 finding only, not a Phase B E1–E4 determination.
 
-**Compute-hour estimate:** 12.03 sweep GPU-hours; **30.09 GPU-hours with
+**Original pilot compute-hour estimate:** 12.03 sweep GPU-hours; **30.09 GPU-hours with
 2.5x padding**. Uses 6.5644 ms mean across full-pipeline frame medians,
 500 frames × 4 configs × 6 tiers × 110 repeats/warmups × 5 conditions.
 Other configs may cost more; setup/download/model training excluded.
 See `experiments/phase_0_pilot/run/compute_estimate.json`. Incorporated into
-the proposal's Computing Resources section with extrapolation caveats.
+the original proposal's Computing Resources section with extrapolation caveats.
+Superseded for current planning by the explicit ablation/baseline budget above;
+historical run artifacts are preserved.
 
 **Pilot figure:** `results/figures/pilot_stage_share.pdf` — [x] PDF + PNG + caption
 **Literature-gap table:** [x] drafted in `proposal/proposal.tex` (selected,
