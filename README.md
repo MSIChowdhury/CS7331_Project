@@ -173,8 +173,13 @@ Figures directory is required. Build output is proposal/proposal.pdf.
 
 Specification documents live at the root; legacy docs/ references in AGENTS.md
 refer to these files. Its old sm_100 label is superseded by measured sm_120.
-Older src/apollo/, src/networks/, study scripts/configurations, and paper/ are
-historical APOLLO scaffolding, not evidence that the BMQ controller is built.
+
+The repository contains only the implemented BMQ pilot and its supporting
+proposal, specifications, tests, and measured evidence. Superseded project code,
+configurations, tests, and paper scaffolding have been deleted, not archived.
+The non-neural learning controller, comparison baselines, full-study metrics,
+profiling wrappers, and replay harness remain planned work; no placeholder
+implementations are included. The retained test suite contains nine pilot tests.
 
 **Next:** review and submit the current proposal, confirm submission, then begin
 Phase A with baseline/quantized accuracy and environment/configuration validation.

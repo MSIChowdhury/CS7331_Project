@@ -1,3 +1,1 @@
-"""APOLLO precision-tuning package."""
-
-__all__ = ["common"]
+"""BMQ: bottleneck measurement for LiDAR 3D detection pipelines."""
