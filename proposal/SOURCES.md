@@ -1,5 +1,19 @@
 # Verified sources for the proposal draft
 
+Rechecked 2026-09-23. Course requirements were read in the root
+`project_description.pdf`: 1–2 proposal pages; problem/goals, methodology,
+experimental setup, and computing resources. The ACM template is required
+for the final report, not the proposal. The completed proposal is two pages
+including references. Pilot numbers come from `experiments/phase_0_pilot/run/`.
+CVF pages returned HTTP 403 on this recheck; author-posted versions verified:
+https://arxiv.org/abs/1812.05784 and https://arxiv.org/abs/1811.08886.
+
+Build from the repository root (existing TeX Live container):
+```bash
+docker run --rm -v "$(pwd):/workspace" -w /workspace/proposal texlive/texlive:latest \
+  sh -c 'pdflatex -interaction=nonstopmode -halt-on-error proposal.tex && pdflatex -interaction=nonstopmode -halt-on-error proposal.tex'
+```
+
 - PointPillars, CVPR 2019:
   https://openaccess.thecvf.com/content_CVPR_2019/html/Lang_PointPillars_Fast_Encoders_for_Object_Detection_From_Point_Clouds_CVPR_2019_paper.html
 - HAQ, CVPR 2019:

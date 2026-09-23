@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Phase 0 measured pilot complete — awaiting Sameer's review
-**Last updated:** 2026-09-21
+**Current phase:** Phase 0 proposal finalized — awaiting Sameer's final review/submission
+**Last updated:** 2026-09-23
 **Session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and
 prediction-preserving smoke checks; all 18 unit tests pass. Completed 50
@@ -13,20 +13,21 @@ Pooled end-to-end median: FP16 6.813 ms, INT8 6.556 ms (3.76% reduction).
 Preprocessing/transfer remains the dominant stage; no identity migration
 in this FP16/INT8 pilot. Planning estimate: 30.09 GPU-hours, uncertain across
 other configurations. INT8 accuracy has not been evaluated; substantial
-activation drift is recorded. Two-page proposal draft compiles but awaits
-pilot review before its pending result/resource statements are finalized.
+activation drift is recorded. Following Sameer's approval of the proposal plan,
+the two-page proposal now incorporates the measured results, pilot figure,
+resource estimate, and explicit accuracy/generalization limitations.
 Hardware corrections: RTX 5080 reports compute capability 12.0 (sm_120);
 CPU identifies as AMD Ryzen 7 9800X3D, not Ryzen 9.
 
-**Last action:** Saved pilot rows, raw repeats, engine coverage, provenance,
-compute estimate, stage summary, and proposal-only PDF/PNG figure/caption.
-**Next action:** Required Phase 0 result review with Sameer, then finalize the
-proposal. Phase A remains gated on proposal submission and confirmation.
+**Last action:** Finalized proposal/proposal.tex against project_description.pdf;
+compiled its two-page PDF in Docker, including references and the pilot figure.
+**Next action:** Sameer's final PDF review and submission. No submission performed.
+Phase A remains gated on proposal submission and confirmation.
 
 ## Phase Checklist
 
 ```
-0  Proposal pilot: measured; review/final proposal pending
+0  Proposal pilot: measured; proposal finalized; submission pending
    → PROPOSAL SUBMITTED? [ ] No — do not start Phase A until yes
 A  Setup (4 configs, perf/ncu, nuscenes-devkit)  0/9
 B  Characterization — Config 1 (PP+KITTI)        0/9
@@ -79,14 +80,14 @@ finding only, not a Phase B E1–E4 determination.
 2.5x padding**. Uses 6.5644 ms mean across full-pipeline frame medians,
 500 frames × 4 configs × 6 tiers × 110 repeats/warmups × 5 conditions.
 Other configs may cost more; setup/download/model training excluded.
-See `experiments/phase_0_pilot/run/compute_estimate.json`. Pending review
-before incorporation into the proposal's Computing Resources section.
+See `experiments/phase_0_pilot/run/compute_estimate.json`. Incorporated into
+the proposal's Computing Resources section with extrapolation caveats.
 
 **Pilot figure:** `results/figures/pilot_stage_share.pdf` — [x] PDF + PNG + caption
 **Literature-gap table:** [x] drafted in `proposal/proposal.tex` (selected,
 verified comparisons; not an exhaustive novelty claim)
-**Proposal draft:** [x] two-page skeleton compiled; result/resource placeholders
-await required pilot review before finalization
+**Proposal draft:** [x] finalized two-page proposal compiled; measured results,
+figure, limitations, and resource statement included; final user review pending
 **Proposal submitted:** [ ] Oct 31 deadline
 
 ## Environment

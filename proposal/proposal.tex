@@ -1,15 +1,20 @@
 \documentclass[10pt]{article}
-\usepackage[margin=0.8in]{geometry}
-\usepackage{booktabs,tabularx,graphicx,hyperref}
+\usepackage[letterpaper,margin=0.7in]{geometry}
+\usepackage{booktabs,tabularx,graphicx,microtype,amsmath}
+\usepackage[hidelinks]{hyperref}
 \title{Bottleneck Migration Under Backbone Quantization in LiDAR 3D
 Object Detection Pipelines on Blackwell GPUs}
 \author{Sameer M. I. Chowdhury \quad CS7331}
-\date{Proposal draft --- pilot results pending review}
+\date{September 23, 2026}
 \begin{document}
-\maketitle
-\vspace{-1em}
+\begin{center}
+{\Large\bfseries Bottleneck Migration Under Backbone Quantization\\
+in LiDAR 3D Object Detection Pipelines on Blackwell GPUs}\par
+\small Sameer M. I. Chowdhury \quad CS7331 \quad September 23, 2026
+\end{center}
 
 \section*{Problem and Goals}
+LiDAR detection supports autonomous-vehicle and mobile-robot perception.
 Reducing a detector backbone's arithmetic precision may accelerate feature
 extraction without delivering a proportional reduction in complete perception
 latency. Preprocessing, data movement, decoding, and non-maximum suppression
@@ -30,72 +35,106 @@ variable and is never chosen by the autotuners.
 \toprule
 Work & Established mechanism & Distinction of the proposed study \\
 \midrule
-PointPillars~\cite{pointpillars} & Learned pillar features for efficient LiDAR detection & Measure stage costs as backbone precision changes. \\
-HAQ~\cite{haq} & Hardware-feedback RL for mixed-precision selection & Keep precision fixed per condition; adapt downstream settings. \\
-HAWQ-V3~\cite{hawq} & Hardware-aware mixed-precision quantization using integer programming & Characterize end-to-end bottlenecks rather than choose layer bit widths. \\
-BMQ (proposed) & Stage ablation and reactive pipeline tuning & Test transfer across pipeline, dataset, and CNN/transformer controls. \\
+PointPillars~\cite{pointpillars} & Learned pillar features for LiDAR detection & Stage costs under precision changes. \\
+HAQ~\cite{haq} & Hardware-feedback RL for mixed precision & Fixed precision; downstream tuning. \\
+HAWQ-V3~\cite{hawq} & Integer-only inference; ILP-based mixed precision & Pipeline bottlenecks, not bit-width selection. \\
+BMQ (proposed) & Stage ablation and reactive configuration & Pipeline, dataset, CNN/transformer controls. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 This table positions the selected comparisons; it is not an exhaustive
 novelty claim. Broader related-work synthesis will be completed for the report.
 
-\section*{Methodology}
-Phase 0 uses OpenPCDet PointPillars on 50 fixed KITTI validation frames,
+\section*{Completed Pilot}
+Phase 0 used OpenPCDet PointPillars on 50 fixed KITTI validation frames,
 comparing native TensorRT FP16 and calibrated INT8 backbone execution.
-Fifty disjoint training frames supply calibration activations. The detector's
-other stages remain fixed. We measure preprocessing/transfer, pillar feature
+Fifty disjoint training frames supplied calibration activations. Pillar feature
+extraction and the head remained FP32. We measured preprocessing/transfer, pillar feature
 extraction/scatter, backbone, and head/NMS using cached-output stage ablations,
 with 10 warmups and 100 repetitions per frame and condition. Synchronized
 wall-clock timing includes CPU work; CUDA events provide complementary timing.
-We report median and p95 latency and retain non-additive ablation residuals.
-\textbf{Pilot stage-share result and figure: pending measurement and review.}
+Disk loading was excluded. Backbone marginal time fell 27.0\% (0.935 to
+0.682\,ms), but pooled end-to-end median fell only 3.76\% (6.813 to 6.556\,ms);
+p95 fell from 8.868 to 8.564\,ms. Preprocessing/transfer remained dominant:
+its share rose from 56.2\% to 58.6\%. This is limited pipeline benefit,
+\emph{not a change in bottleneck identity}.
+
+\begin{center}
+\includegraphics[width=0.72\linewidth,height=2.1in,keepaspectratio]{../results/figures/pilot_stage_share.pdf}
+\par\small Figure 1: Proposal-only pilot. Shares use paired per-frame median
+ablation differences. Signed residuals retain non-additivity; head+NMS is
+a grouped stage, not pure NMS-kernel timing.
+\end{center}
+
+Native INT8 covered 16 of 19 convolution layers, with floating-point fallbacks.
+Accuracy is untested: one calibration frame showed relative feature L2 errors
+of 0.090 (FP16) and 0.816 (INT8) against native FP32. These are not AP losses,
+but require quality validation. This single run without locked GPU clocks does
+not establish accuracy-preserving acceleration or generalization.
+
+\newpage
+\section*{Proposed Methodology}
 
 After proposal submission and approval, the full study covers four
 configurations: PointPillars/KITTI (deep dive), CenterPoint/KITTI (pipeline
 control), PointPillars/nuScenes (dataset control), and DSVT/KITTI
 (CNN-to-transformer control). We sweep FP16, BF16, FP8, INT8, FP4, and INT4
-where supported, explicitly distinguishing native execution from simulation.
+where native execution is verified; unsupported tiers and floating-point
+fallbacks will be disclosed, not replaced by simulated timings. Baseline and
+quantized accuracy checks precede useful speedup claims.
 The fixed sweep uses 200--500 frames per configuration; final accuracy uses
-each dataset's full validation split and native evaluation protocol.
+each dataset's full validation split: KITTI IoU-based 3D AP and nuScenes
+center-distance mAP/NDS. The pilot's timing/repetition protocol is retained.
 
 Predeclared observations test an Amdahl-model speedup gap above 15\% at FP4,
-a change in the dominant stage, approximately stable absolute NMS time with
+a change in the dominant stage, less than 10\% variation in absolute NMS time with
 growing latency share, and cross-configuration consistency. Negative outcomes
-will be reported. CPU \texttt{perf} counters and GPU Nsight Compute profiles
+will be reported without changing thresholds. NMS stability must be measured:
+quantization can change candidate boxes and its workload.
+CPU \texttt{perf} counters under \texttt{taskset} affinity and GPU Nsight Compute profiles
 will investigate memory, compute, and synchronization explanations. Energy
-measurements use NVML and available CPU energy counters.
+measurements use idle-subtracted NVML sampling and available AMD RAPL counters.
 
-The committed rule-based and kernel-weighted, instance-based TQL autotuners
+The committed rule-based and kernel-weighted, instance-based tabular Q-learning
+(reinforcement learning) autotuners
 adjust NMS placement and confidence thresholds under latency/accuracy
 constraints. No neural policy is trained. Evaluation includes a plain-EMA
 ablation, fixed/default configurations, and an oracle, with five seeds,
 held-out evaluation, hyperparameter sensitivity, safety-violation counts,
-oracle gaps, cross-configuration transfer, and estimate-stability measurements.
-A final replay evaluation is limited to approximately one week and requires
-a synthetic drop-detection sanity check before frame-drop results are reported.
+oracle gaps, zero-shot transfer to all three controls, and estimate-stability measurements.
+Benefit is not assumed: the pilot is already below the 100\,ms target.
+A final replay evaluation is limited to one week and requires a synthetic
+slow-pipeline drop-detection sanity check. If unreliable, replay becomes future
+work; batch results stand. Replay validates timing, not closed-loop robot behavior.
 
 \section*{Experimental Setup and Computing Resources}
 Experiments run locally in Docker on an NVIDIA RTX 5080 (16\,GB,
-compute capability 12.0), using pinned OpenPCDet and a published PointPillars
-checkpoint. No ACCESS or NRP allocation is requested. Data/checkpoint hashes,
+compute capability 12.0/sm\_120) and AMD Ryzen 7 9800X3D, with CUDA 12.8.1,
+PyTorch 2.7.1, TensorRT 10.9, OpenPCDet revision \texttt{233f849}, and a published
+PointPillars checkpoint. The pilot used batch one, CPU affinity 0--7, and one
+PyTorch CPU thread. No ACCESS or NRP allocation is requested. Data/checkpoint hashes,
 frame manifests, engine precision coverage, raw repetitions, and software
-versions are retained for reproducibility.
+versions are retained for reproducibility. Profiling permissions and native
+low-precision support must be verified before the full sweep.
 
-\textbf{GPU-hour estimate: pending measured full-pipeline latency.}
-If the mean pilot frame time is $t$ seconds, the conservative sweep estimate is
+The mean pilot frame time across tiers is $t=0.0065644$ seconds. The planned
+sweep estimate, with an allowance for additional evaluation, is
 \[
- H = \frac{t\,(500)(4)(6)(100+10)(1+4)}{3600}\times 2.5.
+ H = \frac{0.0065644\,(500)(4)(6)(110)(5)}{3600}\times 2.5
+ =12.03\times2.5\approx30.09\ \text{GPU-hours}.
 \]
 The factors count frames, configurations, tiers, repetitions/warmups, and
-full plus four ablation passes. Padding covers planned accuracy, autotuner,
-and profiling passes. This is a planning extrapolation from PointPillars;
-other backbone costs remain uncertain. Downloads, environment builds, and
+full plus four ablation passes. Padding estimates accuracy, autotuner,
+and profiling passes; it is not a measured upper bound. Other configurations
+may cost substantially more; this PointPillars-based estimate will be revisited.
+Downloads, environment builds, and
 any model training are outside this inference estimate. The final deliverables
 are five figures, six tables, a research report of at most ten pages plus
 references, and a twenty-minute presentation.
 
+\begingroup\small
 \begin{thebibliography}{3}
+\setlength{\itemsep}{0pt}
 \bibitem{pointpillars} A. H. Lang et al. PointPillars: Fast Encoders for Object
 Detection from Point Clouds. CVPR, 2019.
 \bibitem{haq} K. Wang et al. HAQ: Hardware-Aware Automated Quantization with
@@ -103,4 +142,5 @@ Mixed Precision. CVPR, 2019.
 \bibitem{hawq} Z. Yao et al. HAWQ-V3: Dyadic Neural Network Quantization.
 ICML, 2021.
 \end{thebibliography}
+\endgroup
 \end{document}
