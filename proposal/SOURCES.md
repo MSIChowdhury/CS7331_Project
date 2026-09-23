@@ -1,5 +1,16 @@
 # Verified sources for the proposal draft
 
+## Current source version
+
+The latest user-edited proposal/proposal.tex is the source of truth for proposal
+wording (MD Sameer Iqbal Chowdhury; CS7331 High-Performance Computing;
+Instructor Dr. Apan Qasem). Repository synchronization preserved that wording
+and bibliography, changing only the figure path from Figures/pilot_stage_share.pdf
+to ../results/figures/pilot_stage_share.pdf so the documented Docker build works.
+The rebuilt PDF is two pages. README and STATUS distinguish proposed controller
+behavior from the actual Phase 0 measurements; switching-cost/control results
+have not yet been measured. Submission is not recorded.
+
 Rechecked 2026-09-23. Course requirements were read in the root
 `project_description.pdf`: 1–2 proposal pages; problem/goals, methodology,
 experimental setup, and computing resources. The ACM template is required

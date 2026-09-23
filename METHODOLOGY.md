@@ -7,7 +7,7 @@ Read this before implementing any phase. This is the design spec;
 `AGENTS.md` has the operating rules and hard limits, including
 **Scope Discipline** — before spec'ing out any new technique,
 signal, or config in this file, that section's 4-point check applies.
-This file's own history (see `docs/STATUS.md` Decisions Log) is the
+This file's own history (see `STATUS.md` Decisions Log) is the
 evidence for why that check exists.
 
 ## Course Constraints (CS7331, confirmed from the official project description)
@@ -30,8 +30,8 @@ evidence for why that check exists.
 ## Phase 0 — Proposal Pilot (Before Everything Else)
 
 **Implementation clarification (2026-09-21):** the local RTX 5080 reports
-compute capability 12.0 (sm_120); the earlier sm_100 references below are
-stale. Phase 0 uses the same TensorRT backend in both precision conditions,
+compute capability 12.0 (sm_120); older sm_100 references in the static operating
+instructions are stale. Phase 0 uses the same TensorRT backend in both precision conditions,
 changes only `backbone_2d`, and keeps PFN/head FP32 and OpenPCDet GPU NMS
 fixed. Native INT8 layer coverage is recorded; a purely floating-point
 fallback is rejected. CUDA events are accompanied by synchronized wall
@@ -41,12 +41,12 @@ Head+NMS is measured as a group, with a separate isolated postprocessing
 measurement; neither should be misreported as pure NMS kernel time.
 The executable compute estimate uses full-pipeline time and explicitly
 counts all five full/ablation conditions plus warmups before applying 2.5x
-padding; the original rough formula below omits these factors. See
+padding; this corrects the original rough formula's omissions. See
 `experiments/phase_0_pilot/README.md` for the implemented protocol.
 
 **Goal:** one real measured result, one compute-hour estimate for
 the proposal's required resource statement, and one literature-gap
-table. Deliberately narrow — not a preview of the full 3-config study.
+table. Deliberately narrow — not a preview of the full four-config study.
 
 **Scope:**
 - Pipeline: PointPillars (via OpenPCDet) only
@@ -68,75 +68,44 @@ table. Deliberately narrow — not a preview of the full 3-config study.
 #      ≈ stage S's marginal contribution to total latency
 ```
 
-**Predicted direction, and why:** pillarization and NMS don't touch
-the backbone's weights — their absolute latency is structurally
-invariant to backbone precision. Only PFN and backbone can actually
-get faster when the backbone is quantized. So if the backbone speeds
-up and the invariant stages don't move, the invariant stages become
-a *larger share of a smaller total* — arithmetic, not a claim about
-neural networks specifically.
+**Completed pilot (2026-09-21):** backbone marginal cost fell 27.0%, but
+pooled end-to-end median fell 3.76% (6.813 to 6.556 ms). Preprocessing/transfer
+was already dominant and its share rose from 56.22% to 58.56%. There was no
+bottleneck identity change. This is consistent with the backbone contributing
+only about 14% of baseline time, not evidence of an Amdahl gap.
 
-**Expected outcome:** pillarization + NMS combined share rises
-measurably between FP16 and INT8 (e.g., ~20%→35-40% would be a
-clean, informative result).
+The original informal expectation of roughly 20% -> 35–40% combined
+pillarization/NMS share did not materialize; the measured preprocessing plus
+isolated postprocessing shares were 65.79% -> 67.96%. These are pilot findings,
+not revisions to the Phase B thresholds. Only the backbone changes precision:
+PFN/head remain FP32. NMS settings stay fixed, but changed predictions can
+change its workload, so absolute NMS latency is not structurally guaranteed
+invariant. The detector's accuracy is untested; recorded feature drift is
+not AP loss. Full provenance and caveats: experiments/phase_0_pilot/run/REVIEW.md.
 
-**Two outcomes, both useful — pre-declare this so neither reads as a
-failure after the fact:**
-- Share grows as predicted: confirms the core premise at n=2
-  precision points, motivates the full 3-config, 6-tier study.
-- Backbone's measured INT8 speedup is smaller than naive FLOPs-based
-  expectation: also useful — means the backbone was never as
-  dominant a cost as assumed, an even stronger motivator, and ties
-  directly into Observation E1 later.
-
-Template for the proposal: *"We expect quantizing the backbone to
-reduce its own latency substantially, but because pillarization and
-NMS costs are structurally invariant to backbone precision, we
-expect their combined share of total pipeline time to grow from
-approximately X% to Y% between FP16 and INT8 — demonstrating that
-precision-focused optimization alone yields diminishing end-to-end
-returns as the pipeline's other stages become the limiting factor."*
-Fill in X/Y once the pilot runs.
-
-**Compute-hour estimate (required by the proposal's Computing
-Resources section):**
-```python
-# From the pilot's measured per-frame latency at each stage/precision:
-seconds_per_frame_avg = mean(pilot_latencies)  # across stages, FP16+INT8
-frames_per_config = 500  # sweep set size, per config
-configs = 4              # PointPillars/KITTI, CenterPoint/KITTI,
-                          # PointPillars/nuScenes, DSVT/KITTI
-precision_tiers = 6
-repeats_for_measurement_stability = 100  # cudaEvent_t measurement runs
-
-# Rough extrapolation — pad by 2-3x for accuracy-eval passes (full val
-# split, not just the sweep set), autotuner training/eval passes, and
-# perf/ncu profiling overhead (both add real wall-clock time on top
-# of the raw pipeline runs)
-estimated_gpu_hours = (
-    seconds_per_frame_avg * frames_per_config * configs
-    * precision_tiers * repeats_for_measurement_stability
-) / 3600 * 2.5  # padding factor
-```
-Report the resulting number directly in the proposal: *"This project
-uses local compute resources only — an RTX 5080 (Blackwell, GB203,
-16GB GDDR7) and AMD Ryzen 9 9800X3D workstation. No ACCESS or NRP
-allocation is requested. Based on Phase 0 pilot measurements, we
-estimate approximately N GPU-hours for the complete study."*
+**Compute resources:** the historical pilot calculation correctly uses mean
+full-pipeline frame time (not the mean of stage costs), 110 warmup/measured
+runs, and five full/ablation conditions:
+~~~
+t = 0.006564384465004878 seconds
+H_sweep = t * 500 * 4 * 6 * 110 * 5 / 3600 = 12.0347 hours
+H_original = H_sweep * 2.5 = 30.0868 hours
+~~~
+Those saved artifacts remain unchanged. The current proposal explicitly adds
+calibration/reference profiling, learning/baseline/ablation evaluation, and
+paced replay: 32.5257 hours before contingency, 81.3142 with 2.5x allowance,
+rounded to **85 local GPU-reservation hours**. This is an extrapolation, not
+measured usage or an upper bound. Exact assumptions and exclusions:
+proposal/EVALUATION_BUDGET.md.
 
 **Outputs:**
-- `results/figures/pilot_stage_share.pdf` — stacked bar, FP16 vs.
-  INT8, 4 stages each. Informal, proposal-only — **not** F1.
-- Literature-gap table (zero additional experiments):
-
-| Prior work | Mechanism | Domain | What's missing |
-|---|---|---|---|
-| ReSPEC, pavement-robot reconfiguration, cable-robot heuristic control | Heuristic/rule-based reconfiguration | General robotics | Not triggered by measured quantization-induced bottleneck migration |
-| Scalable HW acceleration of NMS (block-NMS, AHSA) | NMS-specific speedup | ASIC/hardware design | Not tied to backbone precision as a trigger condition |
-| QuantPipe, QPART, "Unified Resource-Aware Framework" | Learned/trained adaptive quantization-aware routing | Edge inference, LLMs, MoE | Learned (not simple/interpretable); not robotics LiDAR detection |
-| HAQ, Kernel Tuner/TVM/Ansor, Bayesian Bits | Autotuning: precision (HAQ), kernel config (Kernel Tuner/TVM), bit-width (Bayesian Bits) | Generic ML/HPC | None tune *downstream pipeline config reactively to* precision |
-| ReSPEC (RL vs. heuristic comparison) | RL beats heuristic for sensor reconfiguration | Multispectral sensing | Different domain; doesn't test cross-architecture/cross-dataset transfer |
-| **This project** | **Bottleneck migration measured across 3 pipeline×dataset configs, then rule-based + validated tabular Q-learning autotuning, with cross-config transfer testing** | **LiDAR 3D detection (PointPillars, CenterPoint; KITTI, nuScenes)** | — |
+- results/figures/pilot_stage_share.pdf and .png, caption in captions.yaml.
+  Proposal-only, **not** the full-study F1.
+- Current proposal/proposal.tex and compiled two-page proposal/proposal.pdf.
+- A compact related-work table positioning HAQ, kernel RL, IPA, and ReSPEC.
+  This is not an exhaustive novelty claim. Verified scope and limitations:
+  proposal/LEARNING_REVIEW.md and proposal/SOURCES.md. Older speculative
+  related-work lists are not evidence of a confirmed literature gap.
 
 **Proposal drafting:** write `proposal/proposal.tex` — **1-2 pages**,
 sections: Problem/Goals, Methodology, Experimental Setup, Computing
@@ -171,18 +140,19 @@ CNN-to-CNN and CNN-to-transformer transfer.
 
 ## Pipelines and Datasets — Tiered, Multi-Config
 
-**One GPU throughout: RTX 5080 (Blackwell, sm_100).** Multiplicity
+**One GPU throughout: RTX 5080 (Blackwell, sm_120).** Multiplicity
 comes from pipeline × dataset combinations, not hardware platforms.
 
 **The claim is backbone-architecture-agnostic, not CNN-specific.**
 The Amdahl's-Law/bottleneck-migration argument only requires that
 some stage is precision-adjustable and some other stages
-(voxelization/pillarization, NMS) are structurally invariant to that
-precision — nothing about the argument depends on the adjustable
+(voxelization/pillarization, NMS) retain their algorithms/settings across
+precision — their runtime invariance must still be measured, particularly
+when quantization changes NMS inputs. Nothing about the argument depends on the adjustable
 stage being a CNN. Wherever this file previously said "2D CNN
 backbone," read it as "the pipeline's precision-adjustable feature-
-extraction backbone" — CNN for two of the four committed configs,
-transformer for the third control.
+extraction backbone" — CNN for three of the four committed configs,
+transformer for the DSVT control.
 
 | Config | Pipeline | Dataset | Role | Depth |
 |---|---|---|---|---|
@@ -761,11 +731,11 @@ class ResultRow:
 
 ## Compute Resources
 
-Local only — RTX 5080 (Blackwell, GB203, 16GB GDDR7) + AMD Ryzen 9
-9800X3D. No ACCESS or NRP allocation requested. Estimated GPU-hours
-computed from Phase 0 pilot extrapolation (see Phase 0 section) —
-fill in the actual number in `docs/STATUS.md` once Phase 0 completes,
-and carry it into the proposal.
+Local only — RTX 5080 (Blackwell, GB203, 16GB GDDR7, sm_120) + AMD Ryzen 7
+9800X3D. No ACCESS or NRP allocation requested. Current proposal budget:
+approximately 85 GPU-reservation hours, based on the pilot and explicit planned
+workloads. See proposal/EVALUATION_BUDGET.md for formulas, contingency, replay
+wall-time accounting, and exclusions. This is not actual GPU usage.
 
 ## Report Structure
 

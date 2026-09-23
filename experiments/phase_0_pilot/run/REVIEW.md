@@ -1,4 +1,8 @@
-# Phase 0 result — review required
+# Phase 0 measured result
+
+The results below are the unchanged September 21 pilot measurements, now
+incorporated into the current [proposal](../../../proposal/proposal.pdf).
+Proposal submission has not been confirmed; Phase A remains gated.
 
 Measured 2026-09-21, PointPillars/KITTI, RTX 5080, batch one. Fixed 50
 validation frames; 50 disjoint training frames for INT8 calibration.
@@ -26,7 +30,11 @@ Isolated postprocessing includes score filtering and NMS; it is not pure
 NMS-kernel latency. Data loading is excluded; FOV filtering, voxelization,
 collation, host-to-device transfer, and framework/stream handoffs are included.
 
-## Compute resources
+## Historical pilot compute projection
+
+The current itemized proposal plan is approximately **85 GPU-reservation
+hours**; see [evaluation budget](../../../proposal/EVALUATION_BUDGET.md).
+The original calculation below and its JSON artifact are retained for provenance.
 
 Mean full-frame time across both conditions is 0.0065644 seconds.
 The projected sweep is 12.03 GPU-hours, or **30.09 GPU-hours with 2.5x padding**:
@@ -65,6 +73,6 @@ could cost substantially more. No ACCESS/NRP allocation is requested.
 ## Review gate
 
 No further experiments or Phase A implementation proceed automatically.
-Review the stage-share finding, compute estimate, and INT8 quality limitation
-with Sameer, then finalize the two-page proposal. Phase A additionally requires
-proposal submission and Sameer's confirmation.
+The stage-share finding and INT8 quality limitation have been discussed with
+Sameer and included in the two-page proposal. Phase A requires proposal
+submission and Sameer's confirmation; no submission is recorded.

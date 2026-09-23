@@ -20,7 +20,14 @@ resource estimate, and explicit accuracy/generalization limitations.
 Hardware corrections: RTX 5080 reports compute capability 12.0 (sm_120);
 CPU identifies as AMD Ryzen 7 9800X3D, not Ryzen 9.
 
-**Last action:** Finalized proposal/proposal.tex against project_description.pdf;
+**Last action:** Adopted Sameer's latest edited proposal as the current version,
+rebuilt its two-page PDF, and synchronized the README, pilot documentation,
+methodology, source notes, and status with its Part I/Part II framing, planned
+baselines/ablations, 85-hour budget, and the unchanged measured pilot.
+Only the proposal figure path was adjusted to match the repository layout;
+the user's prose and bibliography were preserved.
+
+**Prior validation:** Finalized proposal/proposal.tex against project_description.pdf;
 compiled its two-page PDF in Docker, including references and the pilot figure.
 Revised after Sameer's readability feedback: expanded the research questions,
 controlled comparisons, measurement boundaries, interpretation of negative
@@ -32,7 +39,7 @@ visually checked; clean two-pass LaTeX compilation and 9 Phase 0 tests passed.
 **Next action:** Sameer's final PDF review and submission. No submission performed.
 Phase A remains gated on proposal submission and confirmation.
 
-**Latest proposal revision (baselines/ablations/budget):** User-approved expansion
+**Earlier proposal revision (baselines/ablations/budget):** User-approved expansion
 explicitly names discrete-table Q-learning, rules, fixed settings, deployment
 defaults, uniform-weight and feature-removal ablations, and gamma=0 diagnostics.
 Added paired five-seed evaluation and split/transfer controls. The itemized
@@ -102,9 +109,10 @@ reduction). Ablation residuals: -0.1061 / -0.0836 ms; values are not forced
 to add to 100%. Pooled full-pipeline median/p95: FP16 6.8125/8.8678 ms,
 INT8 6.5562/8.5639 ms. Backbone marginal cost falls 27.0%.
 
-**Predicted (see `docs/METHODOLOGY.md` Phase 0):** pillarization+NMS
+**Original informal prediction (historical, not a verified premise):** pillarization+NMS
 combined share rises measurably (e.g. ~20%→35-40%) because those two
-stages are structurally invariant to backbone precision.
+stages were assumed invariant to backbone precision. The assumption is not
+guaranteed: changed predictions can change NMS workload. See METHODOLOGY.md.
 **Actual pillarize + isolated postprocessing share — FP16:** 65.79%
 **INT8:** 67.96%. Postprocessing includes filtering and NMS, not just the
 NMS kernel. Its isolated latency is 0.6422 / 0.6034 ms.
@@ -132,7 +140,7 @@ figure, limitations, and resource statement included; final user review pending
 ## Environment
 
 ```
-[ ] GitHub repo created
+[x] GitHub repo created (MSIChowdhury/CS7331_Project; main)
 [x] Docker image builds (`bmq:latest`, CUDA 12.8.1 / PyTorch 2.7.1+cu128 / TensorRT 10.9.0.34)
 [x] RTX 5080 visible in container (compute capability 12.0)
 [x] OpenPCDet installed and importable (233f849; compiled CUDA NMS sanity check passed)
@@ -146,7 +154,7 @@ figure, limitations, and resource statement included; final user review pending
 [ ] NVML energy counter verified
 ```
 
-## Figures/Tables — see `docs/FIGURES.md` for the full catalog
+## Figures/Tables — see `FIGURES.md` for the full catalog
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
@@ -157,7 +165,7 @@ Stretch — F6: 0/1
 ## Findings (Phase A Onward)
 
 State confirmed/not-confirmed against thresholds in
-`docs/METHODOLOGY.md` — never redefine a threshold after seeing the
+`METHODOLOGY.md` — never redefine a threshold after seeing the
 result. Report per config.
 
 **FP16 baseline accuracy (dataset-native metric, published/measured):**
@@ -271,18 +279,18 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Open Issues
 
 - [ ] RAPL path not yet probed
-- [ ] OpenPCDet version/branch to pin — TBD
+- [x] OpenPCDet pinned to 233f849829b6ac19afb8af8837a0246890908755
 - [ ] DSVT model config/checkpoint to pin (via OpenPCDet model zoo) — TBD
 - [ ] Transformer-specific precision handling for DSVT — QKV/FFN
       linear projections quantize like conv weights, but LayerNorm
       may need separate treatment (kept higher precision) similar to
       how BatchNorm is often handled — verify and report as its own
       finding, don't assume the conv-based approach transfers directly
-- [ ] nuscenes-devkit version to pin — TBD
-- [ ] FP4/INT4 native kernel support on sm_100 for conv/sparse
+- [x] nuscenes-devkit pinned to 1.1.11
+- [ ] FP4/INT4 native kernel support on sm_120 for conv/sparse
       backbones — TBD (not needed for Phase 0)
 - [ ] CPU NMS reference implementation choice — TBD
-- [ ] perf/ncu availability inside Docker vs. host-binary mount — TBD
+- [x] perf/ncu installed inside Docker; profiling permissions remain unverified
 - [ ] Memory buffer cap size and KD-tree rebuild frequency — start at
       max_size=10,000, rebuild every 100 new observations, tune if
       query latency or estimate quality suffers
@@ -299,6 +307,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-09-23 Repository synchronization: the latest user-edited proposal is
+  authoritative for proposal wording. Fix its figure path for this repository
+  without rewriting prose. Keep measured Phase 0 results distinct from future
+  controller/switching-cost, accuracy, and cross-config claims. Preserve the
+  original pilot compute JSON as historical; use the itemized 85-hour plan
+  for current resources. All 18 tests pass in Docker; two-page PDF builds cleanly.
+  Older decisions below retain historical hardware/scope labels where superseded.
 
 - 2026-09-23 User-approved learning clarification: present bottleneck-aware
   downstream control and its transfer evaluation as a proposed contribution,

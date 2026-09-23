@@ -8,7 +8,7 @@ is a **table** row. Save figures as `.pdf` + `.png`, caption in
 
 **Abbreviation used below:** TQL = Tabular Q-Learning, the
 reinforcement learning autotuner (kernel-weighted/instance-based,
-no neural network — see `docs/METHODOLOGY.md` for the full RL
+no neural network — see `METHODOLOGY.md` for the full RL
 formulation: state, action, reward, and why "tabular" ≠ "not RL").
 
 **2026-09-23 learning clarification:** conventional discrete-table Q-learning
@@ -33,7 +33,7 @@ Don't conflate the two.
 | F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), (c) safety-violation count over time, (d) Q-estimate stability vs. memory size (robustness pt. 7) | §6 — the robustness evidence, covering points 1/3/4/7 |
 | F5 | `cross_config_transfer.pdf` | Bar chart: Q-table trained on Config 1, evaluated (no retraining) on Configs 1/2a/2b/2c (incl. CNN-to-transformer) — reward or oracle-gap %, one bar per config | §6 — the transfer test (robustness point 6) |
 
-## Tables (5 committed)
+## Tables (6 committed)
 
 | ID | File | Content |
 |---|---|---|
@@ -62,7 +62,7 @@ relationship claims and tables for value comparisons.
 |---|---|---|
 | F6 | `stretch_config_summary.pdf` | F1/F2-style summary for the 4th grid cell |
 
-## Completion Tracker (mirror in `docs/STATUS.md`)
+## Completion Tracker (mirror in `STATUS.md`)
 
 **Note on going from 5 to 6 tables:** T6 (real-time replay) is a
 deliberate, justified addition — it's the specific evidence that

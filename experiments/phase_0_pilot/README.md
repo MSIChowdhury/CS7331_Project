@@ -3,6 +3,17 @@
 This directory contains pilot inputs/manifests and measured results only.
 Phase A is gated on proposal submission and Sameer's confirmation.
 
+## Saved result (2026-09-21)
+
+The completed pilot measured 50 validation frames: median latency 6.813 ms
+(FP16) versus 6.556 ms (INT8), a 3.76% reduction. Backbone marginal cost fell
+27.0%; preprocessing/transfer remained dominant. Accuracy was not evaluated.
+See [the result review](run/REVIEW.md) and [summary](run/summary.json).
+The current [proposal](../../proposal/proposal.pdf) uses these measurements;
+no additional experiments were run during subsequent proposal revisions.
+
+## Reproduction
+
 All commands execute inside Docker. From the repository root:
 
 ```bash
@@ -52,12 +63,17 @@ paired full-minus-ablated wall-time differences using the same frame/tier's
 cached outputs. They need not add to full latency and must not be clamped
 or normalized to hide that discrepancy. Head+NMS is not NMS alone.
 
-The compute estimate uses full-pipeline time, 4 configurations, 6 tiers,
+The **historical pilot compute estimate** uses full-pipeline time, 4 configurations, 6 tiers,
 500 frames, 110 warmup/measurement runs, full plus 4 ablations, and 2.5x
 padding. This explicitly counts costs omitted by the original rough formula.
 It remains a PointPillars-based planning extrapolation, not measurements of
 the other three configurations. Setup, downloads and model training are not
-included. Pilot execution stops before four hours; longer runs need review.
+included. Its 30.09-hour padded estimate is preserved in run/compute_estimate.json.
+The current proposal instead budgets approximately **85 GPU-reservation hours**
+after explicitly accounting for baselines/ablations and replay; see
+[evaluation budget](../../proposal/EVALUATION_BUDGET.md). Neither number is
+measured full-study consumption. Pilot execution stops before four hours;
+longer runs need review.
 
-After real results arrive: review the stage-share shift and compute estimate
-with Sameer, then complete the proposal. Do not automatically start Phase A.
+The measured pilot has been discussed and incorporated into the proposal.
+Submission has not been confirmed. Do not automatically start Phase A.
