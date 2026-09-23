@@ -11,6 +11,13 @@ reinforcement learning autotuner (kernel-weighted/instance-based,
 no neural network — see `docs/METHODOLOGY.md` for the full RL
 formulation: state, action, reward, and why "tabular" ≠ "not RL").
 
+**2026-09-23 learning clarification:** conventional discrete-table Q-learning
+is the `ema_tabular` baseline (now with a matched TD target, not reward-only EMA).
+Kernel TQL is nonparametric Q-value approximation, not a literal discrete table.
+Use the corrected transition-aware reference and frozen zero-shot definition
+in METHODOLOGY.md for T3/T4 and F4/F5. The gamma=0 diagnostic fits the existing
+sensitivity evaluation; no new figure/table is added.
+
 **Note on the Phase 0 pilot:** `pilot_stage_share.pdf` (PointPillars/
 KITTI, FP16 vs. INT8 only, ~50-100 frames) is proposal-only and
 informal. It is **not** F1 — F1 is the full 4-config, 6-tier version.

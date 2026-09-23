@@ -34,8 +34,12 @@ docker run --rm --entrypoint python -v "$(pwd):/workspace" bmq:latest \
 - NVIDIA compute-capability table (RTX 5080: 12.0):
   https://developer.nvidia.com/cuda/gpus
 
-The short comparison table establishes differences in research objectives.
-It does not establish that no prior paper has studied LiDAR bottleneck migration.
-The broader references named in the project specification have not yet been
-verified for this draft. No pilot measurements or computing-hour numbers
-should be filled from hypothetical or smoke-test outputs.
+The revised proposal foregrounds characterization and kernel-generalized
+Q-learning as two connected contributions. The matched TD formulation and
+bounded novelty check are documented in [LEARNING_REVIEW.md](LEARNING_REVIEW.md),
+with primary sources for Q-learning, kernel RL, Chameleon, IPA, ReSPEC, and
+learned 3D NMS. That note states the depth and limits of the review.
+The short table distinguishes objectives; it does not establish that no prior
+paper studied the exact BMQ combination. Other older references (including
+QuantPipe/QPART) remain unverified by this check. Measured pilot numbers and
+the existing figure are unchanged.

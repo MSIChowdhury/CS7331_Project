@@ -31,6 +31,16 @@ visually checked; clean two-pass LaTeX compilation and 9 Phase 0 tests passed.
 **Next action:** Sameer's final PDF review and submission. No submission performed.
 Phase A remains gated on proposal submission and confirmation.
 
+**Learning-formulation revision (2026-09-23):** With Sameer's approval,
+completed a focused primary-source literature check and corrected the design
+from reward-only averaging to bootstrapped, non-neural kernel Q-learning.
+The proposal now gives the controller a dedicated contribution/section and
+equation. METHODOLOGY.md defines causal state, persistent one-knob transitions,
+TD updates, training-only quality estimates, frozen zero-shot evaluation, and
+a matched sequence reference. Gamma=0 checks whether sequential credit helps.
+No learner was implemented and no experiment rerun. The two-page proposal
+compiles cleanly; existing measurements and figure remain unchanged.
+
 ## Phase Checklist
 
 ```
@@ -267,6 +277,26 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-09-23 User-approved learning clarification: present bottleneck-aware
+  downstream control and its transfer evaluation as a proposed contribution,
+  not invention of Q-learning or kernels. Verified precedents and review
+  limits are in proposal/LEARNING_REVIEW.md. This supersedes older reward-only
+  pseudocode and claims that memory growth alone defines Q-learning.
+- 2026-09-23 Match kernel/discrete learners on bootstrapped targets, rewards,
+  transitions, data, and safety masks. `ema_tabular` is a legacy label for the
+  corrected discrete TD baseline. Use gamma=0 as a narrow credit-assignment
+  diagnostic within existing sensitivity analysis; do not manufacture costs
+  or delays to create sequential benefit. No new configuration/action family.
+  The rule-policy sketch also uses percent units consistently and a threshold
+  from the existing action set; all policies obey one-knob decisions.
+- 2026-09-23 Safety and transfer correction: quality is a frozen training-only
+  estimate online, not per-frame AP or test-label feedback. Zero-shot means
+  frozen memory/scaling/lookup and no exploration or updates. The sequence
+  hindsight reference must obey persistent one-knob actions; per-frame greedy
+  maximization is not a sequential oracle. Overhead, safety, and convergence
+  remain empirical questions, not guarantees. Historical contrary wording in
+  this log is superseded by these decisions and the corrected methodology.
 
 - 2026-09-21 Phase 0 implementation: use the same TensorRT backend for FP16
   and INT8 backbone comparisons; keep PFN and head in FP32 and original GPU

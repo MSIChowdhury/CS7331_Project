@@ -313,21 +313,18 @@ running the comparison, same reasoning as the Observation thresholds.
 | No-autotuner (fixed CPU NMS, threshold=0.5, any precision) | Floor | Does reacting to bottleneck migration matter at all? |
 | Uniform-precision-only (precision varies, no downstream reconfiguration) | Floor | Isolates the autotuner's contribution from the precision sweep's own effect |
 | Rule-based autotuner | Proposed (simple) | The baseline the kernel-weighted TQL (Tabular Q-Learning — a reinforcement learning technique, full formulation in "Tabular Q-Learning Autotuner" below) needs to beat to justify its added complexity |
-| Plain hash-table EMA Q-learning (pre-upgrade design, kept as an ablation — see snippet below) | Proposed (ablation) | Tests whether the kernel-weighted upgrade (see "Tabular Q-Learning Autotuner" below) was actually worth building, not just assumed to be |
+| Discrete-table Q-learning (legacy `ema_tabular` label; corrected TD update below) | Proposed (ablation) | Same transition/reward/discount as kernel TQL; tests the value of generalization rather than a different learning objective |
 | Kernel-weighted tabular Q-learning (TQL) | Proposed (full) | The main contribution |
-| Oracle (brute-force best action per frame) | Ceiling | Not something to beat — bounds how much room remains (robustness pt. 5) |
+| Oracle (hindsight sequence reference under the same action constraints) | Reference | Bounds attainable return in the measured transition model; immediate best-action enumeration alone is not a sequential oracle |
 
-**Plain-EMA baseline, kept runnable exactly as originally designed**
-(bucketed state, not the kernel-weighted continuous-feature version):
+**Discrete-table baseline (2026-09-23 correction):** retain the legacy
+`ema_tabular` result label, but use the same TD target as kernel TQL.
+The old immediate-reward EMA was a myopic estimator, not general discounted
+Q-learning. A gamma=0 diagnostic below makes that distinction explicit.
 ```python
-# Internal ablation only — NOT the committed design, kept specifically
-# to prove the kernel-weighted upgrade was worth it.
-state_bucketed = (backbone_precision, bucket(stage_latency_pillarize),
-                   bucket(stage_latency_pfn), bucket(stage_latency_backbone),
-                   bucket(stage_latency_head_nms), current_bottleneck,
-                   bucket(num_occupied_pillars), nms_variant, confidence_threshold)
-Q[state_bucketed, action] += alpha * (reward - Q[state_bucketed, action])
-# alpha swept same as the kernel-weighted version's sigma/k/epsilon grid
+target = reward if terminal else reward + gamma * max_supported_safe_Q(next_state)
+Q[state_bucketed, action] += alpha * (target - Q[state_bucketed, action])
+# Match reward, safety mask, gamma, alpha, data, and exploration across variants.
 ```
 
 ### External Baselines
@@ -383,10 +380,17 @@ def route(backbone_precision: str, current_bottleneck: str,
     config = {"nms_variant": "cpu", "confidence_threshold": 0.5}
     if backbone_precision in ("fp4", "int4") and current_bottleneck == "head_nms":
         config["nms_variant"] = "gpu"
-    if backbone_precision in ("fp4", "int4") and nms_share_pct > 0.35:
-        config["confidence_threshold"] = 0.6
+    if backbone_precision in ("fp4", "int4") and nms_share_pct > 35.0:
+        config["confidence_threshold"] = 0.7
     return config
 ```
+
+This is a target configuration, not permission to apply two actions at once.
+For matched controller comparisons, move toward it with one eligible supported
+knob-setting action per decision (placement first, then threshold; otherwise
+hold). Apply the same calibrated safety filter as the learner. The corrected
+35% comparison uses percentage units and 0.7 belongs to the common action set;
+the older 0.35/0.6 sketch was inconsistent with those definitions.
 
 **Evaluation:** no-autotuner vs. rule-based, at each precision tier,
 each config. Report latency, accuracy delta, deadline-compliance
@@ -394,124 +398,158 @@ each config. Report latency, accuracy delta, deadline-compliance
 
 ## Tabular Q-Learning Autotuner (Committed — Robustness Is Not Optional)
 
-**This IS reinforcement learning (RL).** Tabular Q-Learning (TQL,
-the abbreviation used throughout this file from here on) is a
-classical reinforcement learning algorithm — the autotuner learns,
-through trial-and-error interaction with the pipeline and a reward
-signal (defined below), which action is best in which situation,
-purely from experience. That trial-and-error-guided-by-reward
-structure is the defining property of reinforcement learning. Being
-explicit about this matters because this project deliberately does
-NOT use **deep** RL (a neural-network-based policy trained via
-gradient descent) — it uses RL, just the lightweight, tabular kind.
-Do not read "tabular" as "not RL" — it is RL; "tabular" describes
-*how* the Q-values are represented and estimated, not whether
-reinforcement learning is happening.
+**Formulation correction, 2026-09-23 (design only).** TQL remains a
+committed non-neural RL controller. The conventional Q-table is the discrete
+baseline; the kernel version is more precisely nonparametric Q-value
+approximation. Existing labels remain for continuity. The old immediate-reward
+average omitted next-state bootstrapping and is superseded here. We claim no
+new Q-learning rule or convergence theorem; bounded memory and approximate
+states do not inherit classical tabular guarantees.
 
-**Kernel-weighted, instance-based — not a plain hash-table EMA, and
-not a neural network.** No weights, no gradient descent, no loss
-minimized via backprop. This is classical instance-based/lazy RL
-(locally weighted value estimation — Atkeson, Moore & Schaal 1997;
-kernel-based RL — Ormoneit & Sen 2002): store real observations,
-estimate a Q-value at decision time by kernel-weighting the nearest
-stored observations in continuous state space. "Learning" is simply
-the memory growing; a new observation in a *nearby* state
-immediately improves estimates for similar states, without needing
-~10 repeats of the *exact same* discretized state (the limitation of
-a plain EMA table). Online, pretrained offline first to avoid unsafe
-cold-start exploration on live data.
+**Falsifiable contribution:** does bottleneck-conditioned kernel Q-learning
+reduce the hindsight-reference gap relative to rule-based and discrete-table
+Q-learning under matched accuracy constraints, and retain that advantage on
+unseen detector/dataset configurations? The contribution sought is this control
+formulation and evaluation, not kernel weighting itself. See
+[the focused literature review](proposal/LEARNING_REVIEW.md). This corrects the
+committed design: no new detector, neural model, action family, or figure.
 
-**State — two representations, kept side by side:**
-```python
-# Discretized (for reporting/interpretability, e.g. Observation tables)
-state_bucketed = (
-    backbone_precision, bucket(stage_latency_pillarize),
-    bucket(stage_latency_pfn), bucket(stage_latency_backbone),
-    bucket(stage_latency_head_nms), current_bottleneck,
-    bucket(num_occupied_pillars), nms_variant, confidence_threshold,
-)
+### State, transitions, and sequential justification
 
-# Continuous feature vector (for kernel distance — what the
-# autotuner actually uses to estimate Q-values)
-state_features = np.array([
-    precision_ordinal,           # 0-5, FP16..INT4
-    stage_latency_pillarize_ms, stage_latency_pfn_ms,
-    stage_latency_backbone_ms, stage_latency_head_nms_ms,
-    bottleneck_onehot,           # 4-dim
-    num_occupied_pillars,
-    nms_variant_binary, confidence_threshold,
-])
-```
+A decision occurs before the current frame's postprocessing. State contains:
+fixed episode precision; **previous completed frame** stage timings and dominant
+stage; current occupied-pillar/voxel count already available from preprocessing;
+and current configuration c=(NMS placement, confidence threshold). Never use
+the current frame's eventual latency or ground-truth labels to select its action.
+First-frame timing features use a documented calibration initialization.
+Include feature acquisition, decisions, updates, inference, and real switching
+costs in total controller latency.
 
-**Action space** (unchanged, 5 discrete choices):
-```python
-actions = [
-    ("nms_variant", "cpu"), ("nms_variant", "gpu"),
-    ("confidence_threshold", 0.3), ("confidence_threshold", 0.5),
-    ("confidence_threshold", 0.7),
-]
-```
+Use one-hot precision/bottleneck categories, not an arbitrary precision ordinal.
+Standardize continuous features with training-only statistics, frozen at
+evaluation and transfer. The table baseline buckets the same information.
 
-**Reward** (unchanged):
-```python
-def reward(latency_ms, map_delta, budget_ms=100):
-    r = -latency_ms
-    if abs(map_delta) > 1.0: r -= 50 * abs(map_delta)
-    if latency_ms > budget_ms: r -= 100
-    return r
-```
+The existing five actions remain:
+~~~
+set NMS=CPU; set NMS=GPU; set threshold=0.3; set threshold=0.5; set threshold=0.7
+~~~
+Each sets **one** knob and preserves the other: c_next=apply(c,action).
+Setting a knob to its existing value holds the configuration. Changing both
+knobs may require two decisions. This is the existing action design's sequential
+coupling, not a claim that detector outputs change the physical scene.
+Measure actual switching/handoff costs; do not invent penalties, queues, or
+delays to make RL beneficial. Report the one-knob restriction as a limitation.
 
-**Memory and kernel-weighted estimation:**
-```python
-# Bounded memory: D = {(state_features_i, action_i, reward_i)}
-# FIFO-capped (e.g. max_size=10,000) so query cost stays bounded
-# as deployment continues over long sessions.
+Next state is formed when the next workload context arrives, with the retained
+configuration and completed timings. Precision is exogenous and fixed within
+an episode; reset, split boundary, or precision change terminates it without
+bootstrapping. Fixed/shuffled KITTI object-detection frames form **ordered
+workloads, not verified driving sequences**. Actual temporal replay claims need
+verified sequence data. These features are a partial observation, not a proven
+Markov state.
 
-def estimate_Q(s, a, D, k=25, sigma=1.0):
-    """
-    Kernel-weighted (Gaussian/RBF) average over the k nearest stored
-    observations that used action a:
+Provisional gamma=0.9 weights roughly ten future decisions; the rationale is
+short-horizon configuration persistence, not a vehicle-control horizon.
+Use alpha=0.1 for both learners. Within the existing sensitivity evaluation,
+compare gamma=0 against 0.9 with other settings fixed, and alpha in
+{0.05,0.1,0.2} using training/validation only. Gamma=0 is the myopic
+immediate-reward diagnostic. Persistence does not prove useful long-horizon
+credit assignment: if measured costs are negligible and greedy actions suffice,
+report that outcome rather than manufacturing an RL advantage.
+Record gamma, alpha, episode ordering, and all support/quality-lookup settings
+in run metadata alongside the existing ResultRows; do not conflate diagnostics
+that differ in these settings.
 
-        Q_hat(s,a) = sum_i w_i * r_i / sum_i w_i
-        w_i = exp( -||s - s_i||^2 / (2 * sigma^2) )
+### Reward, safety, and unavailable online accuracy
 
-    over i in kNN(s, a, k) — the k nearest stored (state, reward)
-    pairs, restricted to observations where action == a.
-    """
-    candidates = [(s_i, r_i) for (s_i, a_i, r_i) in D if a_i == a]
-    if len(candidates) < k:
-        return 0.0 if len(candidates) == 0 else weighted_avg(s, candidates, sigma)
-    nearest = k_nearest_neighbors(s, candidates, k)  # KD-tree query
-    return weighted_avg(s, nearest, sigma)
-```
+AP/mAP is a dataset-level metric, not a per-frame online observation.
+Build a quality/safety lookup on training/calibration data using native accuracy
+for each precision/configuration (and only predefined workload bins with enough
+samples). Estimated_drop_pp is nonnegative AP/mAP percentage-point loss relative
+to the same-precision fixed configuration. Report native precision loss versus
+FP16 separately so the controller cannot hide it. Freeze the lookup before
+evaluation; test labels never enter action selection or updates.
 
-**Real-time cost check:** a KD-tree query over a capped buffer
-(≤10,000 points, ~9-dim feature space) is sub-millisecond — the
-KD-tree is rebuilt periodically (e.g. every 100 new observations,
-not every frame) with new arrivals brute-force-searched against a
-small pending buffer in the interim, a standard pattern for online
-nearest-neighbor use. This stays comfortably inside the 100ms frame
-budget, same conclusion as the plain-table version, now with actual
-generalization instead of exact-match lookup.
+Retain the original latency/penalty scales, with explicit estimated quality:
+~~~
+r = -total_latency_ms
+if estimated_drop_pp >= 1.0: r -= 50 * estimated_drop_pp
+if total_latency_ms > 100: r -= 100
+~~~
+Eligibility requires calibrated drop <1.0 pp and predicted latency <=100 ms.
+This is an empirical filter, **not a safety guarantee**. If no supported eligible
+action exists, use a documented validated fixed fallback and log the event;
+do not claim it will satisfy constraints on an unseen workload.
 
-**Safe online deployment (structure unchanged, estimation upgraded):**
-```python
-epsilon = 0.05
-if random() < epsilon:
-    action = random_choice(safe_actions(state))  # excludes anything
-                                                    # offline data flagged
-                                                    # as constraint-violating
-else:
-    action = argmax_a estimate_Q(state_features, a, D, k, sigma)
-observed_reward = execute_and_measure(action)
-D.append((state_features, action, observed_reward))  # FIFO-capped
-```
+Evaluate true policy accuracy afterward on predefined held-out groups/full
+splits. Report latency violations per frame and accuracy violations per labeled
+evaluation group, with denominators; never invent per-frame AP. Nonzero
+violations trigger investigation. True zero-shot transfer freezes the Tier-1
+quality lookup as well as the learner; unknown target-domain quality is a
+limitation, not permission to use Tier-2 labels to repair the policy.
+
+### Bootstrapped kernel Q-learning (pseudocode, not implementation)
+
+Memory contains real transitions (s,a,r,s_next,terminal) and TD-updated scalar
+values q_i, FIFO-capped initially at 10,000. Query up to k same-action nearby
+records with normalized Gaussian distance weights:
+~~~
+Q_hat(s,a) = sum_i w_i*q_i / sum_i w_i
+w_i = exp(-distance(s,s_i)**2 / (2*sigma**2))
+y = r                                  if terminal
+y = r + gamma*max_b Q_old(s_next,b)      otherwise
+q_new = Q_old(s,a) + alpha*(y-Q_old(s,a))
+append_fifo(s,a,r,s_next,terminal,q_new)
+~~~
+The maximum is over supported eligible next actions. Query the pre-update
+memory to form targets; no recursively evaluated lookahead. Use stable
+normalization. Kernel weights are deterministic, not trained neural parameters.
+Storing only r_i would reproduce the old reward-only estimator, not this update.
+At gamma=0, use y=r directly without querying next-state values.
+
+Initialize supported values/coverage offline from training-only calibration,
+with documented priors. Fix a training-selected support radius; an empty or
+distant neighborhood returns "unsupported," not optimistic zero (rewards are
+negative). Defer unsupported nonterminal TD targets until offline coverage is
+repaired; do not silently label them terminal or invent zero future value.
+During online operation, abstain to the fixed fallback and log unsupported
+transitions. Both learners receive the same data and exploration budget.
+
+Epsilon-greedy selection (initial epsilon=0.05) only uses supported eligible
+actions. Online adaptation uses the frozen quality lookup, never held-out
+labels. **Zero-shot transfer is a separate frozen-policy evaluation:** freeze
+Q memory, scaling, safety lookup, and hyperparameters; disable exploration and
+updates. Later target-domain adaptation, if reported, is not zero-shot.
+
+KD-tree rebuilding (initially every 100 observations), pending-buffer searches,
+and TD updates must be timed. Sub-millisecond overhead is a target, not a fact.
+This approximate kernel TD design is not a reproduction of the complete
+Ormoneit--Sen algorithm and inherits no convergence proof from it.
+
+### Matched reference and fair comparisons
+
+The five actions connect six joint settings (two placements x three thresholds).
+For the same ordered workload, enumerate feasible transitions and compute a
+finite-horizon discounted hindsight reference by backward dynamic programming,
+using the same action restrictions and measured configuration/transition costs.
+The reference shares the frozen quality proxy used for reward; true native
+accuracy is evaluated separately for every policy. If hardware history is not
+represented in that model, label it a model-based reference, not a rigorous
+physical-system ceiling. Immediate best-action enumeration is only a myopic
+diagnostic, not a sequential oracle.
+
+Report return differences and gap closure relative to the fixed baseline:
+(G_ref-G_policy)/(G_ref-G_fixed), only when the denominator is positive and
+non-negligible. Otherwise report the raw gap and mark the ratio undefined.
+Do not divide blindly by a possibly negative oracle return. Existing T3/T4 and
+F4/F5 accommodate these checks; no new figure or experiment family is added.
 
 **Robustness requirements — all committed, all reported:**
 
 1. **Multi-seed evaluation.** Train/evaluate with ≥5 random seeds
    (exploration randomness, frame-order randomness). Report mean±std
-   for every metric, not a single run.
+   for every metric, not a single run. Preserve within-sequence order for
+   verified temporal data; randomize episode order, not causal transitions.
 2. **Held-out train/eval split.** Pretrain the memory on one subset of
    sweep frames/sequences; evaluate online performance on a disjoint,
    unseen subset. Never report performance on frames the memory was
@@ -526,8 +564,8 @@ D.append((state_features, action, observed_reward))  # FIFO-capped
    despite being drawn from the "safe" set (offline labels can be
    imperfect on new frames). Report the raw count. Target ~0.
 5. **Oracle-gap comparison.** Report how close the autotuner's
-   cumulative reward gets to the best achievable per-frame
-   configuration (brute-force over the 5 actions on the eval set).
+   cumulative discounted reward gets to the matched hindsight sequence
+   reference above, disclosing transition-model assumptions and mismatch.
 6. **Cross-config zero-shot transfer test.** Pretrain the memory on
    Config 1 (PointPillars/KITTI) only. Evaluate it, without any
    retraining, on Config 2a (CenterPoint/KITTI), Config 2b
@@ -544,12 +582,9 @@ D.append((state_features, action, observed_reward))  # FIFO-capped
    M new observations are added to the memory (e.g. M=25) and report
    how quickly the estimate stabilizes (variance across successive
    checkpoints drops below a small tolerance). This is what turns
-   "adapts quickly" from a theoretical claim (per the 1/alpha
-   argument for the plain-table version) into a measured number for
-   the kernel-weighted version specifically — expected to be *faster*
-   than the plain-table's ~10-revisits-of-the-exact-state bound,
-   since nearby observations now contribute immediately, not just
-   exact repeats.
+   "adapts quickly" into a measurement, not a promise. Nearby observations
+   may help or introduce bias. The earlier 1/alpha argument is not a
+   convergence bound for bootstrapped Q-learning; report instability too.
 
 **Evaluation (all committed):** no-autotuner / rule-based / kernel-
 weighted tabular Q-learning, per config, per precision tier, with
