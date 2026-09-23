@@ -14,123 +14,127 @@ in LiDAR 3D Object Detection Pipelines on Blackwell GPUs}\par
 \end{center}
 
 \section*{Problem and Goals}
-LiDAR detection supports autonomous-vehicle and mobile-robot perception.
-Reducing a detector backbone's arithmetic precision may accelerate feature
-extraction without delivering a proportional reduction in complete perception
-latency. Preprocessing, data movement, decoding, and non-maximum suppression
-(NMS) can then become dominant. We ask: how do these bottlenecks move under
-backbone quantization, does this behavior generalize across LiDAR detection
-pipelines and datasets, and can downstream reconfiguration recover latency
-while bounding accuracy loss?
+LiDAR detectors turn point clouds into object locations for autonomous vehicles
+and mobile robots. Their latency includes CPU preprocessing, CPU--GPU transfers,
+feature extraction, box decoding, and non-maximum suppression (NMS), not just
+neural-network execution. Lower backbone precision can therefore accelerate
+GPU arithmetic while leaving the complete perception pipeline nearly unchanged.
+The HPC question is \emph{which stage limits performance after quantization,
+and why?} Answering it can identify when further backbone optimization is useful
+and when effort should instead target data movement or postprocessing.
 
-This is a measurement-driven characterization study on one RTX 5080, followed
-by two lightweight pipeline autotuners. The contribution sought is evidence
-about pipeline behavior and reactive reconfiguration, not a new detector or
-quantization algorithm. Backbone precision is an externally controlled study
-variable and is never chosen by the autotuners.
+We will investigate three questions: \textbf{(1)} Does backbone acceleration
+translate into the end-to-end gain predicted by an Amdahl model, or do runtime
+and workload effects alter the gain? \textbf{(2)} Does the limiting stage change
+across precision tiers, and do findings persist across pipeline, dataset, and
+CNN/transformer comparisons? \textbf{(3)} Can downstream reconfiguration improve
+the latency--accuracy tradeoff once backbone precision is fixed? The intended
+contribution is measured operating regimes and their explanations, followed by
+an evaluation of reactive autotuning---not a new detector or quantizer.
 
 \begin{center}
 \small
 \begin{tabularx}{\linewidth}{@{}lXX@{}}
 \toprule
-Work & Established mechanism & Distinction of the proposed study \\
+Prior work & Optimization focus & BMQ's different experimental focus \\
 \midrule
-PointPillars~\cite{pointpillars} & Learned pillar features for LiDAR detection & Stage costs under precision changes. \\
-HAQ~\cite{haq} & Hardware-feedback RL for mixed precision & Fixed precision; downstream tuning. \\
-HAWQ-V3~\cite{hawq} & Integer-only inference; ILP-based mixed precision & Pipeline bottlenecks, not bit-width selection. \\
-BMQ (proposed) & Stage ablation and reactive configuration & Pipeline, dataset, CNN/transformer controls. \\
+PointPillars~\cite{pointpillars} & Efficient pillar-based detection & Where total inference time is spent. \\
+HAQ~\cite{haq} & Hardware-feedback RL selects precision & React to externally fixed precision. \\
+HAWQ-V3~\cite{hawq} & Integer-only, mixed-precision inference & Explain pipeline-level scaling limits. \\
 \bottomrule
 \end{tabularx}
 \end{center}
-This table positions the selected comparisons; it is not an exhaustive
-novelty claim. Broader related-work synthesis will be completed for the report.
+These comparisons position the study, not an exhaustive claim of novelty.
 
 \section*{Completed Pilot}
-Phase 0 used OpenPCDet PointPillars on 50 fixed KITTI validation frames,
-comparing native TensorRT FP16 and calibrated INT8 backbone execution.
-Fifty disjoint training frames supplied calibration activations. Pillar feature
-extraction and the head remained FP32. We measured preprocessing/transfer, pillar feature
-extraction/scatter, backbone, and head/NMS using cached-output stage ablations,
-with 10 warmups and 100 repetitions per frame and condition. Synchronized
-wall-clock timing includes CPU work; CUDA events provide complementary timing.
-Disk loading was excluded. Backbone marginal time fell 27.0\% (0.935 to
-0.682\,ms), but pooled end-to-end median fell only 3.76\% (6.813 to 6.556\,ms);
-p95 fell from 8.868 to 8.564\,ms. Preprocessing/transfer remained dominant:
-its share rose from 56.2\% to 58.6\%. This is limited pipeline benefit,
-\emph{not a change in bottleneck identity}.
+OpenPCDet PointPillars was measured on 50 fixed KITTI validation frames;
+50 disjoint training frames calibrated INT8. Both backbone tiers used TensorRT,
+while pillar feature extraction and the head stayed FP32. Ten warmups and
+100 repetitions per frame/condition produced the comparisons below. The
+backbone's estimated contribution fell 27.0\%, yet total median latency fell
+only 3.76\%; p95 fell from 8.868 to 8.564\,ms. Preprocessing/transfer already
+dominated FP16 and remained dominant at INT8.
 
 \begin{center}
-\includegraphics[width=0.72\linewidth,height=2.1in,keepaspectratio]{../results/figures/pilot_stage_share.pdf}
-\par\small Figure 1: Proposal-only pilot. Shares use paired per-frame median
-ablation differences. Signed residuals retain non-additivity; head+NMS is
-a grouped stage, not pure NMS-kernel timing.
+\includegraphics[width=\linewidth]{../results/figures/pilot_stage_share.pdf}
+\par\small Figure 1: PointPillars/KITTI pilot, 50 frames. Full-scale shares expose
+the small shift rather than magnifying it. Hatched residuals left of zero
+are $-1.58\%$/$-1.30\%$: marginal ablation costs are not exactly additive.
 \end{center}
 
-Native INT8 covered 16 of 19 convolution layers, with floating-point fallbacks.
-Accuracy is untested: one calibration frame showed relative feature L2 errors
-of 0.090 (FP16) and 0.816 (INT8) against native FP32. These are not AP losses,
-but require quality validation. This single run without locked GPU clocks does
-not establish accuracy-preserving acceleration or generalization.
+The backbone occupied only about 14\% of baseline time: a 27\% reduction in
+that portion predicts roughly $0.14\times0.27\approx3.8\%$ overall savings.
+Thus the pilot is consistent with Amdahl's law; it does \emph{not} establish an
+Amdahl gap or bottleneck identity migration. Native INT8 covered 16/19 convolution
+layers. Accuracy is untested: single-frame relative feature L2 errors versus
+native FP32 were 0.090 (FP16) and 0.816 (INT8), not AP losses. Quality checks
+are essential before claiming useful acceleration. One run without locked GPU
+clocks and repeated measurements of only 50 scenes also limit generalization.
 
 \newpage
 \section*{Proposed Methodology}
 
-After proposal submission and approval, the full study covers four
-configurations: PointPillars/KITTI (deep dive), CenterPoint/KITTI (pipeline
-control), PointPillars/nuScenes (dataset control), and DSVT/KITTI
-(CNN-to-transformer control). We sweep FP16, BF16, FP8, INT8, FP4, and INT4
-where native execution is verified; unsupported tiers and floating-point
-fallbacks will be disclosed, not replaced by simulated timings. Baseline and
-quantized accuracy checks precede useful speedup claims.
-The fixed sweep uses 200--500 frames per configuration; final accuracy uses
-each dataset's full validation split: KITTI IoU-based 3D AP and nuScenes
-center-distance mAP/NDS. The pilot's timing/repetition protocol is retained.
+\textbf{Controlled comparisons.} After proposal submission and confirmation,
+PointPillars/KITTI is the deep-dive configuration. CenterPoint/KITTI tests
+whether the finding persists in a sparse-CNN pipeline on the same dataset;
+PointPillars/nuScenes tests the same detector family under different sensor/data
+characteristics; DSVT/KITTI tests CNN-to-transformer generalization. These are
+pipeline-level controls, not perfectly isolated backbone swaps. OpenPCDet
+provides the detectors. We will sweep FP16, BF16, FP8, INT8, FP4, and INT4 on
+fixed 200--500-frame sets, reporting native layer coverage and floating-point
+fallbacks. Unsupported native tiers will be disclosed, not simulated as speedups.
 
-Predeclared observations test an Amdahl-model speedup gap above 15\% at FP4,
-a change in the dominant stage, less than 10\% variation in absolute NMS time with
-growing latency share, and cross-configuration consistency. Negative outcomes
-will be reported without changing thresholds. NMS stability must be measured:
-quantization can change candidate boxes and its workload.
-CPU \texttt{perf} counters under \texttt{taskset} affinity and GPU Nsight Compute profiles
-will investigate memory, compute, and synchronization explanations. Energy
-measurements use idle-subtracted NVML sampling and available AMD RAPL counters.
+\textbf{Measurement and explanation.} Only backbone precision changes within
+a sweep; other stage settings stay fixed. Synchronized wall timing includes
+preprocessing and transfers but excludes disk loading; CUDA events complement
+it. With 10 warmups and 100 repeats, we report median/p95 and estimate each
+stage's marginal cost by bypassing it with cached same-frame, same-tier outputs.
+Prediction-equivalence checks validate bypasses; signed residuals expose
+non-additivity. Comparing baseline shares and backbone acceleration with measured
+total speedup tests the Amdahl prediction. CPU \texttt{perf}/\texttt{taskset} and
+GPU Nsight Compute distinguish memory/compute limitations from runtime overhead;
+idle-subtracted NVML and available AMD RAPL characterize energy.
 
-The committed rule-based and kernel-weighted, instance-based tabular Q-learning
-(reinforcement learning) autotuners
-adjust NMS placement and confidence thresholds under latency/accuracy
-constraints. No neural policy is trained. Evaluation includes a plain-EMA
-ablation, fixed/default configurations, and an oracle, with five seeds,
-held-out evaluation, hyperparameter sensitivity, safety-violation counts,
-oracle gaps, zero-shot transfer to all three controls, and estimate-stability measurements.
-Benefit is not assumed: the pilot is already below the 100\,ms target.
-A final replay evaluation is limited to one week and requires a synthetic
-slow-pipeline drop-detection sanity check. If unreliable, replay becomes future
-work; batch results stand. Replay validates timing, not closed-loop robot behavior.
+Predeclared tests examine an Amdahl speedup gap above 15\% at FP4, dominant-stage
+change from FP16 to FP4, NMS time variation below 10\% with growing share, and
+cross-configuration consistency. Quantized predictions can change the NMS
+workload: downstream timing changes must not be mistaken for faster NMS kernels.
+Baseline reproduction and quantized accuracy checks precede useful speedup claims;
+final evaluation uses full validation splits and native KITTI IoU-based 3D AP or
+nuScenes center-distance mAP/NDS. A stable bottleneck, model agreement, or a
+failure to generalize is informative; thresholds will not be changed afterward.
+
+\textbf{Testing whether adaptation helps.} A rule-based policy and kernel-weighted,
+instance-based tabular Q-learning (reinforcement learning, no neural policy)
+will use measured stage costs to adjust NMS CPU/GPU placement and confidence
+thresholds, never precision. These actions test whether postprocessing offers
+recoverable latency under accuracy constraints; they cannot remove a dominant
+preprocessing cost. Compare against no tuning, fixed/default settings, a plain-EMA
+ablation, and an oracle. Evaluate five seeds, held-out data, bandwidth/neighbor-count/
+exploration sensitivity, safety violations, oracle gaps, zero-shot transfer to
+all three controls, and estimate stability. The pilot already meets the 100\,ms
+budget, so deadline gains are not assumed. A one-week replay evaluation requires
+synthetic slow-pipeline drop-accounting validation; if unreliable, retain batch
+results and defer replay. Replay does not establish closed-loop robot benefit.
 
 \section*{Experimental Setup and Computing Resources}
-Experiments run locally in Docker on an NVIDIA RTX 5080 (16\,GB,
-compute capability 12.0/sm\_120) and AMD Ryzen 7 9800X3D, with CUDA 12.8.1,
-PyTorch 2.7.1, TensorRT 10.9, OpenPCDet revision \texttt{233f849}, and a published
-PointPillars checkpoint. The pilot used batch one, CPU affinity 0--7, and one
-PyTorch CPU thread. No ACCESS or NRP allocation is requested. Data/checkpoint hashes,
-frame manifests, engine precision coverage, raw repetitions, and software
-versions are retained for reproducibility. Profiling permissions and native
-low-precision support must be verified before the full sweep.
+All runs use one RTX 5080 (16\,GB, sm\_120) and Ryzen 7 9800X3D in Docker,
+with pinned OpenPCDet, PyTorch, and TensorRT. Batch size, CPU affinity and thread counts,
+GPU state, frame/checkpoint hashes, precision coverage, and raw measurements
+are recorded. Profiling permissions and precision support are setup checks.
+No ACCESS/NRP allocation is requested.
 
-The mean pilot frame time across tiers is $t=0.0065644$ seconds. The planned
-sweep estimate, with an allowance for additional evaluation, is
+Using pilot mean frame time $t=0.0065644$ seconds, 500 frames, four configurations,
+six tiers, 110 warmup/measured runs, and five full/ablation conditions:
 \[
  H = \frac{0.0065644\,(500)(4)(6)(110)(5)}{3600}\times 2.5
  =12.03\times2.5\approx30.09\ \text{GPU-hours}.
 \]
-The factors count frames, configurations, tiers, repetitions/warmups, and
-full plus four ablation passes. Padding estimates accuracy, autotuner,
-and profiling passes; it is not a measured upper bound. Other configurations
-may cost substantially more; this PointPillars-based estimate will be revisited.
-Downloads, environment builds, and
-any model training are outside this inference estimate. The final deliverables
-are five figures, six tables, a research report of at most ten pages plus
-references, and a twenty-minute presentation.
+The 2.5$\times$ allowance estimates accuracy, autotuner, and profiling work,
+not an upper bound. Heavier configurations may cost more; revisit this estimate
+after setup. Downloads, builds, and checkpoint training are excluded.
+Deliverables: five figures, six tables, reproducible artifacts, a final ACM
+report (at most ten pages plus references), and a twenty-minute presentation.
 
 \begingroup\small
 \begin{thebibliography}{3}

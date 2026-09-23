@@ -68,24 +68,55 @@ def main():
                 writer.writerow([tier, stage, summary[tier]["stage_marginal_ms"][stage],
                                  summary[tier]["stage_marginal_share_pct"][stage]])
     args.figures.mkdir(parents=True, exist_ok=True)
-    figure, ax = plt.subplots(figsize=(6.5, 4))
+    # Designed at the proposal's actual full-column size, not shrunk from a
+    # standalone chart. Keep the share scale honest and label small changes.
+    plt.rcParams.update({"font.size": 10, "pdf.fonttype": 42})
+    figure, (ax, callouts) = plt.subplots(
+        1, 2, figsize=(7.1, 2.25), gridspec_kw={"width_ratios": [1.8, 1]})
+    figure.subplots_adjust(left=.085, right=.99, top=.87, bottom=.32, wspace=.25)
     positive, negative = np.zeros(2), np.zeros(2)
-    for stage, label in zip((*STAGES, "residual"),
-                           ("Pillarize + transfer", "PFN + scatter", "Backbone", "Head + NMS", "Non-additivity residual")):
+    colors = ("#24618a", "#e6ad32", "#31834b", "#ae4649", "#777777")
+    for stage, label, color in zip((*STAGES, "residual"),
+                           ("Preprocess + transfer", "PFN + scatter", "Backbone", "Head + NMS", "Residual"), colors):
         values = np.array([summary[t]["stage_marginal_share_pct"][stage] if stage != "residual"
             else 100 * summary[t]["nonadditivity_residual_ms"] / summary[t]["mean_frame_median_ms"]
             for t in ("fp16", "int8")])
         bottom = np.where(values >= 0, positive, negative)
-        ax.bar([0, 1], values, bottom=bottom, label=label,
-               hatch="//" if stage == "residual" else None)
+        ax.barh([1, 0], values, left=bottom, height=.55, color=color,
+                label=label if stage != "residual" else "_nolegend_",
+                hatch="////" if stage == "residual" else None)
+        if stage != "residual":
+            for row, left, value in zip([1, 0], bottom, values):
+                ax.text(left + value / 2, row, f"{value:.1f}", ha="center",
+                        va="center", fontsize=9,
+                        color="#222222" if stage == "pfn" else "white")
         positive += np.maximum(values, 0)
         negative += np.minimum(values, 0)
-    ax.axhline(0, color="black", linewidth=.6)
-    ax.set_xticks([0, 1], ["FP16", "INT8"])
-    ax.set_ylabel("Marginal contribution / full latency (%)")
-    ax.set_title(f"PointPillars / KITTI — {len(frames)}-frame proposal pilot")
-    ax.legend(loc="upper left", bbox_to_anchor=(1, 1), frameon=False)
-    figure.tight_layout()
+    ax.axvline(0, color="black", linewidth=.6)
+    ax.set_yticks([1, 0], ["FP16", "INT8"])
+    ax.set_xlim(-2.5, 103)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Marginal stage share (%)", fontsize=10)
+    ax.set_title("Preprocessing remains dominant", fontsize=11, loc="left", pad=10)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(loc="upper left", bbox_to_anchor=(-.06, -.40), ncol=2,
+              frameon=False, fontsize=9, columnspacing=1, handlelength=1)
+    callouts.axis("off")
+    baseline, quantized = summary["fp16"], summary["int8"]
+    backbone_drop = 100 * (1 - quantized["stage_marginal_ms"]["backbone"] /
+                          baseline["stage_marginal_ms"]["backbone"])
+    total_drop = 100 * (1 - quantized["full_latency_median_ms"] /
+                       baseline["full_latency_median_ms"])
+    callouts.text(0, 1.05, "FP16 → INT8", fontsize=11, weight="bold")
+    callouts.text(0, .78, f"{backbone_drop:.1f}% lower backbone time", fontsize=11,
+                  color=colors[2], weight="bold")
+    callouts.text(0, .59, f'{baseline["stage_marginal_ms"]["backbone"]:.3f} → '
+                  f'{quantized["stage_marginal_ms"]["backbone"]:.3f} ms (marginal)', fontsize=9)
+    callouts.text(0, .24, f"{total_drop:.1f}% lower total latency", fontsize=11,
+                  weight="bold")
+    callouts.text(0, .05, f'{baseline["full_latency_median_ms"]:.3f} → '
+                  f'{quantized["full_latency_median_ms"]:.3f} ms (median)', fontsize=9)
     for suffix in ("pdf", "png"):
         figure.savefig(args.figures / f"pilot_stage_share.{suffix}", dpi=180, bbox_inches="tight")
     captions_path = args.figures / "captions.yaml"
@@ -96,7 +127,9 @@ def main():
         "10 warmups and 100 repeats. Both backbone tiers use TensorRT; other stages "
         "retain fixed precision/settings. Contributions are means of paired full-minus-ablated "
         "per-frame median wall times divided by mean full time. Signed non-additivity "
-        "residuals are shown, not normalized away. This is not the full-study F1.")
+        "residuals are shown left of zero, not normalized away. Segment labels give percentages; "
+        "backbone callout uses marginal cost, while total latency uses pooled median. "
+        "No bottleneck identity change was observed. This is not the full-study F1.")
     captions_path.write_text(yaml.safe_dump(captions, sort_keys=False))
     print(json.dumps(summary, indent=2))
 

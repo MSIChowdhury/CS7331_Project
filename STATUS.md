@@ -21,6 +21,13 @@ CPU identifies as AMD Ryzen 7 9800X3D, not Ryzen 9.
 
 **Last action:** Finalized proposal/proposal.tex against project_description.pdf;
 compiled its two-page PDF in Docker, including references and the pilot figure.
+Revised after Sameer's readability feedback: expanded the research questions,
+controlled comparisons, measurement boundaries, interpretation of negative
+results, and the autotuner's limits. Redesigned the same pilot figure at
+proposal-column size with direct percentage labels and latency callouts;
+retained the full share scale and signed residuals. Regenerated from existing
+measurements (no new experiments; run artifacts unchanged). Both PDF pages
+visually checked; clean two-pass LaTeX compilation and 9 Phase 0 tests passed.
 **Next action:** Sameer's final PDF review and submission. No submission performed.
 Phase A remains gated on proposal submission and confirmation.
 

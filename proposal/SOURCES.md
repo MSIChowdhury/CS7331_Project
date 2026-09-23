@@ -14,6 +14,15 @@ docker run --rm -v "$(pwd):/workspace" -w /workspace/proposal texlive/texlive:la
   sh -c 'pdflatex -interaction=nonstopmode -halt-on-error proposal.tex && pdflatex -interaction=nonstopmode -halt-on-error proposal.tex'
 ```
 
+The pilot figure was revised for proposal-size readability on 2026-09-23.
+It retains a zero-based full share scale, direct labels, and signed residuals;
+callouts distinguish marginal backbone cost from pooled total median latency.
+Regenerate from saved measurements, without rerunning inference:
+```bash
+docker run --rm --entrypoint python -v "$(pwd):/workspace" bmq:latest \
+  scripts/summarize_phase0.py experiments/phase_0_pilot/run
+```
+
 - PointPillars, CVPR 2019:
   https://openaccess.thecvf.com/content_CVPR_2019/html/Lang_PointPillars_Fast_Encoders_for_Object_Detection_From_Point_Clouds_CVPR_2019_paper.html
 - HAQ, CVPR 2019:
