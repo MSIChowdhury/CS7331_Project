@@ -31,6 +31,15 @@ visually checked; clean two-pass LaTeX compilation and 9 Phase 0 tests passed.
 **Next action:** Sameer's final PDF review and submission. No submission performed.
 Phase A remains gated on proposal submission and confirmation.
 
+**Latest proposal revision (user-supplied text):** Replaced proposal/proposal.tex
+exactly with Sameer's supplied Part I / Part II version, including individual
+project attribution and deliverables. Verified exact source equality to the
+supplied text. Its existing layout compiles to two pages without modification;
+the actual pilot figure (not the placeholder) is embedded at the requested
+1.8-inch maximum height. Two-pass Docker compilation has no warnings, and both
+pages were visually checked. Measurements, figure assets, and implementation
+are unchanged. This supersedes earlier proposal wording, not the Phase A gate.
+
 **Learning-formulation revision (2026-09-23):** With Sameer's approval,
 completed a focused primary-source literature check and corrected the design
 from reward-only averaging to bootstrapped, non-neural kernel Q-learning.
