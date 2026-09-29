@@ -24,6 +24,18 @@ energy. No E1–E4 result, study figure or ResultRow is generated from setup pro
 [Profiling evidence](2026-09-29-profiling/readiness.json) ·
 [Model/data sources and blockers](SOURCES.md)
 
+## SECOND/KITTI replacement
+
+The official pretrained model passes three real KITTI frame checks:
+000126: 11 detections; 000236: 17; 000263: 5. All 163 model-state entries loaded
+using upstream spconv layout conversion. Native FP32 setup only, no AP or timing
+claim. See [recorded evidence](second_kitti_smoke.json).
+
+~~~bash
+docker compose run --rm dev python scripts/prepare_second_kitti.py \
+  --output experiments/phase_a_setup/new-second-check.json
+~~~
+
 ## Reproduce
 
 Use new output paths for each check:
@@ -49,8 +61,8 @@ all configuration/data/precision prerequisites have passed review.
 
 ## Remaining Phase A work
 
-- Resolve compatible trained CenterPoint/KITTI and DSVT/KITTI artifacts or review
-  training costs. Config candidates are not ready models.
+- Resolve compatible trained DSVT/KITTI artifacts or review training costs.
+  SECOND/KITTI now has a verified checkpoint and GPU smoke evidence. Config candidates are not ready models.
 - Obtain authenticated nuScenes access; prepare full KITTI validation/sweep data;
   perform actual inference for remaining configurations.
 - Verify each backbone's native precision coverage, including FP4.

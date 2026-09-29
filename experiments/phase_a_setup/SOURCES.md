@@ -1,12 +1,12 @@
 # Phase A model and dataset availability — checked 2026-09-29
 
-Setup findings only. The four committed configurations remain unchanged.
+Setup findings only. Revision: SECOND/KITTI now replaces CenterPoint/KITTI; four configurations remain.
 
 | Configuration | Config / checkpoint | Execution |
 |---|---|---|
 | PointPillars / KITTI | Pinned config and existing official checkpoint, hash verified | Native FP32 frame passed, 17 detections |
 | PointPillars / nuScenes | Pinned cbgs_pp_multihead.yaml; downloaded official checkpoint, strict state load passed | Dataset absent |
-| CenterPoint / KITTI | Two source-pinned config candidates; no usable checkpoint verified | Pending compatibility and checkpoint |
+| SECOND / KITTI | Pinned official config/checkpoint, complete weight coverage verified | Three native FP32 real-frame smoke checks passed |
 | DSVT / KITTI | Community configuration/result in issue 64; no downloadable checkpoint found | Pending configuration and checkpoint |
 
 ## PointPillars / nuScenes
@@ -20,7 +20,18 @@ MultiHead changes the head, classes, input features and dataset processing relat
 to KITTI. This is a backbone-family control, not a perfect sensor-only experiment.
 No nuScenes inference or accuracy claim is made.
 
-## CenterPoint / KITTI
+## SECOND / KITTI (replacement authorized 2026-09-29)
+
+Official config and weights come from the pinned OpenPCDet model zoo linked
+above. Checkpoint size: 21,355,695 bytes. SHA256 and config hash are recorded in
+[second_kitti_smoke.json](second_kitti_smoke.json).
+OpenPCDet's own sparse-convolution layout conversion loaded all 163 state
+entries with no missing/unexpected keys. Three real frames passed on RTX 5080.
+No training, accuracy measurement or precision sweep was performed.
+SECOND is a sparse-CNN pipeline control; do not claim voxelization/head and
+other pipeline differences disappear. The submitted proposal is preserved.
+
+## CenterPoint / KITTI (superseded investigation)
 
 The author's [OpenPCDet-derived KITTI repository](https://github.com/tianweiy/CenterPoint-KITTI)
 provides a sparse-convolution config. Saved candidate commit:
@@ -66,7 +77,7 @@ requires registration/login and dataset terms. Access must come through the
 user's account. The model needs configured multi-sweep input. Mini can support
 smoke tests but cannot substitute for full trainval evaluation.
 
-Training missing KITTI models would change the resource plan: 85 hours explicitly
+Training the remaining DSVT/KITTI model would change the resource plan: 85 hours explicitly
 excludes checkpoint training. Do not silently replace controls, claim random-weight
 accuracy, or start unbudgeted training.
 

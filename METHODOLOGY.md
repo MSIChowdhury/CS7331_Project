@@ -126,7 +126,7 @@ stage's real latency and energy independently (stage ablation). Test
 whether Amdahl's Law predicts end-to-end speedup, whether the
 bottleneck's identity changes, whether NMS's cost share grows while
 its absolute cost doesn't — and whether all of this holds
-consistently across a different CNN backbone density (CenterPoint's
+consistently across a different CNN backbone density (SECOND's
 sparse backbone), a different sensor density regime (nuScenes'
 32-beam LiDAR), and — the strongest generalization test — a
 completely different backbone architecture *class* (DSVT's
@@ -139,6 +139,21 @@ no deep RL) — including a cross-config transfer test spanning both
 CNN-to-CNN and CNN-to-transformer transfer.
 
 ## Pipelines and Datasets — Tiered, Multi-Config
+
+**2026-09-29 implementation revision:** Sameer authorized replacing the
+CenterPoint/KITTI sparse-CNN control with pretrained SECOND/KITTI.
+Falsifiable question: does the observed bottleneck pattern persist when the
+dense PointPillars backbone is replaced by a sparse-CNN pipeline on KITTI?
+SECOND is an established detector, not a new method proposed here; its pinned
+[OpenPCDet config/checkpoint](https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md)
+avoids training a replacement CenterPoint checkpoint. No new configuration,
+figure, evaluation axis, or algorithm is added. This is a pipeline comparison:
+voxelization and other model components also differ, so it does not isolate
+convolution sparsity alone. DSVT remains the committed transformer control.
+The submitted proposal is preserved; instructor acknowledgment of this
+post-submission revision is not recorded. See STATUS.md's Decisions Log.
+
+
 
 **One GPU throughout: RTX 5080 (Blackwell, sm_120).** Multiplicity
 comes from pipeline × dataset combinations, not hardware platforms.
@@ -157,13 +172,13 @@ transformer for the DSVT control.
 | Config | Pipeline | Dataset | Role | Depth |
 |---|---|---|---|---|
 | 1 (deep-dive) | **PointPillars** (dense 2D CNN backbone) | **KITTI** | Primary — full development happens here | Full 6-tier sweep, full stage ablation, Observations E1–E4, full rule-based + Q-learning autotuner development and robustness validation |
-| 2 (pipeline control) | **CenterPoint** (sparse CNN backbone, via OpenPCDet) | **KITTI** | Tests whether findings depend on dense-vs-sparse *CNN* backbone architecture | Full 6-tier sweep, stage ablation, Observations E1–E4, autotuner cross-config transfer eval (no retraining) |
+| 2 (pipeline control) | **SECOND** (sparse CNN backbone, via OpenPCDet) | **KITTI** | Tests whether findings depend on dense-vs-sparse *CNN* backbone architecture | Full 6-tier sweep, stage ablation, Observations E1–E4, autotuner cross-config transfer eval (no retraining) |
 | 2 (dataset control) | **PointPillars** | **nuScenes** (32-beam, denser/different point distribution) | Tests whether findings depend on sensor/dataset characteristics | Same as above |
 | 2 (architecture-class control) | **DSVT** (Dynamic Sparse Voxel Transformer, via OpenPCDet) | **KITTI** | Tests whether findings depend on the backbone being a CNN *at all* — the strongest generalization test, CNN vs. transformer | Same as above |
 | stretch | CenterPoint | nuScenes | Joint pipeline+dataset cell — only if Configs 1–2 are fully complete | Same, if attempted |
 | stretch (optional) | DSVT | nuScenes | Joint architecture-class+dataset cell | Same, if time remains after the above |
 
-**Why three controls, each isolating one dimension:** CenterPoint
+**Why three controls, each isolating one dimension:** SECOND
 tests sparse-vs-dense *within* the CNN family; nuScenes tests
 sensor/dataset density; DSVT tests CNN-vs-transformer at the
 architecture-class level. Each control changes exactly one variable
@@ -259,7 +274,7 @@ rather than just asserting a gap exists. Report in T5.
 | **E1** | Amdahl's Law over-predicts real end-to-end speedup at aggressive backbone precision | Amdahl-predicted vs. measured speedup, per tier | gap > 15% at FP4 | All 4 |
 | **E2** | The bottleneck stage's identity changes as backbone precision drops | argmax-latency stage, FP16 vs. FP4 | identity changes | All 4 |
 | **E3** | NMS's absolute cost stays roughly flat while its % share grows | NMS latency variance vs. % share, across tiers | latency varies <10%, share rises materially | All 4 |
-| **E4** | Findings are consistent across CNN density (sparse vs. dense), dataset (KITTI vs. nuScenes), **and backbone architecture class (CNN vs. transformer)** | Compare E1–E3 results across Configs 1, 2a (CenterPoint), 2b (nuScenes), 2c (DSVT) | report per-config, don't assume consistency — the CNN-vs-transformer comparison (Config 1 vs. 2c) is the strongest test of whether this is a general pipeline property or a CNN-specific one | Cross-config synthesis |
+| **E4** | Findings are consistent across CNN density (sparse vs. dense), dataset (KITTI vs. nuScenes), **and backbone architecture class (CNN vs. transformer)** | Compare E1–E3 results across Configs 1, 2a (SECOND), 2b (nuScenes), 2c (DSVT) | report per-config, don't assume consistency — the CNN-vs-transformer comparison (Config 1 vs. 2c) is the strongest test of whether this is a general pipeline property or a CNN-specific one | Cross-config synthesis |
 
 F2 (Amdahl-predicted vs. measured speedup, all 4 configs overlaid)
 is the single most important figure — the direct test of whether
@@ -547,7 +562,7 @@ F4/F5 accommodate these checks; no new figure or experiment family is added.
    reference above, disclosing transition-model assumptions and mismatch.
 6. **Cross-config zero-shot transfer test.** Pretrain the memory on
    Config 1 (PointPillars/KITTI) only. Evaluate it, without any
-   retraining, on Config 2a (CenterPoint/KITTI), Config 2b
+   retraining, on Config 2a (SECOND/KITTI), Config 2b
    (PointPillars/nuScenes), and **Config 2c (DSVT/KITTI — the
    hardest transfer case, since the state features were shaped by
    observing a CNN backbone's latency profile and DSVT's transformer
@@ -676,7 +691,7 @@ class ResultRow:
     evaluation_mode: str         # batch, replay — never conflate the two;
                                   # batch is for Observations E1-E4, replay
                                   # is the closed-loop-relevance validation
-    pipeline: str                # pointpillars, centerpoint, dsvt
+    pipeline: str                # pointpillars, second, dsvt (centerpoint: stretch only)
     dataset: str                  # kitti, nuscenes
     backbone_precision: str       # fp16, bf16, fp8, int8, fp4, int4
     stage: str | None             # pillarize, pfn, backbone, head_nms, None=full

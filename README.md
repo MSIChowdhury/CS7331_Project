@@ -18,8 +18,9 @@ faster—and can a controller recover time left in downstream processing?
 **Proposal submitted; Phase A setup started.** Sameer confirmed submission on
 September 29, 2026 and requested gradual, phase-by-phase progress. The existing
 container, CUDA NMS, profiling counters, NVML and RAPL access checks pass.
-The official nuScenes PointPillar checkpoint strictly loads. Trained KITTI
-control checkpoints, nuScenes data, and remaining precision checks are unresolved.
+The official nuScenes PointPillar checkpoint strictly loads. Pretrained SECOND/KITTI now passes real-frame GPU inference and replaces
+CenterPoint/KITTI as the sparse-CNN control. DSVT weights, nuScenes data, and
+remaining precision checks are unresolved.
 See [Phase A evidence and reproduction](experiments/phase_a_setup/README.md).
 Phase B awaits completed setup and a Phase A review.
 
@@ -83,7 +84,7 @@ Amdahl prediction, and use CPU/GPU profiling to investigate the causes.
 | Configuration | Role | Measured so far |
 |---|---|---|
 | PointPillars + KITTI | Deep dive | FP16/INT8 latency pilot only |
-| CenterPoint + KITTI | Sparse-CNN pipeline control | Not yet |
+| SECOND + KITTI | Sparse-CNN pipeline control (authorized substitution) | FP32 setup smoke passed |
 | PointPillars + nuScenes | Dataset control | Not yet |
 | DSVT + KITTI | Transformer control | Not yet |
 

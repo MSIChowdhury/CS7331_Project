@@ -99,7 +99,7 @@ def main():
     for path in sorted(Path("/opt/OpenPCDet/tools/cfgs").glob("*_models/*.yaml")):
         cfg = yaml.safe_load(path.read_text())
         model = cfg.get("MODEL", {})
-        if model.get("NAME") in ("PointPillar", "CenterPoint") or "DSVT" in str(model):
+        if model.get("NAME") in ("PointPillar", "CenterPoint", "SECONDNet") or "DSVT" in str(model):
             configs.append({"path": str(path), "sha256": sha(path),
                 "model": model.get("NAME"), "backbone_3d": model.get("BACKBONE_3D", {}).get("NAME"),
                 "head": model.get("DENSE_HEAD", {}).get("NAME")})

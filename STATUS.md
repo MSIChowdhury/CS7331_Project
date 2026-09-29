@@ -10,24 +10,17 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (Phase A implementation):** Added readiness/provenance audit,
-single-frame inference smoke, official nuScenes checkpoint downloader/strict-load
-validator, and an opt-in profiling Compose overlay. Docker rebuild includes a
-narrow np.int-to-int compatibility fix for the pinned BEV backbone. All 12 tests
-pass. Baseline and profiling audit evidence are saved under
-experiments/phase_a_setup/. Profiling checks pass with PERFMON and SYS_ADMIN;
-RAPL is readable through a read-only mount of its real sysfs directory. NVML
-power and total-energy counters work. No host sysctls or drivers changed.
-
-All 400 pilot data files/checkpoint hashes verify. Native FP32 KITTI inference
-on frame 000126 returns 17 finite detections. Official nuScenes PointPillar
-weights downloaded and strict state-load passed; real nuScenes inference awaits
-data. CenterPoint/KITTI config candidates are source-pinned, but the author's
-published weight link is defunct. DSVT has a community KITTI training/config
-report, with no downloadable checkpoint found in the checked sources. See
-experiments/phase_a_setup/SOURCES.md for the search trail and limitations.
-Native precision beyond pilot FP16/INT8 remains unverified. Phase A is incomplete;
-no characterization, accuracy evaluation, controller work, or training started.
+**Current session (SECOND substitution):** Sameer authorized the proposed
+pretrained SECOND/KITTI replacement for CenterPoint/KITTI. Added
+scripts/prepare_second_kitti.py with fixed checkpoint hash, pilot input
+verification, upstream sparse-weight layout conversion and complete weight
+coverage enforcement. All 163 model-state entries loaded; real KITTI frames
+000126/000236/000263 produced 11/17/5 finite detections on RTX 5080 in native FP32.
+Evidence: experiments/phase_a_setup/second_kitti_smoke.json.
+No model training, latency benchmark or accuracy evaluation occurred.
+The submitted proposal remains unchanged; instructor acknowledgment of the
+methodology revision is not recorded. DSVT remains committed and unresolved.
+Existing profiling/NVML/RAPL access evidence remains valid.
 
 **Phase A incremental checkpoints** (operational breakdown of existing scope):
 - [x] A1: Revalidate existing container and PointPillars CUDA dependencies.
@@ -39,7 +32,7 @@ no characterization, accuracy evaluation, controller work, or training started.
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Resolve remaining trained KITTI control artifacts and
+**Next action:** Resolve trained DSVT/KITTI artifacts and
 authenticated nuScenes access; validate remaining precision paths. Any training
 plan must account for costs excluded from the 85-hour proposal estimate. Keep
 the four committed controls and review Phase A before Phase B.
@@ -127,7 +120,7 @@ compiles cleanly; existing measurements and figure remain unchanged.
    → PROPOSAL SUBMITTED? [x] Yes — Sameer authorized Phase A
 A  Setup: in progress — see incremental checkpoints above
 B  Characterization — Config 1 (PP+KITTI)        0/9
-B  Characterization — Config 2a (CP+KITTI)       0/6
+B  Characterization — Config 2a (SECOND+KITTI)       0/6
 B  Characterization — Config 2b (PP+nuScenes)    0/6
 B  Characterization — Config 2c (DSVT+KITTI)     0/6
 B  HPC tooling (perf + Nsight Compute)            0/4
@@ -225,7 +218,7 @@ result. Report per config.
 | Config | Metric | Published | Measured | Delta |
 |---|---|---|---|---|
 | PointPillars+KITTI | mAP_3d (mod., Car) | ~77.3 | — | — |
-| CenterPoint+KITTI | mAP_3d (mod., Car) | ~78-81 (varies by config) | — | — |
+| SECOND+KITTI | Car 3D AP_R11 (mod.; model-zoo reference) | 78.62 (published FP32 checkpoint; not measured FP16) | — | — |
 | PointPillars+nuScenes | mAP | ~30-34 | — | — |
 | DSVT+KITTI | mAP_3d (mod., Car) | Unverified; prior range withdrawn | — | — |
 
@@ -234,7 +227,7 @@ result. Report per config.
 | Config | Precision tier | Amdahl-predicted speedup | Measured speedup | Gap % | Confirmed (gap>15%)? |
 |---|---|---|---|---|---|
 | PP+KITTI | FP4 | — | — | — | — |
-| CP+KITTI | FP4 | — | — | — | — |
+| SECOND+KITTI | FP4 | — | — | — | — |
 | PP+nuScenes | FP4 | — | — | — | — |
 | DSVT+KITTI | FP4 | — | — | — | — |
 
@@ -243,7 +236,7 @@ result. Report per config.
 | Config | Bottleneck at FP16 | Bottleneck at FP4 | Changed? |
 |---|---|---|---|
 | PP+KITTI | — | — | — |
-| CP+KITTI | — | — | — |
+| SECOND+KITTI | — | — | — |
 | PP+nuScenes | — | — | — |
 | DSVT+KITTI | — | — | — |
 
@@ -252,7 +245,7 @@ result. Report per config.
 | Config | NMS latency variance across tiers | NMS % share trend | Confirmed? |
 |---|---|---|---|
 | PP+KITTI | — | — | — |
-| CP+KITTI | — | — | — |
+| SECOND+KITTI | — | — | — |
 | PP+nuScenes | — | — | — |
 | DSVT+KITTI | — | — | — |
 
@@ -308,7 +301,7 @@ is a general pipeline property or a CNN-specific one.
 | Trained on | Evaluated on | Performance vs. native-trained | Degrades gracefully or fails? |
 |---|---|---|---|
 | PP+KITTI | PP+KITTI (native) | 100% (baseline) | — |
-| PP+KITTI | CP+KITTI (transfer) | — | — |
+| PP+KITTI | SECOND+KITTI (transfer) | — | — |
 | PP+KITTI | PP+nuScenes (transfer) | — | — |
 | PP+KITTI | DSVT+KITTI (transfer — CNN→transformer, hardest case) | — | — |
 
@@ -359,6 +352,18 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-09-29 User-authorized substitution: pretrained SECOND/KITTI replaces
+  CenterPoint/KITTI as the committed sparse-CNN pipeline control. Test whether
+  bottleneck patterns persist across dense/sparse CNN pipelines on the same
+  dataset; do not claim other pipeline differences are controlled away.
+  SECOND is established and provided by pinned OpenPCDet; no new method or
+  evaluation axis is added. The official checkpoint passed full weight coverage
+  and three real-frame GPU smoke checks, avoiding CenterPoint training.
+  Four configs remain committed; DSVT is unchanged. This supersedes older
+  CenterPoint/KITTI references in static AGENTS.md and historical proposal text.
+  Submitted proposal artifacts remain intact; instructor acknowledgment pending.
+
 
 - 2026-09-23 Repository synchronization: the latest user-edited proposal is
   authoritative for proposal wording. Fix its figure path for this repository

@@ -23,6 +23,9 @@ KITTI, FP16 vs. INT8 only, ~50-100 frames) is proposal-only and
 informal. It is **not** F1 — F1 is the full 4-config, 6-tier version.
 Don't conflate the two.
 
+**2026-09-29:** Config 2a is now SECOND/KITTI, replacing CenterPoint/KITTI.
+The figure/table catalog and four-config panel count are unchanged.
+
 ## Figures (5 committed)
 
 | ID | File | Shows | Evidence for |
