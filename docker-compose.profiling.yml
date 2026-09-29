@@ -1,0 +1,12 @@
+# Opt-in profiling only: keep these capabilities out of ordinary inference.
+# docker compose -f docker-compose.yml -f docker-compose.profiling.yml run --rm dev ...
+services:
+  dev:
+    cap_add:
+      - PERFMON
+      - SYS_ADMIN # NVIDIA driver requires this for restricted performance counters.
+    volumes:
+      - type: bind
+        source: /sys/devices/virtual/powercap
+        target: /host-powercap
+        read_only: true

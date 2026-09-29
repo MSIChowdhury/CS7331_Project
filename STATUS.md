@@ -2,9 +2,49 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Phase 0 proposal finalized — awaiting Sameer's final review/submission
-**Last updated:** 2026-09-23
-**Session result:** Downloaded/verified 100 official KITTI frames and the
+**Current phase:** Phase A setup — proposal submission confirmed by Sameer
+**Last updated:** 2026-09-29
+**Phase transition (2026-09-29):** Sameer confirmed proposal submission and
+requested slow, phase-by-phase progress. The Phase A gate is satisfied.
+Submission date/artifact receipt was not independently checked; this records
+Sameer’s confirmation. Work is limited to Phase A setup, with review before
+Phase B characterization.
+
+**Current session (Phase A implementation):** Added readiness/provenance audit,
+single-frame inference smoke, official nuScenes checkpoint downloader/strict-load
+validator, and an opt-in profiling Compose overlay. Docker rebuild includes a
+narrow np.int-to-int compatibility fix for the pinned BEV backbone. All 12 tests
+pass. Baseline and profiling audit evidence are saved under
+experiments/phase_a_setup/. Profiling checks pass with PERFMON and SYS_ADMIN;
+RAPL is readable through a read-only mount of its real sysfs directory. NVML
+power and total-energy counters work. No host sysctls or drivers changed.
+
+All 400 pilot data files/checkpoint hashes verify. Native FP32 KITTI inference
+on frame 000126 returns 17 finite detections. Official nuScenes PointPillar
+weights downloaded and strict state-load passed; real nuScenes inference awaits
+data. CenterPoint/KITTI config candidates are source-pinned, but the author's
+published weight link is defunct. DSVT has a community KITTI training/config
+report, with no downloadable checkpoint found in the checked sources. See
+experiments/phase_a_setup/SOURCES.md for the search trail and limitations.
+Native precision beyond pilot FP16/INT8 remains unverified. Phase A is incomplete;
+no characterization, accuracy evaluation, controller work, or training started.
+
+**Phase A incremental checkpoints** (operational breakdown of existing scope):
+- [x] A1: Revalidate existing container and PointPillars CUDA dependencies.
+- [x] A2: Profiling and NVML/RAPL access verified; reproducible opt-in
+      container capabilities/mount recorded; default-container failures preserved.
+- [ ] A3: Inventory and pin the four committed model configurations/checkpoints;
+      verify native precision support without assuming FP4 from dtype presence.
+- [ ] A4: Verify dataset readiness, split provenance, and per-config inference
+      smoke checks; document outstanding accuracy/measurement prerequisites.
+- [ ] A5: Review Phase A readiness with Sameer before Phase B.
+
+**Next action:** Resolve remaining trained KITTI control artifacts and
+authenticated nuScenes access; validate remaining precision paths. Any training
+plan must account for costs excluded from the 85-hour proposal estimate. Keep
+the four committed controls and review Phase A before Phase B.
+
+**Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and
 prediction-preserving smoke checks; all 9 retained pilot unit tests pass. Completed 50
 validation frames × 2 tiers × 6 conditions × 100 measured repetitions,
@@ -48,8 +88,8 @@ proposal-column size with direct percentage labels and latency callouts;
 retained the full share scale and signed residuals. Regenerated from existing
 measurements (no new experiments; run artifacts unchanged). Both PDF pages
 visually checked; clean two-pass LaTeX compilation and 9 Phase 0 tests passed.
-**Next action:** Sameer's final PDF review and submission. No submission performed.
-Phase A remains gated on proposal submission and confirmation.
+**Historical next action (2026-09-23):** Final PDF review/submission was pending;
+superseded by Sameer’s submission confirmation above.
 
 **Earlier proposal revision (baselines/ablations/budget):** User-approved expansion
 explicitly names discrete-table Q-learning, rules, fixed settings, deployment
@@ -83,9 +123,9 @@ compiles cleanly; existing measurements and figure remain unchanged.
 ## Phase Checklist
 
 ```
-0  Proposal pilot: measured; proposal finalized; submission pending
-   → PROPOSAL SUBMITTED? [ ] No — do not start Phase A until yes
-A  Setup (4 configs, perf/ncu, nuscenes-devkit)  0/9
+0  Proposal pilot: measured; proposal submitted (user confirmed 2026-09-29)
+   → PROPOSAL SUBMITTED? [x] Yes — Sameer authorized Phase A
+A  Setup: in progress — see incremental checkpoints above
 B  Characterization — Config 1 (PP+KITTI)        0/9
 B  Characterization — Config 2a (CP+KITTI)       0/6
 B  Characterization — Config 2b (PP+nuScenes)    0/6
@@ -146,8 +186,8 @@ historical run artifacts are preserved.
 **Literature-gap table:** [x] drafted in `proposal/proposal.tex` (selected,
 verified comparisons; not an exhaustive novelty claim)
 **Proposal draft:** [x] finalized two-page proposal compiled; measured results,
-figure, limitations, and resource statement included; final user review pending
-**Proposal submitted:** [ ] Oct 31 deadline
+figure, limitations, and resource statement included; submission confirmed by Sameer on 2026-09-29
+**Proposal submitted:** [x] Sameer confirmed on 2026-09-29 (Oct 31 deadline)
 
 ## Environment
 
@@ -157,13 +197,13 @@ figure, limitations, and resource statement included; final user review pending
 [x] RTX 5080 visible in container (compute capability 12.0)
 [x] OpenPCDet installed and importable (233f849; compiled CUDA NMS sanity check passed)
 [x] nuscenes-devkit installed and importable (1.1.11)
-[x] perf, taskset, hwloc available in container (counter permissions not yet tested)
-[x] Nsight Compute (ncu) available in container (profiling permissions not yet tested)
+[x] perf, taskset, hwloc available in container (counter access verified with profiling overlay)
+[x] Nsight Compute (ncu) available in container (counter access verified with profiling overlay)
 [x] torch.float4_e2m1fn probed: False (not a blocker for Phase 0 — INT8 only)
 [x] KITTI downloaded (50 val + 50 calibration frames for Phase 0; full val deferred)
 [ ] nuScenes downloaded (Phase B+ only, not needed for Phase 0)
-[ ] RAPL path found: ___________________
-[ ] NVML energy counter verified
+[x] RAPL access: /host-powercap/intel-rapl/intel-rapl:0/energy_uj (profiling mount)
+[x] NVML power and total-energy counter access verified (not an energy experiment)
 ```
 
 ## Figures/Tables — see `FIGURES.md` for the full catalog
@@ -187,7 +227,7 @@ result. Report per config.
 | PointPillars+KITTI | mAP_3d (mod., Car) | ~77.3 | — | — |
 | CenterPoint+KITTI | mAP_3d (mod., Car) | ~78-81 (varies by config) | — | — |
 | PointPillars+nuScenes | mAP | ~30-34 | — | — |
-| DSVT+KITTI | mAP_3d (mod., Car) | ~85-86 (varies by config) | — | — |
+| DSVT+KITTI | mAP_3d (mod., Car) | Unverified; prior range withdrawn | — | — |
 
 **Observation E1 (Amdahl's Law gap) — backs F2/T2, per config:**
 
@@ -290,7 +330,7 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Open Issues
 
-- [ ] RAPL path not yet probed
+- [x] RAPL path probed; use read-only real powercap mount
 - [x] OpenPCDet pinned to 233f849829b6ac19afb8af8837a0246890908755
 - [ ] DSVT model config/checkpoint to pin (via OpenPCDet model zoo) — TBD
 - [ ] Transformer-specific precision handling for DSVT — QKV/FFN
@@ -302,7 +342,7 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 - [ ] FP4/INT4 native kernel support on sm_120 for conv/sparse
       backbones — TBD (not needed for Phase 0)
 - [ ] CPU NMS reference implementation choice — TBD
-- [x] perf/ncu installed inside Docker; profiling permissions remain unverified
+- [x] perf/ncu counter access verified inside the opt-in profiling container
 - [ ] Memory buffer cap size and KD-tree rebuild frequency — start at
       max_size=10,000, rebuild every 100 new observations, tune if
       query latency or estimate quality suffers

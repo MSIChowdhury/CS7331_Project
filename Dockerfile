@@ -51,3 +51,6 @@ ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/workspace
 # Overlay the pinned Python sources without removing installed CUDA binaries.
 RUN cp -a /opt/OpenPCDet/pcdet/. /usr/local/lib/python3.10/dist-packages/pcdet/
 CMD ["bash"]
+
+# Pinned OpenPCDet uses the removed NumPy alias in fractional BEV upsampling.
+RUN python -c "from pathlib import Path; p=Path('/usr/local/lib/python3.10/dist-packages/pcdet/models/backbones_2d/base_bev_backbone.py'); s=p.read_text(); assert 'astype(np.int)' in s; p.write_text(s.replace('astype(np.int)', 'astype(int)'))"

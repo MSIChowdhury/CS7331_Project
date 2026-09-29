@@ -15,9 +15,13 @@ faster—and can a controller recover time left in downstream processing?
 
 ## Current state
 
-**Phase 0 pilot measured; current proposal compiled. Submission has not been
-confirmed.** Phase A and later experiments remain gated on proposal submission
-and Sameer's confirmation.
+**Proposal submitted; Phase A setup started.** Sameer confirmed submission on
+September 29, 2026 and requested gradual, phase-by-phase progress. The existing
+container, CUDA NMS, profiling counters, NVML and RAPL access checks pass.
+The official nuScenes PointPillar checkpoint strictly loads. Trained KITTI
+control checkpoints, nuScenes data, and remaining precision checks are unresolved.
+See [Phase A evidence and reproduction](experiments/phase_a_setup/README.md).
+Phase B awaits completed setup and a Phase A review.
 
 - Completed: official KITTI pilot subset/checkpoint setup, Docker environment,
   PointPillars wrapper, TensorRT FP16/INT8 backbone execution, timing and stage

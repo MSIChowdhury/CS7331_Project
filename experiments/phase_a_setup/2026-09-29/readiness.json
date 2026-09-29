@@ -1,0 +1,274 @@
+{
+  "timestamp_utc": "2026-09-29T05:30:13.746729+00:00",
+  "phase": "A",
+  "kind": "readiness_only",
+  "phase_b_ready": false,
+  "environment": {
+    "status": "passed",
+    "command": [
+      "/usr/local/bin/python",
+      "scripts/check_phase0_environment.py"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"gpu\": \"NVIDIA GeForce RTX 5080\",\n  \"capability\": [\n    12,\n    0\n  ],\n  \"torch\": \"2.7.1+cu128\",\n  \"float4_dtype\": false,\n  \"pcdet\": \"0.6.0+233f849+py0000000\",\n  \"nuscenes\": \"1.1.11\",\n  \"tensorrt\": \"10.9.0.34\",\n  \"tools\": {\n    \"perf\": \"/usr/local/bin/perf\",\n    \"ncu\": \"/usr/local/cuda/bin/ncu\",\n    \"taskset\": \"/usr/bin/taskset\",\n    \"hwloc-ls\": \"/usr/bin/hwloc-ls\"\n  },\n  \"cuda_nms\": \"passed\"\n}\n",
+    "stderr": "/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)\n"
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "perf": {
+    "status": "blocked",
+    "command": [
+      "taskset",
+      "-c",
+      "0",
+      "perf",
+      "stat",
+      "-e",
+      "cycles,instructions,cache-misses,cache-references,LLC-load-misses",
+      "/usr/local/bin/python",
+      "-c",
+      "sum(i*i for i in range(100000))"
+    ],
+    "returncode": 255,
+    "stdout": "",
+    "stderr": "Error:\nNo permission to enable cycles event.\n\n\n"
+  },
+  "topology": {
+    "status": "passed",
+    "command": [
+      "hwloc-ls",
+      "--of",
+      "console"
+    ],
+    "returncode": 0,
+    "stdout": "Machine (60GB total)\n  Package L#0\n    NUMANode L#0 (P#0 60GB)\n    L3 L#0 (96MB)\n      L2 L#0 (1024KB) + L1d L#0 (48KB) + L1i L#0 (32KB) + Core L#0\n        PU L#0 (P#0)\n        PU L#1 (P#8)\n      L2 L#1 (1024KB) + L1d L#1 (48KB) + L1i L#1 (32KB) + Core L#1\n        PU L#2 (P#1)\n        PU L#3 (P#9)\n      L2 L#2 (1024KB) + L1d L#2 (48KB) + L1i L#2 (32KB) + Core L#2\n        PU L#4 (P#2)\n        PU L#5 (P#10)\n      L2 L#3 (1024KB) + L1d L#3 (48KB) + L1i L#3 (32KB) + Core L#3\n        PU L#6 (P#3)\n        PU L#7 (P#11)\n      L2 L#4 (1024KB) + L1d L#4 (48KB) + L1i L#4 (32KB) + Core L#4\n        PU L#8 (P#4)\n        PU L#9 (P#12)\n      L2 L#5 (1024KB) + L1d L#5 (48KB) + L1i L#5 (32KB) + Core L#5\n        PU L#10 (P#5)\n        PU L#11 (P#13)\n      L2 L#6 (1024KB) + L1d L#6 (48KB) + L1i L#6 (32KB) + Core L#6\n        PU L#12 (P#6)\n        PU L#13 (P#14)\n      L2 L#7 (1024KB) + L1d L#7 (48KB) + L1i L#7 (32KB) + Core L#7\n        PU L#14 (P#7)\n        PU L#15 (P#15)\n  HostBridge\n    PCIBridge\n      PCI 01:00.0 (VGA)\n        CoProc(OpenCL) \"opencl0d0\"\n    PCIBridge\n      PCI 02:00.0 (NVMExp)\n        Block(Disk) \"nvme0n1\"\n    PCIBridge\n      PCIBridge\n        PCIBridge\n          PCI 08:00.0 (Ethernet)\n        PCIBridge\n          PCI 09:00.0 (Network)\n        PCIBridge\n          PCIBridge\n            PCIBridge\n              PCI 13:00.0 (SATA)\n        PCIBridge\n          PCI 15:00.0 (SATA)\n    PCIBridge\n      PCI 7a:00.0 (VGA)\n",
+    "stderr": ""
+  },
+  "ncu": {
+    "status": "blocked",
+    "command": [
+      "ncu",
+      "--target-processes",
+      "all",
+      "--launch-count",
+      "1",
+      "--metrics",
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed",
+      "/usr/local/bin/python",
+      "-c",
+      "import torch; x=torch.ones(64,64,device='cuda'); y=x@x; torch.cuda.synchronize()"
+    ],
+    "returncode": 1,
+    "stdout": "==PROF== Connected to process 91 (/usr/bin/python3.10)\n==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM\n==PROF== Disconnected from process 91\n",
+    "stderr": ""
+  },
+  "rapl": {
+    "status": "blocked",
+    "readings": [],
+    "note": "access probe only; no idle-subtracted energy result"
+  },
+  "nvml": {
+    "power_mw": {
+      "status": "passed",
+      "value": 51968
+    },
+    "total_energy_mj": {
+      "status": "passed",
+      "value": 1093559064
+    }
+  },
+  "pilot_provenance": {
+    "status": "passed",
+    "errors": [],
+    "evaluation_frames": 50,
+    "calibration_frames": 50,
+    "verified_files": 400,
+    "scope": "pilot subset only; not full validation readiness"
+  },
+  "datasets": {
+    "kitti": {
+      "root": "data/kitti",
+      "lidar_files": 100,
+      "official_val_split_present": false
+    },
+    "nuscenes": {
+      "root": "data/nuscenes",
+      "exists": false,
+      "sample_tables": []
+    }
+  },
+  "upstream_configs": [
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/kitti_models/pointpillar.yaml",
+      "sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8",
+      "model": "PointPillar",
+      "backbone_3d": null,
+      "head": "AnchorHeadSingle"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/kitti_models/pointpillar_newaugs.yaml",
+      "sha256": "f42ba9e60926c25117388ad94a4d47d8998d79d1ab43b47f39f15dbd780ce09c",
+      "model": "PointPillar",
+      "backbone_3d": null,
+      "head": "AnchorHeadSingle"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/kitti_models/pointpillar_pyramid_aug.yaml",
+      "sha256": "57e01890fec487fcb610edafc7afb10abed7d3dfc9da685076e98b63af3a5f70",
+      "model": "PointPillar",
+      "backbone_3d": null,
+      "head": "AnchorHeadSingle"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/nuscenes_models/cbgs_dyn_pp_centerpoint.yaml",
+      "sha256": "8dcfb307e934274ca014e8a7be29040d15a714233979e47aa4ea214b4ed2fb38",
+      "model": "CenterPoint",
+      "backbone_3d": null,
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/nuscenes_models/cbgs_pp_multihead.yaml",
+      "sha256": "1f628098208d1619d9373ab8ff90904a4e3582227d5676ea9ef5a94530848dad",
+      "model": "PointPillar",
+      "backbone_3d": null,
+      "head": "AnchorHeadMulti"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/nuscenes_models/cbgs_voxel0075_res3d_centerpoint.yaml",
+      "sha256": "bb8d6575f9a96cc935c4b5a428557f9210434ab2f8f775fe85720d1e2069d7ab",
+      "model": "CenterPoint",
+      "backbone_3d": "VoxelResBackBone8x",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/nuscenes_models/cbgs_voxel01_res3d_centerpoint.yaml",
+      "sha256": "5d9b3014f57bbfc154c8b208e46820f8513f67ec50809a4a5d9a4ab83e4e320c",
+      "model": "CenterPoint",
+      "backbone_3d": "VoxelResBackBone8x",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/once_models/centerpoint.yaml",
+      "sha256": "b5f4415110e90fb20e101462056107d92ccaa3d03d1e6e515ef2a75cf08a7a32",
+      "model": "CenterPoint",
+      "backbone_3d": "VoxelResBackBone8x",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/once_models/pointpillar.yaml",
+      "sha256": "7f0c2867f374fe917e352505d77c64c20961547be1725d69b2bf6a76a1778959",
+      "model": "PointPillar",
+      "backbone_3d": null,
+      "head": "AnchorHeadSingle"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/centerpoint.yaml",
+      "sha256": "db86c8353998a5c94e5c7690ddaaaa02ab764aef916a55df61685e82a8e87da2",
+      "model": "CenterPoint",
+      "backbone_3d": "VoxelResBackBone8x",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/centerpoint_4frames.yaml",
+      "sha256": "8f1cf20fc4e1b66cfb4afa7d165874224a8085247d87b44797fc83513defd2a4",
+      "model": "CenterPoint",
+      "backbone_3d": "VoxelResBackBone8x",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/centerpoint_dyn_pillar_1x.yaml",
+      "sha256": "47dc0621be2c06f8d07c80982a4817a3cd52edf865eb86fd6f50ba3b21b8ef38",
+      "model": "CenterPoint",
+      "backbone_3d": null,
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/centerpoint_pillar_1x.yaml",
+      "sha256": "35ecb68242d35ea72b532ca4a66b46aee4adffb5d63a901b98ca1e0fe15d0979",
+      "model": "CenterPoint",
+      "backbone_3d": null,
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/centerpoint_without_resnet.yaml",
+      "sha256": "81c020a85c9e23800015343f07c90b7824ac97c89f4e5dabe44b9649c8f801ac",
+      "model": "CenterPoint",
+      "backbone_3d": "VoxelBackBone8x",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/dsvt_pillar.yaml",
+      "sha256": "764517668a51f8b4015da05adb6291359c280cb722f8ee8705ed2446ebaa9016",
+      "model": "CenterPoint",
+      "backbone_3d": "DSVT",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/dsvt_voxel.yaml",
+      "sha256": "b22ca107a51feed8c3944e0939dfcf613b622da7feab535d78293da3862fa8c4",
+      "model": "CenterPoint",
+      "backbone_3d": "DSVT",
+      "head": "CenterHead"
+    },
+    {
+      "path": "/opt/OpenPCDet/tools/cfgs/waymo_models/pointpillar_1x.yaml",
+      "sha256": "7f65130a2a9340df4c295bfa18c7e966effc261364a6de75575a9cf0a05e3205",
+      "model": "PointPillar",
+      "backbone_3d": null,
+      "head": "AnchorHeadSingle"
+    }
+  ],
+  "openpcdet_commit": {
+    "status": "passed",
+    "command": [
+      "git",
+      "-C",
+      "/opt/OpenPCDet",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "233f849829b6ac19afb8af8837a0246890908755\n",
+    "stderr": ""
+  },
+  "precision": {
+    "tensorrt": "10.9.0.34",
+    "api_types": {
+      "float16": true,
+      "bfloat16": true,
+      "fp8": true,
+      "int8": true,
+      "fp4": true,
+      "int4": true
+    },
+    "native_backbone_support": "FP16/INT8 pilot evidence only; remaining tiers unverified. API presence is not kernel support."
+  },
+  "pointpillars_kitti_smoke": {
+    "status": "passed",
+    "command": [
+      "/usr/local/bin/python",
+      "scripts/smoke_phase_a.py",
+      "--root",
+      "data/kitti"
+    ],
+    "returncode": 0,
+    "stdout": "{\"pipeline\": \"pointpillars\", \"dataset\": \"kitti\", \"frame\": \"000126\", \"precision\": \"native FP32\", \"detections\": 17, \"status\": \"passed\"}\n",
+    "stderr": "/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)\n/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)\n  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]\n"
+  }
+}

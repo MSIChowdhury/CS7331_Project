@@ -1,0 +1,79 @@
+# Phase A model and dataset availability — checked 2026-09-29
+
+Setup findings only. The four committed configurations remain unchanged.
+
+| Configuration | Config / checkpoint | Execution |
+|---|---|---|
+| PointPillars / KITTI | Pinned config and existing official checkpoint, hash verified | Native FP32 frame passed, 17 detections |
+| PointPillars / nuScenes | Pinned cbgs_pp_multihead.yaml; downloaded official checkpoint, strict state load passed | Dataset absent |
+| CenterPoint / KITTI | Two source-pinned config candidates; no usable checkpoint verified | Pending compatibility and checkpoint |
+| DSVT / KITTI | Community configuration/result in issue 64; no downloadable checkpoint found | Pending configuration and checkpoint |
+
+## PointPillars / nuScenes
+
+[OpenPCDet model zoo at our pinned commit](https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md)
+links PointPillar-MultiHead to the downloaded 24,429,928-byte checkpoint.
+Exact hashes are in [nuscenes_checkpoint.json](nuscenes_checkpoint.json).
+It strictly loads into the pinned model after the Dockerfile NumPy compatibility fix.
+
+MultiHead changes the head, classes, input features and dataset processing relative
+to KITTI. This is a backbone-family control, not a perfect sensor-only experiment.
+No nuScenes inference or accuracy claim is made.
+
+## CenterPoint / KITTI
+
+The author's [OpenPCDet-derived KITTI repository](https://github.com/tianweiy/CenterPoint-KITTI)
+provides a sparse-convolution config. Saved candidate commit:
+df2b099c057686aec832a55046c272108e310e2f. Its older CenterHead implementation
+is not assumed compatible with our pinned OpenPCDet.
+
+[Issue 9](https://github.com/tianweiy/CenterPoint-KITTI/issues/9) links a historical
+checkpoint, but the author later reports the Drive account was deactivated
+and no local copy remained. This is a broken lead, not a ready model.
+
+[OpenPCDet PR 1455](https://github.com/open-mmlab/OpenPCDet/pull/1455) provides
+a newer KITTI config and reported training/evaluation. Its head includes unrelated
+changes and was not merged. Only the original config commit
+1b19cbd0900fe41b53c0f1d77ecbb706653fbb28 was downloaded; provenance/hash are
+in centerpoint_pr1455.json. No weights were linked in the checked PR description/comments.
+
+## DSVT / KITTI
+
+The [official repository](https://github.com/Haiyang-W/DSVT) and pinned OpenPCDet
+provide Waymo configs, not a released KITTI checkpoint.
+[Issue 44](https://github.com/Haiyang-W/DSVT/issues/44) records the author's
+statement that they had not tested KITTI.
+
+Later [issue 64](https://github.com/Haiyang-W/DSVT/issues/64#issuecomment-1847696539)
+contains a community configuration and reported successful KITTI training.
+Early NaN problems were later resolved to some extent; the entire thread must
+not be described as unsuccessful. No downloadable checkpoint appears in the
+comments checked. This is an adaptation lead, not a verified trained artifact.
+The old STATUS.md DSVT KITTI published-AP range lacks a verified source.
+
+Additional searches covered the pinned model zoo/config tree, official DSVT tree
+and issues 44/59/64, CenterPoint-KITTI issues 9/31/36, PR 1455, hova88/OpenPCDet,
+and Hugging Face model-name searches. No exact compatible trained KITTI control
+checkpoint was verified; this does not prove none exists elsewhere.
+
+## Dataset dependencies
+
+All 400 pilot data files and its checkpoint passed SHA256 verification.
+Only 100 KITTI frames are local. Full validation/sweep manifests remain unprepared.
+
+nuScenes data is absent. The [official download site](https://www.nuscenes.org/download)
+requires registration/login and dataset terms. Access must come through the
+user's account. The model needs configured multi-sweep input. Mini can support
+smoke tests but cannot substitute for full trainval evaluation.
+
+Training missing KITTI models would change the resource plan: 85 hours explicitly
+excludes checkpoint training. Do not silently replace controls, claim random-weight
+accuracy, or start unbudgeted training.
+
+## Precision
+
+TensorRT 10.9 exposes six relevant type names including FP4; the PyTorch float4
+dtype probe is false. Neither establishes native per-backbone kernels.
+Only existing PP/KITTI FP16/INT8 execution is verified. Remaining tiers are
+open Phase A work; fake-quant latency must not be labeled native. If native FP4
+proves unavailable, follow the AGENTS.md stop-and-review gate.
