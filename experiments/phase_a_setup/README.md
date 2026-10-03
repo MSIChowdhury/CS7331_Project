@@ -61,7 +61,7 @@ all configuration/data/precision prerequisites have passed review.
 
 ## Remaining Phase A work
 
-- Resolve compatible trained DSVT/KITTI artifacts or review training costs.
+- Complete the approved DSVT/KITTI training, then verify checkpoint/native accuracy.
   SECOND/KITTI now has a verified checkpoint and GPU smoke evidence. Config candidates are not ready models.
 - Obtain authenticated nuScenes access and complete remaining per-config inference/accuracy.
   Full KITTI validation and frozen study inputs are now verified.
@@ -95,7 +95,7 @@ All 110 successful optimizer steps had finite losses and gradient norms.
 | Extrapolated 80-epoch training loop | 11.168 hours |
 | Proposed extra reservation with 2.5x contingency | 27.921 hours |
 
-Full training is not launched. These are feasibility measurements, not
+The bounded probe did not launch full training. These are feasibility measurements, not
 convergence or accuracy results. The subset GT database/workload and
 batch-normalization differences limit extrapolation. Full training inputs,
 a full augmentation database, final training runner and the >4-hour review
@@ -109,6 +109,14 @@ Reproduce the bounded probe in Docker (new output directory required):
 The script reuses the verified pilot training inputs and obtains official
 road planes if the local archive is absent. Derived datasets/databases stay
 under ignored data/dsvt_feasibility; no detector checkpoint is published.
+
+## Approved complete DSVT training — 2026-10-03
+
+Sameer approved the 80-epoch run and its additional ~28-hour allowance.
+The [run directory](2026-10-03-dsvt-full-training/README.md) documents data
+verification, the fixed recipe, live progress, checkpoint location and resume
+commands. Phase A remains open until the final checkpoint and native accuracy
+are verified; this approval does not open Phase B.
 
 ## KITTI study preparation, precision checks and accuracy — 2026-10-03
 

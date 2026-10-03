@@ -61,7 +61,46 @@ preserved. Phase B remains gated. Validation: rebuilt bmq:latest, CUDA NMS,
 repeated Numba CUDA context queries, native IoU sanity, full KITTI native
 evaluation and 32 workspace tests passed; no host dependency installation.
 
-**Latest session (2026-10-03T20:46:08+00:00,
+**Latest session (2026-10-03T21:25:09.542442+00:00, approved DSVT training launched):**
+Sameer explicitly approved the 80-epoch DSVT/KITTI run and its additional
+~28 reservation-hour allowance (about 115 total planning hours), satisfying
+the >4-hour review. Prepared all 3,712 official training frames in a separate
+data/dsvt_training root: all 14,848 source files passed ZIP CRC/size and
+SHA-256 verification, with no validation frames. Full metadata, verified road
+planes and the augmentation database are ready (14,357 Car, 2,207 Pedestrian,
+734 Cyclist objects before recipe filtering).
+
+Launched bmq-dsvt-training at 2026-10-03T21:14:11Z. Native FP32, TF32 disabled,
+microbatch 2, accumulation 2, effective batch 4; fixed 80-epoch Adam one-cycle
+recipe with 928 optimizer steps per epoch. BatchNorm statistics differ from
+the source physical-batch-4 recipe. The first full-data setup diagnostic
+(10 warmup/100 measured steps) reports 533.840/553.321 ms median/p95 wall time,
+6.537 GiB peak allocation and an 11.022-hour initial loop extrapolation.
+This is not an inference, convergence or accuracy result.
+
+Epoch 1 completed: all 3,712 training frames appeared exactly once in 928
+updates, all loss/gradient/timing rows finite; 496.591 seconds, median step
+533.782 ms, peak allocation 6.549 GiB. Reloaded the real saved model strictly
+and restored 412 optimizer moment tensors onto CUDA successfully; the tested
+DSVT parameter changed by L2 0.220851. A frozen local first-epoch checkpoint
+is retained alongside rotating latest/previous checkpoints. Epoch 2 is running
+with approximately 10.9 hours remaining at the observed rate; this estimate
+is not a runtime guarantee. The job continues independently of the chat.
+
+Evidence: experiments/phase_a_setup/2026-10-03-dsvt-full-training/
+(approval, data manifest, resolved config, launch environment, first diagnostic,
+first_epoch_review.json and frozen step CSV). ResultRow summary copied to
+results/csvs/2026-10-03_dsvt_full_training_setup.csv. Live progress.json and
+per-epoch logs remain local; no new study figure or E1-E4 result is claimed.
+A3 remains open until the final checkpoint and native accuracy are verified.
+Phase B remains gated; the submitted proposal remains unchanged.
+Validation: 32 workspace tests pass with GPU access, including exact CPU/CUDA
+optimizer-update resume tests and leakage/corruption rejection. An existing
+calibration test mock was corrected to implement the real projection method.
+No runtime failure observed through the first complete epoch; pinned-library
+deprecation warnings are nonfatal.
+
+**Previous session (2026-10-03T20:46:08+00:00,
 authorized bounded DSVT training feasibility):** Built a separate probe dataset
 from 50 official KITTI training/calibration frames (200 source files hash
 verified; no held-out evaluation frames). Downloaded official road planes,

@@ -122,7 +122,7 @@ live frame-equivalent evaluation; it does not promise savings from unvalidated
 cache reuse. The original pilot's 30.09-hour extrapolation is retained unchanged
 as a historical artifact and superseded only for current proposal planning.
 
-## DSVT training feasibility — 2026-10-03 (separate proposed allowance)
+## DSVT training feasibility — 2026-10-03 (separate approved allowance)
 
 The submitted 85-hour study plan remains unchanged. A user-authorized bounded
 DSVT/KITTI probe completed 10 warmup and 100 measured optimizer steps, using
@@ -140,10 +140,12 @@ accuracy result and is not a guaranteed upper bound.
 Applying the existing 2.5x contingency to this new training component gives
 **27.921 additional reservation hours**. Added to the existing rounded
 85-hour study reservation, this suggests **112.921 hours**, or a proposed
-**115-hour total reservation**. No new resource allocation or full training
-has been authorized through this estimate. Downloads/preparation remain
-outside the measured training loop. Full-data readiness and the AGENTS.md
-review for an experiment exceeding four hours are required before launch.
+**115-hour total reservation**. Sameer subsequently approved the full
+80-epoch run and the additional training allowance (instruction: "Approved do it and show me").
+This satisfies the AGENTS.md review for an experiment exceeding four hours.
+Downloads/preparation remain outside the measured training loop. This internal
+planning revision does not alter or resubmit the already submitted proposal.
+See [approval record](../experiments/phase_a_setup/2026-10-03-dsvt-full-training/approval.json).
 
 Evidence: [probe summary](../experiments/phase_a_setup/2026-10-03-dsvt-training-ready-probe/summary.json)
 and [budget review](../experiments/phase_a_setup/2026-10-03-dsvt-training-ready-probe/budget_review.json).
