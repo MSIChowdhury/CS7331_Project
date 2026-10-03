@@ -1,0 +1,28 @@
+{
+  "kind": "training_budget_review",
+  "status": "proposed_not_authorized",
+  "training_loop_hours": 11.168453349098149,
+  "contingency_multiplier": 2.5,
+  "additional_training_reservation_hours": 27.921133372745373,
+  "existing_study_reservation_hours": 85,
+  "combined_reservation_hours": 112.92113337274537,
+  "suggested_rounded_total_hours": 115,
+  "dataset_frames": 3712,
+  "epochs": 80,
+  "effective_batch": 4,
+  "microbatch": 2,
+  "accumulation": 2,
+  "limitations": [
+    "50 training scenes and subset augmentation database; no convergence/accuracy claim",
+    "Two loading workers, serial gradient accumulation if needed; BN differs across microbatches",
+    "Clocks unlocked; CUDA elapsed includes stream idle gaps; wall time includes loading",
+    "Only initial optimizer schedule steps tested; full-data/runtime distribution may differ"
+  ],
+  "remaining_prerequisites": [
+    "Complete and verify all KITTI official training inputs",
+    "Build full training metadata and augmentation database",
+    "Validate full-data memory/workload and finalize accumulation-capable training runner",
+    "Review the >4-hour run under AGENTS.md before launching"
+  ],
+  "submitted_proposal_changed": false
+}

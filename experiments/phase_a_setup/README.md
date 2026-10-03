@@ -78,3 +78,34 @@ and [source evidence](2026-10-03-dsvt-reviewed/source_audit.json) preserve the f
 Reproduce in Docker:
 
     python scripts/audit_dsvt_sources.py --output <new-directory>
+
+## Bounded DSVT training feasibility — 2026-10-03
+
+[Saved probe evidence](2026-10-03-dsvt-training-ready-probe/summary.json) shows
+real augmented KITTI training works with microbatch 2 and accumulation 2.
+Batch 4 ran out of memory; the initial preparation error is also preserved.
+All 110 successful optimizer steps had finite losses and gradient norms.
+
+| Measurement | Value |
+|---|---:|
+| Training frames in probe | 50, official training only |
+| Warmup / measured optimizer steps | 10 / 100 |
+| Median / p95 step wall time | 541.724 / 565.638 ms |
+| Peak allocated / reserved GPU memory | 6.505 / 7.574 GiB |
+| Extrapolated 80-epoch training loop | 11.168 hours |
+| Proposed extra reservation with 2.5x contingency | 27.921 hours |
+
+Full training is not launched. These are feasibility measurements, not
+convergence or accuracy results. The subset GT database/workload and
+batch-normalization differences limit extrapolation. Full training inputs,
+a full augmentation database, final training runner and the >4-hour review
+remain prerequisites. [Budget proposal](2026-10-03-dsvt-training-ready-probe/budget_review.json)
+keeps the submitted proposal unchanged.
+
+Reproduce the bounded probe in Docker (new output directory required):
+
+    docker run --gpus all --rm --shm-size=8g --entrypoint python       -v "$PWD":/workspace -w /workspace bmq:latest       scripts/probe_dsvt_training.py --output experiments/phase_a_setup/new-dsvt-probe
+
+The script reuses the verified pilot training inputs and obtains official
+road planes if the local archive is absent. Derived datasets/databases stay
+under ignored data/dsvt_feasibility; no detector checkpoint is published.

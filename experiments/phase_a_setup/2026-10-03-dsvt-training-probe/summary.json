@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-10-03T20:39:33.606556+00:00",
+  "kind": "training_feasibility_summary",
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "status": "blocked",
+  "phase_b_ready": false,
+  "full_training_started": false,
+  "max_seconds": 1200,
+  "attempts": [],
+  "error": {
+    "type": "NameError",
+    "message": "name 'Path' is not defined"
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scripts/probe_dsvt_training.py\", line 285, in main\n    prepare(args.output, args.root.resolve(), probe.resolve())\n  File \"/workspace/scripts/probe_dsvt_training.py\", line 110, in prepare\n    dataset.create_groundtruth_database(probe / \"kitti_infos_probe.pkl\", cfg.CLASS_NAMES, split=\"probe_train\")\n  File \"/usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_dataset.py\", line 227, in create_groundtruth_database\n    database_save_path = Path(self.root_path) / ('gt_database' if split == 'train' else ('gt_database_%s' % split))\nNameError: name 'Path' is not defined\n",
+  "elapsed_seconds": 1.6706353159970604
+}

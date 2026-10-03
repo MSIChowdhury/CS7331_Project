@@ -86,9 +86,14 @@ ran no inference; training, memory fit, accuracy and precision are unverified.
 
 If checkpoint acquisition fails, the candidate's 80 epochs at batch 4 imply
 74,240 optimizer steps on all 3,712 KITTI training frames using one GPU.
-A measured training-step time and memory check are needed before quoting GPU
-hours. Detector training is excluded from the 85-hour plan and needs a separate
-resource review. No training or contact with source authors was initiated.
+The later [bounded training probe](2026-10-03-dsvt-training-ready-probe/summary.json)
+passes with physical batch 2 and accumulation 2; physical batch 4 ran out of
+memory. Its mean step time projects an 11.168-hour training loop, with a
+proposed 27.921-hour separate reservation allowance. This subset probe does
+not establish full-data memory fit, convergence or accuracy. Detector training
+is excluded from the original 85-hour plan; the full run still needs a separate
+resource review and full training data preparation. No full training or
+contact with source authors was initiated.
 Reproduce this setup audit in Docker:
 
     python scripts/audit_dsvt_sources.py --output <new-directory>

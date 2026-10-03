@@ -54,3 +54,6 @@ CMD ["bash"]
 
 # Pinned OpenPCDet uses the removed NumPy alias in fractional BEV upsampling.
 RUN python -c "from pathlib import Path; p=Path('/usr/local/lib/python3.10/dist-packages/pcdet/models/backbones_2d/base_bev_backbone.py'); s=p.read_text(); assert 'astype(np.int)' in s; p.write_text(s.replace('astype(np.int)', 'astype(int)'))"
+
+# Imported KITTI database builder needs Path outside its CLI-only block.
+RUN python -c "from pathlib import Path; p=Path('/usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_dataset.py'); s=p.read_text(); assert not s.startswith('from pathlib import Path'); p.write_text('from pathlib import Path\n' + s)"

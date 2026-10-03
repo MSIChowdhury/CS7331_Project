@@ -10,7 +10,43 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Latest session (2026-10-03T20:27:22+00:00, immediate A3 step — DSVT/KITTI):**
+**Latest session (2026-10-03T20:46:08+00:00,
+authorized bounded DSVT training feasibility):** Built a separate probe dataset
+from 50 official KITTI training/calibration frames (200 source files hash
+verified; no held-out evaluation frames). Downloaded official road planes,
+recorded their archive/per-frame hashes, and generated OpenPCDet metadata and
+a subset GT augmentation database. The pinned KITTI database builder lacks a
+module-level Path import; fixed it in Dockerfile and rebuilt bmq:latest.
+The failed first preparation attempt is preserved.
+
+Native FP32, TF32-disabled training with physical batch 4 ran out of memory
+on RTX 5080. Physical batch 2 with two gradient-accumulation passes completed
+110 optimizer steps (10 warmup + 100 measured) with finite losses/gradient
+norms; gradients reached VFE, DSVT and the detection head, and DSVT parameters
+changed. Peak allocated/reserved memory: 6.505/7.574 GiB. Median/p95 optimizer
+step wall time: 541.724/565.638 ms, including data loading and both microbatches.
+Mean 541.574 ms extrapolates to 11.168 hours for 74,240 optimizer steps
+(3,712 frames x 80 epochs / effective batch 4). A proposed separate 2.5x
+training allowance is 27.921 reservation hours; adding it to the existing
+85-hour study allowance suggests about 113 hours, rounded to 115.
+This is a subset-based estimate, not a runtime bound; full-data workload,
+validation/checkpoint costs, memory fit on dense scenes and convergence
+remain unverified. Gradient accumulation does not reproduce batch-4 BN
+statistics. Loss 3.375 -> 1.249 is a probe diagnostic, not an AP claim.
+
+Evidence: experiments/phase_a_setup/2026-10-03-dsvt-training-ready-probe/
+(summary.json, batch_2/feasibility.json, batch_2/samples.csv, data_provenance.json,
+budget_review.json, resolved config). ResultRow summary copied to
+results/csvs/2026-10-03_dsvt_training_feasibility.csv. No study figure or
+Observation E1-E4 is produced from this setup-only training measurement.
+Full training has not started; the submitted proposal/budget remains unchanged.
+Full KITTI training inputs/full augmentation database are still prerequisites.
+Review the additional budget and the AGENTS.md >4-hour experiment gate before
+launching the 80-epoch job. Phase A/A3 remains open; no Phase B transition.
+Validation: rebuilt Docker image; 26 tests passed, including seven probe input/
+budget tests. Existing unrelated precision/data/baseline work is preserved.
+
+**Previous session (2026-10-03T20:27:22+00:00, immediate A3 step — DSVT/KITTI):**
 Rechecked upstream DSVT, official LION and DiffuBox repositories and DSVT
 issues 44/64/79/85, preserving commit IDs and source hashes. No compatible
 trained DSVT/KITTI checkpoint was verified. DiffuBox's public detector folder
@@ -99,11 +135,12 @@ edits/new setup files were preserved; remote state was not fetched.
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Obtain a trained checkpoint matching the pinned DSVT/KITTI
-candidate, or review a bounded training-feasibility plan and separate budget.
-Continue KITTI data verification, authenticated nuScenes access and remaining
-precision checks within Phase A. Keep the four committed controls; review
-Phase A before Phase B.
+**Next action:** Review the measured DSVT training budget (about 28 additional
+reservation hours) and complete full KITTI training data/database readiness.
+The bounded memory/backward probe passes with microbatch 2, accumulation 2;
+full 80-epoch training requires the >4-hour experiment review. Continue
+authenticated nuScenes access and remaining precision checks in Phase A.
+Keep the four committed controls; review Phase A before Phase B.
 
 **Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and

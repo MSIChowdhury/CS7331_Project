@@ -121,3 +121,29 @@ Reusing verified cached observations could lower costs, but the estimate assumes
 live frame-equivalent evaluation; it does not promise savings from unvalidated
 cache reuse. The original pilot's 30.09-hour extrapolation is retained unchanged
 as a historical artifact and superseded only for current proposal planning.
+
+## DSVT training feasibility — 2026-10-03 (separate proposed allowance)
+
+The submitted 85-hour study plan remains unchanged. A user-authorized bounded
+DSVT/KITTI probe completed 10 warmup and 100 measured optimizer steps, using
+50 verified training scenes, native FP32 and the pinned augmentation recipe
+with a subset GT database. Physical batch 4 ran out of memory; physical batch
+2 with accumulation 2 passed. Gradient accumulation preserves effective batch
+4 but changes batch-normalization statistics.
+
+Measured mean optimizer-step wall time is 0.5415737076610094 seconds.
+For 3,712 training frames and 80 epochs, 74,240 steps project to **11.168 hours**
+for the training loop. This excludes measured validation/checkpoint overhead
+and may change on the full-data distribution. It is not a convergence or
+accuracy result and is not a guaranteed upper bound.
+
+Applying the existing 2.5x contingency to this new training component gives
+**27.921 additional reservation hours**. Added to the existing rounded
+85-hour study reservation, this suggests **112.921 hours**, or a proposed
+**115-hour total reservation**. No new resource allocation or full training
+has been authorized through this estimate. Downloads/preparation remain
+outside the measured training loop. Full-data readiness and the AGENTS.md
+review for an experiment exceeding four hours are required before launch.
+
+Evidence: [probe summary](../experiments/phase_a_setup/2026-10-03-dsvt-training-ready-probe/summary.json)
+and [budget review](../experiments/phase_a_setup/2026-10-03-dsvt-training-ready-probe/budget_review.json).

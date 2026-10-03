@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-10-03T20:40:41.638151+00:00",
+  "kind": "training_feasibility_summary",
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "status": "passed",
+  "phase_b_ready": false,
+  "full_training_started": false,
+  "max_seconds": 1200,
+  "attempts": [
+    {
+      "microbatch": 4,
+      "status": "blocked",
+      "evidence": "batch_4/feasibility.json",
+      "error": {
+        "type": "OutOfMemoryError",
+        "message": "CUDA out of memory. Tried to allocate 1.07 GiB. GPU 0 has a total capacity of 15.47 GiB of which 728.12 MiB is free. Including non-PyTorch memory, this process has 12.23 GiB memory in use. Of the allocated memory 11.56 GiB is allocated by PyTorch, and 349.17 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      }
+    },
+    {
+      "microbatch": 2,
+      "status": "passed",
+      "evidence": "batch_2/feasibility.json",
+      "error": null
+    }
+  ],
+  "selected_microbatch": 2,
+  "estimate": {
+    "frames": 3712,
+    "effective_batch": 4,
+    "epochs": 80,
+    "optimizer_steps": 74240,
+    "mean_step_ms": 541.5737076610094,
+    "training_loop_hours": 11.168453349098149,
+    "caveat": "Probe subset with its augmentation database; full-data distribution, validation, checkpoint writes, downloads, preparation and reruns are not measured. This extrapolation is not a guaranteed upper bound."
+  },
+  "peak_allocated_gib": 6.505128383636475,
+  "peak_reserved_gib": 7.57421875,
+  "median_step_ms": 541.7235825152602,
+  "p95_step_ms": 565.6377334642457,
+  "elapsed_seconds": 72.34106179099763
+}
