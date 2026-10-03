@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-10-03T20:41:37.147881+00:00",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "precision": "fp16",
+  "backend": "pytorch/spconv",
+  "precision_scope": "Both sparse 3D and dense 2D backbones; VFE/head remain FP32",
+  "kind": "setup_smoke",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "capability": [
+    12,
+    0
+  ],
+  "checkpoint_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136",
+  "checkpoint_bytes": 21355695,
+  "source": "https://drive.google.com/file/d/1-01zsPOsqanZQqIIyy7FpNXStL3y4jdR/view",
+  "config": "/opt/OpenPCDet/tools/cfgs/kitti_models/second.yaml",
+  "config_sha256": "a75a0c3e41d659f834ffa3b356f5ca5d6613d7d73b0d735286985e44eb55a6f2",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "strict_weight_coverage": 163,
+  "conversion": "Upstream _load_state_dict spconv layout conversion; no missing/unexpected keys",
+  "frames": [
+    {
+      "frame": "000126",
+      "detections": 11,
+      "status": "passed",
+      "backbone_execution": {
+        "backbone_3d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        },
+        "backbone_2d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        }
+      }
+    },
+    {
+      "frame": "000236",
+      "detections": 17,
+      "status": "passed",
+      "backbone_execution": {
+        "backbone_3d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        },
+        "backbone_2d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        }
+      }
+    },
+    {
+      "frame": "000263",
+      "detections": 5,
+      "status": "passed",
+      "backbone_execution": {
+        "backbone_3d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        },
+        "backbone_2d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        }
+      }
+    }
+  ],
+  "accuracy": "not evaluated",
+  "latency": "not benchmarked",
+  "native_quantization": "FP16 typed CUDA execution verified; other tiers unverified",
+  "training": "none"
+}

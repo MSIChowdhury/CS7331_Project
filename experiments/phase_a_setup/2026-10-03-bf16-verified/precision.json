@@ -1,0 +1,74 @@
+{
+  "timestamp_utc": "2026-10-03T20:21:22.465567+00:00",
+  "kind": "precision_setup",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "requested_precision": "bf16",
+  "backend": "tensorrt",
+  "status": "passed",
+  "deconvolution_precision": "fp16",
+  "tensorrt": "10.9.0.34",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "capability": [
+    12,
+    0
+  ],
+  "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "frame": "000130",
+  "frame_role": "pilot training/calibration",
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "native_fp4": "not tested; remains unverified",
+  "onnx_sha256": "fc6f9274abbb6911eed8f7beb0d8a1fb02cf9a21d594dc57fa04068b3f44f9a3",
+  "inspector_sha256": "f570aa7303bd40772626b41fa01ff343da6384346ff1243d6311470a9aaf3736",
+  "coverage": {
+    "convolution_layers": 19,
+    "bf16_convolution_layers": 16,
+    "native_convolution_layers": 16,
+    "bf16_layers": [
+      "/backbone/blocks_0/blocks_0_1/Conv_myl1_1",
+      "/backbone/blocks_0/blocks_0_4/Conv_myl1_3",
+      "/backbone/blocks_0/blocks_0_7/Conv_myl1_5",
+      "/backbone/blocks_0/blocks_0_10/Conv_myl1_7",
+      "/backbone/blocks_1/blocks_1_1/Conv_myl1_9",
+      "/backbone/blocks_1/blocks_1_4/Conv_myl1_11",
+      "/backbone/blocks_1/blocks_1_7/Conv_myl1_13",
+      "/backbone/blocks_1/blocks_1_10/Conv_myl1_15",
+      "/backbone/blocks_1/blocks_1_13/Conv_myl1_17",
+      "/backbone/blocks_1/blocks_1_16/Conv_myl1_19",
+      "/backbone/blocks_2/blocks_2_1/Conv_myl1_21",
+      "/backbone/blocks_2/blocks_2_4/Conv_myl1_23",
+      "/backbone/blocks_2/blocks_2_7/Conv_myl1_25",
+      "/backbone/blocks_2/blocks_2_10/Conv_myl1_27",
+      "/backbone/blocks_2/blocks_2_13/Conv_myl1_29",
+      "/backbone/blocks_2/blocks_2_16/Conv_myl1_31"
+    ],
+    "fallback_layers": [
+      "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+      "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+      "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu"
+    ]
+  },
+  "execution": {
+    "input_shape": [
+      1,
+      64,
+      496,
+      432
+    ],
+    "output_shape": [
+      1,
+      384,
+      248,
+      216
+    ],
+    "finite": true,
+    "relative_l2_vs_pytorch_fp32": 0.20642757415771484,
+    "detections": 8,
+    "finite_predictions": true
+  },
+  "engine_sha256": "b839fd81b45cf2d4c911ec69a8e8a6399ff5b08e06849c692340ec4c635779b8",
+  "claim": "Executed TensorRT engine with inspected BF16 convolution coverage; not an all-BF16 pipeline"
+}

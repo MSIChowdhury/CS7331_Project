@@ -63,8 +63,8 @@ all configuration/data/precision prerequisites have passed review.
 
 - Resolve compatible trained DSVT/KITTI artifacts or review training costs.
   SECOND/KITTI now has a verified checkpoint and GPU smoke evidence. Config candidates are not ready models.
-- Obtain authenticated nuScenes access; prepare full KITTI validation/sweep data;
-  perform actual inference for remaining configurations.
+- Obtain authenticated nuScenes access and complete remaining per-config inference/accuracy.
+  Full KITTI validation and frozen study inputs are now verified.
 - Verify each backbone's native precision coverage, including FP4.
 - Review readiness before Phase B.
 
@@ -109,3 +109,67 @@ Reproduce the bounded probe in Docker (new output directory required):
 The script reuses the verified pilot training inputs and obtains official
 road planes if the local archive is absent. Derived datasets/databases stay
 under ignored data/dsvt_feasibility; no detector checkpoint is published.
+
+## KITTI study preparation, precision checks and accuracy — 2026-10-03
+
+The [final inventory](2026-10-03-inventory-final/README.md) verifies the four
+committed model configurations against current hashes and saved execution
+evidence. Phase A remains incomplete and Phase B remains gated.
+
+[Full KITTI manifest](2026-10-03-kitti-full/data_manifest.json) records 4,019
+frames / 16,076 files verified against official ZIP CRCs and SHA-256, covering
+the 3,769-frame official validation split and frozen controller/calibration/
+sweep roles. It does not contain the complete DSVT training split.
+
+| Backbone check | Native weighted layers | Disclosed fallback |
+|---|---:|---|
+| PointPillars BF16 | 16/19 | 3 FP16 transposed convolutions |
+| PointPillars FP8 | 16/19 | 3 FP16 transposed convolutions |
+| SECOND FP16 | sparse 3D + dense 2D CUDA outputs | VFE/head FP32 |
+
+[BF16](2026-10-03-bf16-final/precision.json),
+[FP8](2026-10-03-fp8-strong/precision.json), and
+[SECOND](2026-10-03-second-fp16.json) are setup execution checks; BF16/FP8
+accuracy and native FP4/INT4 remain unmeasured. Earlier failed attempts are
+retained and superseded by these final evidence paths. No floating fallback
+is silently labeled native execution.
+
+Full PointPillars/KITTI evaluation uses unchanged OpenPCDet native KITTI code
+and fixed default NMS, with backbone-only precision and PFN/head FP32:
+
+| Strict 3D AP, moderate (%) | FP16 | Pilot INT8 |
+|---|---:|---:|
+| Car AP_R11 (published reference 77.28) | 77.2946 | 58.6521 |
+| Car AP_R40 | 78.4146 | 58.0371 |
+| Pedestrian AP_R40 | 51.3530 | 2.9061 |
+| Cyclist AP_R40 | 63.0185 | 8.7123 |
+
+[FP16 evidence](2026-10-03-pp-kitti-fp16-evaluated/accuracy.json) and
+[INT8 evidence](2026-10-03-pp-kitti-int8-evaluated/accuracy.json) contain native
+metrics and cache provenance. INT8 fails a quality-preserving interpretation:
+Car AP_R40 loses 20.3775 percentage points; the other classes lose more.
+The original latency pilot is not an accepted accuracy/speed tradeoff.
+No study Observation or repair experiment is claimed.
+
+T1 is generated in results/tables/fp16_baseline_reproduction.tex, with PDF/PNG
+and caption in results/figures/. It is explicitly partial (1/4 configurations).
+Both accuracy ResultRow CSVs are copied to results/csvs/. Accuracy-only rows
+leave timing/energy absent and distinguish R11/R40, class and difficulty.
+
+Reproduce with fresh output directories in Docker (the mounted workspace
+is /workspace, using bmq:latest):
+
+    python -m scripts.prepare_kitti_study --help
+    python -m scripts.check_backbone_precision --precision bf16 --output <new-directory>
+    python -m scripts.check_backbone_precision --precision fp8 --output <new-directory>
+    python -m scripts.prepare_second_kitti --backbone-precision fp16 --output <new-file.json>
+    python -m scripts.evaluate_kitti_baseline --manifest <verified-manifest.json> --backbone-precision fp16 --output <new-directory>
+    python -m scripts.evaluate_kitti_baseline --manifest <verified-manifest.json> --backbone-precision int8 --output <new-directory>
+    python -m scripts.inventory_phase_a --help
+    python -m pytest -q
+
+Docker pins Numba/llvmlite/CUDA Python and opts into the
+[official NVIDIA bindings](https://github.com/numba/numba/blob/main/docs/source/cuda/bindings.rst).
+This avoids the observed legacy ctypes context-query crash. The unchanged
+native GPU IoU implementation is checked against known overlap geometry
+before reporting AP. [Environment verification](2026-10-03-environment/readiness.json).

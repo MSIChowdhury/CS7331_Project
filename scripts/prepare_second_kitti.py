@@ -16,6 +16,7 @@ SHA256 = "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backbone-precision", choices=("fp32", "fp16"), default="fp32")
     parser.add_argument("--root", type=Path, default=Path("data/kitti"))
     parser.add_argument("--checkpoint", type=Path, default=Path("weights/second_kitti.pth"))
     parser.add_argument("--output", type=Path, required=True)
@@ -67,6 +68,27 @@ def main():
     if missing:
         raise ValueError(f"Missing checkpoint keys: {missing}")
     model.cuda().eval()
+    backbone_execution = {}
+    def capture(stage, field):
+        def hook(module, inputs, output):
+            value = output[field]
+            if stage == "backbone_3d":
+                value = value.features
+            if not value.is_cuda or not bool(torch.isfinite(value).all()):
+                raise ValueError("Invalid CUDA backbone features at " + stage)
+            backbone_execution[stage] = {"dtype": str(value.dtype), "cuda": value.is_cuda}
+        return hook
+    model.backbone_3d.register_forward_hook(capture("backbone_3d", "encoded_spconv_tensor"))
+    model.backbone_2d.register_forward_hook(capture("backbone_2d", "spatial_features_2d"))
+    if args.backbone_precision == "fp16":
+        model.backbone_3d.half()
+        model.backbone_2d.half()
+        def cast_voxels(module, inputs):
+            inputs[0]["voxel_features"] = inputs[0]["voxel_features"].half()
+        def cast_head(module, inputs):
+            inputs[0]["spatial_features_2d"] = inputs[0]["spatial_features_2d"].float()
+        model.backbone_3d.register_forward_pre_hook(cast_voxels)
+        model.dense_head.register_forward_pre_hook(cast_head)
     results = []
     for frame in frames:
         data_root = root/"training"
@@ -91,9 +113,15 @@ def main():
             raise ValueError("Prediction shape mismatch")
         if n == 0 or not ((pred["pred_labels"] >= 1) & (pred["pred_labels"] <= len(cfg.CLASS_NAMES))).all():
             raise ValueError("Empty or invalid smoke predictions")
-        results.append({"frame": frame, "detections": n, "status": "passed"})
+        expected_dtype = "torch.float16" if args.backbone_precision == "fp16" else "torch.float32"
+        if any(value["dtype"] != expected_dtype for value in backbone_execution.values()):
+            raise ValueError("Backbone dtype does not match requested precision")
+        results.append({"frame": frame, "detections": n, "status": "passed",
+                        "backbone_execution": dict(backbone_execution)})
     record = dict(timestamp_utc=datetime.now(timezone.utc).isoformat(),
-        pipeline="second", dataset="kitti", precision="native FP32", kind="setup_smoke",
+        pipeline="second", dataset="kitti", precision=args.backbone_precision,
+        backend="pytorch/spconv", precision_scope="Both sparse 3D and dense 2D backbones; VFE/head remain FP32",
+        kind="setup_smoke",
         gpu=torch.cuda.get_device_name(), capability=list(torch.cuda.get_device_capability()),
         checkpoint_sha256=SHA256, checkpoint_bytes=checkpoint.stat().st_size,
         source=f"https://drive.google.com/file/d/{SOURCE_ID}/view",
@@ -101,7 +129,7 @@ def main():
         openpcdet_commit=manifest["openpcdet_commit"], strict_weight_coverage=len(loaded),
         conversion="Upstream _load_state_dict spconv layout conversion; no missing/unexpected keys",
         frames=results, accuracy="not evaluated", latency="not benchmarked",
-        native_quantization="unverified", training="none")
+        native_quantization="FP16 typed CUDA execution verified; other tiers unverified" if args.backbone_precision == "fp16" else "unverified", training="none")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(record,indent=2)+"\n")
     print(json.dumps(record,indent=2))

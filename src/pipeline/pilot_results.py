@@ -12,9 +12,9 @@ class ResultRow:
     backbone_precision: str
     stage: str
     measurement: str
-    latency_median_ms: float
-    latency_p95_ms: float
-    cuda_median_ms: float
+    latency_median_ms: float | None
+    latency_p95_ms: float | None
+    cuda_median_ms: float | None
     repeats: int
     warmup: int
     experiment: str = "pilot"
@@ -25,6 +25,9 @@ class ResultRow:
     autotuner_mode: str = "none"
     map_metric: float | None = None
     gpu_energy_mj: float | None = None
+    accuracy_metric: str | None = None
+    metric_class: str | None = None
+    metric_difficulty: str | None = None
 
     def to_dict(self):
         return asdict(self)

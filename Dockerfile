@@ -57,3 +57,8 @@ RUN python -c "from pathlib import Path; p=Path('/usr/local/lib/python3.10/dist-
 
 # Imported KITTI database builder needs Path outside its CLI-only block.
 RUN python -c "from pathlib import Path; p=Path('/usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_dataset.py'); s=p.read_text(); assert not s.startswith('from pathlib import Path'); p.write_text('from pathlib import Path\n' + s)"
+
+# Pin the legacy OpenPCDet KITTI evaluator's Numba CUDA toolchain.
+RUN pip install --no-cache-dir numba==0.61.2 llvmlite==0.44.0 cuda-python==12.8.0
+# Official bindings avoid the legacy ctypes CUDA context query crash.
+ENV NUMBA_CUDA_USE_NVIDIA_BINDING=1

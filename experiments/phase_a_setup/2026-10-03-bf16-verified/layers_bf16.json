@@ -1,0 +1,1419 @@
+{
+  "Layers": [
+    {
+      "Name": "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[/backbone/blocks.0/blocks.0.0/Pad_51.../backbone/blocks.2/blocks.2.18/Relu]}",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "spatial_features",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            496,
+            432
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to {ForeignNode[/backbone/blocks.0/blocks.0.0/Pad_51.../backbone/blocks.2/blocks.2.18/Relu]}",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            496,
+            432
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    },
+    {
+      "Name": "__myl_ReplReplConcReplReplConcCast_myl1_0",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to {ForeignNode[/backbone/blocks.0/blocks.0.0/Pad_51.../backbone/blocks.2/blocks.2.18/Relu]}",
+          "Dimensions": [
+            1,
+            64,
+            496,
+            432
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_1/Conv_output_0'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            498,
+            434
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_ReplReplConcReplReplConcCast_0x2dc6cd051d4dad797825b3790734b288",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.0/Pad]\u001f[ONNX Layer: /backbone/blocks.0/blocks.0.1/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_0/blocks_0_1/Conv_myl1_1",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_1/Conv_output_0'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            498,
+            434
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_3",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.1/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_2",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_3",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_4/Conv_output_0'.1_4",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0x77a372320a7e39cec7447ee263d2278c",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.3/Relu]\u001f[ONNX Layer: /backbone/blocks.0/blocks.0.4/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_0/blocks_0_4/Conv_myl1_3",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_4/Conv_output_0'.1_4",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_5",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.4/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_4",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_5",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_7/Conv_output_0'.1_6",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0x77a372320a7e39cec7447ee263d2278c",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.6/Relu]\u001f[ONNX Layer: /backbone/blocks.0/blocks.0.7/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_0/blocks_0_7/Conv_myl1_5",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_7/Conv_output_0'.1_6",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_7",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.7/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_6",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_7",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_10/Conv_output_0'.1_8",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0x77a372320a7e39cec7447ee263d2278c",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.9/Relu]\u001f[ONNX Layer: /backbone/blocks.0/blocks.0.10/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_0/blocks_0_10/Conv_myl1_7",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_0/blocks_0_10/Conv_output_0'.1_8",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_9",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.0/blocks.0.10/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluReplReplConcReplReplConcCast_myl1_8",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_9",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_1/Conv_output_0'.1_11",
+          "Dimensions": [
+            1,
+            64,
+            250,
+            218
+          ],
+          "Format/Datatype": "BFloat16"
+        },
+        {
+          "Name": "/backbone/blocks.0/blocks.0.12/Relu_output_0",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "TacticName": "__myl_CastReluReplReplConcReplReplConcCast_0x8987fa26178bd48bc28ac343a9e6dbea",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.0/Pad]\u001f[ONNX Layer: /backbone/blocks.0/blocks.0.12/Relu]\u001f[ONNX Layer: /backbone/blocks.1/blocks.1.1/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_1/blocks_1_1/Conv_myl1_9",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_1/Conv_output_0'.1_11",
+          "Dimensions": [
+            1,
+            64,
+            250,
+            218
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_12",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.1/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_10",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_12",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_4/Conv_output_0'.1_13",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xbce581d6f913b3c419b8e69c19987dc0",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.3/Relu]\u001f[ONNX Layer: /backbone/blocks.1/blocks.1.4/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_1/blocks_1_4/Conv_myl1_11",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_4/Conv_output_0'.1_13",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_14",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.4/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_12",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_14",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_7/Conv_output_0'.1_15",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xbce581d6f913b3c419b8e69c19987dc0",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.6/Relu]\u001f[ONNX Layer: /backbone/blocks.1/blocks.1.7/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_1/blocks_1_7/Conv_myl1_13",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_7/Conv_output_0'.1_15",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_16",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.7/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_14",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_16",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_10/Conv_output_0'.1_17",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xbce581d6f913b3c419b8e69c19987dc0",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.9/Relu]\u001f[ONNX Layer: /backbone/blocks.1/blocks.1.10/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_1/blocks_1_10/Conv_myl1_15",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_10/Conv_output_0'.1_17",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_18",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.10/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_16",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_18",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_13/Conv_output_0'.1_19",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xbce581d6f913b3c419b8e69c19987dc0",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.12/Relu]\u001f[ONNX Layer: /backbone/blocks.1/blocks.1.13/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_1/blocks_1_13/Conv_myl1_17",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_13/Conv_output_0'.1_19",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_20",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.13/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_18",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_20",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_16/Conv_output_0'.1_21",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xbce581d6f913b3c419b8e69c19987dc0",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.15/Relu]\u001f[ONNX Layer: /backbone/blocks.1/blocks.1.16/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_1/blocks_1_16/Conv_myl1_19",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_1/blocks_1_16/Conv_output_0'.1_21",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_22",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.1/blocks.1.16/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluReplReplConcReplReplConcCast_myl1_20",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_22",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_1/Conv_output_0'.1_24",
+          "Dimensions": [
+            1,
+            128,
+            126,
+            110
+          ],
+          "Format/Datatype": "BFloat16"
+        },
+        {
+          "Name": "/backbone/blocks.1/blocks.1.18/Relu_output_0",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "TacticName": "__myl_CastReluReplReplConcReplReplConcCast_0xfe4adcdd5c51b62d1ffed96d7ab41386",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.0/Pad]\u001f[ONNX Layer: /backbone/blocks.1/blocks.1.18/Relu]\u001f[ONNX Layer: /backbone/blocks.2/blocks.2.1/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_2/blocks_2_1/Conv_myl1_21",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_1/Conv_output_0'.1_24",
+          "Dimensions": [
+            1,
+            128,
+            126,
+            110
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_25",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.1/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_22",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_25",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_4/Conv_output_0'.1_26",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xffce4b82005bad1811c48a638fe20c69",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.3/Relu]\u001f[ONNX Layer: /backbone/blocks.2/blocks.2.4/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_2/blocks_2_4/Conv_myl1_23",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_4/Conv_output_0'.1_26",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_27",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.4/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_24",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_27",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_7/Conv_output_0'.1_28",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xffce4b82005bad1811c48a638fe20c69",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.6/Relu]\u001f[ONNX Layer: /backbone/blocks.2/blocks.2.7/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_2/blocks_2_7/Conv_myl1_25",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_7/Conv_output_0'.1_28",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_29",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.7/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_26",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_29",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_10/Conv_output_0'.1_30",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xffce4b82005bad1811c48a638fe20c69",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.9/Relu]\u001f[ONNX Layer: /backbone/blocks.2/blocks.2.10/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_2/blocks_2_10/Conv_myl1_27",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_10/Conv_output_0'.1_30",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_31",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.10/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_28",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_31",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_13/Conv_output_0'.1_32",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xffce4b82005bad1811c48a638fe20c69",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.12/Relu]\u001f[ONNX Layer: /backbone/blocks.2/blocks.2.13/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_2/blocks_2_13/Conv_myl1_29",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_13/Conv_output_0'.1_32",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_33",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.13/Conv]"
+    },
+    {
+      "Name": "__myl_CastReluCast_myl1_30",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_33",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_16/Conv_output_0'.1_34",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_CastReluCast_0xffce4b82005bad1811c48a638fe20c69",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.15/Relu]\u001f[ONNX Layer: /backbone/blocks.2/blocks.2.16/Conv]"
+    },
+    {
+      "Name": "/backbone/blocks_2/blocks_2_16/Conv_myl1_31",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks_2/blocks_2_16/Conv_output_0'.1_34",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_35",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.16/Conv]"
+    },
+    {
+      "Name": "__myl_CastRelu_myl1_32",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_35",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/backbone/blocks.2/blocks.2.18/Relu_output_0",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "TacticName": "__myl_CastRelu_0xd5bf2030fa402aa5fd37101c5abcb31d",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/blocks.2/blocks.2.18/Relu]"
+    },
+    {
+      "Name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+      "LayerType": "CaskDeconvolutionV2",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks.2/blocks.2.18/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        4,
+        4
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        0,
+        0
+      ],
+      "PostPadding": [
+        0,
+        0
+      ],
+      "Stride": [
+        4,
+        4
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 128,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Half",
+        "Count": 524288
+      },
+      "Bias": {
+        "Type": "Half",
+        "Count": 128
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+      "TacticValue": "0xdec24e75875e331b",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/deblocks.2/deblocks.2.0/ConvTranspose]\u001e[ONNX Layer: /backbone/deblocks.2/deblocks.2.1/BatchNormalization]\u001e[ONNX Layer: /backbone/deblocks.2/deblocks.2.2/Relu]"
+    },
+    {
+      "Name": "Reformatting CopyNode for Output Tensor 0 to /backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    },
+    {
+      "Name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+      "LayerType": "CaskDeconvolutionV2",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks.1/blocks.1.18/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        2,
+        2
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        0,
+        0
+      ],
+      "PostPadding": [
+        0,
+        0
+      ],
+      "Stride": [
+        2,
+        2
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 128,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Half",
+        "Count": 65536
+      },
+      "Bias": {
+        "Type": "Half",
+        "Count": 128
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm75_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8_strided",
+      "TacticValue": "0x9eb643fc0e46c12b",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/deblocks.1/deblocks.1.0/ConvTranspose]\u001e[ONNX Layer: /backbone/deblocks.1/deblocks.1.1/BatchNormalization]\u001e[ONNX Layer: /backbone/deblocks.1/deblocks.1.2/Relu]"
+    },
+    {
+      "Name": "Reformatting CopyNode for Output Tensor 0 to /backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    },
+    {
+      "Name": "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+      "LayerType": "CaskDeconvolutionV2",
+      "Inputs": [
+        {
+          "Name": "/backbone/blocks.0/blocks.0.12/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        1,
+        1
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        0,
+        0
+      ],
+      "PostPadding": [
+        0,
+        0
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 128,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Half",
+        "Count": 8192
+      },
+      "Bias": {
+        "Type": "Half",
+        "Count": 128
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+      "TacticValue": "0x720678720615c9f2",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /backbone/deblocks.0/deblocks.0.0/ConvTranspose]\u001e[ONNX Layer: /backbone/deblocks.0/deblocks.0.1/BatchNormalization]\u001e[ONNX Layer: /backbone/deblocks.0/deblocks.0.2/Relu]"
+    },
+    {
+      "Name": "Reformatting CopyNode for Output Tensor 0 to /backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            248,
+            216
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    }
+  ],
+  "Bindings": [
+    "spatial_features",
+    "spatial_features_2d"
+  ]
+}

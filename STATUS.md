@@ -10,6 +10,57 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
+**Phase A implementation update (2026-10-03, KITTI data/precision/accuracy):**
+Prepared frozen train/calibration/validation/test/sweep roles with official
+OpenPCDet split hashes, excluding pilot frames from held-out controller roles.
+Verified 4,019 source frames (16,076 files, ZIP CRC plus SHA-256): all 3,769
+official validation frames and 250 selected training frames. This manifest
+covers study roles, not all 3,712 training frames for the separate DSVT job.
+Evidence: experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json.
+
+PointPillars/KITTI BF16 and FP8 execute with inspected native weighted layers:
+16/19 convolution/deconvolution layers at each requested type, with three
+FP16 transposed-convolution fallbacks. PFN/head and engine boundaries stay
+FP32. FP8 uses training-only per-tensor absmax Q/DQ calibration. These are
+coverage/finite-output probes, not timing or AP results. Earlier failures and
+incorrect coverage-parser attempts are preserved; final evidence supersedes
+them in 2026-10-03-bf16-final/ and 2026-10-03-fp8-strong/. Native FP4 and INT4
+remain unverified; missing PyTorch float4 dtype is not proof of unavailability.
+SECOND/KITTI executes both sparse 3D and dense 2D backbones in CUDA FP16 on
+three real inputs, with VFE/head FP32; this is a smoke check, not accuracy.
+
+Completed full native KITTI validation for the pilot FP16 and INT8 engines.
+FP16 Car moderate strict 3D AP_R11 = 77.2946%, compared with the pinned
+model-zoo reference 77.28% (+0.0146 percentage points). AP_R40 moderate:
+Car 78.4146%, Pedestrian 51.3530%, Cyclist 63.0185%.
+INT8 AP_R40 moderate: Car 58.0371%, Pedestrian 2.9061%, Cyclist 8.7123%.
+The pilot INT8 engine therefore loses 20.3775 pp on Car and substantially
+more on the other classes. It is not an accepted quality-preserving tier;
+pilot latency remains measured evidence, without an accuracy/speedup claim.
+No quantization repair, Observation E1–E4, or Phase B sweep was started.
+Ground truth stays outside inference, and native KITTI metrics are not
+replaced by feature error. Saved accuracy ResultRows distinguish R11/R40,
+class and difficulty, with latency/energy absent rather than zero.
+
+Fixed native KITTI evaluator compatibility in Docker: Numba 0.61.2,
+llvmlite 0.44.0, CUDA Python/bindings 12.8.0 and NVIDIA driver bindings.
+Unmodified native GPU IoU code passes known identical, translated, rotated
+and disjoint box overlaps. Reused the completed local FP16 predictions only
+after matching model/data/engine provenance, full frame identities and finite
+outputs; subsequent cache reuse checks recorded hashes when available.
+FP16/INT8 accuracy metadata, native text and cache hashes are in
+2026-10-03-pp-kitti-{fp16,int8}-evaluated/. Raw predictions/inputs/engines stay
+ignored. T1 is generated as a clearly partial 1/4 table (TeX/PDF/PNG/caption);
+it is not counted complete. Tagged CSVs are saved in results/csvs/.
+
+Final inventory: experiments/phase_a_setup/2026-10-03-inventory-final/.
+A3/A4 remain open: nuScenes authenticated data/inference, final DSVT trained
+checkpoint and accuracy, remaining native precision paths, three FP16
+baselines, and review. Separate approved DSVT training preparation is
+preserved. Phase B remains gated. Validation: rebuilt bmq:latest, CUDA NMS,
+repeated Numba CUDA context queries, native IoU sanity, full KITTI native
+evaluation and 32 workspace tests passed; no host dependency installation.
+
 **Latest session (2026-10-03T20:46:08+00:00,
 authorized bounded DSVT training feasibility):** Built a separate probe dataset
 from 50 official KITTI training/calibration frames (200 source files hash
@@ -135,12 +186,12 @@ edits/new setup files were preserved; remote state was not fetched.
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Review the measured DSVT training budget (about 28 additional
-reservation hours) and complete full KITTI training data/database readiness.
-The bounded memory/backward probe passes with microbatch 2, accumulation 2;
-full 80-epoch training requires the >4-hour experiment review. Continue
-authenticated nuScenes access and remaining precision checks in Phase A.
-Keep the four committed controls; review Phase A before Phase B.
+**Next action:** Complete remaining Phase A model/data/precision prerequisites
+and native FP16 baselines. The separate DSVT training has its own approval and
+progress artifacts; accept its final checkpoint only after native evaluation.
+Obtain authenticated nuScenes inputs and diagnose the pilot INT8 quality loss
+before claiming an acceptable accuracy/speed tradeoff. Preserve all four
+committed controls and review Phase A readiness before Phase B.
 
 **Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and
@@ -309,6 +360,7 @@ figure, limitations, and resource statement included; submission confirmed by Sa
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
 Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 0/6   Total: 0/11
+T1 partial: 1/4 configuration baselines measured (not counted complete)
 Stretch — F6: 0/1
 ```
 

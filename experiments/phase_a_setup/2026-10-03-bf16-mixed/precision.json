@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-10-03T20:18:08.006428+00:00",
+  "kind": "precision_setup",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "requested_precision": "bf16",
+  "backend": "tensorrt",
+  "status": "blocked",
+  "deconvolution_precision": "fp16",
+  "tensorrt": "10.9.0.34",
+  "torch": "2.7.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "capability": [
+    12,
+    0
+  ],
+  "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "frame": "000130",
+  "frame_role": "pilot training/calibration",
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "native_fp4": "not tested; remains unverified",
+  "onnx_sha256": "fc6f9274abbb6911eed8f7beb0d8a1fb02cf9a21d594dc57fa04068b3f44f9a3",
+  "coverage": {
+    "convolution_layers": 3,
+    "bf16_convolution_layers": 0,
+    "bf16_layers": [],
+    "fallback_layers": [
+      "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+      "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+      "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu"
+    ]
+  },
+  "execution": {
+    "input_shape": [
+      1,
+      64,
+      496,
+      432
+    ],
+    "output_shape": [
+      1,
+      384,
+      248,
+      216
+    ],
+    "finite": true,
+    "relative_l2_vs_pytorch_fp32": 0.20643028616905212,
+    "detections": 8,
+    "finite_predictions": true
+  },
+  "engine_sha256": "3c76454343ffa70820f76ab6f26249545183334ddf70aa2ef2296960bf4d9658",
+  "error": "No inspected BF16 convolution; refusing to label fallback as native BF16"
+}
