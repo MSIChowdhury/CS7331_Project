@@ -67,3 +67,14 @@ all configuration/data/precision prerequisites have passed review.
   perform actual inference for remaining configurations.
 - Verify each backbone's native precision coverage, including FP4.
 - Review readiness before Phase B.
+
+## DSVT/KITTI configuration review — 2026-10-03
+
+The pinned LION DSVT-pillar configuration constructs in the installed OpenPCDet
+on RTX 5080. Trained weights remain unresolved; no inference or accuracy result
+is claimed. [Audit and budget prerequisites](SOURCES.md#dsvt-follow-up--2026-10-03)
+and [source evidence](2026-10-03-dsvt-reviewed/source_audit.json) preserve the finding.
+
+Reproduce in Docker:
+
+    python scripts/audit_dsvt_sources.py --output <new-directory>

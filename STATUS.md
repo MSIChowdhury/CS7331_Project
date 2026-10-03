@@ -3,14 +3,61 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Phase A setup — proposal submission confirmed by Sameer
-**Last updated:** 2026-09-29
+**Last updated:** 2026-10-03
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (SECOND substitution):** Sameer authorized the proposed
+**Latest session (2026-10-03T20:27:22+00:00, immediate A3 step — DSVT/KITTI):**
+Rechecked upstream DSVT, official LION and DiffuBox repositories and DSVT
+issues 44/64/79/85, preserving commit IDs and source hashes. No compatible
+trained DSVT/KITTI checkpoint was verified. DiffuBox's public detector folder
+has one page with PointRCNN and PV-RCNN weights, no DSVT artifact.
+Pinned LION's DSVT-pillar/KITTI model and base dataset YAML; architecture
+construction passes in the installed OpenPCDet on RTX 5080 (7,263,304
+parameters; SECONDNet detector shell, DSVT backbone, AnchorHeadSingle).
+No weights loaded, forward inference, training, timing or AP evaluation.
+Evidence: experiments/phase_a_setup/2026-10-03-dsvt-reviewed/source_audit.json;
+reproduce with scripts/audit_dsvt_sources.py --output <new-directory> in Docker.
+The candidate specifies 80 epochs and batch 4: 74,240 optimizer steps on
+3,712 training frames for one GPU. Step time and 16GB training-memory fit
+are unmeasured; no defensible training-hour estimate exists yet. Training
+requires a separate resource review because the 85-hour plan excludes it.
+A3 remains open and Phase B is not ready. Validation: all 16 current tests pass in Docker; source audit and candidate
+construction complete without errors. Unrelated in-progress setup edits are preserved.
+Separately reviewed newly arrived BF16 evidence: the verified probe reports
+16/19 native BF16 convolution/deconvolution layers with three fallbacks, so
+the earlier BF16 engine failures are not the final support determination.
+FP4 remains unverified; no FP4 support-unavailable gate was triggered.
+
+**Previous session (2026-10-03, repository audit):** Reviewed tracked code,
+phase evidence, local inputs and remaining prerequisites. Current work remains
+Phase A setup; A1/A2 are complete, A3/A4/A5 remain open. Ran the full retained
+suite in Docker: 12 tests passed (9 pilot + 3 readiness tests). Rechecked CUDA
+NMS and environment imports: RTX 5080 sm_120, PyTorch 2.7.1+cu128, OpenPCDet
+0.6.0+233f849, TensorRT 10.9.0.34 and nuscenes-devkit 1.1.11. The literal
+AGENTS.md nuscenes.__version__ probe fails because that module does not expose
+the attribute; package metadata confirms the installed version. PyTorch float4
+dtype remains absent; native FP4 backbone support remains unverified.
+All 400 pilot input files and the checkpoint passed manifest hash verification;
+saved outputs contain 600 ResultRows and 60,000 sample pairs over 50 evaluation
+frames. Local KITTI has 100 LiDAR frames; nuScenes data and DSVT weights are
+absent. Prior profiling access and SECOND smoke evidence were reviewed, not
+rerun. Controllers, full-study accuracy/energy measurements and replay remain
+unimplemented; no new experiment or phase transition occurred.
+Documentation drift: README's final Next paragraph and pilot REVIEW/budget
+submission-gate text predate the September 29 confirmation; README's nine-test
+count excludes the three readiness tests. Root STATUS/METHODOLOGY/FIGURES are
+the active documents; static AGENTS.md retains legacy docs/ paths, sm_100 and
+CenterPoint/KITTI labels. The approved SECOND substitution and sm_120 correction
+are recorded above/in the Decisions Log. Instructor acknowledgment of the
+substitution is still not recorded. Before this audit the tracked tree was clean,
+with only the existing untracked project_description.pdf; main matched the
+local origin/main ref (no remote fetch performed).
+
+**Previous setup session (SECOND substitution, 2026-09-29):** Sameer authorized the proposed
 pretrained SECOND/KITTI replacement for CenterPoint/KITTI. Added
 scripts/prepare_second_kitti.py with fixed checkpoint hash, pilot input
 verification, upstream sparse-weight layout conversion and complete weight
@@ -22,6 +69,26 @@ The submitted proposal remains unchanged; instructor acknowledgment of the
 methodology revision is not recorded. DSVT remains committed and unresolved.
 Existing profiling/NVML/RAPL access evidence remains valid.
 
+**Follow-up state review (2026-10-03T20:19 UTC):** Rechecked the
+environment/CUDA NMS in Docker and all 400 pilot file hashes plus the checkpoint.
+Saved artifacts contain 600 ResultRows / 60,000 samples across 50 evaluation
+frames. The initial retained suite passed all 12 tests. During this review,
+additional uncommitted setup work appeared in the shared workspace: KITTI study
+manifest/download tooling, a BF16 backbone probe and three tests. Rerunning the
+expanded suite passed all 15 tests. These tests do not validate full-study
+accuracy or native precision coverage.
+The new KITTI manifest declares 250 controller-training, 100 calibration,
+250 validation, 500 held-out test and 200 sweep frames; data preparation is
+still in progress (manifest has not yet recorded completed availability or
+integrity verification). Local LiDAR count grew from 100 to 132 at the last
+check. The new PointPillars/KITTI BF16 setup evidence records an engine-build
+failure; FP4 is untested and remains unverified. nuScenes data and DSVT weights
+remain absent. Recommended order: resolve A3 model/precision feasibility and
+A4 dataset readiness, finish per-config inference and baseline-quality checks,
+then A5 review before Phase B. The 85-hour plan excludes DSVT training.
+This review itself ran no benchmark and made no phase transition. Existing
+edits/new setup files were preserved; remote state was not fetched.
+
 **Phase A incremental checkpoints** (operational breakdown of existing scope):
 - [x] A1: Revalidate existing container and PointPillars CUDA dependencies.
 - [x] A2: Profiling and NVML/RAPL access verified; reproducible opt-in
@@ -32,10 +99,11 @@ Existing profiling/NVML/RAPL access evidence remains valid.
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Resolve trained DSVT/KITTI artifacts and
-authenticated nuScenes access; validate remaining precision paths. Any training
-plan must account for costs excluded from the 85-hour proposal estimate. Keep
-the four committed controls and review Phase A before Phase B.
+**Next action:** Obtain a trained checkpoint matching the pinned DSVT/KITTI
+candidate, or review a bounded training-feasibility plan and separate budget.
+Continue KITTI data verification, authenticated nuScenes access and remaining
+precision checks within Phase A. Keep the four committed controls; review
+Phase A before Phase B.
 
 **Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and

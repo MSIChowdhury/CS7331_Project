@@ -1,4 +1,4 @@
-# Phase A model and dataset availability — checked 2026-09-29
+# Phase A model and dataset availability — checked 2026-09-29; DSVT updated 2026-10-03
 
 Setup findings only. Revision: SECOND/KITTI now replaces CenterPoint/KITTI; four configurations remain.
 
@@ -7,7 +7,7 @@ Setup findings only. Revision: SECOND/KITTI now replaces CenterPoint/KITTI; four
 | PointPillars / KITTI | Pinned config and existing official checkpoint, hash verified | Native FP32 frame passed, 17 detections |
 | PointPillars / nuScenes | Pinned cbgs_pp_multihead.yaml; downloaded official checkpoint, strict state load passed | Dataset absent |
 | SECOND / KITTI | Pinned official config/checkpoint, complete weight coverage verified | Three native FP32 real-frame smoke checks passed |
-| DSVT / KITTI | Community configuration/result in issue 64; no downloadable checkpoint found | Pending configuration and checkpoint |
+| DSVT / KITTI | Pinned official LION DSVT-pillar config; trained checkpoint unresolved | Architecture construction passed; no trained inference |
 
 ## PointPillars / nuScenes
 
@@ -66,6 +66,32 @@ Additional searches covered the pinned model zoo/config tree, official DSVT tree
 and issues 44/59/64, CenterPoint-KITTI issues 9/31/36, PR 1455, hova88/OpenPCDet,
 and Hugging Face model-name searches. No exact compatible trained KITTI control
 checkpoint was verified; this does not prove none exists elsewhere.
+
+### DSVT follow-up — 2026-10-03
+
+[Recorded source audit](2026-10-03-dsvt-reviewed/source_audit.json) pins
+the official DSVT, [LION](https://github.com/happinesslz/LION) and
+[DiffuBox](https://github.com/cxy1997/DiffuBox) repository commits. It rechecks
+all comments in DSVT issues 44/64/79/85. No compatible trained KITTI checkpoint
+was verified in these sources; this is not proof none exists elsewhere.
+DiffuBox's public Detector Checkpoints folder was fully listed (one page):
+only PointRCNN and PV-RCNN weights were present.
+
+The [pinned LION candidate](2026-10-03-dsvt-reviewed/cfgs/kitti_models/second_with_DSVT_pillar.yaml)
+and its base dataset config construct successfully using our installed
+OpenPCDet on RTX 5080. The detector shell is SECONDNet, the 3D backbone is
+DSVT, and the head is AnchorHeadSingle. This remains the committed transformer
+control, not another sparse-CNN model. Construction loaded no checkpoint and
+ran no inference; training, memory fit, accuracy and precision are unverified.
+
+If checkpoint acquisition fails, the candidate's 80 epochs at batch 4 imply
+74,240 optimizer steps on all 3,712 KITTI training frames using one GPU.
+A measured training-step time and memory check are needed before quoting GPU
+hours. Detector training is excluded from the 85-hour plan and needs a separate
+resource review. No training or contact with source authors was initiated.
+Reproduce this setup audit in Docker:
+
+    python scripts/audit_dsvt_sources.py --output <new-directory>
 
 ## Dataset dependencies
 
