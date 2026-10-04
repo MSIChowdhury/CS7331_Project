@@ -61,7 +61,7 @@ all configuration/data/precision prerequisites have passed review.
 
 ## Remaining Phase A work
 
-- Complete the approved DSVT/KITTI training, then verify checkpoint/native accuracy.
+- Complete remaining native precision paths; the fixed DSVT checkpoint and FP16 accuracy are verified.
   SECOND/KITTI now has a verified checkpoint and GPU smoke evidence. Config candidates are not ready models.
 - Obtain authenticated nuScenes access and complete remaining per-config inference/accuracy.
   Full KITTI validation and frozen study inputs are now verified.
@@ -181,3 +181,39 @@ Docker pins Numba/llvmlite/CUDA Python and opts into the
 This avoids the observed legacy ctypes context-query crash. The unchanged
 native GPU IoU implementation is checked against known overlap geometry
 before reporting AP. [Environment verification](2026-10-03-environment/readiness.json).
+
+## DSVT native validation complete — October 4, 2026
+
+The fixed self-trained epoch-80 detector passed complete native KITTI validation
+on all 3,769 official validation frames, with labels excluded from inference.
+
+| Strict 3D AP_R40, moderate (%) | FP32 | FP16 backbone |
+|---|---:|---:|
+| Car | 79.6257 | 79.5789 |
+| Pedestrian | 56.9959 | 56.9536 |
+| Cyclist | 68.2024 | 68.3737 |
+
+FP16 covers both transformer 3D and dense 2D backbones; the feature encoder,
+head and geometric position construction remain FP32. Learned positional
+embedding inputs are explicitly cast to their module dtype. No inference
+timing, energy or Observation E1-E4 is claimed. The original batch-4 training
+recipe used microbatch 2/accumulation 2 locally; no matched published DSVT
+accuracy reference was verified. The T1 reproduction delta is therefore
+undefined. T1 now contains two measured baselines and remains partial.
+
+[FP32 accuracy](2026-10-04-dsvt-kitti-fp32-evaluated/accuracy.json),
+[FP16 accuracy](2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json), and
+[updated inventory](2026-10-04-dsvt-validated-inventory/README.md) preserve the
+results and remaining blockers. The initial metadata-conversion failure is
+retained separately; both final full evaluations passed.
+
+Reproduce in Docker, with a new output directory:
+
+    python -m scripts.evaluate_dsvt_kitti --backbone-precision fp32 --output <new-directory>
+    python -m scripts.evaluate_dsvt_kitti --backbone-precision fp16 --output <new-directory>
+
+Evaluation refuses an existing output and verifies the completed fixed
+checkpoint/config, validation split and all input file hashes. The native
+evaluator produces both strict AP_R11 and AP_R40, with per-class/difficulty
+ResultRows. Cached predictions/ground truth remain ignored; metadata hashes
+are committed. Phase B still requires review after remaining setup work.

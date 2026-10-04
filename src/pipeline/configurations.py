@@ -32,9 +32,10 @@ CONFIGURATIONS = (
      "config_sha256": "cba17b6041a6bd73f52eb9f37862425be3c3ba08785ebcb839dde7b31901b080",
      "dataset_config": "kitti_dataset.yaml",
      "dataset_config_sha256": "614f737cc14fbcd0f78bde62a0b1c828b5581d0fac3c8199f56a187816406985",
-     "checkpoint": "dsvt_kitti.pth", "checkpoint_sha256": None,
+     "checkpoint": "dsvt_kitti/checkpoint_epoch_80.pth",
+     "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
      "backbone_modules": ["backbone_3d", "backbone_2d"],
-     "blocker": "A trained checkpoint matching the pinned DSVT/KITTI candidate is unresolved"},
+     "checkpoint_origin": "Self-trained fixed epoch 80; original batch-4 recipe uses microbatch 2/accumulation 2"},
 )
 DATASET_CONFIG_HASHES = {
     "kitti_dataset.yaml": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797",

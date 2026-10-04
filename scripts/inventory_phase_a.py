@@ -39,6 +39,17 @@ def precision_evidence(path, spec):
             "coverage": record.get("coverage"), "accuracy": "unmeasured"}
 
 
+def verified_dsvt_fp16_execution(evidence, spec):
+    execution = evidence.get("backbone_execution", {})
+    expected = {"vfe": "torch.float32", "head_input": "torch.float32",
+                "backbone_3d": "torch.float16", "backbone_2d": "torch.float16"}
+    return (evidence.get("backbone_precision") == "fp16"
+            and evidence.get("completed_inference_frames") == 3769
+            and evidence.get("dataset_config_sha256") == spec["dataset_config_sha256"]
+            and all(execution.get(stage, {}).get("dtype") == dtype
+                    and execution.get(stage, {}).get("cuda") for stage, dtype in expected.items()))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -160,10 +171,27 @@ def main():
                                     evidence.get("ground_truth_sha256"))["status"] == "passed"
                  and len(evidence.get("ap_r11_3d_strict", {})) == 3
                  and len(evidence.get("ap_r40", {})) > 0)
+        if spec["id"] == "dsvt_kitti":
+            execution = evidence.get("backbone_execution", {})
+            valid = valid and verified_dsvt_fp16_execution(evidence, spec)
+            dsvt_row = next(row for row in report["configs"] if row["id"] == spec["id"])
+            if valid:
+                dsvt_row["precision"]["fp16"] = {
+                    "status": "passed", "source": str(path), "source_sha256": sha256(path),
+                    "scope": "Full native KITTI accuracy with typed FP16 3D transformer/dense 2D CUDA features; VFE/head FP32",
+                    "backend": "pytorch", "execution": execution}
+                dsvt_row["all_native_tiers_verified"] = all(
+                    tier["status"] == "passed" for tier in dsvt_row["precision"].values())
         report["baseline_accuracy"][spec["id"]] = {
             "status": "passed" if valid else "blocked", "source": str(path),
             "source_sha256": sha256(path), "frames": evidence.get("frames"),
             "precision": evidence.get("backbone_precision")}
+    report["blockers"] = [item for item in report["blockers"]
+                          if not item.startswith("dsvt_kitti: remaining precision checks ")]
+    dsvt_row = next(row for row in report["configs"] if row["id"] == "dsvt_kitti")
+    unknown = [tier for tier, status in dsvt_row["precision"].items() if status["status"] != "passed"]
+    if unknown:
+        report["blockers"].append("dsvt_kitti: remaining precision checks " + ", ".join(unknown))
     pending_accuracy = [spec["id"] for spec in CONFIGURATIONS
                         if report["baseline_accuracy"].get(spec["id"], {}).get("status") != "passed"]
     report["blockers"] += ["nuScenes authenticated dataset and inference unresolved",

@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--accuracy", type=Path, required=True)
+    parser.add_argument("--dsvt-accuracy", type=Path, help="Completed fixed-checkpoint DSVT FP16 baseline")
     args = parser.parse_args()
     record = json.loads(args.accuracy.read_text())
     if (record["status"] != "passed" or record["pipeline"] != "pointpillars"
@@ -25,16 +26,27 @@ def main():
         ["PointPillars / nuScenes", "mAP / NDS", "44.63 / 58.23", "Pending", "—"],
         ["DSVT / KITTI", "Car 3D AP_R11, moderate", "Unverified", "Pending", "—"],
     ]
+    measured = 1
+    if args.dsvt_accuracy:
+        dsvt = json.loads(args.dsvt_accuracy.read_text())
+        if (dsvt["status"] != "passed" or dsvt["pipeline"] != "dsvt"
+                or dsvt["dataset"] != "kitti" or dsvt["backbone_precision"] != "fp16"
+                or dsvt["frames"] != 3769):
+            raise ValueError("DSVT T1 entry requires a complete official FP16 baseline")
+        dsvt_ap = dsvt["ap_r11_3d_strict"]["Car"]["moderate"]
+        rows[3] = ["DSVT / KITTI (self-trained)", "Car 3D AP_R11, moderate",
+                   "No matched reference", f"{dsvt_ap:.2f}", "—"]
+        measured += 1
     headers = ["Configuration", "Native accuracy protocol", "Published", "FP16 measured", "Delta (pp)"]
     figure_root = Path("results/figures")
     table_root = Path("results/tables")
     csv_root = Path("results/csvs")
     for root in (figure_root, table_root, csv_root):
         root.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(11.8, 3.3))
+    fig, ax = plt.subplots(figsize=(12.8, 3.8))
     ax.axis("off")
     table = ax.table(cellText=rows, colLabels=headers, cellLoc="left", colLoc="left",
-                     colWidths=[.22, .30, .17, .19, .12], bbox=[0, .27, 1, .62])
+                     colWidths=[.24, .29, .21, .17, .09], bbox=[0, .27, 1, .62])
     table.auto_set_font_size(False)
     table.set_fontsize(9)
     for (row, col), cell in table.get_celld().items():
@@ -42,13 +54,14 @@ def main():
         if row == 0:
             cell.set_facecolor("#e2e8f0")
             cell.set_text_props(weight="bold")
-    ax.text(0, .98, "T1 · FP16 baseline reproduction (Phase A, 1 of 4 configurations)", fontsize=12,
+    ax.text(0, .98, f"T1 · FP16 baseline reproduction (Phase A, {measured} of 4 configurations)", fontsize=12,
             weight="bold", transform=ax.transAxes)
-    ax.text(0, .18, "KITTI: 3,769 official validation frames. FP16 applies to the TensorRT backbone; PFN/head remain FP32.",
+    ax.text(0, .18, "KITTI: 3,769 official validation frames. Backbone FP16; feature encoder and head remain FP32.",
             fontsize=9, transform=ax.transAxes)
-    ax.text(0, .10, "Published references are original model-zoo checkpoints. Delta uses matching strict KITTI AP_R11.",
+    ax.text(0, .10, "PointPillars: TensorRT. DSVT: native PyTorch 3D transformer and 2D backbones; fixed epoch-80 checkpoint.",
             fontsize=9, transform=ax.transAxes)
-    ax.text(0, .02, "Pending entries are unmeasured. nuScenes mAP/NDS and KITTI IoU-based AP use different protocols.",
+    ax.text(0, .02, "No verified published DSVT reference matches this recipe; its delta is undefined. Two entries remain pending." if measured == 2 else
+            "Pending entries are unmeasured. nuScenes mAP/NDS and KITTI IoU-based AP use different protocols.",
             fontsize=9, transform=ax.transAxes)
     fig.savefig(figure_root / "fp16_baseline_reproduction.pdf", bbox_inches="tight")
     fig.savefig(figure_root / "fp16_baseline_reproduction.png", dpi=180, bbox_inches="tight")
@@ -60,17 +73,29 @@ def main():
     lines += [r"\bottomrule", r"\end{tabular}"]
     (table_root / "fp16_baseline_reproduction.tex").write_text("\n".join(lines) + "\n")
     shutil.copyfile(args.accuracy.parent / "results.csv", csv_root / "phase_a_pointpillars_kitti_fp16_accuracy.csv")
+    if args.dsvt_accuracy:
+        shutil.copyfile(args.dsvt_accuracy.parent / "results.csv", csv_root / "phase_a_dsvt_kitti_fp16_accuracy.csv")
     caption = ("Partial T1: FP16 backbone baseline reproduction on all 3,769 official KITTI validation frames. "
                "PFN and head remain FP32; GPU NMS uses fixed default settings. KITTI differences use strict "
                "Car 3D AP_R11 at moderate difficulty, matched to the pinned OpenPCDet model-zoo protocol. "
                "The original published checkpoint precision is not relabeled FP16. Three configurations "
                "remain pending. nuScenes mAP/NDS follow their separate native protocol. "
                "Published source: https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md")
+    if args.dsvt_accuracy:
+        caption = ("Partial T1: two of four measured FP16 backbone baselines, each on all 3,769 official KITTI validation frames. "
+                   "Feature encoder/head and fixed GPU NMS remain FP32. PointPillars uses its original TensorRT baseline; "
+                   "DSVT uses the self-trained fixed epoch-80 checkpoint and native PyTorch FP16 transformer 3D/dense 2D backbones, "
+                   "with FP32 coordinate construction and explicit position-embedding casts. KITTI Car 3D AP_R11 at strict IoU "
+                   "and moderate difficulty is reported. No verified published reference matches the DSVT recipe, so no DSVT "
+                   "reproduction delta or reference-quality claim is made. Two configurations remain pending; native accuracy "
+                   "protocols differ across KITTI and nuScenes. PointPillars published source: "
+                   "https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md")
     caption_path = figure_root / "captions.yaml"
     text = caption_path.read_text()
-    if "fp16_baseline_reproduction:" in text:
-        raise FileExistsError("T1 caption already exists; review before replacing")
-    caption_path.write_text(text.rstrip() + "\nfp16_baseline_reproduction: " + json.dumps(caption) + "\n")
+    import yaml
+    captions = yaml.safe_load(text)
+    captions["fp16_baseline_reproduction"] = caption
+    caption_path.write_text(yaml.safe_dump(captions, sort_keys=False, allow_unicode=True))
     print("Saved T1 TeX, PDF, PNG, caption and tagged accuracy ResultRows.")
 
 

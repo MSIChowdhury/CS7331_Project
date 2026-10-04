@@ -10,7 +10,7 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Latest session (2026-10-04T08:28:11.955461+00:00, DSVT training completed):**
+**Previous session (2026-10-04T08:28:11.955461+00:00, DSVT training completed):**
 The approved run exited successfully (Docker exit 0, no OOM kill) at
 2026-10-04T08:18:19Z, or October 4 at 03:18 CDT. All 80 epochs and 74,240
 optimizer updates completed in 11.067678 wall hours (about 11h 4m).
@@ -41,6 +41,50 @@ DSVT's checkpoint-training prerequisite is resolved; A3/A4 and Phase A remain
 open until acceptance/remaining prerequisites. Phase B remains gated.
 The submitted proposal is unchanged; the actual run fits the approved
 additional ~28-hour training reservation.
+
+**Latest session (2026-10-04T08:43:04.290326+00:00, full native DSVT validation):**
+Evaluated the fixed epoch-80 checkpoint on all 3,769 official KITTI validation
+frames, once with native FP32 and once with native FP16 in both transformer
+3D and dense 2D backbones; feature encoder/head stay FP32. Verified all
+15,076 validation files against manifest SHA-256, official split provenance
+and training disjointness. Labels remain outside inference. Every frame's
+backbone features/predictions passed CUDA dtype/finite checks; native KITTI
+IoU/AP code and fixed default NMS are unchanged. No validation tuning or
+checkpoint selection occurred.
+
+Strict KITTI 3D AP_R40 (%), moderate difficulty:
+
+| Class | FP32 | FP16 | FP16 minus FP32 (pp) |
+|---|---:|---:|---:|
+| Car (IoU 0.70) | 79.6257 | 79.5789 | -0.0468 |
+| Pedestrian (IoU 0.50) | 56.9959 | 56.9536 | -0.0422 |
+| Cyclist (IoU 0.50) | 68.2024 | 68.3737 | +0.1713 |
+
+Maximum absolute difference over all nine class/difficulty AP_R40 values:
+0.245647 pp. These are measured baseline accuracies, not a speed or E1-E4
+claim. FP16 Car moderate strict AP_R11 is 77.2162% (FP32 77.2470%); T1 uses
+R11 for model-zoo protocol compatibility. No verified published reference
+matches this self-trained DSVT recipe, so reproduction delta is undefined.
+Physical-microbatch-2 BatchNorm remains a training limitation.
+
+The initial FP32 attempt failed at native metadata conversion (image shape
+supplied as an ndarray; upstream expects a tensor). Corrected the adapter and
+preserved failed evidence. Both complete final runs passed. Native dtype,
+ground-truth isolation and provenance rejection are tested; 36 Docker tests
+pass with GPU access. Cache identities/hashes and all 18 ResultRows per tier
+verified; missing latency/energy remain absent.
+
+Evidence: experiments/phase_a_setup/2026-10-04-dsvt-kitti-{fp32,fp16}-evaluated/
+(native_evaluation.txt, accuracy.json, results.csv); cache predictions remain
+ignored. Tagged accuracy CSVs copied to results/csvs/.
+Updated the committed T1 TeX/PDF/PNG/caption to two of four measured baselines,
+with the missing DSVT published reference explicitly disclosed; T1 stays
+partial. Pinned the final checkpoint in src/pipeline/configurations.py.
+Fresh inventory: experiments/phase_a_setup/2026-10-04-dsvt-validated-inventory/
+and accuracy_comparison.json. All four model artifacts now pass; DSVT FP16
+accuracy/native execution is verified. A3/A4 remain open for remaining native
+precisions, SECOND FP16 accuracy and nuScenes authenticated data/inference.
+Phase B remains gated; no Observation E1-E4 or phase transition occurred.
 
 **Phase A implementation update (2026-10-03, KITTI data/precision/accuracy):**
 Prepared frozen train/calibration/validation/test/sweep roles with official
@@ -258,8 +302,8 @@ edits/new setup files were preserved; remote state was not fetched.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
 **Next action:** Complete remaining Phase A model/data/precision prerequisites
-and native FP16 baselines. The separate DSVT training has its own approval and
-progress artifacts; accept its final checkpoint only after native evaluation.
+and remaining native FP16 baselines. The fixed DSVT checkpoint now has verified
+full native FP32/FP16 accuracy; its remaining precision paths are unverified.
 Obtain authenticated nuScenes inputs and diagnose the pilot INT8 quality loss
 before claiming an acceptable accuracy/speed tradeoff. Preserve all four
 committed controls and review Phase A readiness before Phase B.
@@ -431,7 +475,7 @@ figure, limitations, and resource statement included; submission confirmed by Sa
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
 Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 0/6   Total: 0/11
-T1 partial: 1/4 configuration baselines measured (not counted complete)
+T1 partial: 2/4 configuration baselines measured; DSVT published reference unverified (not counted complete)
 Stretch — F6: 0/1
 ```
 
@@ -445,10 +489,10 @@ result. Report per config.
 
 | Config | Metric | Published | Measured | Delta |
 |---|---|---|---|---|
-| PointPillars+KITTI | mAP_3d (mod., Car) | ~77.3 | — | — |
+| PointPillars+KITTI | Car 3D AP_R11 (mod., strict IoU) | 77.28 | 77.2946 | +0.0146 pp |
 | SECOND+KITTI | Car 3D AP_R11 (mod.; model-zoo reference) | 78.62 (published FP32 checkpoint; not measured FP16) | — | — |
-| PointPillars+nuScenes | mAP | ~30-34 | — | — |
-| DSVT+KITTI | mAP_3d (mod., Car) | Unverified; prior range withdrawn | — | — |
+| PointPillars+nuScenes | mAP / NDS (model-zoo reference) | 44.63 / 58.23 | — | — |
+| DSVT+KITTI (self-trained) | Car 3D AP_R11 (mod., strict IoU) | No matched published reference | 77.2162 | Undefined |
 
 **Observation E1 (Amdahl's Law gap) — backs F2/T2, per config:**
 
@@ -553,7 +597,7 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 - [x] RAPL path probed; use read-only real powercap mount
 - [x] OpenPCDet pinned to 233f849829b6ac19afb8af8837a0246890908755
-- [ ] DSVT model config/checkpoint to pin (via OpenPCDet model zoo) — TBD
+- [x] DSVT model config/checkpoint pinned: existing LION recipe, self-trained fixed epoch 80; full native FP32/FP16 accuracy verified
 - [ ] Transformer-specific precision handling for DSVT — QKV/FFN
       linear projections quantize like conv weights, but LayerNorm
       may need separate treatment (kept higher precision) similar to

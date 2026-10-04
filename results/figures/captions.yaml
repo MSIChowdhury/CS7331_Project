@@ -5,4 +5,12 @@ pilot_stage_share: Proposal-only PointPillars/KITTI pilot, 50 fixed validation f
   shown left of zero, not normalized away. Segment labels give percentages; backbone
   callout uses marginal cost, while total latency uses pooled median. No bottleneck
   identity change was observed. This is not the full-study F1.
-fp16_baseline_reproduction: "Partial T1: FP16 backbone baseline reproduction on all 3,769 official KITTI validation frames. PFN and head remain FP32; GPU NMS uses fixed default settings. KITTI differences use strict Car 3D AP_R11 at moderate difficulty, matched to the pinned OpenPCDet model-zoo protocol. The original published checkpoint precision is not relabeled FP16. Three configurations remain pending. nuScenes mAP/NDS follow their separate native protocol. Published source: https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md"
+fp16_baseline_reproduction: 'Partial T1: two of four measured FP16 backbone baselines,
+  each on all 3,769 official KITTI validation frames. Feature encoder/head and fixed
+  GPU NMS remain FP32. PointPillars uses its original TensorRT baseline; DSVT uses
+  the self-trained fixed epoch-80 checkpoint and native PyTorch FP16 transformer 3D/dense
+  2D backbones, with FP32 coordinate construction and explicit position-embedding
+  casts. KITTI Car 3D AP_R11 at strict IoU and moderate difficulty is reported. No
+  verified published reference matches the DSVT recipe, so no DSVT reproduction delta
+  or reference-quality claim is made. Two configurations remain pending; native accuracy
+  protocols differ across KITTI and nuScenes. PointPillars published source: https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md'

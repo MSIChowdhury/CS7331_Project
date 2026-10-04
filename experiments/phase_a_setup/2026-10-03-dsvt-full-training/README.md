@@ -83,3 +83,8 @@ The fixed local artifact is weights/dsvt_kitti/checkpoint_epoch_80.pth.
 The final epoch's mean training loss is 0.153915; held-out accuracy is still
 unmeasured. Native KITTI validation and baseline integration are the next
 Phase A work. No Phase B transition or accuracy claim follows from training.
+
+Full native KITTI FP32 and FP16 validation subsequently completed on October 4.
+See [FP16 accuracy](../2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json) and
+[updated readiness](../2026-10-04-dsvt-validated-inventory/README.md).
+The fixed checkpoint is now registered for study integration; Phase B remains gated.

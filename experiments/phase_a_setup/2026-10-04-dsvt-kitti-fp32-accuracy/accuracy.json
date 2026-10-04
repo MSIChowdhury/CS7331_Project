@@ -1,0 +1,44 @@
+{
+  "timestamp_utc": "2026-10-04T08:32:24.288882+00:00",
+  "kind": "phase_a_baseline_accuracy",
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "backbone_precision": "fp32",
+  "status": "blocked",
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "phase_b_ready": false,
+  "scope": "Fixed epoch-80 checkpoint, full official KITTI validation, native strict IoU AP",
+  "precision_scope": "Transformer 3D and dense 2D backbones; VFE/head FP32; FP32 geometric position construction",
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "numba": "0.61.2",
+    "llvmlite": "0.44.0",
+    "cuda-python": "12.8.0",
+    "nuscenes-devkit": "1.1.11"
+  },
+  "frames": 3769,
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+  "config_sha256": "cba17b6041a6bd73f52eb9f37862425be3c3ba08785ebcb839dde7b31901b080",
+  "dataset_config_sha256": "614f737cc14fbcd0f78bde62a0b1c828b5581d0fac3c8199f56a187816406985",
+  "resolved_config_sha256": "e94b53130ac6d6bf5a75767407b6a5f1849f1e33235e1a06da0edf53825aee88",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 15076,
+    "error_count": 0,
+    "errors": []
+  },
+  "official_validation_split_sha256": "657ac4bcc1e156e5b106a4ca18e1f88e012787ea1d2b5d0adeea97fee903fa86",
+  "training_completion_sha256": "9afac004948ffc2749cb9f2a789caa2c4ba9c5e06180321a18db20adc8838dd3",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "tf32": false,
+  "completed_inference_frames": 0,
+  "checkpoint_selection": "Fixed epoch 80, no validation-based selection or hyperparameter tuning",
+  "training_limitation": "Microbatch 2 with accumulation 2 changes source batch-4 BatchNorm statistics",
+  "error": {
+    "type": "AttributeError",
+    "message": "'numpy.ndarray' object has no attribute 'cpu'"
+  }
+}
