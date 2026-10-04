@@ -13,7 +13,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--accuracy", type=Path, required=True)
     parser.add_argument("--dsvt-accuracy", type=Path, help="Completed fixed-checkpoint DSVT FP16 baseline")
+    parser.add_argument("--dsvt-reference", type=Path, help="Verified published DSVT AP_R11 comparator review")
     args = parser.parse_args()
+    if args.dsvt_reference and not args.dsvt_accuracy:
+        parser.error("--dsvt-reference requires --dsvt-accuracy")
+    reference = None
     record = json.loads(args.accuracy.read_text())
     if (record["status"] != "passed" or record["pipeline"] != "pointpillars"
             or record["dataset"] != "kitti" or record["backbone_precision"] != "fp16"
@@ -36,6 +40,18 @@ def main():
         dsvt_ap = dsvt["ap_r11_3d_strict"]["Car"]["moderate"]
         rows[3] = ["DSVT / KITTI (self-trained)", "Car 3D AP_R11, moderate",
                    "No matched reference", f"{dsvt_ap:.2f}", "—"]
+        if args.dsvt_reference:
+            reference = json.loads(args.dsvt_reference.read_text())
+            if (reference["status"] != "verified_published_comparator"
+                    or reference["pipeline"] != "dsvt" or reference["dataset"] != "kitti"
+                    or reference["metric"] != "KITTI strict 3D AP_R11 (%)"
+                    or reference["validation_frames"] != 3769
+                    or reference["local_evaluations"]["fp16"]["checkpoint_sha256"] != dsvt["checkpoint_sha256"]
+                    or reference["local_evaluations"]["fp16"]["ap_r11_3d"] != dsvt["ap_r11_3d_strict"]):
+                raise ValueError("DSVT reference must match the native metric and evaluated checkpoint")
+            published = reference["published_ap_r11_3d"]["Car"]["moderate"]
+            rows[3][2] = f"{published:.2f}*"
+            rows[3][4] = f"{dsvt_ap - published:+.2f}"
         measured += 1
     headers = ["Configuration", "Native accuracy protocol", "Published", "FP16 measured", "Delta (pp)"]
     figure_root = Path("results/figures")
@@ -60,7 +76,8 @@ def main():
             fontsize=9, transform=ax.transAxes)
     ax.text(0, .10, "PointPillars: TensorRT. DSVT: native PyTorch 3D transformer and 2D backbones; fixed epoch-80 checkpoint.",
             fontsize=9, transform=ax.transAxes)
-    ax.text(0, .02, "No verified published DSVT reference matches this recipe; its delta is undefined. Two entries remain pending." if measured == 2 else
+    ax.text(0, .02, "* DSVT: LION (NeurIPS 2024), Table 8 reproduction; training batch differs. Two entries remain pending." if reference else
+            "No verified published DSVT comparator supplied; its delta is undefined. Two entries remain pending." if measured == 2 else
             "Pending entries are unmeasured. nuScenes mAP/NDS and KITTI IoU-based AP use different protocols.",
             fontsize=9, transform=ax.transAxes)
     fig.savefig(figure_root / "fp16_baseline_reproduction.pdf", bbox_inches="tight")
@@ -90,6 +107,18 @@ def main():
                    "reproduction delta or reference-quality claim is made. Two configurations remain pending; native accuracy "
                    "protocols differ across KITTI and nuScenes. PointPillars published source: "
                    "https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md")
+    if reference:
+        caption = ("Partial T1: two of four measured FP16 backbone baselines, each on all 3,769 official KITTI validation frames. "
+                   "Feature encoder/head and fixed GPU NMS remain FP32. PointPillars uses TensorRT; DSVT uses the fixed "
+                   "self-trained epoch-80 checkpoint with native PyTorch FP16 transformer 3D/dense 2D backbones. "
+                   "Comparisons use strict KITTI Car 3D AP_R11 at moderate difficulty. DSVT published 77.4% is the LION "
+                   "authors' DSVT-Pillar reproduction (NeurIPS 2024, appendix A.1, Table 8), not an original DSVT-author "
+                   "KITTI result. The same 3,712/3,769 split and SECOND BEV/head recipe are used; local microbatch 2 "
+                   "with accumulation 2 changes source batch-4 BatchNorm. Published values are rounded; one local seed "
+                   "does not establish statistical equivalence. No speed/energy reproduction claim. Two configurations "
+                   "remain pending; KITTI and nuScenes use different native accuracy protocols. PointPillars source: "
+                   "https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md. "
+                   "DSVT comparator source: " + reference["source"]["url"])
     caption_path = figure_root / "captions.yaml"
     text = caption_path.read_text()
     import yaml

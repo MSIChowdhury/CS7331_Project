@@ -42,7 +42,7 @@ open until acceptance/remaining prerequisites. Phase B remains gated.
 The submitted proposal is unchanged; the actual run fits the approved
 additional ~28-hour training reservation.
 
-**Latest session (2026-10-04T08:43:04.290326+00:00, full native DSVT validation):**
+**Previous session (2026-10-04T08:43:04.290326+00:00, full native DSVT validation):**
 Evaluated the fixed epoch-80 checkpoint on all 3,769 official KITTI validation
 frames, once with native FP32 and once with native FP16 in both transformer
 3D and dense 2D backbones; feature encoder/head stay FP32. Verified all
@@ -85,6 +85,33 @@ and accuracy_comparison.json. All four model artifacts now pass; DSVT FP16
 accuracy/native execution is verified. A3/A4 remain open for remaining native
 precisions, SECOND FP16 accuracy and nuScenes authenticated data/inference.
 Phase B remains gated; no Observation E1-E4 or phase transition occurred.
+
+**Latest session (2026-10-04T08:51:42.266840+00:00, published DSVT comparison):**
+Checked the primary LION NeurIPS 2024 paper, appendix A.1 / Table 8 (PDF page
+15). Its DSVT-Pillar* row is explicitly a LION-author reproduction and uses
+11-recall KITTI 3D AP on the 3,712/3,769 split. This reference was missed in
+the previous session; it supersedes the earlier missing-reference statement.
+
+| Class | Published moderate AP_R11 (%) | Local FP32 | Local FP16 | FP16 minus published (pp) |
+|---|---:|---:|---:|---:|
+| Car | 77.4 | 77.2470 | 77.2162 | -0.1838 |
+| Pedestrian | 56.8 | 57.6723 | 57.6553 | +0.8553 |
+| Cyclist | 67.1 | 67.6948 | 67.8284 | +0.7284 |
+
+Moderate scores are numerically close (all within 0.86 pp). This statement
+does not apply to every difficulty: FP16 Cyclist easy is +1.7802 pp.
+The paper reports one-decimal values and does not pin seed/checkpoint/code
+revision/inference precision; local microbatch 2/accumulation 2 changes the
+source batch-4 BatchNorm. No statistical equivalence or original-author
+KITTI leaderboard replication is claimed. AP_R11 comparisons must not be
+mixed with the prior AP_R40 results. No retraining, validation tuning, new
+experiment, speed/energy result or Observation E1-E4 occurred.
+
+Saved all nine class/difficulty comparisons for both tiers in
+experiments/phase_a_setup/2026-10-04-dsvt-validated-inventory/published_reference_review.json.
+Updated T1's qualified published comparator, delta, PDF/PNG/TeX and caption;
+T1 remains partial (2/4), and Phase B remains gated.
+Source: https://papers.nips.cc/paper_files/paper/2024/file/189699197ead7a012c7fa4cdc4cc413d-Paper-Conference.pdf
 
 **Phase A implementation update (2026-10-03, KITTI data/precision/accuracy):**
 Prepared frozen train/calibration/validation/test/sweep roles with official
@@ -475,7 +502,7 @@ figure, limitations, and resource statement included; submission confirmed by Sa
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
 Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 0/6   Total: 0/11
-T1 partial: 2/4 configuration baselines measured; DSVT published reference unverified (not counted complete)
+T1 partial: 2/4 configuration baselines measured; DSVT compared to qualified LION Table 8 reference (not counted complete)
 Stretch — F6: 0/1
 ```
 
@@ -492,7 +519,7 @@ result. Report per config.
 | PointPillars+KITTI | Car 3D AP_R11 (mod., strict IoU) | 77.28 | 77.2946 | +0.0146 pp |
 | SECOND+KITTI | Car 3D AP_R11 (mod.; model-zoo reference) | 78.62 (published FP32 checkpoint; not measured FP16) | — | — |
 | PointPillars+nuScenes | mAP / NDS (model-zoo reference) | 44.63 / 58.23 | — | — |
-| DSVT+KITTI (self-trained) | Car 3D AP_R11 (mod., strict IoU) | No matched published reference | 77.2162 | Undefined |
+| DSVT+KITTI (self-trained) | Car 3D AP_R11 (mod., strict IoU) | 77.4 (LION Table 8 reproduction; batch differs) | 77.2162 | -0.1838 pp |
 
 **Observation E1 (Amdahl's Law gap) — backs F2/T2, per config:**
 

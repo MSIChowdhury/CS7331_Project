@@ -1,0 +1,136 @@
+{
+  "timestamp_utc": "2026-10-04T08:51:42.266840+00:00",
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "kind": "published_reference_review",
+  "status": "verified_published_comparator",
+  "source": {
+    "title": "LION: Linear Group RNN for 3D Object Detection in Point Clouds",
+    "venue": "NeurIPS 2024",
+    "url": "https://papers.nips.cc/paper_files/paper/2024/file/189699197ead7a012c7fa4cdc4cc413d-Paper-Conference.pdf",
+    "pdf_page": 15,
+    "section": "A.1",
+    "table": 8,
+    "row": "DSVT-Pillar*",
+    "attribution": "LION authors' reproduction of DSVT, not an original DSVT-author KITTI leaderboard result"
+  },
+  "metric": "KITTI strict 3D AP_R11 (%)",
+  "train_frames": 3712,
+  "validation_frames": 3769,
+  "published_ap_r11_3d": {
+    "Car": {
+      "easy": 87.3,
+      "moderate": 77.4,
+      "hard": 76.2
+    },
+    "Pedestrian": {
+      "easy": 61.4,
+      "moderate": 56.8,
+      "hard": 51.8
+    },
+    "Cyclist": {
+      "easy": 82.3,
+      "moderate": 67.1,
+      "hard": 63.7
+    }
+  },
+  "published_map_all_nine": 69.3,
+  "comparability": {
+    "matched": [
+      "DSVT-Pillar architecture family, sourced from the LION repository",
+      "3,712 train / 3,769 validation split",
+      "3 classes, 3 difficulties, 11-recall 3D AP",
+      "SECOND BEV backbone/head recipe"
+    ],
+    "limitations": [
+      "Published values rounded to one decimal place",
+      "Single local training seed; no statistical equivalence claim",
+      "Local microbatch 2 with accumulation 2 differs from source physical batch 4 and changes BatchNorm statistics",
+      "Table does not identify the exact code revision, checkpoint, seed or inference precision; comparator is not proof of bit-exact reproduction",
+      "Accuracy only; no speed or energy comparison"
+    ]
+  },
+  "local_evaluations": {
+    "fp32": {
+      "accuracy_record": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-fp32-evaluated/accuracy.json",
+      "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+      "ap_r11_3d": {
+        "Car": {
+          "easy": 87.0538,
+          "moderate": 77.247,
+          "hard": 76.402
+        },
+        "Pedestrian": {
+          "easy": 62.1159,
+          "moderate": 57.6723,
+          "hard": 53.046
+        },
+        "Cyclist": {
+          "easy": 83.8138,
+          "moderate": 67.6948,
+          "hard": 63.1098
+        }
+      },
+      "minus_published_pp": {
+        "Car": {
+          "easy": -0.24620000000000175,
+          "moderate": -0.1530000000000058,
+          "hard": 0.20199999999999818
+        },
+        "Pedestrian": {
+          "easy": 0.7159000000000049,
+          "moderate": 0.8723000000000027,
+          "hard": 1.2460000000000022
+        },
+        "Cyclist": {
+          "easy": 1.5138000000000034,
+          "moderate": 0.5948000000000064,
+          "hard": -0.590200000000003
+        }
+      },
+      "mean_all_nine": 69.79504444444444,
+      "max_absolute_moderate_difference_pp": 0.8723000000000027
+    },
+    "fp16": {
+      "accuracy_record": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json",
+      "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+      "ap_r11_3d": {
+        "Car": {
+          "easy": 87.0526,
+          "moderate": 77.2162,
+          "hard": 76.3651
+        },
+        "Pedestrian": {
+          "easy": 62.0898,
+          "moderate": 57.6553,
+          "hard": 53.0004
+        },
+        "Cyclist": {
+          "easy": 84.0802,
+          "moderate": 67.8284,
+          "hard": 63.2826
+        }
+      },
+      "minus_published_pp": {
+        "Car": {
+          "easy": -0.24739999999999895,
+          "moderate": -0.18380000000000507,
+          "hard": 0.16509999999999536
+        },
+        "Pedestrian": {
+          "easy": 0.6897999999999982,
+          "moderate": 0.8552999999999997,
+          "hard": 1.200400000000002
+        },
+        "Cyclist": {
+          "easy": 1.7802000000000078,
+          "moderate": 0.7284000000000077,
+          "hard": -0.41740000000000066
+        }
+      },
+      "mean_all_nine": 69.84117777777777,
+      "max_absolute_moderate_difference_pp": 0.8552999999999997
+    }
+  },
+  "phase_b_ready": false
+}

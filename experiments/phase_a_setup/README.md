@@ -197,9 +197,13 @@ FP16 covers both transformer 3D and dense 2D backbones; the feature encoder,
 head and geometric position construction remain FP32. Learned positional
 embedding inputs are explicitly cast to their module dtype. No inference
 timing, energy or Observation E1-E4 is claimed. The original batch-4 training
-recipe used microbatch 2/accumulation 2 locally; no matched published DSVT
-accuracy reference was verified. The T1 reproduction delta is therefore
-undefined. T1 now contains two measured baselines and remains partial.
+recipe used microbatch 2/accumulation 2 locally. The October 4 source review
+found the LION authors' DSVT-Pillar reproduction in appendix Table 8 (NeurIPS
+2024): Car moderate AP_R11 77.4%, versus local FP16 77.2162% (-0.1838 pp).
+This qualified comparator uses the same split and metric; batch/BatchNorm,
+seed and exact-revision differences prevent a claim of exact reproduction.
+T1 now contains two measured baselines and remains partial. The reference
+review supersedes the earlier statement that no published comparator existed.
 
 [FP32 accuracy](2026-10-04-dsvt-kitti-fp32-evaluated/accuracy.json),
 [FP16 accuracy](2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json), and
