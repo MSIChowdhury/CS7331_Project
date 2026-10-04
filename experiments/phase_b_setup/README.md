@@ -1,5 +1,7 @@
 # Phase B implementation and current prerequisites
 
+Latest prerequisite finding: native FP4 Conv2d is unavailable in the selected TensorRT path; FP4 Q/DQ builds fall back to FP16 weighted computation. Phase B is stopped at the explicit AGENTS.md review gate. See 2026-10-04-fp4-feasibility-review/README.md for inspector evidence, source support and the concrete continuation choices. No study timing or observation was generated.
+
 Latest completion check: full nuScenes download, native preparation and all 6,019-frame FP16 accuracy validation completed successfully on October 4. All four FP16 baselines are now complete; T1 is updated. See ../phase_a_setup/2026-10-04-nuscenes-fp16-evaluated/completion_review.json and ../phase_a_setup/2026-10-04-nuscenes-validated-inventory/ for current evidence. Earlier download notes below describe the implementation-time snapshot. The full Phase B sweep remains blocked by precision prerequisites.
 
 The measurement workflow is implemented for the verified paths; the complete

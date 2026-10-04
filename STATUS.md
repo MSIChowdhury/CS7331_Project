@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** All four FP16 baselines complete; remaining Phase A precision prerequisites block the implemented Phase B sweep
+**Current phase:** Four FP16 baselines complete; Phase B stopped at required native-FP4 backbone feasibility review
 **Last updated:** 2026-10-04
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -189,7 +189,7 @@ Current Phase A remains open; actual Phase B characterization counts stay
 zero. Submitted proposal and four-config scope remain unchanged.
 Official download source: https://registry.opendata.aws/motional-nuscenes/
 
-**Latest session (2026-10-04T20:14:20.016784+00:00, nuScenes completed and baseline verified):**
+**Previous session (2026-10-04T20:14:20.016784+00:00, nuScenes completed and baseline verified):**
 The background download completed at 2026-10-04T12:22:33Z. All 11 official
 archives (135.42 GB compressed) passed published multipart ETag checks,
 local SHA-256 and safe extraction. Native ten-sweep train/val preparation
@@ -216,6 +216,41 @@ FP8/INT8/FP4/INT4. SECOND BF16 still fails in the installed spconv backend.
 Frozen calibration engines and unavailable LLC counter limitations remain.
 FP4 native support is unverified, not declared unavailable.
 Scope and proposal are unchanged; Phase B characterization counts remain zero.
+
+**Latest session (2026-10-04T20:22:55.728559+00:00, native FP4 review gate):**
+Sameer requested finishing all prerequisite steps and Phase B. Reverified
+Docker prerequisites: RTX 5080 sm_120, no torch.float4_e2m1fn, pinned
+OpenPCDet import, nuScenes 1.1.11, perf/ncu available.
+
+Ran six bounded TensorRT setup builds with actual pinned PointPillars first
+Conv2d weights and synthetic cropped features, plus synthetic GEMM controls.
+All six built and ran finite. The four FP16/FP8 controls showed requested-type
+weighted-kernel inputs; FP4 Q/DQ Conv2d and GEMM both dequantized to Half and
+used FP16 weighted tactics. Successful graph construction is not native FP4
+arithmetic. NVIDIA's Model Optimizer Conv2d compatibility notes corroborate
+FP8/INT8 quantization support and overrides from NVFP4/INT4 modes.
+The FP4 GEMM probe is static block-Q/DQ, not a complete double-scale NVFP4
+recipe; no global native-GEMM absence claim is made.
+
+Native FP4 Conv2d is unavailable in the selected TensorRT backbone path.
+Triggered AGENTS.md's explicit stop-and-review gate. No Phase B sweep,
+timing/energy/AP or E1-E4 result was generated; no >4-hour experiment started.
+Existing all-native readiness requirements remain enforced; no fallback was
+silently promoted. SECOND's installed spconv dtype map still lacks BF16/FP8
+(and existing BF16 execution failure remains). INT4 TensorRT is weight-only
+GEMM with higher-precision math, not INT4 activation arithmetic.
+
+Saved reproducible scripts/check_low_precision_feasibility.py, full builder/
+inspector evidence and setup-only coverage.csv in
+experiments/phase_b_setup/2026-10-04-fp4-feasibility-review/.
+Verification: 55 Docker tests passed, including rejection of FP4 conversion-only
+graphs as native weighted computation. No raw data, weights or engines committed.
+Proposed review choice: finish supported native measurements and explicitly
+label existing fake-quant controls, marking unavailable native-FP4 E1/E2
+tests untestable; alternatively retain native FP4 and investigate another
+backend. This changes the attainable native-precision claim and needs the
+required review. Phase B remains incomplete; no active experiment remains.
+Source: https://github.com/NVIDIA/Model-Optimizer/blob/main/examples/torch_onnx/README.md
 
 **Phase A implementation update (2026-10-03, KITTI data/precision/accuracy):**
 Prepared frozen train/calibration/validation/test/sweep roles with official
