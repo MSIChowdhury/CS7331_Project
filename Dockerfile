@@ -41,6 +41,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2
 # Bypass Ubuntu's perf wrapper, which expects the host kernel's package.
 RUN ln -s "$(find -L /usr/lib/linux-tools -name perf -type f | sort | tail -n 1)" /usr/local/bin/perf \
     && ln -s /opt/nvidia/nsight-compute/2025.1.1/ncu /usr/local/bin/ncu
+# Native-FP4 feasibility uses NVIDIA's existing SM120 kernel, never fake quantization.
+# Keep detector dependencies unchanged; pin upstream source for reproducibility.
+ARG CUTLASS_COMMIT=ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e
+RUN git clone --depth 1 --branch v3.9.2 https://github.com/NVIDIA/cutlass.git /opt/cutlass \
+    && test "$(git -C /opt/cutlass rev-parse HEAD)" = "$CUTLASS_COMMIT" \
+    && cmake -S /opt/cutlass -B /opt/cutlass/build \
+       -DCUTLASS_NVCC_ARCHS=120a -DCUTLASS_ENABLE_TESTS=OFF \
+       -DCUTLASS_ENABLE_EXAMPLES=ON -DCUTLASS_ENABLE_PROFILER=OFF \
+    && cmake --build /opt/cutlass/build \
+       --target 79a_blackwell_geforce_nvfp4_bf16_gemm -j2 \
+    && ln -s /opt/cutlass/build/examples/79_blackwell_geforce_gemm/79a_blackwell_geforce_nvfp4_bf16_gemm \
+       /usr/local/bin/bmq-nvfp4-gemm
+
 WORKDIR /workspace
 COPY . /workspace
 # Import the installed wheel with its compiled CUDA extensions, not the

@@ -1,0 +1,19 @@
+# Phase A configuration inventory
+
+Current artifact verification and precision setup evidence; Phase B is gated.
+
+| Configuration | Pinned artifacts | Verified native precision paths |
+|---|---|---|
+| pointpillars_kitti | Pass | FP16, BF16, FP8, INT8 |
+| second_kitti | Pass | FP16 |
+| pointpillars_nuscenes | Pass | FP16, BF16, FP8, INT8 |
+| dsvt_kitti | Pass | FP16, BF16 |
+
+Remaining prerequisites:
+
+- pointpillars_kitti: remaining precision checks fp4, int4
+- second_kitti: remaining precision checks bf16, fp8, int8, fp4, int4
+- pointpillars_nuscenes: remaining precision checks fp4, int4
+- dsvt_kitti: remaining precision checks fp8, int8, fp4, int4
+
+Full details: [inventory.json](inventory.json).

@@ -1,0 +1,91 @@
+{
+  "timestamp_utc": "2026-10-04T23:21:14.404553+00:00",
+  "kind": "native_fp4_projection_setup",
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "status": "passed",
+  "frames": [
+    {
+      "frame": "000095",
+      "input_shape": [
+        4413,
+        192
+      ],
+      "rows": 4413,
+      "status": "passed",
+      "native_vs_quantized_reference_max_abs": 0.0,
+      "native_vs_quantized_reference_relative_l2": 0.0,
+      "quantized_vs_original_projection_relative_l2": 0.051662471145391464,
+      "clipped_input_values": 0,
+      "clipped_weight_values": 0
+    },
+    {
+      "frame": "000131",
+      "input_shape": [
+        5669,
+        192
+      ],
+      "rows": 5669,
+      "status": "passed",
+      "native_vs_quantized_reference_max_abs": 0.0,
+      "native_vs_quantized_reference_relative_l2": 0.0,
+      "quantized_vs_original_projection_relative_l2": 0.051238324493169785,
+      "clipped_input_values": 0,
+      "clipped_weight_values": 0
+    },
+    {
+      "frame": "000142",
+      "input_shape": [
+        2600,
+        192
+      ],
+      "rows": 2600,
+      "status": "passed",
+      "native_vs_quantized_reference_max_abs": 0.0,
+      "native_vs_quantized_reference_relative_l2": 0.0,
+      "quantized_vs_original_projection_relative_l2": 0.05219343677163124,
+      "clipped_input_values": 0,
+      "clipped_weight_values": 0
+    }
+  ],
+  "study_results": false,
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "cutlass_commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+  "implementation_sha256": {
+    "/workspace/src/pipeline/native_fp4.py": "b7958bdcb75b70f79d65f09a209b10301e6948c15d00e101ac38d7b5ca55a3aa",
+    "/workspace/src/pipeline/native/nvfp4.cpp": "10269f308baa8e5ed4b999c7ef9711b7b4247c801152a2e971a9bc3be29820a1",
+    "/workspace/src/pipeline/native/nvfp4.cu": "63be3b679ae0cba00b3bd26d6b15a0d1d59664f81ddb5982db61e4c1bf28c710"
+  },
+  "precision_scope": "One captured FFN linear1 projection, not the complete DSVT backbone",
+  "recipe": "E2M1 operands, positive E4M3 block scales of 16, global scale fixed at 1, FP32 accumulation/BF16 GEMM output and FP32 bias.",
+  "runtime_cost_boundary": "Callable includes FP32 boundary casts, contiguous packing, dynamic A/W quantization, native GEMM, output conversion and bias. No costs are hidden; this setup reports no latency.",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+  "layer": "stage_0.0.encoder_list.0.win_attn.linear1",
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 12,
+    "error_count": 0,
+    "errors": []
+  },
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "capability": [
+    12,
+    0
+  ],
+  "weight_shape": [
+    384,
+    192
+  ],
+  "captured_weight_sha256": "130fbf591232709170990d8188b75d62ec3a1a2c59ad3d23959b43382505f7e5",
+  "extension_path": "experiments/phase_a_setup/2026-10-04-native-nvfp4/cache/extension/bmq_nvfp4_sm120.so",
+  "extension_sha256": "ad9c17456059d42bed5c32437039b8c67698281cf9090e4443bb8d0f51c4119a",
+  "native_instruction_count": 64,
+  "native_instruction_example": "/*5720*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R88, R92.reuse, R4, R0, R8.reuse, URZ       &req={3,1}               ?trans1;           /* 0x7088005c5804747f */",
+  "numerical_acceptance": "BF16-output comparison rtol=.02 / atol=.004 declared before the run; quantization drift vs original reported separately.",
+  "native_backbone_precision_verified": false,
+  "phase_b_ready": false,
+  "no_speedup_claim": "Projection correctness/native arithmetic established only; no full-model substitution, AP or pipeline speedup established.",
+  "finished_utc": "2026-10-04T23:22:39.247216+00:00"
+}

@@ -35,7 +35,12 @@ class StageHarness:
             from src.pipeline.nuscenes import PointPillarsNuScenes
             if not evidence.get("data_manifest"):
                 raise ValueError("nuScenes requires its verified complete ten-sweep manifest")
-            return cls(PointPillarsNuScenes(evidence["data_manifest"], precision), "pointpillars", "pytorch")
+            wrapper=PointPillarsNuScenes(evidence["data_manifest"], "fp32" if evidence.get("engine") else precision)
+            if evidence.get("engine"):
+                if evidence["engine"].get("status")!="passed":
+                    raise ValueError("nuScenes engine is not verified")
+                wrapper.engine=TensorRTBackbone(Path(evidence["engine"]["path"]))
+            return cls(wrapper, "pointpillars", "tensorrt" if wrapper.engine else "pytorch")
         if spec["pipeline"] == "pointpillars":
             wrapper = PointPillarsPilot(Path(root), Path("weights") / spec["checkpoint"])
             engine = evidence.get("engine", {})

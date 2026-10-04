@@ -18,7 +18,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--backbone-precision",choices=("fp32","fp16"),default="fp16")
+    parser.add_argument("--backbone-precision",choices=("fp32","fp16","bf16","fp8","int8"),default="fp16")
+    parser.add_argument("--engine-evidence",type=Path)
     args=parser.parse_args()
     if args.output.exists():raise FileExistsError(args.output)
     args.output.mkdir(parents=True);cache=args.output/"cache";cache.mkdir()
@@ -34,7 +35,15 @@ def main():
         if integrity["status"]!="passed":raise ValueError("nuScenes inputs failed integrity verification")
         torch.set_num_threads(1);torch.manual_seed(7331)
         torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
-        pipeline=PointPillarsNuScenes(args.manifest,args.backbone_precision)
+        pipeline=PointPillarsNuScenes(args.manifest,"fp32" if args.engine_evidence else args.backbone_precision)
+        if args.engine_evidence:
+            from src.pipeline.study_engines import verified_study_engine
+            from src.pipeline.tensorrt_backbone import TensorRTBackbone
+            engine,evidence=verified_study_engine(args.engine_evidence,pipeline.spec,args.manifest,args.backbone_precision)
+            pipeline.engine=TensorRTBackbone(engine)
+            record.update(engine_sha256=sha256(engine),engine_evidence=str(args.engine_evidence),
+                          engine_evidence_sha256=sha256(args.engine_evidence),
+                          native_weighted_coverage=evidence["coverage"],calibration=evidence["calibration"])
         ids=manifest["roles"]["full_validation"]
         record.update(frames=len(ids),manifest_sha256=sha256(args.manifest),
             checkpoint_sha256=pipeline.spec["checkpoint_sha256"],config_sha256=pipeline.spec["config_sha256"],
@@ -66,7 +75,7 @@ def main():
                       native_metrics_sha256=sha256(summary_path))
         rows=[ResultRow("full_val",args.backbone_precision,"full","accuracy",None,None,None,0,0,
               experiment="phase_a_baseline",evaluation_mode="accuracy",pipeline="pointpillars",dataset="nuscenes",
-              backend="pytorch",map_metric=value,accuracy_metric=metric).to_dict()
+              backend="tensorrt" if args.engine_evidence else "pytorch",map_metric=value,accuracy_metric=metric).to_dict()
               for metric,value in (("nuScenes center-distance mAP (%)",mAP),("nuScenes NDS (%)",NDS))]
         with (args.output/"results.csv").open("w",newline="") as stream:
             writer=csv.DictWriter(stream,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)

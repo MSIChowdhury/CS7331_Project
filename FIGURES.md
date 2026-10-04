@@ -77,6 +77,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 0/5   Tables: 0/6   Total: 0/11
+Committed — Figures: 0/5   Tables: 1/6   Total: 1/11
 Stretch — F6: 0/1
 ```

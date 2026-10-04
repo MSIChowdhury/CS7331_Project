@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "2026-10-04T22:49:43.897774+00:00",
+  "status": "blocked",
+  "kind": "sparse_int8_layer_feasibility",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "scope": "One eligible sparse convolution; no complete INT8 SECOND backbone",
+  "frames": [],
+  "study_results": false,
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "native_backbone_precision_verified": false,
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "checkpoint_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136",
+  "spconv_version": "2.3.8",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 12,
+    "error_count": 0,
+    "errors": []
+  },
+  "ineligible_layers": [
+    {
+      "name": "conv_input.0",
+      "input_channels": 4,
+      "output_channels": 16
+    },
+    {
+      "name": "conv1.0.0",
+      "input_channels": 16,
+      "output_channels": 16
+    },
+    {
+      "name": "conv2.0.0",
+      "input_channels": 16,
+      "output_channels": 32
+    }
+  ],
+  "layer": "conv2.1.0",
+  "weight_shape": [
+    32,
+    3,
+    3,
+    3,
+    32
+  ],
+  "calibration": {
+    "frame_ids": [
+      "000095",
+      "000131",
+      "000142"
+    ],
+    "input_scale": 0.04217391877662478,
+    "output_scale": 0.30305655171552043,
+    "method": "Three frozen training frames for layer feasibility only; symmetric per-channel weights"
+  },
+  "error": {
+    "type": "RuntimeError",
+    "message": "/io/include/tensorview/cuda/nvrtc.h(96)\ncompileResult == NVRTC_SUCCESS assert faild. nvrtc compile failed. log: \n nvrtc: error: invalid value for --gpu-architecture (-arch)\n"
+  }
+}

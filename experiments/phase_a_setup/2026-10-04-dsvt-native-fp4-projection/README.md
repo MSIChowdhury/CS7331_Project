@@ -1,0 +1,1 @@
+Historical feasibility check, superseded by ../2026-10-04-dsvt-native-fp4-final/. The extension was rebuilt after the final Docker image change; fresh numerical and kernel capture evidence was collected for its new binary hash.

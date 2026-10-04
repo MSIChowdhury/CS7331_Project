@@ -37,8 +37,9 @@ def main():
     parser.add_argument("--root", type=Path, default=Path("data/kitti"))
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--backbone-precision", choices=("fp32", "fp16", "int8"), default="fp16")
+    parser.add_argument("--backbone-precision", choices=("fp32", "fp16", "bf16", "fp8", "int8"), default="fp16")
     parser.add_argument("--reuse-inference", type=Path, help="Trusted local prior run; verify provenance and cached frame identities")
+    parser.add_argument("--engine-evidence", type=Path, help="Verified frozen-training study engine; no pilot substitution")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
@@ -76,10 +77,22 @@ def main():
         from pcdet.datasets.kitti.kitti_dataset import KittiDataset
         torch.set_num_threads(1)
         torch.manual_seed(7331)
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
         pipeline = PointPillarsPilot(args.root.resolve(), Path("weights/pointpillar.pth").resolve())
         dataset = KittiDataset(pipeline.config.DATA_CONFIG, pipeline.config.CLASS_NAMES,
                                training=False, root_path=args.root.resolve())
-        if args.backbone_precision != "fp32":
+        if args.engine_evidence:
+            from src.pipeline.study_engines import verified_study_engine
+            engine, evidence = verified_study_engine(args.engine_evidence, spec, args.manifest, args.backbone_precision)
+            pipeline.engine = TensorRTBackbone(engine)
+            record.update(engine_sha256=sha256(engine), engine_evidence=str(args.engine_evidence),
+                          engine_evidence_sha256=sha256(args.engine_evidence),
+                          native_weighted_coverage=evidence["coverage"],
+                          calibration=evidence["calibration"], tf32=False)
+        elif args.backbone_precision != "fp32":
+            if args.backbone_precision not in ("fp16", "int8"):
+                raise ValueError("Study engine evidence required for this precision")
             metadata = json.loads(Path("experiments/phase_0_pilot/run/metadata.json").read_text())
             engine = Path("experiments/phase_0_pilot/run/cache") / ("backbone_" + args.backbone_precision + ".engine")
             if check_artifact(engine, metadata["engine_sha256"][args.backbone_precision])["status"] != "passed":

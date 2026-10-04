@@ -41,7 +41,7 @@ def main(pipeline_name="dsvt"):
     parser.add_argument("--root", type=Path, default=Path("data/kitti"))
     parser.add_argument("--manifest", type=Path, default=Path("experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--backbone-precision", choices=("fp32", "fp16"), default="fp32")
+    parser.add_argument("--backbone-precision", choices=("fp32", "fp16", "bf16"), default="fp32")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)

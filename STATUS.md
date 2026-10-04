@@ -2,13 +2,69 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Four FP16 baselines complete; Phase B stopped at required native-FP4 backbone feasibility review
+**Current phase:** Native precision feasibility/quality checks complete; full Phase B remains gated by unresolved backbone precision paths
 **Last updated:** 2026-10-04
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
+
+**Current session (2026-10-04T23:28:46.015563+00:00, user-authorized native precision implementation):**
+Sameer requested implementing the bounded native feasibility and real-supported-path
+plan. This resolves the previous decision about whether to attempt native FP4;
+it does not authorize presenting floating-point convolution fallbacks as FP4.
+
+Built and pinned NVIDIA CUTLASS 3.9.2 commit
+ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e in Docker, targeting RTX 5080 SM120a.
+The upstream native E2M1/E4M3-scaled GEMM correctness example passed.
+The PyTorch-callable projection reuses this kernel and includes activation/weight
+packing, scale construction, conversions, GEMM and bias in its call boundary.
+All three real captured DSVT FFN projections (4,413/5,669/2,600 rows, K192/N384)
+exactly matched the reference computed from the quantized values. Relative feature
+drift against the original FP32 layer was 5.12–5.22%, not a detector AP result.
+Nsight captured the actual SM120 block-scaled FP4 kernel; the binary contains
+64 E2M1/E2M1 OMMA instructions. No full detector FP4 support or speedup is claimed.
+
+PointPillars/KITTI and PointPillars/nuScenes now each have dedicated FP16, BF16,
+FP8 and INT8 TensorRT engines, with training-only calibration on the exact frozen
+100 identities. The FP32 export check passed before building quantized engines.
+Inspector, model, config, dataset and engine hashes are enforced; historical
+pilot engines cannot silently become study engines. FP16 transposed-convolution
+fallbacks and FP32 encoder/head boundaries are disclosed.
+Full KITTI validation completed for all four tiers. Car moderate strict AP_R11:
+FP16 77.2934%, BF16 77.2739%, FP8 76.9380%, INT8 62.5550%.
+The INT8 entropy recipe loses 14.7384 pp and is not accuracy-preserving.
+DSVT BF16 also completed full validation: Car moderate AP_R11 77.2547%,
++0.0385 pp versus its FP16 baseline. Its training BatchNorm limitation remains.
+
+Full nuScenes validation completed for all four matched engines, each on all
+6,019 keyframes. Native mAP / NDS (%):
+FP16 44.6728 / 58.2738; BF16 44.6954 / 58.2682;
+FP8 43.3328 / 57.5638; INT8 23.9004 / 43.7981.
+FP8 loses 1.3400 mAP pp; INT8 loses 20.7723 mAP pp versus matched FP16.
+Independent remaining accuracy checks ran concurrently; no latency/energy
+benchmark used concurrent execution. Every individual job finished below four
+hours. These are setup/quality checks, not Observations E1–E4.
+Source/binary fingerprints were refreshed after the final source cleanup;
+the final native FP4 kernel capture matches the committed source hashes.
+An upstream spconv INT8 probe on one eligible real SECOND layer stopped at an
+NVRTC compilation failure: cumm-cu126 bundles NVRTC 12.6, which rejects sm_120.
+Three earlier sparse layers also fail upstream INT8 channel-alignment requirements.
+This is an installed-software limitation, not a claim that Blackwell cannot run INT8.
+
+Evidence and reproduction commands:
+experiments/phase_a_setup/2026-10-04-native-precision-review/README.md.
+The final 67-test suite passed with GPU access, including a negative test that
+rejects projection-only FP4 proof as complete-backbone support. The native
+PointPillars ablation smoke passed all 16 real-frame checks across eight paths
+(two datasets/four tiers), including isolated NMS and all four stage ablations.
+T1 was regenerated with the matched TensorRT FP16 baselines and accurate
+backend captions. nuScenes FP16: 44.6728% mAP / 58.2738% NDS.
+
+Full Phase B remains incomplete: native complete-backbone FP4/INT4 paths and
+other SECOND/DSVT precision prerequisites remain unresolved. No new publication
+figure or evaluation axis was added.
 
 **Previous session (2026-10-04T08:28:11.955461+00:00, DSVT training completed):**
 The approved run exited successfully (Docker exit 0, no OOM kill) at
@@ -463,16 +519,16 @@ edits/new setup files were preserved; remote state was not fetched.
       container capabilities/mount recorded; default-container failures preserved.
 - [ ] A3: Inventory and pin the four committed model configurations/checkpoints;
       verify native precision support without assuming FP4 from dtype presence.
-- [ ] A4: Verify dataset readiness, split provenance, and per-config inference
+- [x] A4: Verify dataset readiness, split provenance, and per-config inference
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Complete remaining Phase A model/data/precision prerequisites
-and remaining native FP16 baselines. The fixed DSVT checkpoint now has verified
-full native FP32/FP16 accuracy; its remaining precision paths are unverified.
-Obtain authenticated nuScenes inputs and diagnose the pilot INT8 quality loss
-before claiming an acceptable accuracy/speed tradeoff. Preserve all four
-committed controls and review Phase A readiness before Phase B.
+**Next action:** Resolve complete-backbone native FP4/INT4 and SECOND/DSVT
+precision paths.
+Investigate the installed spconv NVRTC compatibility gap and the INT8 entropy
+calibration quality loss using training data. Do not claim an acceptable
+accuracy/speed tradeoff from native datatype support alone. Preserve the four
+committed controls and the remaining Phase B readiness gate.
 
 **Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and
@@ -630,8 +686,8 @@ figure, limitations, and resource statement included; submission confirmed by Sa
 [x] perf, taskset, hwloc available in container (counter access verified with profiling overlay)
 [x] Nsight Compute (ncu) available in container (counter access verified with profiling overlay)
 [x] torch.float4_e2m1fn probed: False (not a blocker for Phase 0 — INT8 only)
-[x] KITTI downloaded (50 val + 50 calibration frames for Phase 0; full val deferred)
-[ ] nuScenes downloaded (Phase B+ only, not needed for Phase 0)
+[x] KITTI downloaded and verified for full training/validation and frozen study roles
+[x] Full nuScenes trainval LiDAR downloaded/extracted/verified; 28,130 train / 6,019 val keyframes
 [x] RAPL access: /host-powercap/intel-rapl/intel-rapl:0/energy_uj (profiling mount)
 [x] NVML power and total-energy counter access verified (not an energy experiment)
 ```
@@ -640,8 +696,8 @@ figure, limitations, and resource statement included; submission confirmed by Sa
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 0/6   Total: 0/11
-T1 partial: 3/4 baselines measured (KITTI configs); nuScenes baseline downloading/queued
+Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 1/6   Total: 1/11
+T1 complete: 4/4 FP16 baselines measured; PointPillars uses matched TensorRT study engines
 Stretch — F6: 0/1
 ```
 
@@ -655,9 +711,9 @@ result. Report per config.
 
 | Config | Metric | Published | Measured | Delta |
 |---|---|---|---|---|
-| PointPillars+KITTI | Car 3D AP_R11 (mod., strict IoU) | 77.28 | 77.2946 | +0.0146 pp |
+| PointPillars+KITTI | Car 3D AP_R11 (mod., strict IoU) | 77.28 | 77.2934 | +0.0134 pp |
 | SECOND+KITTI | Car 3D AP_R11 (mod.; model-zoo reference) | 78.62 (published checkpoint) | 78.6033 | -0.0167 pp |
-| PointPillars+nuScenes | mAP / NDS (model-zoo reference) | 44.63 / 58.23 | — | — |
+| PointPillars+nuScenes | mAP / NDS (model-zoo reference) | 44.63 / 58.23 | 44.6728 / 58.2738 | +0.0428 / +0.0438 pp |
 | DSVT+KITTI (self-trained) | Car 3D AP_R11 (mod., strict IoU) | 77.4 (LION Table 8 reproduction; batch differs) | 77.2162 | -0.1838 pp |
 
 **Observation E1 (Amdahl's Law gap) — backs F2/T2, per config:**
@@ -790,6 +846,21 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-10-04 User-authorized bounded native precision feasibility: test whether
+  the RTX 5080 can execute native FP4 on a real captured DSVT FFN projection,
+  with output checked against independently represented quantized operands.
+  NVIDIA CUTLASS SM120 example 79a is existing technology, reused and pinned;
+  no new quantization kernel or detector is claimed. Follow the upstream spconv
+  INT8 guide for an eligible SECOND layer probe. These remain setup evidence;
+  projection-only support never clears the full-backbone six-tier Phase B gate.
+  Freeze 100 training-only calibration identities for both PointPillars datasets,
+  compare matched TensorRT engines, and evaluate full dataset-native validation
+  before claiming accuracy preservation. Retain failed/unsupported cells and
+  actual accuracy losses. Scope remains four configurations and existing figures.
+  Sources: NVIDIA CUTLASS v3.9.2 example 79a and spconv v2.3.8 INT8_GUIDE.md;
+  links and concrete evidence are in the native precision review.
+
 
 - 2026-09-29 User-authorized substitution: pretrained SECOND/KITTI replaces
   CenterPoint/KITTI as the committed sparse-CNN pipeline control. Test whether

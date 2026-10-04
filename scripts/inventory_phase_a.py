@@ -11,8 +11,14 @@ from src.pipeline.configurations import (CONFIGURATIONS, DATASET_CONFIG_HASHES,
                                          OPENPCDET_COMMIT, PRECISIONS, check_artifact)
 
 
-def precision_evidence(path, spec):
+def precision_evidence(path, spec, manifest_path=None):
     record = json.loads(path.read_text())
+    if manifest_path is not None:
+        from src.pipeline.study_engines import verified_study_engine
+        try:
+            verified_study_engine(path, spec, manifest_path, record.get("requested_precision"))
+        except (ValueError, KeyError, FileNotFoundError) as exc:
+            return {"status": "blocked", "reason": str(exc), "source": str(path)}
     expected = spec["checkpoint_sha256"]
     if (record.get("pipeline") != spec["pipeline"] or record.get("dataset") != spec["dataset"]
             or record.get("checkpoint_sha256") != expected
@@ -80,6 +86,24 @@ def verified_native_kitti_fp16_execution(evidence, spec):
 verified_dsvt_fp16_execution = verified_native_kitti_fp16_execution
 
 
+def verified_nuscenes_fp16_execution(evidence, spec, manifest_path):
+    execution = evidence.get("backbone_execution", {})
+    if not all(execution.get(stage, {}).get("cuda") and execution.get(stage, {}).get("dtype") == dtype
+               for stage, dtype in (("vfe", "torch.float32"), ("head_input", "torch.float32"))):
+        return False
+    if evidence.get("engine_evidence"):
+        from src.pipeline.study_engines import verified_study_engine
+        try:
+            path = Path(evidence["engine_evidence"])
+            engine, record = verified_study_engine(path, spec, manifest_path, "fp16")
+            return (sha256(path) == evidence.get("engine_evidence_sha256")
+                    and sha256(engine) == evidence.get("engine_sha256")
+                    and record["coverage"] == evidence.get("native_weighted_coverage"))
+        except (ValueError, KeyError, FileNotFoundError):
+            return False
+    return execution.get("backbone_2d", {}).get("cuda") and execution.get("backbone_2d", {}).get("dtype") == "torch.float16"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -124,13 +148,22 @@ def main():
                 engine_check = check_artifact(pilot_root / "cache" / ("backbone_" + tier + ".engine"),
                                              metadata["engine_sha256"][tier])
                 valid = metadata["checkpoint_sha256"] == spec["checkpoint_sha256"] and engine_check["status"] == "passed"
-                row["precision"][tier] = {"status": "passed" if valid else "blocked",
+                row["precision"][tier] = {"status": "blocked",
                     "source": str(pilot_root), "engine": engine_check,
-                    "scope": "Historical pilot native execution with disclosed fallbacks; accuracy unmeasured"}
+                    "historical_pilot_valid": valid,
+                    "reason": "Dedicated study engine and frozen training-role provenance required",
+                    "scope": "Historical pilot only; not study-ready evidence"}
             for path in args.precision_evidence:
                 evidence = json.loads(path.read_text())
                 if evidence.get("pipeline") == spec["pipeline"] and evidence.get("dataset") == spec["dataset"]:
-                    row["precision"][evidence["requested_precision"]] = precision_evidence(path, spec)
+                    row["precision"][evidence["requested_precision"]] = precision_evidence(path, spec, args.study_manifest)
+        if spec["id"] == "pointpillars_nuscenes":
+            for path in args.precision_evidence:
+                evidence = json.loads(path.read_text())
+                if evidence.get("pipeline") == spec["pipeline"] and evidence.get("dataset") == spec["dataset"]:
+                    tier = evidence["requested_precision"]
+                    row["precision"][tier] = precision_evidence(path, spec, args.nuscenes_manifest)
+                    row["precision"][tier]["data_manifest"] = evidence.get("data_manifest")
         if spec["id"] == "second_kitti" and args.second_smoke:
             smoke = json.loads(args.second_smoke.read_text())
             valid = (smoke.get("pipeline") == "second" and smoke.get("dataset") == "kitti"
@@ -227,9 +260,7 @@ def main():
                      and evidence.get("backbone_precision") == "fp16"
                      and evidence.get("openpcdet_commit") == OPENPCDET_COMMIT
                      and evidence.get("accuracy_metric") == "nuScenes center-distance mAP / NDS (%)"
-                     and all(execution.get(stage, {}).get("cuda")
-                             and execution.get(stage, {}).get("dtype") == dtype
-                             for stage, dtype in (("vfe","torch.float32"),("backbone_2d","torch.float16"),("head_input","torch.float32")))
+                     and verified_nuscenes_fp16_execution(evidence, spec, args.nuscenes_manifest)
                      and check_artifact(path.parent / "cache/predictions.pkl", evidence.get("prediction_sha256"))["status"] == "passed"
                      and check_artifact(path.parent / "cache/native_metrics/metrics_summary.json", evidence.get("native_metrics_sha256"))["status"] == "passed")
             report["baseline_accuracy"][spec["id"]] = {
@@ -237,11 +268,12 @@ def main():
                 "source_sha256": sha256(path), "frames": evidence.get("frames"), "precision": "fp16"}
             if valid:
                 native_row = next(row for row in report["configs"] if row["id"] == spec["id"])
-                native_row["precision"]["fp16"] = {
-                    "status": "passed", "source": str(path), "source_sha256": sha256(path),
-                    "backend": "pytorch", "execution": execution,
-                    "data_manifest": str(args.nuscenes_manifest),
-                    "scope": "Full native nuScenes ten-sweep validation with backbone FP16; VFE/multihead FP32"}
+                if not native_row["precision"]["fp16"].get("engine"):
+                    native_row["precision"]["fp16"] = {
+                        "status": "passed", "source": str(path), "source_sha256": sha256(path),
+                        "backend": "pytorch", "execution": execution,
+                        "data_manifest": str(args.nuscenes_manifest),
+                        "scope": "Full native nuScenes ten-sweep validation with backbone FP16; VFE/multihead FP32"}
                 native_row["all_native_tiers_verified"] = all(tier["status"] == "passed" for tier in native_row["precision"].values())
             continue
         valid = (evidence.get("status") == "passed"

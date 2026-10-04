@@ -1,0 +1,1 @@
+Historical capture before trailing-whitespace source cleanup; superseded by ../2026-10-04-dsvt-native-fp4-final/. Numerical/kernel evidence was recollected against the final committed source and new extension hash.

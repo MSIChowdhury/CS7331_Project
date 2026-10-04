@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "scope": "Concurrent independent accuracy validation only; latency/energy not benchmarked",
+  "paused_sequential_supervisor_pid": 59,
+  "tasks": [
+    {
+      "precision": "fp8",
+      "command": [
+        "python",
+        "-m",
+        "scripts.evaluate_nuscenes_baseline",
+        "--manifest",
+        "experiments/phase_a_setup/2026-10-04-nuscenes-prepared/data_manifest.json",
+        "--output",
+        "experiments/phase_a_setup/2026-10-04-native-full-validation/nuscenes_fp8",
+        "--backbone-precision",
+        "fp8",
+        "--engine-evidence",
+        "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/fp8/precision.json"
+      ],
+      "pid": 60
+    },
+    {
+      "precision": "int8",
+      "command": [
+        "python",
+        "-m",
+        "scripts.evaluate_nuscenes_baseline",
+        "--manifest",
+        "experiments/phase_a_setup/2026-10-04-nuscenes-prepared/data_manifest.json",
+        "--output",
+        "experiments/phase_a_setup/2026-10-04-native-full-validation/nuscenes_int8",
+        "--backbone-precision",
+        "int8",
+        "--engine-evidence",
+        "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/int8/precision.json"
+      ],
+      "pid": 61
+    }
+  ],
+  "exit_codes": [
+    0,
+    0
+  ]
+}

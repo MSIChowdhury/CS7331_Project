@@ -22,4 +22,7 @@ fp16_baseline_reproduction: 'T1: 4 of four measured FP16 backbone baselines, KIT
   conversion, native CUDA FP16 sparse 3D/dense 2D backbones and FP32 VFE/head. Car
   moderate AP_R11 78.6033% differs from published 78.62% by -0.0167 pp. nuScenes uses
   the pinned native ten-sweep PointPillars-MultiHead checkpoint; its dense 2D backbone
-  is FP16 and VFE/head stay FP32. Accuracy follows center-distance mAP/NDS.'
+  is FP16 and VFE/head stay FP32. Accuracy follows center-distance mAP/NDS. PointPillars/KITTI
+  and nuScenes use the dedicated matched TensorRT FP16 study engines, verified by
+  inspector and engine hashes. Quantized tiers are calibrated on frozen training roles
+  only.'

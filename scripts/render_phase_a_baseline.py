@@ -82,7 +82,7 @@ def main():
     fig, ax = plt.subplots(figsize=(12.8, 3.8))
     ax.axis("off")
     table = ax.table(cellText=rows, colLabels=headers, cellLoc="left", colLoc="left",
-                     colWidths=[.24, .29, .21, .17, .09], bbox=[0, .27, 1, .62])
+                     colWidths=[.24, .29, .17, .17, .13], bbox=[0, .27, 1, .62])
     table.auto_set_font_size(False)
     table.set_fontsize(9)
     for (row, col), cell in table.get_celld().items():
@@ -94,7 +94,8 @@ def main():
             weight="bold", transform=ax.transAxes)
     ax.text(0, .18, "KITTI: 3,769 official validation frames. Backbone FP16; feature encoder and head remain FP32.",
             fontsize=9, transform=ax.transAxes)
-    ax.text(0, .10, "PointPillars/KITTI: TensorRT. SECOND/DSVT: native PyTorch backbones. DSVT uses the fixed epoch-80 checkpoint.",
+    pp_backend = "PointPillars/KITTI and nuScenes: TensorRT." if args.nuscenes_accuracy and nusc.get("engine_evidence") else "PointPillars/KITTI: TensorRT; nuScenes: native PyTorch."
+    ax.text(0, .10, pp_backend + " SECOND/DSVT: native PyTorch. DSVT: fixed epoch 80.",
             fontsize=9, transform=ax.transAxes)
     ax.text(0, .02, f"* DSVT: LION (NeurIPS 2024), Table 8 reproduction; training batch differs. {4 - measured} entries remain pending." if reference else
             "No verified published DSVT comparator supplied; its delta is undefined. Two entries remain pending." if measured == 2 else
@@ -152,6 +153,9 @@ def main():
                                   "KITTI baselines use all 3,769 val frames and nuScenes uses all 6,019 val keyframes")
         caption += (" nuScenes uses the pinned native ten-sweep PointPillars-MultiHead checkpoint; "
                     "its dense 2D backbone is FP16 and VFE/head stay FP32. Accuracy follows center-distance mAP/NDS.")
+        if nusc.get("engine_evidence"):
+            caption += (" PointPillars/KITTI and nuScenes use the dedicated matched TensorRT FP16 study engines, "
+                        "verified by inspector and engine hashes. Quantized tiers are calibrated on frozen training roles only.")
         if measured == 4:
             caption = caption.replace("Partial T1:", "T1:")
     caption_path = figure_root / "captions.yaml"
