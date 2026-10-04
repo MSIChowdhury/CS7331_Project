@@ -3,12 +3,44 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Phase A setup — proposal submission confirmed by Sameer
-**Last updated:** 2026-10-03
+**Last updated:** 2026-10-04
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
+
+**Latest session (2026-10-04T08:28:11.955461+00:00, DSVT training completed):**
+The approved run exited successfully (Docker exit 0, no OOM kill) at
+2026-10-04T08:18:19Z, or October 4 at 03:18 CDT. All 80 epochs and 74,240
+optimizer updates completed in 11.067678 wall hours (about 11h 4m).
+Verified every epoch's CSV: all 3,712 official training frames appear exactly
+once per epoch, all 74,240 loss/gradient/timing rows are finite, and update
+indices are contiguous. Peak allocated GPU memory across the run: 6.586 GiB.
+Final epoch mean training loss: 0.153915; this is not detection accuracy.
+
+The fixed epoch-80 checkpoint is saved locally at
+weights/dsvt_kitti/checkpoint_epoch_80.pth (80,362,082 bytes).
+SHA-256: 2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533.
+Verified its epoch/update counters and training identity, all model tensors
+finite, and strict loading into the pinned DSVT model on CUDA. No forward
+inference or native accuracy evaluation was run in this completion check.
+The final progress display retained counters from its previous 25-step
+update; corrected the local display from checkpoint/epoch records to
+74,240 updates, step 928, zero remaining time. Training itself was complete.
+
+Saved completion_review.json, completed_epochs.json and a final-epoch setup
+diagnostic ResultRow (10 warmup/100 measured optimizer steps), copied to
+results/csvs/2026-10-04_dsvt_completed_training_diagnostic.csv.
+These training diagnostics create no new study figure or E1-E4 result.
+No implementation changes or retraining occurred. BatchNorm still uses
+physical microbatch 2; the source recipe used batch 4.
+Next: evaluate the final fixed checkpoint on the full official KITTI validation
+split with native metrics and verify its baseline/precision integration.
+DSVT's checkpoint-training prerequisite is resolved; A3/A4 and Phase A remain
+open until acceptance/remaining prerequisites. Phase B remains gated.
+The submitted proposal is unchanged; the actual run fits the approved
+additional ~28-hour training reservation.
 
 **Phase A implementation update (2026-10-03, KITTI data/precision/accuracy):**
 Prepared frozen train/calibration/validation/test/sweep roles with official
@@ -61,7 +93,7 @@ preserved. Phase B remains gated. Validation: rebuilt bmq:latest, CUDA NMS,
 repeated Numba CUDA context queries, native IoU sanity, full KITTI native
 evaluation and 32 workspace tests passed; no host dependency installation.
 
-**Latest session (2026-10-03T21:25:09.542442+00:00, approved DSVT training launched):**
+**Previous session (2026-10-03T21:25:09.542442+00:00, approved DSVT training launched):**
 Sameer explicitly approved the 80-epoch DSVT/KITTI run and its additional
 ~28 reservation-hour allowance (about 115 total planning hours), satisfying
 the >4-hour review. Prepared all 3,712 official training frames in a separate

@@ -69,3 +69,17 @@ optimizer restoration. A frozen first-epoch checkpoint stays local under
 weights/dsvt_kitti/checkpoint_epoch_1_review.pth; it is not the final study model.
 Epoch 1 took 496.591 seconds (8.28 minutes). Live training continues toward the
 fixed epoch-80 checkpoint; native KITTI accuracy remains unmeasured.
+
+## Completed — October 4, 2026
+
+All 80 epochs and 74,240 updates completed at 08:18 UTC (03:18 CDT), with
+Docker exit code 0 and no OOM kill. Actual wall time: 11.067678 hours.
+Every epoch's source-frame coverage and finite training records were verified;
+the final checkpoint hash and strict CUDA model loading passed.
+
+[Completion review](completion_review.json) and
+[all completed epoch summaries](completed_epochs.json) preserve the result.
+The fixed local artifact is weights/dsvt_kitti/checkpoint_epoch_80.pth.
+The final epoch's mean training loss is 0.153915; held-out accuracy is still
+unmeasured. Native KITTI validation and baseline integration are the next
+Phase A work. No Phase B transition or accuracy claim follows from training.
