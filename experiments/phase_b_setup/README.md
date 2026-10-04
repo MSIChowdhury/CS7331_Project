@@ -1,5 +1,7 @@
 # Phase B implementation and current prerequisites
 
+Latest completion check: full nuScenes download, native preparation and all 6,019-frame FP16 accuracy validation completed successfully on October 4. All four FP16 baselines are now complete; T1 is updated. See ../phase_a_setup/2026-10-04-nuscenes-fp16-evaluated/completion_review.json and ../phase_a_setup/2026-10-04-nuscenes-validated-inventory/ for current evidence. Earlier download notes below describe the implementation-time snapshot. The full Phase B sweep remains blocked by precision prerequisites.
+
 The measurement workflow is implemented for the verified paths; the complete
 four-configuration/six-tier study is **not complete and is not running yet**.
 Sameer authorized the next phase on October 4. This authorization persists;

@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Phase A prerequisites — Phase B measurement workflow implemented; study sweep still gated
+**Current phase:** All four FP16 baselines complete; remaining Phase A precision prerequisites block the implemented Phase B sweep
 **Last updated:** 2026-10-04
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -113,7 +113,7 @@ Updated T1's qualified published comparator, delta, PDF/PNG/TeX and caption;
 T1 remains partial (2/4), and Phase B remains gated.
 Source: https://papers.nips.cc/paper_files/paper/2024/file/189699197ead7a012c7fa4cdc4cc413d-Paper-Conference.pdf
 
-**Latest session (2026-10-04T09:58:01.930728+00:00, Phase B implementation and remaining setup):**
+**Previous session (2026-10-04T09:58:01.930728+00:00, Phase B implementation and remaining setup):**
 Sameer requested “Implement the next phase and tell me” and explicitly requested
 the nuScenes download. Recorded conditional Phase B authorization in
 experiments/phase_b_setup/2026-10-04-implementation/authorization.json; do not
@@ -188,6 +188,34 @@ Latest prerequisites: experiments/phase_a_setup/2026-10-04-phase-b-prerequisites
 Current Phase A remains open; actual Phase B characterization counts stay
 zero. Submitted proposal and four-config scope remain unchanged.
 Official download source: https://registry.opendata.aws/motional-nuscenes/
+
+**Latest session (2026-10-04T20:14:20.016784+00:00, nuScenes completed and baseline verified):**
+The background download completed at 2026-10-04T12:22:33Z. All 11 official
+archives (135.42 GB compressed) passed published multipart ETag checks,
+local SHA-256 and safe extraction. Native ten-sweep train/val preparation
+completed, using official 28,130 train / 6,019 val scene membership and frozen
+study roles. Raw data and cached info/prediction files remain ignored.
+
+Full FP16 native validation finished at 2026-10-04T12:38:29Z in 695 seconds;
+the queued setup worker exited successfully at 12:39:28Z. All 6,019 val
+frames were evaluated and all 60,534 required LiDAR/metadata files passed
+integrity checks with zero errors. Measured 44.6967% mAP / 58.2837% NDS,
+versus recorded published 44.63% / 58.23% (+0.0667 / +0.0537 pp).
+Dense 2D backbone FP16; VFE/multihead FP32, native center-distance protocol,
+fixed checkpoint and token-seeded native point order. No detector training,
+validation tuning, latency, energy or Observation E1-E4 result occurred.
+Verified saved manifest, result CSV, prediction and native metrics hashes.
+
+T1 PDF/PNG/TeX/caption now contain all four measured FP16 baselines. Saved
+tagged nuScenes ResultRows in results/csvs/phase_a_pointpillars_nuscenes_fp16_accuracy.csv.
+Evidence: experiments/phase_a_setup/2026-10-04-nuscenes-{prepared,fp16-evaluated,validated-inventory}/.
+The download and setup containers exited 0; no experiment is currently running.
+Phase B remains blocked by remaining precision checks: PP/KITTI FP4/INT4;
+SECOND BF16/FP8/INT8/FP4/INT4; PP/nuScenes BF16/FP8/INT8/FP4/INT4; DSVT
+FP8/INT8/FP4/INT4. SECOND BF16 still fails in the installed spconv backend.
+Frozen calibration engines and unavailable LLC counter limitations remain.
+FP4 native support is unverified, not declared unavailable.
+Scope and proposal are unchanged; Phase B characterization counts remain zero.
 
 **Phase A implementation update (2026-10-03, KITTI data/precision/accuracy):**
 Prepared frozen train/calibration/validation/test/sweep roles with official
