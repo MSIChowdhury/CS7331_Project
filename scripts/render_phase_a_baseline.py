@@ -13,6 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--accuracy", type=Path, required=True)
     parser.add_argument("--dsvt-accuracy", type=Path, help="Completed fixed-checkpoint DSVT FP16 baseline")
+    parser.add_argument("--nuscenes-accuracy", type=Path, help="Complete native nuScenes FP16 baseline")
+    parser.add_argument("--second-accuracy", type=Path, help="Complete native SECOND FP16 baseline")
     parser.add_argument("--dsvt-reference", type=Path, help="Verified published DSVT AP_R11 comparator review")
     args = parser.parse_args()
     if args.dsvt_reference and not args.dsvt_accuracy:
@@ -31,6 +33,24 @@ def main():
         ["DSVT / KITTI", "Car 3D AP_R11, moderate", "Unverified", "Pending", "—"],
     ]
     measured = 1
+    if args.second_accuracy:
+        second = json.loads(args.second_accuracy.read_text())
+        if (second["status"] != "passed" or second["pipeline"] != "second"
+                or second["dataset"] != "kitti" or second["backbone_precision"] != "fp16"
+                or second["frames"] != 3769):
+            raise ValueError("SECOND T1 entry requires a complete native FP16 baseline")
+        second_ap = second["ap_r11_3d_strict"]["Car"]["moderate"]
+        rows[1][3:] = [f"{second_ap:.2f}", f"{second_ap - 78.62:+.2f}"]
+        measured += 1
+    if args.nuscenes_accuracy:
+        nusc = json.loads(args.nuscenes_accuracy.read_text())
+        if (nusc["status"] != "passed" or nusc["pipeline"] != "pointpillars"
+                or nusc["dataset"] != "nuscenes" or nusc["backbone_precision"] != "fp16"
+                or nusc["frames"] != 6019):
+            raise ValueError("nuScenes T1 requires complete native trainval validation")
+        rows[2][3:] = [f"{nusc['map_metric']:.2f} / {nusc['nds']:.2f}",
+                       f"{nusc['map_metric'] - 44.63:+.2f} / {nusc['nds'] - 58.23:+.2f}"]
+        measured += 1
     if args.dsvt_accuracy:
         dsvt = json.loads(args.dsvt_accuracy.read_text())
         if (dsvt["status"] != "passed" or dsvt["pipeline"] != "dsvt"
@@ -74,9 +94,9 @@ def main():
             weight="bold", transform=ax.transAxes)
     ax.text(0, .18, "KITTI: 3,769 official validation frames. Backbone FP16; feature encoder and head remain FP32.",
             fontsize=9, transform=ax.transAxes)
-    ax.text(0, .10, "PointPillars: TensorRT. DSVT: native PyTorch 3D transformer and 2D backbones; fixed epoch-80 checkpoint.",
+    ax.text(0, .10, "PointPillars/KITTI: TensorRT. SECOND/DSVT: native PyTorch backbones. DSVT uses the fixed epoch-80 checkpoint.",
             fontsize=9, transform=ax.transAxes)
-    ax.text(0, .02, "* DSVT: LION (NeurIPS 2024), Table 8 reproduction; training batch differs. Two entries remain pending." if reference else
+    ax.text(0, .02, f"* DSVT: LION (NeurIPS 2024), Table 8 reproduction; training batch differs. {4 - measured} entries remain pending." if reference else
             "No verified published DSVT comparator supplied; its delta is undefined. Two entries remain pending." if measured == 2 else
             "Pending entries are unmeasured. nuScenes mAP/NDS and KITTI IoU-based AP use different protocols.",
             fontsize=9, transform=ax.transAxes)
@@ -119,6 +139,21 @@ def main():
                    "remain pending; KITTI and nuScenes use different native accuracy protocols. PointPillars source: "
                    "https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md. "
                    "DSVT comparator source: " + reference["source"]["url"])
+    if args.second_accuracy:
+        shutil.copyfile(args.second_accuracy.parent / "results.csv", csv_root / "phase_a_second_kitti_fp16_accuracy.csv")
+        caption = caption.replace("two of four measured", f"{measured} of four measured")
+        caption = caption.replace("Two configurations remain pending", f"{4 - measured} configurations remain pending")
+        caption += (" SECOND uses the published pretrained checkpoint with strict upstream spconv layout conversion, "
+                    "native CUDA FP16 sparse 3D/dense 2D backbones and FP32 VFE/head. Car moderate AP_R11 "
+                    f"{second_ap:.4f}% differs from published 78.62% by {second_ap - 78.62:+.4f} pp.")
+    if args.nuscenes_accuracy:
+        shutil.copyfile(args.nuscenes_accuracy.parent / "results.csv", csv_root / "phase_a_pointpillars_nuscenes_fp16_accuracy.csv")
+        caption = caption.replace("each on all 3,769 official KITTI validation frames",
+                                  "KITTI baselines use all 3,769 val frames and nuScenes uses all 6,019 val keyframes")
+        caption += (" nuScenes uses the pinned native ten-sweep PointPillars-MultiHead checkpoint; "
+                    "its dense 2D backbone is FP16 and VFE/head stay FP32. Accuracy follows center-distance mAP/NDS.")
+        if measured == 4:
+            caption = caption.replace("Partial T1:", "T1:")
     caption_path = figure_root / "captions.yaml"
     text = caption_path.read_text()
     import yaml

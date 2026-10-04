@@ -1,0 +1,118 @@
+{
+  "timestamp_utc": "2026-10-04T08:56:10.255213+00:00",
+  "kind": "phase_a_baseline_accuracy",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "backbone_precision": "fp16",
+  "status": "passed",
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "phase_b_ready": false,
+  "scope": "Pinned checkpoint, full official KITTI validation, native strict IoU AP",
+  "precision_scope": "Both 3D and dense 2D backbones; VFE/head FP32",
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "numba": "0.61.2",
+    "llvmlite": "0.44.0",
+    "cuda-python": "12.8.0",
+    "nuscenes-devkit": "1.1.11"
+  },
+  "frames": 3769,
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "checkpoint_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136",
+  "config_sha256": "a75a0c3e41d659f834ffa3b356f5ca5d6613d7d73b0d735286985e44eb55a6f2",
+  "dataset_config_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 15076,
+    "error_count": 0,
+    "errors": []
+  },
+  "official_validation_split_sha256": "657ac4bcc1e156e5b106a4ca18e1f88e012787ea1d2b5d0adeea97fee903fa86",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "tf32": false,
+  "completed_inference_frames": 3769,
+  "checkpoint_selection": "Pinned checkpoint, no validation-based selection or hyperparameter tuning",
+  "training": "none; published pretrained checkpoint",
+  "conversion": "Upstream spconv checkpoint layout conversion, complete strict coverage",
+  "backbone_execution": {
+    "vfe": {
+      "dtype": "torch.float32",
+      "cuda": true
+    },
+    "backbone_3d": {
+      "dtype": "torch.float16",
+      "cuda": true
+    },
+    "backbone_2d": {
+      "dtype": "torch.float16",
+      "cuda": true
+    },
+    "head_input": {
+      "dtype": "torch.float32",
+      "cuda": true
+    }
+  },
+  "prediction_sha256": "b53286aa8e641bc677e730df040d1650fede47a8e620fc76817daba4cde4e281",
+  "ground_truth_sha256": "5e3ea7475013ffa136f203388a3fccd5ebd210c375fa3083c158c1c38db3a2bd",
+  "evaluator": "Pinned OpenPCDet native KITTI, unchanged IoU/AP code",
+  "ap_r40": {
+    "Car_aos/easy_R40": 95.59377275561192,
+    "Car_aos/moderate_R40": 94.00422282038511,
+    "Car_aos/hard_R40": 91.51234421396161,
+    "Car_3d/easy_R40": 90.53762838876983,
+    "Car_3d/moderate_R40": 81.58822608611536,
+    "Car_3d/hard_R40": 78.57760073390104,
+    "Car_bev/easy_R40": 92.42007226913425,
+    "Car_bev/moderate_R40": 88.56177003342776,
+    "Car_bev/hard_R40": 87.66142009022705,
+    "Car_image/easy_R40": 95.62696813752866,
+    "Car_image/moderate_R40": 94.17320416807262,
+    "Car_image/hard_R40": 91.77115526994237,
+    "Pedestrian_aos/easy_R40": 64.49915356476362,
+    "Pedestrian_aos/moderate_R40": 61.014638851889266,
+    "Pedestrian_aos/hard_R40": 57.26433190707755,
+    "Pedestrian_3d/easy_R40": 55.94465476158207,
+    "Pedestrian_3d/moderate_R40": 51.15064822997341,
+    "Pedestrian_3d/hard_R40": 46.198722929526284,
+    "Pedestrian_bev/easy_R40": 60.72464585117674,
+    "Pedestrian_bev/moderate_R40": 56.58651537460542,
+    "Pedestrian_bev/hard_R40": 52.126540098902154,
+    "Pedestrian_image/easy_R40": 69.51637660245056,
+    "Pedestrian_image/moderate_R40": 66.50035852885297,
+    "Pedestrian_image/hard_R40": 62.83604997228436,
+    "Cyclist_aos/easy_R40": 91.2392202627292,
+    "Cyclist_aos/moderate_R40": 78.57661474520887,
+    "Cyclist_aos/hard_R40": 74.96271462268552,
+    "Cyclist_3d/easy_R40": 82.98129766265222,
+    "Cyclist_3d/moderate_R40": 66.73913334244683,
+    "Cyclist_3d/hard_R40": 62.749988633669886,
+    "Cyclist_bev/easy_R40": 88.02229258120444,
+    "Cyclist_bev/moderate_R40": 71.16495743462184,
+    "Cyclist_bev/hard_R40": 66.87249660673177,
+    "Cyclist_image/easy_R40": 91.39902320124807,
+    "Cyclist_image/moderate_R40": 79.00017605160582,
+    "Cyclist_image/hard_R40": 75.40253205867916
+  },
+  "ap_r11_3d_strict": {
+    "Car": {
+      "easy": 88.6014,
+      "moderate": 78.6033,
+      "hard": 77.1699
+    },
+    "Pedestrian": {
+      "easy": 56.525,
+      "moderate": 52.981,
+      "hard": 47.6834
+    },
+    "Cyclist": {
+      "easy": 80.5862,
+      "moderate": 67.1281,
+      "hard": 63.0645
+    }
+  },
+  "results_sha256": "fb3f3dd0b18ace9ef114de616e7bdc34ab44269d888a4278aabedf0eb115186e",
+  "elapsed_seconds": 76.49366701999679,
+  "finished_utc": "2026-10-04T08:57:26.748881+00:00"
+}

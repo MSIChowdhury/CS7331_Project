@@ -23,7 +23,9 @@ def convolution_coverage(details, precision="bf16"):
         # Require native input format on a weighted kernel, not an API enum or conversion.
         inputs = layer.get("Inputs", [])
         formats = [str(tensor.get("Format/Datatype", "")).lower() for tensor in inputs]
-        tokens = ("bfloat16", "bf16") if precision == "bf16" else ("fp8", "float8", "e4m3")
+        tokens = {"fp16": ("fp16", "float16", "half"), "bf16": ("bfloat16", "bf16"),
+                  "fp8": ("fp8", "float8", "e4m3"), "int8": ("int8",),
+                  "fp4": ("fp4", "e2m1"), "int4": ("int4",)}[precision]
         is_native = any(any(token in value for token in tokens) for value in formats)
         (native if is_native else fallback).append(layer.get("Name", "unnamed"))
     return {"convolution_layers": len(layers), precision + "_convolution_layers": len(native), "native_convolution_layers": len(native),

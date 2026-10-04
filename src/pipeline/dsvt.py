@@ -18,8 +18,8 @@ class DSVTKitti:
         from pcdet.models import build_network
         from pcdet.utils import common_utils
 
-        if precision not in ("fp32", "fp16"):
-            raise ValueError("Only checkpoint validation FP32 and the study FP16 baseline are supported")
+        if precision not in ("fp32", "fp16", "bf16"):
+            raise ValueError("Only native FP32/FP16/BF16 are implemented")
         self.root = Path(root)
         self.precision = precision
         self.report = json.loads((TRAINING_RUN / "completion_review.json").read_text())
@@ -40,9 +40,9 @@ class DSVTKitti:
         self.model.load_state_dict(state["model_state"], strict=True)
         self.model.cuda().eval()
         self.execution = {}
-        if precision == "fp16":
-            self.model.backbone_3d.half()
-            self.model.backbone_2d.half()
+        if precision != "fp32":
+            self.model.backbone_3d.to(dtype=torch.float16 if precision == "fp16" else torch.bfloat16)
+            self.model.backbone_2d.to(dtype=torch.float16 if precision == "fp16" else torch.bfloat16)
             self.model.backbone_3d.register_forward_pre_hook(self._cast_voxels)
             # Upstream forms positional coordinates in FP32 independently of feature dtype.
             # Cast at each learned position-embedding input, without editing model math.
@@ -50,15 +50,16 @@ class DSVTKitti:
                 if module.__class__.__name__ == "PositionEmbeddingLearned":
                     module.register_forward_pre_hook(self._cast_position)
             self.model.dense_head.register_forward_pre_hook(self._cast_head)
-        self.model.vfe.register_forward_hook(self._capture("vfe", "voxel_features", torch.float32))
-        dtype = torch.float16 if precision == "fp16" else torch.float32
-        self.model.backbone_3d.register_forward_hook(self._capture("backbone_3d", "pillar_features", dtype))
-        self.model.backbone_2d.register_forward_hook(self._capture("backbone_2d", "spatial_features_2d", dtype))
-        self.model.dense_head.register_forward_pre_hook(self._verify_head)
+        self.validation_hooks = []
+        self.validation_hooks.append(self.model.vfe.register_forward_hook(self._capture("vfe", "voxel_features", torch.float32)))
+        dtype = {"fp16":torch.float16,"bf16":torch.bfloat16,"fp32":torch.float32}[precision]
+        self.validation_hooks.append(self.model.backbone_3d.register_forward_hook(self._capture("backbone_3d", "pillar_features", dtype)))
+        self.validation_hooks.append(self.model.backbone_2d.register_forward_hook(self._capture("backbone_2d", "spatial_features_2d", dtype)))
+        self.validation_hooks.append(self.model.dense_head.register_forward_pre_hook(self._verify_head))
 
     @staticmethod
     def _cast_voxels(module, inputs):
-        inputs[0]["voxel_features"] = inputs[0]["voxel_features"].half()
+        inputs[0]["voxel_features"] = inputs[0]["voxel_features"].to(dtype=next(module.parameters()).dtype)
 
     @staticmethod
     def _cast_position(module, inputs):

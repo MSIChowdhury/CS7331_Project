@@ -1,0 +1,568 @@
+{
+  "timestamp_utc": "2026-10-04T09:46:16.437465+00:00",
+  "kind": "phase_a_inventory",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "pinned_commit_matches": true,
+  "configs": [
+    {
+      "id": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "config": "kitti_models/pointpillar.yaml",
+      "config_sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8",
+      "dataset_config": "kitti_dataset.yaml",
+      "checkpoint": "pointpillar.pth",
+      "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+      "backbone_modules": [
+        "backbone_2d"
+      ],
+      "artifacts": {
+        "config": {
+          "status": "passed",
+          "path": "/opt/OpenPCDet/tools/cfgs/kitti_models/pointpillar.yaml",
+          "expected_sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8",
+          "actual_sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8"
+        },
+        "dataset_config": {
+          "status": "passed",
+          "path": "/opt/OpenPCDet/tools/cfgs/dataset_configs/kitti_dataset.yaml",
+          "expected_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797",
+          "actual_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797"
+        },
+        "checkpoint": {
+          "status": "passed",
+          "path": "weights/pointpillar.pth",
+          "expected_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+          "actual_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2"
+        }
+      },
+      "artifacts_ready": true,
+      "precision": {
+        "fp16": {
+          "status": "passed",
+          "source": "experiments/phase_0_pilot/run",
+          "engine": {
+            "status": "passed",
+            "path": "experiments/phase_0_pilot/run/cache/backbone_fp16.engine",
+            "expected_sha256": "d9a772d674d38de6384f3c0abae57ffaaad85bdad6dcd35a3eec778b7fb615b6",
+            "actual_sha256": "d9a772d674d38de6384f3c0abae57ffaaad85bdad6dcd35a3eec778b7fb615b6"
+          },
+          "scope": "Historical pilot native execution with disclosed fallbacks; accuracy unmeasured"
+        },
+        "bf16": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-03-bf16-final/precision.json",
+          "source_sha256": "02cfa5a1656ac2c78459b5380d716d5f1b71391e77c51a10e1d00d7647c0ee0e",
+          "engine": {
+            "status": "passed",
+            "path": "experiments/phase_a_setup/2026-10-03-bf16-final/cache/backbone_bf16.engine",
+            "expected_sha256": "0ebec4135e9c199a8317d58944e3c41df2cbdf2f4eeb71c72d5b751c095b6394",
+            "actual_sha256": "0ebec4135e9c199a8317d58944e3c41df2cbdf2f4eeb71c72d5b751c095b6394"
+          },
+          "inspector": {
+            "status": "passed",
+            "path": "experiments/phase_a_setup/2026-10-03-bf16-final/layers_bf16.json",
+            "expected_sha256": "ed475b0e6a3b52a68b33addbf23d682a496222ff27c89ee9a693ab160ca8e374",
+            "actual_sha256": "ed475b0e6a3b52a68b33addbf23d682a496222ff27c89ee9a693ab160ca8e374"
+          },
+          "coverage": {
+            "convolution_layers": 19,
+            "bf16_convolution_layers": 16,
+            "native_convolution_layers": 16,
+            "bf16_layers": [
+              "/backbone/blocks_0/blocks_0_1/Conv_myl1_1",
+              "/backbone/blocks_0/blocks_0_4/Conv_myl1_2",
+              "/backbone/blocks_0/blocks_0_7/Conv_myl1_3",
+              "/backbone/blocks_0/blocks_0_10/Conv_myl1_4",
+              "/backbone/blocks_1/blocks_1_1/Conv_myl1_6",
+              "/backbone/blocks_1/blocks_1_4/Conv_myl1_7",
+              "/backbone/blocks_1/blocks_1_7/Conv_myl1_8",
+              "/backbone/blocks_1/blocks_1_10/Conv_myl1_9",
+              "/backbone/blocks_1/blocks_1_13/Conv_myl1_10",
+              "/backbone/blocks_1/blocks_1_16/Conv_myl1_11",
+              "/backbone/blocks_2/blocks_2_1/Conv_myl1_13",
+              "/backbone/blocks_2/blocks_2_4/Conv_myl1_14",
+              "/backbone/blocks_2/blocks_2_7/Conv_myl1_15",
+              "/backbone/blocks_2/blocks_2_10/Conv_myl1_16",
+              "/backbone/blocks_2/blocks_2_13/Conv_myl1_17",
+              "/backbone/blocks_2/blocks_2_16/Conv_myl1_18"
+            ],
+            "fallback_layers": [
+              "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+              "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+              "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu"
+            ]
+          },
+          "calibration": null,
+          "accuracy": "unmeasured"
+        },
+        "fp8": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-03-fp8-strong/precision.json",
+          "source_sha256": "521f3bfb5e7a31cb7f0afe72252f30692130fc8159b2053c2186e39994993f76",
+          "engine": {
+            "status": "passed",
+            "path": "experiments/phase_a_setup/2026-10-03-fp8-strong/cache/backbone_fp8.engine",
+            "expected_sha256": "7158a29e82d38b59ff37cf5c6d93ce6605aa30fabda5832faf75b035315678b9",
+            "actual_sha256": "7158a29e82d38b59ff37cf5c6d93ce6605aa30fabda5832faf75b035315678b9"
+          },
+          "inspector": {
+            "status": "passed",
+            "path": "experiments/phase_a_setup/2026-10-03-fp8-strong/layers_fp8.json",
+            "expected_sha256": "5a41416e33ceaea33560e81d2b97a9e21ee8bf305cb5315510d0b321e47da89a",
+            "actual_sha256": "5a41416e33ceaea33560e81d2b97a9e21ee8bf305cb5315510d0b321e47da89a"
+          },
+          "coverage": {
+            "convolution_layers": 19,
+            "fp8_convolution_layers": 16,
+            "native_convolution_layers": 16,
+            "fp8_layers": [
+              "/backbone/blocks_0/blocks_0_1/Conv_myl0_1",
+              "/backbone/blocks_0/blocks_0_4/Conv_myl0_2",
+              "/backbone/blocks_0/blocks_0_7/Conv_myl0_3",
+              "/backbone/blocks_0/blocks_0_10/Conv_myl0_4",
+              "/backbone/blocks_1/blocks_1_1/Conv_myl0_6",
+              "/backbone/blocks_1/blocks_1_4/Conv_myl0_7",
+              "/backbone/blocks_1/blocks_1_7/Conv_myl0_8",
+              "/backbone/blocks_1/blocks_1_10/Conv_myl0_9",
+              "/backbone/blocks_1/blocks_1_13/Conv_myl0_10",
+              "/backbone/blocks_1/blocks_1_16/Conv_myl0_11",
+              "/backbone/blocks_2/blocks_2_1/Conv_myl0_13",
+              "/backbone/blocks_2/blocks_2_4/Conv_myl0_14",
+              "/backbone/blocks_2/blocks_2_7/Conv_myl0_15",
+              "/backbone/blocks_2/blocks_2_10/Conv_myl0_16",
+              "/backbone/blocks_2/blocks_2_13/Conv_myl0_17",
+              "/backbone/blocks_2/blocks_2_16/Conv_myl0_18"
+            ],
+            "fallback_layers": [
+              "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+              "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+              "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu"
+            ]
+          },
+          "calibration": {
+            "ids": [
+              "000130",
+              "000138",
+              "000338",
+              "000562",
+              "000780",
+              "000901",
+              "000913",
+              "001343",
+              "001360",
+              "001369",
+              "001423",
+              "001644",
+              "001784",
+              "001896",
+              "001987",
+              "002030",
+              "002144",
+              "002322",
+              "002389",
+              "002708",
+              "002910",
+              "003015",
+              "003458",
+              "003493",
+              "003770",
+              "003991",
+              "004056",
+              "004127",
+              "004139",
+              "004826",
+              "005425",
+              "005512",
+              "005608",
+              "005637",
+              "005780",
+              "006004",
+              "006089",
+              "006142",
+              "006511",
+              "006547",
+              "006630",
+              "006735",
+              "007004",
+              "007040",
+              "007102",
+              "007129",
+              "007141",
+              "007393",
+              "007457",
+              "007479"
+            ],
+            "method": "Training-only per-tensor absmax / 448, ONNX opset-19 FP8 Q/DQ",
+            "ranges": {
+              "blocks.0.1": 11.274744033813477,
+              "blocks.0.4": 21.191049575805664,
+              "blocks.0.7": 11.639142036437988,
+              "blocks.0.10": 18.186660766601562,
+              "blocks.1.1": 18.423330307006836,
+              "blocks.1.4": 15.297237396240234,
+              "blocks.1.7": 11.031299591064453,
+              "blocks.1.10": 12.700613021850586,
+              "blocks.1.13": 10.327938079833984,
+              "blocks.1.16": 7.9896368980407715,
+              "blocks.2.1": 5.991869926452637,
+              "blocks.2.4": 8.436050415039062,
+              "blocks.2.7": 8.285948753356934,
+              "blocks.2.10": 8.190727233886719,
+              "blocks.2.13": 8.64458179473877,
+              "blocks.2.16": 12.232776641845703
+            }
+          },
+          "accuracy": "unmeasured"
+        },
+        "int8": {
+          "status": "passed",
+          "source": "experiments/phase_0_pilot/run",
+          "engine": {
+            "status": "passed",
+            "path": "experiments/phase_0_pilot/run/cache/backbone_int8.engine",
+            "expected_sha256": "c2e38353f240c1f0dfaaf2f71391e247e88a4447409608ede2549bca41258e12",
+            "actual_sha256": "c2e38353f240c1f0dfaaf2f71391e247e88a4447409608ede2549bca41258e12"
+          },
+          "scope": "Historical pilot native execution with disclosed fallbacks; accuracy unmeasured"
+        },
+        "fp4": {
+          "status": "unverified"
+        },
+        "int4": {
+          "status": "unverified"
+        }
+      },
+      "all_native_tiers_verified": false
+    },
+    {
+      "id": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "config": "kitti_models/second.yaml",
+      "config_sha256": "a75a0c3e41d659f834ffa3b356f5ca5d6613d7d73b0d735286985e44eb55a6f2",
+      "dataset_config": "kitti_dataset.yaml",
+      "checkpoint": "second_kitti.pth",
+      "checkpoint_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136",
+      "backbone_modules": [
+        "backbone_3d",
+        "backbone_2d"
+      ],
+      "artifacts": {
+        "config": {
+          "status": "passed",
+          "path": "/opt/OpenPCDet/tools/cfgs/kitti_models/second.yaml",
+          "expected_sha256": "a75a0c3e41d659f834ffa3b356f5ca5d6613d7d73b0d735286985e44eb55a6f2",
+          "actual_sha256": "a75a0c3e41d659f834ffa3b356f5ca5d6613d7d73b0d735286985e44eb55a6f2"
+        },
+        "dataset_config": {
+          "status": "passed",
+          "path": "/opt/OpenPCDet/tools/cfgs/dataset_configs/kitti_dataset.yaml",
+          "expected_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797",
+          "actual_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797"
+        },
+        "checkpoint": {
+          "status": "passed",
+          "path": "weights/second_kitti.pth",
+          "expected_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136",
+          "actual_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136"
+        }
+      },
+      "artifacts_ready": true,
+      "precision": {
+        "fp16": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-04-second-kitti-fp16-evaluated/accuracy.json",
+          "source_sha256": "777b7cca60bb35d2b31ce0c434195daea07123d4e9707a0fc13f4a8cae56a510",
+          "scope": "Full native KITTI accuracy with typed FP16 3D/dense 2D CUDA features; VFE/head FP32",
+          "backend": "pytorch/spconv",
+          "execution": {
+            "vfe": {
+              "dtype": "torch.float32",
+              "cuda": true
+            },
+            "backbone_3d": {
+              "dtype": "torch.float16",
+              "cuda": true
+            },
+            "backbone_2d": {
+              "dtype": "torch.float16",
+              "cuda": true
+            },
+            "head_input": {
+              "dtype": "torch.float32",
+              "cuda": true
+            }
+          }
+        },
+        "bf16": {
+          "status": "blocked",
+          "source": "experiments/phase_a_setup/2026-10-04-second-bf16/precision.json",
+          "source_sha256": "d41bf54d432b1896eca180a577d5e7c6269703e6942f676712f808d451854232",
+          "backend": null,
+          "scope": "Probe failed in the installed backend; not proof of absence in all implementations.",
+          "error": {
+            "type": "KeyError",
+            "message": "torch.bfloat16"
+          },
+          "weighted_module_count": 0,
+          "accuracy": "not evaluated"
+        },
+        "fp8": {
+          "status": "unverified"
+        },
+        "int8": {
+          "status": "unverified"
+        },
+        "fp4": {
+          "status": "unverified"
+        },
+        "int4": {
+          "status": "unverified"
+        }
+      },
+      "all_native_tiers_verified": false
+    },
+    {
+      "id": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "config": "nuscenes_models/cbgs_pp_multihead.yaml",
+      "config_sha256": "1f628098208d1619d9373ab8ff90904a4e3582227d5676ea9ef5a94530848dad",
+      "dataset_config": "nuscenes_dataset.yaml",
+      "checkpoint": "pointpillar_nuscenes.pth",
+      "checkpoint_sha256": "0d241edcfc089a1d1901c2747ea9cb8cb3eec80c9e86a551727ac526e063e77d",
+      "backbone_modules": [
+        "backbone_2d"
+      ],
+      "artifacts": {
+        "config": {
+          "status": "passed",
+          "path": "/opt/OpenPCDet/tools/cfgs/nuscenes_models/cbgs_pp_multihead.yaml",
+          "expected_sha256": "1f628098208d1619d9373ab8ff90904a4e3582227d5676ea9ef5a94530848dad",
+          "actual_sha256": "1f628098208d1619d9373ab8ff90904a4e3582227d5676ea9ef5a94530848dad"
+        },
+        "dataset_config": {
+          "status": "passed",
+          "path": "/opt/OpenPCDet/tools/cfgs/dataset_configs/nuscenes_dataset.yaml",
+          "expected_sha256": "a9a561d3da8a05e0537da55c15817b19dd5ff60c968a562d9475bc71094e1036",
+          "actual_sha256": "a9a561d3da8a05e0537da55c15817b19dd5ff60c968a562d9475bc71094e1036"
+        },
+        "checkpoint": {
+          "status": "passed",
+          "path": "weights/pointpillar_nuscenes.pth",
+          "expected_sha256": "0d241edcfc089a1d1901c2747ea9cb8cb3eec80c9e86a551727ac526e063e77d",
+          "actual_sha256": "0d241edcfc089a1d1901c2747ea9cb8cb3eec80c9e86a551727ac526e063e77d"
+        }
+      },
+      "artifacts_ready": true,
+      "precision": {
+        "fp16": {
+          "status": "unverified"
+        },
+        "bf16": {
+          "status": "unverified"
+        },
+        "fp8": {
+          "status": "unverified"
+        },
+        "int8": {
+          "status": "unverified"
+        },
+        "fp4": {
+          "status": "unverified"
+        },
+        "int4": {
+          "status": "unverified"
+        }
+      },
+      "all_native_tiers_verified": false
+    },
+    {
+      "id": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "config_root": "experiments/phase_a_setup/2026-10-03-dsvt-reviewed/cfgs",
+      "config": "kitti_models/second_with_DSVT_pillar.yaml",
+      "config_sha256": "cba17b6041a6bd73f52eb9f37862425be3c3ba08785ebcb839dde7b31901b080",
+      "dataset_config": "kitti_dataset.yaml",
+      "dataset_config_sha256": "614f737cc14fbcd0f78bde62a0b1c828b5581d0fac3c8199f56a187816406985",
+      "checkpoint": "dsvt_kitti/checkpoint_epoch_80.pth",
+      "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+      "backbone_modules": [
+        "backbone_3d",
+        "backbone_2d"
+      ],
+      "checkpoint_origin": "Self-trained fixed epoch 80; original batch-4 recipe uses microbatch 2/accumulation 2",
+      "artifacts": {
+        "config": {
+          "status": "passed",
+          "path": "experiments/phase_a_setup/2026-10-03-dsvt-reviewed/cfgs/kitti_models/second_with_DSVT_pillar.yaml",
+          "expected_sha256": "cba17b6041a6bd73f52eb9f37862425be3c3ba08785ebcb839dde7b31901b080",
+          "actual_sha256": "cba17b6041a6bd73f52eb9f37862425be3c3ba08785ebcb839dde7b31901b080"
+        },
+        "dataset_config": {
+          "status": "passed",
+          "path": "experiments/phase_a_setup/2026-10-03-dsvt-reviewed/cfgs/dataset_configs/kitti_dataset.yaml",
+          "expected_sha256": "614f737cc14fbcd0f78bde62a0b1c828b5581d0fac3c8199f56a187816406985",
+          "actual_sha256": "614f737cc14fbcd0f78bde62a0b1c828b5581d0fac3c8199f56a187816406985"
+        },
+        "checkpoint": {
+          "status": "passed",
+          "path": "weights/dsvt_kitti/checkpoint_epoch_80.pth",
+          "expected_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+          "actual_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533"
+        }
+      },
+      "artifacts_ready": true,
+      "precision": {
+        "fp16": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json",
+          "source_sha256": "3aceaa5d6bde2317b0f589870865e07f3963d4ed14c6e67108de5a01fd6b783a",
+          "scope": "Full native KITTI accuracy with typed FP16 3D/dense 2D CUDA features; VFE/head FP32",
+          "backend": "pytorch",
+          "execution": {
+            "vfe": {
+              "dtype": "torch.float32",
+              "cuda": true
+            },
+            "backbone_3d": {
+              "dtype": "torch.float16",
+              "cuda": true
+            },
+            "backbone_2d": {
+              "dtype": "torch.float16",
+              "cuda": true
+            },
+            "head_input": {
+              "dtype": "torch.float32",
+              "cuda": true
+            }
+          }
+        },
+        "bf16": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-04-dsvt-bf16/precision.json",
+          "source_sha256": "d3da03a8f450aef4ec3607bedcafe175c7915795d06a6ce876341610434b9ee3",
+          "backend": "pytorch",
+          "scope": "Native typed CUDA weighted inputs/parameters; VFE/head FP32. Tensor-core utilization and accumulator dtype not measured.",
+          "error": null,
+          "weighted_module_count": 54,
+          "accuracy": "not evaluated"
+        },
+        "fp8": {
+          "status": "unverified"
+        },
+        "int8": {
+          "status": "unverified"
+        },
+        "fp4": {
+          "status": "unverified"
+        },
+        "int4": {
+          "status": "unverified"
+        }
+      },
+      "all_native_tiers_verified": false
+    }
+  ],
+  "phase_b_ready": false,
+  "phase_a_review": "authorized_pending_prerequisites",
+  "notes": [
+    "Setup and explicitly supplied native accuracy evidence; no Observations E1\u2013E4.",
+    "Precision types/enums alone are never counted as kernel support.",
+    "SECOND is the previously authorized sparse-CNN substitution."
+  ],
+  "kitti": {
+    "source": "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+    "source_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+    "integrity": {
+      "status": "passed",
+      "checked_files": 16076,
+      "error_count": 0,
+      "errors": []
+    },
+    "availability": {
+      "controller_train": {
+        "frames": 250,
+        "missing_files": 0,
+        "missing_examples": [],
+        "complete": true
+      },
+      "calibration": {
+        "frames": 100,
+        "missing_files": 0,
+        "missing_examples": [],
+        "complete": true
+      },
+      "controller_validation": {
+        "frames": 250,
+        "missing_files": 0,
+        "missing_examples": [],
+        "complete": true
+      },
+      "controller_test": {
+        "frames": 500,
+        "missing_files": 0,
+        "missing_examples": [],
+        "complete": true
+      },
+      "sweep": {
+        "frames": 200,
+        "missing_files": 0,
+        "missing_examples": [],
+        "complete": true
+      },
+      "full_validation": {
+        "frames": 3769,
+        "missing_files": 0,
+        "missing_examples": [],
+        "complete": true
+      }
+    },
+    "selected_data_ready": true
+  },
+  "nuscenes": {
+    "root": "data/nuscenes",
+    "trainval_tables_present": true,
+    "ready": false,
+    "reason": "Requires verified multi-sweep trainval inputs and per-config inference"
+  },
+  "blockers": [
+    "pointpillars_kitti: remaining precision checks fp4, int4",
+    "second_kitti: remaining precision checks bf16, fp8, int8, fp4, int4",
+    "pointpillars_nuscenes: remaining precision checks fp16, bf16, fp8, int8, fp4, int4",
+    "dsvt_kitti: remaining precision checks fp8, int8, fp4, int4",
+    "nuScenes complete LiDAR trainval dataset and inference unresolved",
+    "Full-validation FP16 baselines pending: pointpillars_nuscenes"
+  ],
+  "baseline_accuracy": {
+    "pointpillars_kitti": {
+      "status": "passed",
+      "source": "experiments/phase_a_setup/2026-10-03-pp-kitti-fp16-evaluated/accuracy.json",
+      "source_sha256": "e324b8897a512a508c6e7d2b37b24d5892c1e4002f74ed86bea4f62a4cc90724",
+      "frames": 3769,
+      "precision": "fp16"
+    },
+    "dsvt_kitti": {
+      "status": "passed",
+      "source": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json",
+      "source_sha256": "3aceaa5d6bde2317b0f589870865e07f3963d4ed14c6e67108de5a01fd6b783a",
+      "frames": 3769,
+      "precision": "fp16"
+    },
+    "second_kitti": {
+      "status": "passed",
+      "source": "experiments/phase_a_setup/2026-10-04-second-kitti-fp16-evaluated/accuracy.json",
+      "source_sha256": "777b7cca60bb35d2b31ce0c434195daea07123d4e9707a0fc13f4a8cae56a510",
+      "frames": 3769,
+      "precision": "fp16"
+    }
+  },
+  "phase_b_authorization": {
+    "source": "experiments/phase_b_setup/2026-10-04-implementation/authorization.json",
+    "source_sha256": "92bf608a1d41f40eab69d8e29d05d19301e5326fcc1562331a639662d58a19c3",
+    "user_instruction": "Implement the next phase and tell me"
+  }
+}

@@ -119,3 +119,21 @@ dtype probe is false. Neither establishes native per-backbone kernels.
 Only existing PP/KITTI FP16/INT8 execution is verified. Remaining tiers are
 open Phase A work; fake-quant latency must not be labeled native. If native FP4
 proves unavailable, follow the AGENTS.md stop-and-review gate.
+
+## Availability follow-up — October 4, 2026
+
+Historical checkpoint/data gaps above are superseded where noted here:
+the trained fixed DSVT epoch-80 checkpoint has completed native KITTI FP32/FP16
+validation, and SECOND completes native FP16 validation. T1 contains three
+measured KITTI configurations. Full nuScenes data is still being acquired.
+
+The [official AWS registry](https://registry.opendata.aws/motional-nuscenes/)
+provides anonymous bucket/CloudFront access. Official bucket listing and
+metadata download were verified; all ten LiDAR trainval archives plus metadata
+are being downloaded, with S3 multipart checksums and local SHA-256. The
+older statement that account credentials are the only download route is
+superseded. Raw data and live download state remain ignored.
+
+[Phase B setup](../phase_b_setup/README.md) documents queued native nuScenes
+preparation/evaluation and outstanding precision/backend gaps. It does not
+claim completed nuScenes accuracy or E1-E4 characterization.

@@ -1,0 +1,22 @@
+# Phase A configuration inventory
+
+Current artifact verification and precision setup evidence; Phase B remains gated.
+
+| Configuration | Pinned artifacts | Verified native precision paths |
+|---|---|---|
+| pointpillars_kitti | Pass | FP16, BF16, FP8, INT8 |
+| second_kitti | Pass | FP16 |
+| pointpillars_nuscenes | Pass | None |
+| dsvt_kitti | Pass | FP16 |
+
+Remaining prerequisites:
+
+- pointpillars_kitti: remaining precision checks fp4, int4
+- second_kitti: remaining precision checks bf16, fp8, int8, fp4, int4
+- pointpillars_nuscenes: remaining precision checks fp16, bf16, fp8, int8, fp4, int4
+- dsvt_kitti: remaining precision checks bf16, fp8, int8, fp4, int4
+- nuScenes complete LiDAR trainval dataset and inference unresolved
+- Full-validation FP16 baselines pending: pointpillars_nuscenes
+- Phase A review required before Phase B
+
+Full details: [inventory.json](inventory.json).

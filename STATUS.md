@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Phase A setup — proposal submission confirmed by Sameer
+**Current phase:** Phase A prerequisites — Phase B measurement workflow implemented; study sweep still gated
 **Last updated:** 2026-10-04
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -86,7 +86,7 @@ accuracy/native execution is verified. A3/A4 remain open for remaining native
 precisions, SECOND FP16 accuracy and nuScenes authenticated data/inference.
 Phase B remains gated; no Observation E1-E4 or phase transition occurred.
 
-**Latest session (2026-10-04T08:51:42.266840+00:00, published DSVT comparison):**
+**Previous session (2026-10-04T08:51:42.266840+00:00, published DSVT comparison):**
 Checked the primary LION NeurIPS 2024 paper, appendix A.1 / Table 8 (PDF page
 15). Its DSVT-Pillar* row is explicitly a LION-author reproduction and uses
 11-recall KITTI 3D AP on the 3,712/3,769 split. This reference was missed in
@@ -112,6 +112,82 @@ experiments/phase_a_setup/2026-10-04-dsvt-validated-inventory/published_referenc
 Updated T1's qualified published comparator, delta, PDF/PNG/TeX and caption;
 T1 remains partial (2/4), and Phase B remains gated.
 Source: https://papers.nips.cc/paper_files/paper/2024/file/189699197ead7a012c7fa4cdc4cc413d-Paper-Conference.pdf
+
+**Latest session (2026-10-04T09:58:01.930728+00:00, Phase B implementation and remaining setup):**
+Sameer requested “Implement the next phase and tell me” and explicitly requested
+the nuScenes download. Recorded conditional Phase B authorization in
+experiments/phase_b_setup/2026-10-04-implementation/authorization.json; do not
+ask for that authorization again. Data/baseline/native-precision prerequisites
+remain mandatory before full study measurements. No E1-E4 result was produced.
+
+Completed SECOND/KITTI full native FP16 evaluation: all 3,769 official val
+frames and all 15,076 source files verified, strict pinned weights/config,
+training-disjoint split, GT excluded from inference, both sparse 3D/dense 2D
+backbones FP16 and VFE/head FP32. Car moderate AP_R11 78.6033%, against
+published 78.62% (-0.0167 pp). Moderate AP_R40 Car/Pedestrian/Cyclist:
+81.5882 / 51.1506 / 66.7391%. No detector training or tuning occurred.
+All 18 tagged ResultRows, native text and cache hashes saved under
+experiments/phase_a_setup/2026-10-04-second-kitti-fp16-evaluated/ and copied
+to results/csvs/phase_a_second_kitti_fp16_accuracy.csv. T1 PDF/PNG/TeX/caption
+updated to 3/4 measured baselines; nuScenes is still pending.
+
+Implemented scripts/run_phase_b.py, stage_harness.py, separate N=200 NVML
+and package AMD RAPL windows, perf control/NVTX Nsight passes, strict shard
+synthesis and committed F1/F2/T2 rendering. The runner saves a 24-cell plan,
+pins one CPU core, disables TF32, uses 10 warmups/100 CUDA-event and wall
+repeats with median/p95, excludes disk reads, checks cached ablations and
+isolated NMS, removes diagnostic synchronization from timing, preserves raw
+samples and signed energy/ablation residuals, hashes artifacts/code and
+stops below four hours. No bypass of incomplete prerequisites is exposed.
+Synthesis refuses incomplete/duplicate/mixed-protocol results. Actual
+Observations require review before continuing. These are implemented tools,
+not completed characterization experiments or measured F1/F2/T2 artifacts.
+
+Real-frame setup checks passed: PP FP16/BF16, SECOND FP16, DSVT FP16/BF16,
+two frozen sweep frames per path (10 checks total), all four ablations and
+isolated NMS. The first DSVT FP16 check failed an overly strict equality test:
+native repeated inference itself shows scatter-related box jitter up to
+0.000884 m. Five untouched native repeats now define the equivalence envelope
+before ablation checks; labels/detection counts stay exact, with fixed
+native stability ceilings (5 mm boxes, 0.002 scores). Original failure and
+repeat diagnostic are preserved. No Observation threshold was changed.
+
+DSVT BF16 also passed on three distinct training/calibration frames with
+54 weighted CUDA input/parameter modules inspected. This verifies typed
+execution, not tensor-core utilization or BF16 accuracy. SECOND BF16 failed
+in installed spconv dtype dispatch (KeyError torch.bfloat16); this backend
+path remains blocked, not relabeled as native. Native FP4/INT4 and remaining
+unverified paths are still open. PP FP8/INT8 require engines calibrated on the
+new frozen 100-frame train role, rather than historical pilot calibration.
+
+Synthetic instrument checks pass with a recorded gap: N=200 NVML idle/active
+windows, AMD package RAPL, four primary CPU counters and all three scoped
+Nsight metrics. LLC-load-misses is unsupported, retained as unavailable
+rather than zero. Initial failed instrument check is preserved. GPU-enabled
+unit suite: 52 passed; compile and whitespace checks pass. The existing E3
+phrase “share rises materially” lacks a numerical cutoff; code reports the
+change and <10% latency-variation condition separately, leaving overall
+confirmation unset instead of inventing a cutoff after measurement.
+
+Found the official anonymous AWS nuScenes mirror; this supersedes the older
+registration-only access blocker. Downloaded/verified metadata and started
+all ten full trainval LiDAR archives, including auxiliary sweeps (135.419 GB
+compressed total; actual authoritative total in download manifest).
+At this review, 38.97 GB had been downloaded; completed archives
+have published multipart ETag verification and local SHA-256. Raw data stays
+ignored. bmq-nuscenes-download runs detached; bmq-nuscenes-setup is queued to
+prepare native ten-sweep infos and full 6,019-frame mAP/NDS evaluation after
+download, update T1 and generate a fresh readiness inventory. It launches no
+Phase B sweep. Native nuScenes preprocessing/inference/evaluation code is
+implemented with GT isolation and repeatable token-seeded native shuffling,
+but complete-data execution remains unverified while download is ongoing.
+
+Evidence/workflow: experiments/phase_b_setup/README.md and
+experiments/phase_b_setup/2026-10-04-implementation/review.json.
+Latest prerequisites: experiments/phase_a_setup/2026-10-04-phase-b-prerequisites/.
+Current Phase A remains open; actual Phase B characterization counts stay
+zero. Submitted proposal and four-config scope remain unchanged.
+Official download source: https://registry.opendata.aws/motional-nuscenes/
 
 **Phase A implementation update (2026-10-03, KITTI data/precision/accuracy):**
 Prepared frozen train/calibration/validation/test/sweep roles with official
@@ -502,7 +578,7 @@ figure, limitations, and resource statement included; submission confirmed by Sa
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
 Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 0/6   Total: 0/11
-T1 partial: 2/4 configuration baselines measured; DSVT compared to qualified LION Table 8 reference (not counted complete)
+T1 partial: 3/4 baselines measured (KITTI configs); nuScenes baseline downloading/queued
 Stretch — F6: 0/1
 ```
 
@@ -517,7 +593,7 @@ result. Report per config.
 | Config | Metric | Published | Measured | Delta |
 |---|---|---|---|---|
 | PointPillars+KITTI | Car 3D AP_R11 (mod., strict IoU) | 77.28 | 77.2946 | +0.0146 pp |
-| SECOND+KITTI | Car 3D AP_R11 (mod.; model-zoo reference) | 78.62 (published FP32 checkpoint; not measured FP16) | — | — |
+| SECOND+KITTI | Car 3D AP_R11 (mod.; model-zoo reference) | 78.62 (published checkpoint) | 78.6033 | -0.0167 pp |
 | PointPillars+nuScenes | mAP / NDS (model-zoo reference) | 44.63 / 58.23 | — | — |
 | DSVT+KITTI (self-trained) | Car 3D AP_R11 (mod., strict IoU) | 77.4 (LION Table 8 reproduction; batch differs) | 77.2162 | -0.1838 pp |
 

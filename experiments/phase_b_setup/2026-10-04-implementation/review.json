@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-10-04T09:58:01.930728+00:00",
+  "kind": "phase_b_implementation_review",
+  "phase_b_ready": false,
+  "study_results": false,
+  "unit_tests": {
+    "passed": 52,
+    "failed": 0,
+    "gpu_access": true
+  },
+  "stage_checks": {
+    "fp16_and_pp_bf16_frames": 8,
+    "dsvt_bf16_frames": 2,
+    "ablations_per_frame": 4,
+    "isolated_nms": true
+  },
+  "second_native_accuracy": {
+    "frames": 3769,
+    "car_moderate_ap_r11": 78.6033,
+    "published": 78.62,
+    "difference_pp": -0.0167
+  },
+  "dsvt_bf16_weighted_modules": 54,
+  "second_bf16": "Blocked: installed spconv dtype dispatch KeyError torch.bfloat16",
+  "hardware_gap": "LLC-load-misses unsupported; four primary CPU counters and ncu metrics verified",
+  "nuscenes": {
+    "source": "https://registry.opendata.aws/motional-nuscenes/",
+    "download_status": "running",
+    "snapshot_downloaded_bytes": 38974335506,
+    "total_archive_bytes": 135419975582,
+    "checksum_verified_extracted_archives": [
+      "v1.0-trainval_meta.tgz",
+      "v1.0-trainval02_blobs_lidar.tgz",
+      "v1.0-trainval01_blobs_lidar.tgz"
+    ],
+    "download_container": "bmq-nuscenes-download",
+    "queued_setup_container": "bmq-nuscenes-setup"
+  },
+  "remaining": "Full nuScenes baseline, unverified native tiers, dedicated PP frozen calibration engines; E3 material-share cutoff undefined",
+  "no_new_observations": "No measured E1-E4; F1/F2/T2 were not generated"
+}

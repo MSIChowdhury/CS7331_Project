@@ -221,3 +221,19 @@ checkpoint/config, validation split and all input file hashes. The native
 evaluator produces both strict AP_R11 and AP_R40, with per-class/difficulty
 ResultRows. Cached predictions/ground truth remain ignored; metadata hashes
 are committed. Phase B still requires review after remaining setup work.
+
+## Phase B implementation and SECOND baseline — October 4
+
+SECOND/KITTI now completes native FP16 validation on every official val frame:
+Car moderate strict AP_R11 78.6033%, -0.0167 pp versus published 78.62%.
+[Evidence](2026-10-04-second-kitti-fp16-evaluated/README.md). T1 is 3/4 measured.
+
+DSVT BF16 native execution passes three training-frame probes and two
+stage-ablation frame checks. SECOND BF16 fails in installed spconv's dtype
+dispatch and remains blocked. [Latest prerequisites](2026-10-04-phase-b-prerequisites/README.md).
+
+The user authorized Phase B implementation and nuScenes downloading. Official
+anonymous AWS access works; complete LiDAR trainval download is ongoing,
+with preparation/full native mAP/NDS validation queued. Study measurements
+remain blocked until data/baseline/precision prerequisites pass.
+[Phase B workflow and exact limitations](../phase_b_setup/README.md).

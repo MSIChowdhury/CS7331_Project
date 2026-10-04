@@ -28,6 +28,8 @@ class ResultRow:
     accuracy_metric: str | None = None
     metric_class: str | None = None
     metric_difficulty: str | None = None
+    cpu_energy_mj: float | None = None
+    cuda_p95_ms: float | None = None
 
     def to_dict(self):
         return asdict(self)

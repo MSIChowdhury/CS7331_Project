@@ -5,7 +5,7 @@ pilot_stage_share: Proposal-only PointPillars/KITTI pilot, 50 fixed validation f
   shown left of zero, not normalized away. Segment labels give percentages; backbone
   callout uses marginal cost, while total latency uses pooled median. No bottleneck
   identity change was observed. This is not the full-study F1.
-fp16_baseline_reproduction: 'Partial T1: two of four measured FP16 backbone baselines,
+fp16_baseline_reproduction: 'Partial T1: 3 of four measured FP16 backbone baselines,
   each on all 3,769 official KITTI validation frames. Feature encoder/head and fixed
   GPU NMS remain FP32. PointPillars uses TensorRT; DSVT uses the fixed self-trained
   epoch-80 checkpoint with native PyTorch FP16 transformer 3D/dense 2D backbones.
@@ -14,7 +14,10 @@ fp16_baseline_reproduction: 'Partial T1: two of four measured FP16 backbone base
   Table 8), not an original DSVT-author KITTI result. The same 3,712/3,769 split and
   SECOND BEV/head recipe are used; local microbatch 2 with accumulation 2 changes
   source batch-4 BatchNorm. Published values are rounded; one local seed does not
-  establish statistical equivalence. No speed/energy reproduction claim. Two configurations
+  establish statistical equivalence. No speed/energy reproduction claim. 1 configurations
   remain pending; KITTI and nuScenes use different native accuracy protocols. PointPillars
   source: https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md.
-  DSVT comparator source: https://papers.nips.cc/paper_files/paper/2024/file/189699197ead7a012c7fa4cdc4cc413d-Paper-Conference.pdf'
+  DSVT comparator source: https://papers.nips.cc/paper_files/paper/2024/file/189699197ead7a012c7fa4cdc4cc413d-Paper-Conference.pdf
+  SECOND uses the published pretrained checkpoint with strict upstream spconv layout
+  conversion, native CUDA FP16 sparse 3D/dense 2D backbones and FP32 VFE/head. Car
+  moderate AP_R11 78.6033% differs from published 78.62% by -0.0167 pp.'

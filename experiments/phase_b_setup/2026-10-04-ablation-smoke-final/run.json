@@ -1,0 +1,1286 @@
+{
+  "timestamp_utc": "2026-10-04T09:14:27.205770+00:00",
+  "kind": "phase_b_ablation_smoke",
+  "status": "passed",
+  "phase_b_ready": false,
+  "inventory_sha256": "c9283aca026bf392c18b481fc6970a40e672402668b585dee64e29759eec4352",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "jobs": [
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "backbone_precision": "fp16",
+      "setup_smoke_ready": true,
+      "blockers": [],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "backbone_precision": "bf16",
+      "setup_smoke_ready": true,
+      "blockers": [],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "backbone_precision": "fp8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "backbone_precision": "int8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "backbone_precision": "fp4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "backbone_precision": "int4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "backbone_precision": "fp16",
+      "setup_smoke_ready": true,
+      "blockers": [],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "backbone_precision": "bf16",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "backbone_precision": "fp8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "backbone_precision": "int8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "backbone_precision": "fp4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "backbone_precision": "int4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "backbone_precision": "fp16",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Complete nuScenes multi-sweep data/adapter not yet verified",
+        "Full-validation FP16 accuracy missing"
+      ],
+      "study_run_ready": false,
+      "frames": null,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "backbone_precision": "bf16",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Complete nuScenes multi-sweep data/adapter not yet verified",
+        "Full-validation FP16 accuracy missing"
+      ],
+      "study_run_ready": false,
+      "frames": null,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "backbone_precision": "fp8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Complete nuScenes multi-sweep data/adapter not yet verified",
+        "Full-validation FP16 accuracy missing",
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": null,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "backbone_precision": "int8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Complete nuScenes multi-sweep data/adapter not yet verified",
+        "Full-validation FP16 accuracy missing",
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": null,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "backbone_precision": "fp4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Complete nuScenes multi-sweep data/adapter not yet verified",
+        "Full-validation FP16 accuracy missing"
+      ],
+      "study_run_ready": false,
+      "frames": null,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "backbone_precision": "int4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Complete nuScenes multi-sweep data/adapter not yet verified",
+        "Full-validation FP16 accuracy missing"
+      ],
+      "study_run_ready": false,
+      "frames": null,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "backbone_precision": "fp16",
+      "setup_smoke_ready": true,
+      "blockers": [],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "backbone_precision": "bf16",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "backbone_precision": "fp8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "backbone_precision": "int8",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified",
+        "Study frozen training-only calibration still requires a dedicated engine build"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "backbone_precision": "fp4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "backbone_precision": "int4",
+      "setup_smoke_ready": false,
+      "blockers": [
+        "Native precision path remains unverified"
+      ],
+      "study_run_ready": false,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false
+    }
+  ],
+  "observations": "not evaluated",
+  "study_results": false,
+  "phase_a_blockers": [
+    "pointpillars_kitti: remaining precision checks fp4, int4",
+    "second_kitti: remaining precision checks bf16, fp8, int8, fp4, int4",
+    "pointpillars_nuscenes: remaining precision checks fp16, bf16, fp8, int8, fp4, int4",
+    "dsvt_kitti: remaining precision checks bf16, fp8, int8, fp4, int4",
+    "nuScenes complete LiDAR trainval dataset and inference unresolved",
+    "Full-validation FP16 baselines pending: pointpillars_nuscenes",
+    "Phase A review required before Phase B"
+  ],
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "cpu_affinity": [
+    0
+  ],
+  "torch": "2.7.1+cu128",
+  "tf32": false,
+  "smoke": true,
+  "implementation_sha256": {
+    "/workspace/scripts/run_phase_b.py": "98a84b17cce15209febdc92f11e7ab8bf7063c64a9a95435669f77ab91ba31ca",
+    "src/pipeline/stage_harness.py": "d68881b94e69fef32515be2212f79f1c2a84400f0787716a7369b1186cafd332",
+    "src/metrics/energy.py": "c8091c14a1b8b836797db944471fa984bfad90bb2e133d6713ca03fdc2325a66",
+    "src/pipeline/second.py": "42fb73bf710a7fd9276675f9e541ee4d9ed1aa40ac842ef95bc3e01dae357063",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/nuscenes.py": "52dc52f1e2b4f09769a4dc5299253c62289d08bbeb38efd018fe610b0deee661",
+    "src/pipeline/__init__.py": "5342c56509f6a1d60921c47e68426278d93b62c730c6385f715cd0f5e931186d",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "src/pipeline/pilot_results.py": "6d844c0615fd5b6f092b19fc56140b6b3e6816bfc53f4294eb68723504963a0f",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/dsvt.py": "79d00480434640e2b97ca35ad51efd449dd99a003b3d1767300fdd57bc0e835f"
+  },
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 800,
+    "error_count": 0,
+    "errors": []
+  },
+  "checks": [
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "000033",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.00026988983154296875,
+          "pred_scores": 0.00011077523231506348
+        },
+        "equivalence_atol": {
+          "pred_boxes": 0.0005407796630859375,
+          "pred_scores": 0.00022255046463012695
+        },
+        "equivalence_rtol": 0.0,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 6
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "000102",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0009107589721679688,
+          "pred_scores": 0.0002929568290710449
+        },
+        "equivalence_atol": {
+          "pred_boxes": 0.0018225179443359374,
+          "pred_scores": 0.0005869136581420899
+        },
+        "equivalence_rtol": 0.0,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 6
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "000033",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 10
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "000102",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 10
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "bf16",
+      "frame": "000033",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 10
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "bf16",
+      "frame": "000102",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 10
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "fp16",
+      "frame": "000033",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 9
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "fp16",
+      "frame": "000102",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Untouched native repeat controls precede all ablation checks; signed jitter recorded"
+      },
+      "detections": 3
+    }
+  ],
+  "boundary": "Preloaded raw LiDAR -> FOV filtering/preprocessing/transfer -> encoder -> complete adjustable backbone -> head+GPU NMS; disk reads excluded",
+  "accuracy": "not evaluated in this runner",
+  "finished_utc": "2026-10-04T09:14:44.964255+00:00"
+}

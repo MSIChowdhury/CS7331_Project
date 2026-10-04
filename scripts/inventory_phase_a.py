@@ -36,18 +36,48 @@ def precision_evidence(path, spec):
               and coverage["native_convolution_layers"] > 0 and consistent)
     return {"status": "passed" if passed else "blocked", "source": str(path),
             "source_sha256": sha256(path), "engine": verification, "inspector": inspection,
-            "coverage": record.get("coverage"), "accuracy": "unmeasured"}
+            "coverage": record.get("coverage"), "calibration": record.get("calibration"), "accuracy": "unmeasured"}
 
 
-def verified_dsvt_fp16_execution(evidence, spec):
+
+def native_precision_evidence(path, spec, manifest_path):
+    record = json.loads(path.read_text())
+    manifest = json.loads(manifest_path.read_text())
+    tier = record.get("requested_precision")
+    dtype = {"fp16":"torch.float16", "bf16":"torch.bfloat16"}.get(tier)
+    identity = (record.get("pipeline") == spec["pipeline"] and record.get("dataset") == spec["dataset"]
+                and record.get("checkpoint_sha256") == spec["checkpoint_sha256"]
+                and record.get("config_sha256") == spec["config_sha256"]
+                and record.get("dataset_config_sha256") == (spec.get("dataset_config_sha256") or DATASET_CONFIG_HASHES[spec["dataset_config"]])
+                and record.get("openpcdet_commit") == OPENPCDET_COMMIT
+                and record.get("manifest_sha256") == sha256(manifest_path))
+    frames = record.get("frames", [])
+    valid = (identity and dtype is not None and record.get("status") == "passed"
+             and len(frames) >= 3 and len({f["frame"] for f in frames}) == len(frames)
+             and all(f["frame"] in manifest["roles"]["calibration"] and f["status"] == "passed" for f in frames))
+    for frame in frames:
+        execution = frame.get("backbone_execution", {})
+        valid = valid and all(execution.get(stage, {}).get("cuda") and execution.get(stage, {}).get("dtype") == expected
+                              for stage, expected in (("vfe","torch.float32"),("head_input","torch.float32"),
+                                                       ("backbone_3d",dtype),("backbone_2d",dtype)))
+    weighted = record.get("weighted_execution", {})
+    valid = valid and bool(weighted) and all(v.get("cuda") and v.get("input_dtype") == dtype for v in weighted.values())
+    return {"status":"passed" if valid else "blocked", "source":str(path), "source_sha256":sha256(path),
+            "backend":record.get("backend"), "scope":record.get("scope"), "error":record.get("error"),
+            "weighted_module_count":len(weighted), "accuracy":"not evaluated"}
+
+def verified_native_kitti_fp16_execution(evidence, spec):
     execution = evidence.get("backbone_execution", {})
     expected = {"vfe": "torch.float32", "head_input": "torch.float32",
                 "backbone_3d": "torch.float16", "backbone_2d": "torch.float16"}
     return (evidence.get("backbone_precision") == "fp16"
             and evidence.get("completed_inference_frames") == 3769
-            and evidence.get("dataset_config_sha256") == spec["dataset_config_sha256"]
+            and evidence.get("dataset_config_sha256") == (spec.get("dataset_config_sha256") or DATASET_CONFIG_HASHES[spec["dataset_config"]])
             and all(execution.get(stage, {}).get("dtype") == dtype
                     and execution.get(stage, {}).get("cuda") for stage, dtype in expected.items()))
+
+
+verified_dsvt_fp16_execution = verified_native_kitti_fp16_execution
 
 
 def main():
@@ -55,7 +85,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--study-manifest", type=Path, required=True)
     parser.add_argument("--precision-evidence", type=Path, action="append", default=[])
+    parser.add_argument("--native-precision-evidence", type=Path, action="append", default=[])
     parser.add_argument("--second-smoke", type=Path)
+    parser.add_argument("--nuscenes-manifest", type=Path)
+    parser.add_argument("--phase-b-authorization", type=Path)
     parser.add_argument("--accuracy-evidence", type=Path, action="append", default=[])
     parser.add_argument("--kitti", type=Path, default=Path("data/kitti"))
     parser.add_argument("--nuscenes", type=Path, default=Path("data/nuscenes"))
@@ -78,7 +111,7 @@ def main():
             "config": check_artifact(config_root / (spec["config"] or "unresolved_dsvt_kitti.yaml"),
                                      spec["config_sha256"]),
             "dataset_config": check_artifact(config_root / "dataset_configs" / spec["dataset_config"],
-                                            spec.get("dataset_config_sha256", DATASET_CONFIG_HASHES[spec["dataset_config"]])),
+                                            (spec.get("dataset_config_sha256") or DATASET_CONFIG_HASHES[spec["dataset_config"]])),
             "checkpoint": check_artifact(args.weights / spec["checkpoint"], spec["checkpoint_sha256"]),
         }
         row["artifacts_ready"] = report["pinned_commit_matches"] and all(
@@ -115,6 +148,12 @@ def main():
                 "source": str(args.second_smoke), "source_sha256": sha256(args.second_smoke),
                 "scope": "Native typed CUDA execution smoke, not tensor-core utilization or an accuracy result",
                 "backend": "pytorch/spconv"}
+        if spec["id"] in ("second_kitti","dsvt_kitti"):
+            for path in args.native_precision_evidence:
+                evidence = json.loads(path.read_text())
+                if evidence.get("pipeline") == spec["pipeline"] and evidence.get("dataset") == spec["dataset"]:
+                    tier = evidence["requested_precision"]
+                    row["precision"][tier] = native_precision_evidence(path, spec, args.study_manifest)
         row["all_native_tiers_verified"] = all(p["status"] == "passed" for p in row["precision"].values())
         report["configs"].append(row)
     manifest = json.loads(args.study_manifest.read_text())
@@ -138,6 +177,25 @@ def main():
     report["nuscenes"] = {"root": str(args.nuscenes), "trainval_tables_present":
                          (args.nuscenes / "v1.0-trainval" / "sample.json").is_file(),
                          "ready": False, "reason": "Requires verified multi-sweep trainval inputs and per-config inference"}
+    if args.nuscenes_manifest:
+        from src.data.nuscenes_manifest import scene_split_identity
+        nuscenes_manifest = json.loads(args.nuscenes_manifest.read_text())
+        nusc_integrity = verify_files(Path(nuscenes_manifest["root"]),
+                                     nuscenes_manifest["files"] + nuscenes_manifest["tables"])
+        valid_nusc = (nuscenes_manifest.get("status") == "passed"
+                      and nuscenes_manifest.get("version") == "v1.0-trainval"
+                      and nuscenes_manifest.get("train_frames") == 28130
+                      and nuscenes_manifest.get("val_frames") == 6019
+                      and nuscenes_manifest.get("max_sweeps") == 10
+                      and nuscenes_manifest.get("official_scene_splits_sha256") == scene_split_identity()
+                      and nusc_integrity["status"] == "passed"
+                      and all(check_artifact(v["path"], v["sha256"])["status"] == "passed"
+                              for v in nuscenes_manifest["infos"].values()))
+        report["nuscenes"] = {"root": nuscenes_manifest["root"], "source": str(args.nuscenes_manifest),
+                              "source_sha256": sha256(args.nuscenes_manifest), "ready": valid_nusc,
+                              "integrity": nusc_integrity, "sweep_frames": len(nuscenes_manifest["roles"]["sweep"]),
+                              "calibration_ids": nuscenes_manifest["roles"]["calibration"],
+                              "reason": "Full official ten-sweep dependencies verified" if valid_nusc else "Dataset integrity incomplete"}
     report["blockers"] = []
     for row in report["configs"]:
         if not row["artifacts_ready"]:
@@ -157,6 +215,35 @@ def main():
                      and x["dataset"] == evidence.get("dataset")), None)
         if spec is None:
             raise ValueError("Unknown accuracy configuration")
+        if spec["dataset"] == "nuscenes":
+            execution = evidence.get("backbone_execution", {})
+            valid = (args.nuscenes_manifest is not None and report["nuscenes"]["ready"]
+                     and evidence.get("status") == "passed"
+                     and evidence.get("manifest_sha256") == report["nuscenes"].get("source_sha256")
+                     and evidence.get("checkpoint_sha256") == spec["checkpoint_sha256"]
+                     and evidence.get("config_sha256") == spec["config_sha256"]
+                     and evidence.get("dataset_config_sha256") == DATASET_CONFIG_HASHES[spec["dataset_config"]]
+                     and evidence.get("frames") == 6019 and evidence.get("completed_inference_frames") == 6019
+                     and evidence.get("backbone_precision") == "fp16"
+                     and evidence.get("openpcdet_commit") == OPENPCDET_COMMIT
+                     and evidence.get("accuracy_metric") == "nuScenes center-distance mAP / NDS (%)"
+                     and all(execution.get(stage, {}).get("cuda")
+                             and execution.get(stage, {}).get("dtype") == dtype
+                             for stage, dtype in (("vfe","torch.float32"),("backbone_2d","torch.float16"),("head_input","torch.float32")))
+                     and check_artifact(path.parent / "cache/predictions.pkl", evidence.get("prediction_sha256"))["status"] == "passed"
+                     and check_artifact(path.parent / "cache/native_metrics/metrics_summary.json", evidence.get("native_metrics_sha256"))["status"] == "passed")
+            report["baseline_accuracy"][spec["id"]] = {
+                "status": "passed" if valid else "blocked", "source": str(path),
+                "source_sha256": sha256(path), "frames": evidence.get("frames"), "precision": "fp16"}
+            if valid:
+                native_row = next(row for row in report["configs"] if row["id"] == spec["id"])
+                native_row["precision"]["fp16"] = {
+                    "status": "passed", "source": str(path), "source_sha256": sha256(path),
+                    "backend": "pytorch", "execution": execution,
+                    "data_manifest": str(args.nuscenes_manifest),
+                    "scope": "Full native nuScenes ten-sweep validation with backbone FP16; VFE/multihead FP32"}
+                native_row["all_native_tiers_verified"] = all(tier["status"] == "passed" for tier in native_row["precision"].values())
+            continue
         valid = (evidence.get("status") == "passed"
                  and evidence.get("manifest_sha256") == sha256(args.study_manifest)
                  and evidence.get("checkpoint_sha256") == spec["checkpoint_sha256"]
@@ -171,36 +258,46 @@ def main():
                                     evidence.get("ground_truth_sha256"))["status"] == "passed"
                  and len(evidence.get("ap_r11_3d_strict", {})) == 3
                  and len(evidence.get("ap_r40", {})) > 0)
-        if spec["id"] == "dsvt_kitti":
+        if spec["id"] in ("dsvt_kitti", "second_kitti"):
             execution = evidence.get("backbone_execution", {})
-            valid = valid and verified_dsvt_fp16_execution(evidence, spec)
-            dsvt_row = next(row for row in report["configs"] if row["id"] == spec["id"])
+            valid = valid and verified_native_kitti_fp16_execution(evidence, spec)
+            native_row = next(row for row in report["configs"] if row["id"] == spec["id"])
             if valid:
-                dsvt_row["precision"]["fp16"] = {
+                native_row["precision"]["fp16"] = {
                     "status": "passed", "source": str(path), "source_sha256": sha256(path),
-                    "scope": "Full native KITTI accuracy with typed FP16 3D transformer/dense 2D CUDA features; VFE/head FP32",
-                    "backend": "pytorch", "execution": execution}
-                dsvt_row["all_native_tiers_verified"] = all(
-                    tier["status"] == "passed" for tier in dsvt_row["precision"].values())
+                    "scope": "Full native KITTI accuracy with typed FP16 3D/dense 2D CUDA features; VFE/head FP32",
+                    "backend": "pytorch/spconv" if spec["id"] == "second_kitti" else "pytorch", "execution": execution}
+                native_row["all_native_tiers_verified"] = all(
+                    tier["status"] == "passed" for tier in native_row["precision"].values())
         report["baseline_accuracy"][spec["id"]] = {
             "status": "passed" if valid else "blocked", "source": str(path),
             "source_sha256": sha256(path), "frames": evidence.get("frames"),
             "precision": evidence.get("backbone_precision")}
-    report["blockers"] = [item for item in report["blockers"]
-                          if not item.startswith("dsvt_kitti: remaining precision checks ")]
-    dsvt_row = next(row for row in report["configs"] if row["id"] == "dsvt_kitti")
-    unknown = [tier for tier, status in dsvt_row["precision"].items() if status["status"] != "passed"]
-    if unknown:
-        report["blockers"].append("dsvt_kitti: remaining precision checks " + ", ".join(unknown))
+    report["blockers"] = [item for item in report["blockers"] if ": remaining precision checks " not in item]
+    for row in report["configs"]:
+        unknown = [tier for tier, status in row["precision"].items() if status["status"] != "passed"]
+        if unknown:
+            report["blockers"].append(row["id"] + ": remaining precision checks " + ", ".join(unknown))
     pending_accuracy = [spec["id"] for spec in CONFIGURATIONS
                         if report["baseline_accuracy"].get(spec["id"], {}).get("status") != "passed"]
-    report["blockers"] += ["nuScenes authenticated dataset and inference unresolved",
-                           "Full-validation FP16 baselines pending: " + ", ".join(pending_accuracy),
-                           "Phase A review required before Phase B"]
+    if not report["nuscenes"]["ready"]:
+        report["blockers"].append("nuScenes complete LiDAR trainval dataset and inference unresolved")
+    if pending_accuracy:
+        report["blockers"].append("Full-validation FP16 baselines pending: " + ", ".join(pending_accuracy))
+    authorization = json.loads(args.phase_b_authorization.read_text()) if args.phase_b_authorization else {}
+    authorized = authorization.get("phase") == "B" and authorization.get("status") == "approved"
+    if authorized:
+        report["phase_b_authorization"] = {"source": str(args.phase_b_authorization),
+                                           "source_sha256": sha256(args.phase_b_authorization),
+                                           "user_instruction": authorization["user_instruction"]}
+        report["phase_a_review"] = "authorized_pending_prerequisites" if report["blockers"] else "passed"
+    else:
+        report["blockers"].append("Phase A review required before Phase B")
+    report["phase_b_ready"] = authorized and not report["blockers"]
     args.output.mkdir(parents=True)
     (args.output / "inventory.json").write_text(json.dumps(report, indent=2) + "\n")
     lines = ["# Phase A configuration inventory", "",
-             "Current artifact verification and precision setup evidence; Phase B remains gated.", "",
+             "Current artifact verification and precision setup evidence; Phase B is " + ("ready." if report["phase_b_ready"] else "gated."), "",
              "| Configuration | Pinned artifacts | Verified native precision paths |", "|---|---|---|"]
     for row in report["configs"]:
         tiers = [p.upper() for p, value in row["precision"].items() if value["status"] == "passed"]
@@ -208,7 +305,7 @@ def main():
     lines += ["", "Remaining prerequisites:", ""] + ["- " + item for item in report["blockers"]]
     lines += ["", "Full details: [inventory.json](inventory.json)."]
     (args.output / "README.md").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"phase_b_ready": False, "blockers": report["blockers"]}, indent=2))
+    print(json.dumps({"phase_b_ready": report["phase_b_ready"], "blockers": report["blockers"]}, indent=2))
 
 
 if __name__ == "__main__":
