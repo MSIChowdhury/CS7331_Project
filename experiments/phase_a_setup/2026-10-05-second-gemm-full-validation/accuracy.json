@@ -1,0 +1,105 @@
+{
+  "timestamp_utc": "2026-10-05T22:44:19.480159+00:00",
+  "status": "superseded",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "kind": "matched_backend_full_validation_accuracy",
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "precision_scope": "All 26 weighted backbone operators; VFE/head and explicit normalization FP32",
+  "checkpoint_selection": "Pinned checkpoint; no held-out tuning, selection, or retraining",
+  "tiers": {
+    "fp16": {
+      "status": "passed",
+      "completed_inference_frames": 3769,
+      "protocol": "Pinned OpenPCDet native strict IoU KITTI AP",
+      "prediction_sha256": "14e6fdedfee5a29a8521849966baf16a9271c33f3b07c02af8e20d3ae3120ab5",
+      "ap_r40": {
+        "Car_aos/easy_R40": 95.58940263155353,
+        "Car_aos/moderate_R40": 93.9993739221096,
+        "Car_aos/hard_R40": 91.50323209689259,
+        "Car_3d/easy_R40": 90.55606335395018,
+        "Car_3d/moderate_R40": 81.60067638526532,
+        "Car_3d/hard_R40": 78.59945613015103,
+        "Car_bev/easy_R40": 92.41858385366116,
+        "Car_bev/moderate_R40": 88.55692754499118,
+        "Car_bev/hard_R40": 87.65237441620997,
+        "Car_image/easy_R40": 95.62263596881749,
+        "Car_image/moderate_R40": 94.16812085859304,
+        "Car_image/hard_R40": 91.76141258745773,
+        "Pedestrian_aos/easy_R40": 64.64997233511377,
+        "Pedestrian_aos/moderate_R40": 61.13765335980944,
+        "Pedestrian_aos/hard_R40": 57.37167448845361,
+        "Pedestrian_3d/easy_R40": 55.936637601520786,
+        "Pedestrian_3d/moderate_R40": 51.13564675249452,
+        "Pedestrian_3d/hard_R40": 46.14471528594591,
+        "Pedestrian_bev/easy_R40": 60.72273925352529,
+        "Pedestrian_bev/moderate_R40": 56.57178557248383,
+        "Pedestrian_bev/hard_R40": 52.12174686850298,
+        "Pedestrian_image/easy_R40": 69.50879843697315,
+        "Pedestrian_image/moderate_R40": 66.48879486684132,
+        "Pedestrian_image/hard_R40": 62.83721932588324,
+        "Cyclist_aos/easy_R40": 91.24408950993535,
+        "Cyclist_aos/moderate_R40": 78.58215937077364,
+        "Cyclist_aos/hard_R40": 74.95415891426501,
+        "Cyclist_3d/easy_R40": 82.97479468914938,
+        "Cyclist_3d/moderate_R40": 66.72073666994382,
+        "Cyclist_3d/hard_R40": 62.76603354675976,
+        "Cyclist_bev/easy_R40": 88.03995244975712,
+        "Cyclist_bev/moderate_R40": 71.14457374322485,
+        "Cyclist_bev/hard_R40": 66.87983141407824,
+        "Cyclist_image/easy_R40": 91.40416642011182,
+        "Cyclist_image/moderate_R40": 79.00564983826645,
+        "Cyclist_image/hard_R40": 75.39392262004922
+      },
+      "ap_r11_3d_strict": {
+        "Car": {
+          "easy": 88.6195,
+          "moderate": 78.6112,
+          "hard": 77.2117
+        },
+        "Pedestrian": {
+          "easy": 56.5527,
+          "moderate": 52.9883,
+          "hard": 47.6941
+        },
+        "Cyclist": {
+          "easy": 80.5762,
+          "moderate": 67.0687,
+          "hard": 63.0393
+        }
+      }
+    }
+  },
+  "frames": 3769,
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 15076,
+    "error_count": 0,
+    "errors": []
+  },
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "official_validation_split_sha256": "657ac4bcc1e156e5b106a4ca18e1f88e012787ea1d2b5d0adeea97fee903fa86",
+  "setup_sha256": "6001a0196e7df2cf501ccf5d7c3ed8c701751c8a3bbd87ed09b8d150447b1a3c",
+  "setup_path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/setup.json",
+  "checkpoint_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "tf32": false,
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_second_gemm_backend.py": "c261b9f5c46040402e0bb55290ee038468f09259ce3d0027912a158d9850e8af",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/padded_sparse_int8.py": "cd226550b9421e8b18f1ad50b0888d048c44ac2d9d4ffd56d8dd2968980d686a",
+    "src/pipeline/second.py": "7611f468c44433f6c96bcf3846ae6248e5e8f6c1c30d2695ead47cb5645e8144",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/evaluate_second_gemm_backend.py": "c4848c622be6ba0da696d129d02f7f9a30ad3efe3834c19eead51412061b653a",
+    "scripts/evaluate_native_kitti.py": "c467c01ecf46590cc478e892b2cfb145fd5db00d8f1a8472592f34b451d20cef",
+    "scripts/evaluate_kitti_baseline.py": "237166d90037c374f17733573d021a2620236629e20c7ddab319263a06930201"
+  },
+  "ground_truth_sha256": "5e3ea7475013ffa136f203388a3fccd5ebd210c375fa3083c158c1c38db3a2bd",
+  "reason": "Original FP16 sparse BN was FP16; complete paired validation restarted with FP32 normalization in both tiers",
+  "accepted_accuracy_comparison": false
+}

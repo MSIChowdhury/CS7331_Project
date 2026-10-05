@@ -1,0 +1,903 @@
+{
+  "timestamp_utc": "2026-10-05T23:14:55.397776+00:00",
+  "status": "passed",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "precision": "int8",
+  "study_results": false,
+  "phase_b_ready": false,
+  "setup_sha256": "6001a0196e7df2cf501ccf5d7c3ed8c701751c8a3bbd87ed09b8d150447b1a3c",
+  "frame": "000095",
+  "warmup_calls": 10,
+  "native_weighted_kernel_count": 26,
+  "coverage": {
+    "sparse": 12,
+    "dense_conv": 12,
+    "deconv_gemm": 2
+  },
+  "kernels": [
+    {
+      "report": "native",
+      "kernel_id": 0,
+      "component": "sparse",
+      "logical_range": "conv_input.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv_input.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        461,
+        1,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 52624,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 1,
+      "component": "sparse",
+      "logical_range": "conv1.0.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv1.0.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        461,
+        1,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 52624,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 2,
+      "component": "sparse",
+      "logical_range": "conv2.0.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv2.0.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        853,
+        1,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 72368,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 3,
+      "component": "sparse",
+      "logical_range": "conv2.1.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv2.1.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        853,
+        1,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 228816,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 4,
+      "component": "sparse",
+      "logical_range": "conv2.2.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv2.2.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        853,
+        1,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 228816,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 5,
+      "component": "sparse",
+      "logical_range": "conv3.0.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv3.0.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        267,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 256384,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 6,
+      "component": "sparse",
+      "logical_range": "conv3.1.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv3.1.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        134,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 370432,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 7,
+      "component": "sparse",
+      "logical_range": "conv3.2.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv3.2.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        134,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 370432,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 8,
+      "component": "sparse",
+      "logical_range": "conv4.0.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv4.0.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        57,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 146432,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 9,
+      "component": "sparse",
+      "logical_range": "conv4.1.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv4.1.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        57,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 161920,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 10,
+      "component": "sparse",
+      "logical_range": "conv4.2.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv4.2.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        57,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 161920,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 11,
+      "component": "sparse",
+      "logical_range": "conv_out.0",
+      "kernel_name": "spconv::conv_kernel()",
+      "nvtx_stack": [
+        "bmq_second_padded_int8:conv_out.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        87,
+        2,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 30464,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 12,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.0"
+      ],
+      "engine_layer": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        275,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 18,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 416,
+      "executed_native_instruction_sites": 288,
+      "native_instruction_execution_sum": 2534400,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 13,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.0"
+      ],
+      "engine_layer": "/block/block.4/Conv + /block/block.6/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        275,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 18,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 416,
+      "executed_native_instruction_sites": 288,
+      "native_instruction_execution_sum": 1267200,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 14,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.0"
+      ],
+      "engine_layer": "/block/block.7/Conv + /block/block.9/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        275,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 18,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 416,
+      "executed_native_instruction_sites": 288,
+      "native_instruction_execution_sum": 1267200,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 15,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.0"
+      ],
+      "engine_layer": "/block/block.10/Conv + /block/block.12/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        275,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 18,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 416,
+      "executed_native_instruction_sites": 288,
+      "native_instruction_execution_sum": 1267200,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 16,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.0"
+      ],
+      "engine_layer": "/block/block.13/Conv + /block/block.15/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        275,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 18,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 416,
+      "executed_native_instruction_sites": 288,
+      "native_instruction_execution_sum": 1267200,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 17,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_alignc4_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.0"
+      ],
+      "engine_layer": "/block/block.16/Conv + /block/block.18/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        275,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 18,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1267200,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 18,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.1"
+      ],
+      "engine_layer": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        69,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "stream": 22,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 635904,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 19,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.1"
+      ],
+      "engine_layer": "/block/block.4/Conv + /block/block.6/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        42,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "stream": 22,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 832,
+      "executed_native_instruction_sites": 576,
+      "native_instruction_execution_sum": 1548288,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 20,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.1"
+      ],
+      "engine_layer": "/block/block.7/Conv + /block/block.9/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        42,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "stream": 22,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 832,
+      "executed_native_instruction_sites": 576,
+      "native_instruction_execution_sum": 1548288,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 21,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.1"
+      ],
+      "engine_layer": "/block/block.10/Conv + /block/block.12/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        42,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "stream": 22,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 832,
+      "executed_native_instruction_sites": 576,
+      "native_instruction_execution_sum": 1548288,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 22,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.1"
+      ],
+      "engine_layer": "/block/block.13/Conv + /block/block.15/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        42,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "stream": 22,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 832,
+      "executed_native_instruction_sites": 576,
+      "native_instruction_execution_sum": 1548288,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "native",
+      "kernel_id": 23,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_alignc4_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_int8:blocks.1"
+      ],
+      "engine_layer": "/block/block.16/Conv + /block/block.18/Relu",
+      "compute_capability": "12.0",
+      "grid": [
+        4,
+        69,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "stream": 22,
+      "native_instruction_variants": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1271808,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": false
+    },
+    {
+      "report": "deconv",
+      "kernel_id": 0,
+      "component": "deconv_gemm",
+      "logical_range": "deblocks.0.0",
+      "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_i161616gemm_s8_forwardCompat_128x128_32x2_nn_align4>(T1::Params)",
+      "nvtx_stack": [
+        "bmq_second_deconv_int8:deblocks.0.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        550,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8.SAT"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 563200,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": true
+    },
+    {
+      "report": "deconv",
+      "kernel_id": 1,
+      "component": "deconv_gemm",
+      "logical_range": "deblocks.1.0",
+      "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_i161616gemm_s8_forwardCompat_128x128_32x2_nn_align4>(T1::Params)",
+      "nvtx_stack": [
+        "bmq_second_deconv_int8:deblocks.1.0"
+      ],
+      "engine_layer": null,
+      "compute_capability": "12.0",
+      "grid": [
+        552,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "stream": 7,
+      "native_instruction_variants": [
+        "IMMA.16816.S8.S8.SAT"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1130496,
+      "accumulator_precision": "INT32",
+      "accumulator_basis": "Signed integer MMA IMMA; separate from FP32 output/bias/scaling",
+      "saturating_integer_mma": true
+    }
+  ],
+  "artifacts": {
+    "native_report": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/cache/native_int8.ncu-rep",
+      "sha256": "83e20638117146c39d1967d49f4751750a8d87cb4e8fc55122e9a31e809d9331"
+    },
+    "native_source": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/cache/native_source.txt",
+      "sha256": "52e03b8f1dfab2568f820d0596423c7c10692263f112979c42bbe0698902acfc"
+    },
+    "native_capture": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/capture/capture.json",
+      "sha256": "0bb556aaf7094ee9559c7298d66545d21d5da70ab62a5cbed6010eefdf3cb9ca"
+    },
+    "deconv_report": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/cache/deconv_int8.ncu-rep",
+      "sha256": "127b3d6ce62e29b29b1cad758b1176f8c714ea9ff9887ed3350411aaa33d3f10"
+    },
+    "deconv_source": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/cache/deconv_source.txt",
+      "sha256": "5d23f475bc4b1116b7b163f0ce1fa5477177e7cda4ec7be8e001f5452d4795dd"
+    },
+    "deconv_capture": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/capture_deconv/capture.json",
+      "sha256": "fa606f52b23d6872a0c94a18f3bc1cbad209c364c8cf31a3b942fef356d25824"
+    },
+    "filtered_instructions": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/native_instructions.txt",
+      "sha256": "15ff82fe634679a6607a10b11bc6e2e612c0674875435c0d0ff7e9849b5cccac"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_second_gemm_backend.py": "c261b9f5c46040402e0bb55290ee038468f09259ce3d0027912a158d9850e8af",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/padded_sparse_int8.py": "cd226550b9421e8b18f1ad50b0888d048c44ac2d9d4ffd56d8dd2968980d686a",
+    "src/pipeline/second.py": "7611f468c44433f6c96bcf3846ae6248e5e8f6c1c30d2695ead47cb5645e8144",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/capture_second_gemm_backend.py": "269c4972dd0add2787b3547c6298859020d67772791fca2f81b0ea75fa44009d",
+    "/workspace/scripts/summarize_second_instructions.py": "d445f71f5c9b5d87b3d34eaf14b9b03686b71002c820e9c0ae4b4ee54350bf6c"
+  },
+  "accumulator_precision": "INT32",
+  "weighted_operand_instruction_precision": "S8/S8",
+  "deconv_accumulator_bound": "K is 128/256, signed INT8 dot-product absolute bound <= 256*128*128 = 4194304 < INT32 max; .SAT cannot change these outputs",
+  "scope": "All 26 weighted operators, two scoped captures of one steady frozen training frame",
+  "counter_reader": "Nsight Compute 2025.1.1 Python Report Interface; inst_executed correlated with sass_by_pc",
+  "csv_limitation": "Nested TensorRT NVTX JSON has unescaped CLI CSV quotes; CLI CSV is not parsed as counter evidence",
+  "instruction_count_unit": "Reported per-SASS-instruction executions; not FLOPs or per-element MACs",
+  "latency": "not benchmarked",
+  "accuracy": "Linked full native accuracy is separate evidence"
+}

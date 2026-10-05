@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Precision contracts and measurement safeguards verified; complete native integration and scope review still gate Phase B
+**Current phase:** Six-tier backend engineering authorized; SECOND native INT8 candidate verified; full-grid integration/contracts still gate Phase B
 **Last updated:** 2026-10-05
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,76 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-05T06:52:45.072522+00:00, user requested the recommendations one by one):**
+**Current session (2026-10-05T23:12:07.161687+00:00, user selected option A):**
+The user explicitly chose continued backend engineering toward all six native
+tiers, retaining the original four-configuration/24-cell scope. This resolves
+the prior unavailable-FP4 scope decision; no scope narrowing, new configuration,
+detector retraining, precision selection by the autotuner, or Phase B gate bypass
+is authorized. Decision:
+experiments/phase_b_setup/2026-10-05-backend-engineering-authorization/.
+
+Completed the first backend step: a new complete SECOND INT8 execution candidate.
+Zero-padding enables all 12 upstream sparse INT8 operators (previously 9/12);
+36 layer/frame checks on three frozen training frames stay within the existing
+two-quantization-step ceiling (observed maximum approximately one step).
+The production adapter has no reference/finite-reduction audit, and padding,
+casts, quantization, dequantization and channel slicing remain inside forward.
+Preserved the earlier adapters/proofs and all registered study implementations.
+
+A combined dense TensorRT prototype initially achieved 24/26 requested INT8
+weighted operators and disclosed its two FP16 transposed-convolution fallbacks.
+Closed those fallbacks by splitting the two dense blocks into matched TRT
+FP16/INT8 engines (12 convolutions total) and lowering the two existing,
+non-overlapping transposed convolutions to native GEMM. INT8 uses signed W8A8,
+INT32 accumulation and FP32 outputs. Weight scales are frozen per matrix column;
+activation scales come only from the deployed producer on the same frozen 100
+training identities. This is established backend adaptation, not a new detector
+or claimed quantization algorithm. Final weighted coverage: 26/26, zero weighted
+FP16 fallbacks in INT8. Module counts are not FLOP/latency coverage.
+
+Caught and superseded a provisional FP16 baseline whose sparse BatchNorm was
+also FP16. The corrected SecondMatchedGemmBackend restores the original checkpoint
+FP32 normalization and explicit FP32 feature boundaries in both tiers. Tests
+check runtime normalization inputs, exact checkpoint normalization state, integer
+reference agreement, channel/row tails, bias, coordinates and audit removal.
+Sparse FP16 uses the upstream unpadded native operators; required INT8 padding
+and algorithm/cost differences remain an explicit comparison-contract issue,
+with deployment overhead included in later timing.
+
+Full official KITTI validation, 3,769 frames for EACH corrected tier, completed:
+Car moderate strict 3D AP_R11 = 78.6112% matched FP16 vs 68.3327% INT8
+(-10.2785 percentage points). Pedestrian easy strict 3D AP_R40 =
+55.9264% vs 13.3674% (-42.5590 pp). All nine strict 3D R40 scores and
+complete native evaluation text are retained. No held-out recipe selection,
+QAT, detector training or accuracy-preservation claim occurred. ResultRows:
+results/csvs/phase_a_second_matched_gemm_accuracy.csv.
+
+Nsight proves executed S8/S8 integer matrix arithmetic for all 26 weighted
+operators on one steady frozen training frame after ten warmups: 12 sparse,
+12 dense convolutions, two deconvolution GEMMs (two scoped captures).
+The GEMMs emit IMMA.S8.S8.SAT; their K=128/256 dot-product bound is below INT32
+saturation, so saturation cannot alter these outputs. Initial empty-filter and
+auxiliary-only captures are preserved as unaccepted cache evidence. Standard
+CLI CSV parsing cannot handle nested TRT NVTX JSON quotes; final evidence uses
+Nsight's PC-correlated report API rather than inferred or shifted CSV columns.
+
+Validation: 109 Docker/GPU regression tests passed (8 upstream warnings);
+four checks across two training frames/two tiers verify actual OpenPCDet forward,
+staged execution, all cached ablations and isolated NMS. Earlier frozen concern
+audit still passes, including the original 97-test/22-check evidence.
+All jobs completed below four hours. No experiment remains running.
+
+Frozen review: experiments/phase_a_setup/2026-10-05-second-backend-review/.
+This is 11 previously registered execution paths PLUS one new complete INT8
+candidate; the study factory/precision contract has not been promoted.
+Twelve other complete precision paths remain unimplemented or unverified.
+Reviewed measurement-contract cells remain 0/24. FP16 arithmetic/accumulator
+acceptance for the new matched family, per-tier production/normalization/cost
+policy, full-grid integration and A5 review remain required before Phase B.
+No E1-E4 observation, latency/energy study, publication figure or Phase C work
+was produced. The full six-tier commitment remains intact.
+
+**Previous session (2026-10-05T06:52:45.072522+00:00, user requested the recommendations one by one):**
 Implemented the precision/comparison contract and provenance audit across all 24
 cells. Reconciled the obsolete fake-quant performance fallback in METHODOLOGY.md:
 fake quantization is an accuracy diagnostic, INT4 weight-only is not native W4A4,
@@ -957,6 +1026,18 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-10-05 User selected A: continue backend engineering for all six native
+  precision tiers across all four configurations. Resolve the unavailable-FP4
+  scope review without narrowing unsupported cells or accepting fake/weight-only
+  native claims. First implementation check: zero padding and GEMM lowering must
+  preserve the frozen quantized convolution reference while captured requested
+  weighted arithmetic executes. Reuse established spconv/PyTorch/TRT kernels;
+  these are backend techniques, not claimed research innovations or scope axes.
+  SECOND INT8 now has a complete 26-operator candidate with full matched native
+  accuracy; no weighted FP16 fallback remains in it. Keep FP32 normalization
+  consistent across tiers and preserve poor INT8 AP as a result. Full Phase B
+  still requires the other 12 complete paths, reviewed contracts and A5.
 
 - 2026-10-05 User-authorized concern implementation: freeze precision semantics
   and evidence levels without narrowing the 24-cell target. Native operands,

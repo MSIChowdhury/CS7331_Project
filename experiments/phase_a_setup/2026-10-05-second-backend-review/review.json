@@ -1,0 +1,88 @@
+{
+  "timestamp_utc": "2026-10-05T23:16:16.550757+00:00",
+  "status": "passed",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "phase_b_ready": false,
+  "scope_decision": "User chose A: original four-config six-tier scope retained",
+  "evidence": {
+    "sparse": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-padded-int8-prototype/integration.json",
+      "sha256": "0d58611a6cf17635ae3b601f5b367ef97e87c6537ce387a8fd1c1d9546686835"
+    },
+    "setup": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/setup.json",
+      "sha256": "6001a0196e7df2cf501ccf5d7c3ed8c701751c8a3bbd87ed09b8d150447b1a3c"
+    },
+    "accuracy": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-full-validation/accuracy.json",
+      "sha256": "6c14984a22212ea4758f6803fe25895b6b6b6539a9151cce0ac1f60b33d0a641"
+    },
+    "instructions": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/proof.json",
+      "sha256": "0532d6f7c3ed1ab154fccdbe9fc7bbb783eba0153060ed6eab04c27fe7b91e62"
+    },
+    "stages": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-stages/stages.json",
+      "sha256": "c76ed2fb9880ad68fa3ed2b9f8301b5d24705b52646daaed97ab5e252e705d35"
+    }
+  },
+  "new_backend": {
+    "native_weighted_operators": 26,
+    "weighted_fallbacks": 0,
+    "sparse": 12,
+    "dense_conv": 12,
+    "deconv": 2
+  },
+  "execution_status": "New complete SECOND INT8 candidate verified; registered study factory/contract not promoted",
+  "registered_execution_cells": 11,
+  "additional_execution_candidates": 1,
+  "reviewed_measurement_contract_cells": 0,
+  "normalization": "Identical checkpoint FP32 sparse/deblock BN; TRT block BN folded",
+  "tests": 109,
+  "stage_checks": 4,
+  "Car_moderate_strict_3d_AP_R11_percent": {
+    "fp16": 78.6112,
+    "int8": 68.3327,
+    "int8_minus_fp16_pp": -10.278499999999994
+  },
+  "strict_3d_AP_R40_int8_minus_fp16_pp": {
+    "Car_3d/easy_R40": -15.056715252405311,
+    "Car_3d/moderate_R40": -13.84105961135434,
+    "Car_3d/hard_R40": -13.200691974218401,
+    "Pedestrian_3d/easy_R40": -42.55899524237381,
+    "Pedestrian_3d/moderate_R40": -39.08288937996233,
+    "Pedestrian_3d/hard_R40": -34.0881920942318,
+    "Cyclist_3d/easy_R40": -31.360064406426474,
+    "Cyclist_3d/moderate_R40": -30.91634350040232,
+    "Cyclist_3d/hard_R40": -29.069275559925444
+  },
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "autotuners": "not started",
+  "results": {
+    "path": "results/csvs/phase_a_second_matched_gemm_accuracy.csv",
+    "sha256": "8eaf2c07a46767142253b48c431f345a69e265567eb338438957842754ef20de"
+  },
+  "tests_evidence": {
+    "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/full-tests.txt",
+    "sha256": "9be4a6a38826f0230f7afef14409e2d6efcfc0f1c3e010030d29b73d1ce24cdf"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/review_second_gemm_backend.py": "cf03854a362cb463313970b2dce6ca2ef1ac6cfda8427c5f97ec4385515e0bd8"
+  },
+  "remaining": [
+    "Register/freeze the new matched family after precision-contract review",
+    "Remaining 12 unimplemented or unverified complete precision paths",
+    "Per-tier signed arithmetic/accumulator/normalization/production contract and A5 review",
+    "Phase B fixed-frame latency/energy/ablation/profiling sweep and E1-E4 review"
+  ],
+  "limitations": [
+    "INT8 accuracy losses are retained; no validation-based calibration selection or retraining",
+    "Instruction coverage is one steady training frame, not every validation shape",
+    "Typed/inspection/executed arithmetic and final study acceptance remain separate",
+    "FP16 instruction/accumulator acceptance for this new matched family remains pending",
+    "Sparse FP16 uses upstream unpadded channels; INT8 requires channel padding and its production overhead",
+    "Historical provisional FP16 normalization comparison was superseded"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "timestamp_utc": "2026-10-05T22:46:31.316010+00:00",
+  "status": "passed",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "kind": "matched_backend_full_validation_accuracy",
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "precision_scope": "All 26 weighted backbone operators; VFE/head and explicit normalization FP32",
+  "checkpoint_selection": "Pinned checkpoint; no held-out tuning, selection, or retraining",
+  "tiers": {
+    "fp16": {
+      "status": "passed",
+      "normalization": "Identical checkpoint FP32 sparse/deblock BN; TRT block BN folded",
+      "completed_inference_frames": 3769,
+      "protocol": "Pinned OpenPCDet native strict IoU KITTI AP",
+      "prediction_sha256": "da481040dbb72b01aac7ab8580429d363772869d6f2090fb5f7d29aaee0847f1",
+      "ap_r40": {
+        "Car_aos/easy_R40": 95.59029243292419,
+        "Car_aos/moderate_R40": 94.01012100653595,
+        "Car_aos/hard_R40": 91.51028478612335,
+        "Car_3d/easy_R40": 90.55780572603624,
+        "Car_3d/moderate_R40": 81.59401506861776,
+        "Car_3d/hard_R40": 78.59100837031474,
+        "Car_bev/easy_R40": 92.41450390221694,
+        "Car_bev/moderate_R40": 88.56074396587965,
+        "Car_bev/hard_R40": 87.65325717146946,
+        "Car_image/easy_R40": 95.62345461905956,
+        "Car_image/moderate_R40": 94.17177483310432,
+        "Car_image/hard_R40": 91.7605791559066,
+        "Pedestrian_aos/easy_R40": 64.4785714495804,
+        "Pedestrian_aos/moderate_R40": 61.04455930520063,
+        "Pedestrian_aos/hard_R40": 57.2739369820224,
+        "Pedestrian_3d/easy_R40": 55.92641203956556,
+        "Pedestrian_3d/moderate_R40": 51.14919697034226,
+        "Pedestrian_3d/hard_R40": 46.16797634600364,
+        "Pedestrian_bev/easy_R40": 60.735761368211136,
+        "Pedestrian_bev/moderate_R40": 56.56594799770425,
+        "Pedestrian_bev/hard_R40": 52.127902253777314,
+        "Pedestrian_image/easy_R40": 69.49441216454582,
+        "Pedestrian_image/moderate_R40": 66.52788953748315,
+        "Pedestrian_image/hard_R40": 62.84053322377171,
+        "Cyclist_aos/easy_R40": 91.26448512991269,
+        "Cyclist_aos/moderate_R40": 78.5887513499678,
+        "Cyclist_aos/hard_R40": 74.94549156920792,
+        "Cyclist_3d/easy_R40": 83.04340956552355,
+        "Cyclist_3d/moderate_R40": 66.72348590714823,
+        "Cyclist_3d/hard_R40": 62.771417982598535,
+        "Cyclist_bev/easy_R40": 88.04663092747408,
+        "Cyclist_bev/moderate_R40": 71.18374316591154,
+        "Cyclist_bev/hard_R40": 66.8929896166384,
+        "Cyclist_image/easy_R40": 91.42448563492906,
+        "Cyclist_image/moderate_R40": 79.00501873028304,
+        "Cyclist_image/hard_R40": 75.38724919596068
+      },
+      "ap_r11_3d_strict": {
+        "Car": {
+          "easy": 88.6219,
+          "moderate": 78.6112,
+          "hard": 77.1994
+        },
+        "Pedestrian": {
+          "easy": 56.5091,
+          "moderate": 52.9745,
+          "hard": 47.7048
+        },
+        "Cyclist": {
+          "easy": 80.6192,
+          "moderate": 67.0623,
+          "hard": 63.0376
+        }
+      }
+    },
+    "int8": {
+      "status": "passed",
+      "normalization": "Identical checkpoint FP32 sparse/deblock BN; TRT block BN folded",
+      "completed_inference_frames": 3769,
+      "protocol": "Pinned OpenPCDet native strict IoU KITTI AP",
+      "prediction_sha256": "bbafc73458ff4090ce3b7c41e20635f816693f37f05c71f7dc0d494bba3a6475",
+      "ap_r40": {
+        "Car_aos/easy_R40": 90.51137181496445,
+        "Car_aos/moderate_R40": 87.72200038741481,
+        "Car_aos/hard_R40": 85.11693745863906,
+        "Car_3d/easy_R40": 75.50109047363092,
+        "Car_3d/moderate_R40": 67.75295545726343,
+        "Car_3d/hard_R40": 65.39031639609634,
+        "Car_bev/easy_R40": 86.23605158156555,
+        "Car_bev/moderate_R40": 83.05844833872153,
+        "Car_bev/hard_R40": 80.7053823847846,
+        "Car_image/easy_R40": 90.56151411091291,
+        "Car_image/moderate_R40": 88.04494425749316,
+        "Car_image/hard_R40": 85.62229194141399,
+        "Pedestrian_aos/easy_R40": 27.155766447664014,
+        "Pedestrian_aos/moderate_R40": 24.239694211606366,
+        "Pedestrian_aos/hard_R40": 25.144800538394456,
+        "Pedestrian_3d/easy_R40": 13.367416797191753,
+        "Pedestrian_3d/moderate_R40": 12.06630759037993,
+        "Pedestrian_3d/hard_R40": 12.079784251771844,
+        "Pedestrian_bev/easy_R40": 20.57078126037395,
+        "Pedestrian_bev/moderate_R40": 18.551488556733265,
+        "Pedestrian_bev/hard_R40": 18.784896941602014,
+        "Pedestrian_image/easy_R40": 30.09885711535914,
+        "Pedestrian_image/moderate_R40": 27.35435230846842,
+        "Pedestrian_image/hard_R40": 28.65710299822123,
+        "Cyclist_aos/easy_R40": 61.32851836746902,
+        "Cyclist_aos/moderate_R40": 47.507104472686514,
+        "Cyclist_aos/hard_R40": 45.52602910419744,
+        "Cyclist_3d/easy_R40": 51.68334515909707,
+        "Cyclist_3d/moderate_R40": 35.80714240674591,
+        "Cyclist_3d/hard_R40": 33.70214242267309,
+        "Cyclist_bev/easy_R40": 57.88133256266897,
+        "Cyclist_bev/moderate_R40": 41.23719732716465,
+        "Cyclist_bev/hard_R40": 38.90437083432244,
+        "Cyclist_image/easy_R40": 62.577459653632374,
+        "Cyclist_image/moderate_R40": 49.41161708357461,
+        "Cyclist_image/hard_R40": 47.2911506289655
+      },
+      "ap_r11_3d_strict": {
+        "Car": {
+          "easy": 75.1314,
+          "moderate": 68.3327,
+          "hard": 66.0098
+        },
+        "Pedestrian": {
+          "easy": 13.6226,
+          "moderate": 12.51,
+          "hard": 13.1767
+        },
+        "Cyclist": {
+          "easy": 51.1654,
+          "moderate": 37.1365,
+          "hard": 35.5553
+        }
+      }
+    }
+  },
+  "frames": 3769,
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 15076,
+    "error_count": 0,
+    "errors": []
+  },
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "official_validation_split_sha256": "657ac4bcc1e156e5b106a4ca18e1f88e012787ea1d2b5d0adeea97fee903fa86",
+  "setup_sha256": "6001a0196e7df2cf501ccf5d7c3ed8c701751c8a3bbd87ed09b8d150447b1a3c",
+  "setup_path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/setup.json",
+  "checkpoint_sha256": "33e337b9ad2c2efad974f4827045551ffad272c7df3de8d44bee174f7e2d5136",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "tf32": false,
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_second_gemm_backend.py": "c261b9f5c46040402e0bb55290ee038468f09259ce3d0027912a158d9850e8af",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/padded_sparse_int8.py": "cd226550b9421e8b18f1ad50b0888d048c44ac2d9d4ffd56d8dd2968980d686a",
+    "src/pipeline/second.py": "7611f468c44433f6c96bcf3846ae6248e5e8f6c1c30d2695ead47cb5645e8144",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/evaluate_second_gemm_backend.py": "4d8c9df0172bd42ab97f58ef5720927c61780d8f579993de2fd0d16a30d554b3",
+    "src/pipeline/second_matched_backend.py": "3aa5ab604223922f98a1c93193c8d0ce8cab05ec08728dfc14cc7f04c8a0449b",
+    "scripts/evaluate_native_kitti.py": "c467c01ecf46590cc478e892b2cfb145fd5db00d8f1a8472592f34b451d20cef",
+    "scripts/evaluate_kitti_baseline.py": "237166d90037c374f17733573d021a2620236629e20c7ddab319263a06930201"
+  },
+  "ground_truth_sha256": "5e3ea7475013ffa136f203388a3fccd5ebd210c375fa3083c158c1c38db3a2bd",
+  "results_sha256": "8eaf2c07a46767142253b48c431f345a69e265567eb338438957842754ef20de",
+  "elapsed_seconds": 167.0133369299583,
+  "finished_utc": "2026-10-05T22:49:18.329347+00:00"
+}

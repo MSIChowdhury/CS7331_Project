@@ -1,0 +1,264 @@
+{
+  "timestamp_utc": "2026-10-05T22:58:02.455495+00:00",
+  "status": "setup_fixes_verified_phase_b_blocked",
+  "phase_b_ready": false,
+  "scope_change_authorized": false,
+  "study_results": false,
+  "observations": "not evaluated",
+  "evidence": {
+    "precision_contract": {
+      "path": "experiments/phase_b_setup/2026-10-05-precision-contract-frozen/contract.json",
+      "sha256": "6ab206fa452c9a5f1d987cbb3de1b2612cae5f189f3f1c38f1bf1e167da25954"
+    },
+    "operators": {
+      "path": "experiments/phase_b_setup/2026-10-05-operator-audit-frozen/operators.json",
+      "sha256": "7f567596ec76d7159cbbcee7f134b10ae30247c04dc37850666fab9e5cba4f97"
+    },
+    "calibration_and_sparse_proof": {
+      "path": "experiments/phase_b_setup/2026-10-05-prerequisite-recheck/review.json",
+      "sha256": "7f2c1fa48bf3a70244722842f86a68b719d0ef986204a07b95ff45a52dddac5f"
+    },
+    "ablation_smoke": {
+      "path": "experiments/phase_b_setup/2026-10-05-contract-ablation-smoke-verified/run.json",
+      "sha256": "ad798c9d9147bf9984640b80d12491fc99b8486889ba5965a8b8027e6ebe5fd9"
+    },
+    "instruments": {
+      "path": "experiments/phase_b_setup/2026-10-05-contract-instruments/instrument_check.json",
+      "sha256": "6ef4d30a581bf0ceb99f0b213f0bfd6e080c2c2a0e33f26a9eca7d095d1b1e95"
+    },
+    "dsvt_repeatability": {
+      "path": "experiments/phase_b_setup/2026-10-05-dsvt-repeatability-frozen/diagnosis.json",
+      "sha256": "5e22ece826886d4d35416deca1c575cb8e61ebe29939ef03015ee2f88a56ebc8"
+    },
+    "perf_counters": {
+      "path": "experiments/phase_b_setup/2026-10-05-contract-instruments/cache/perf/counters.csv",
+      "sha256": "718965bc11d9e03ef4e682d9a66ff7dcc4abfb02afcff2f57d501a66d88850d0"
+    },
+    "ncu_counters": {
+      "path": "experiments/phase_b_setup/2026-10-05-contract-instruments/cache/ncu/counters.csv",
+      "sha256": "efa5f801d953e5c62d2d145d9e25b292b70e04b5f75a5adf10cf44f66d236da3"
+    },
+    "native_accuracy_completion": {
+      "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/completion_review.json",
+      "sha256": "2eed97227cd6d246734165d7b34925bc41bad8ea49deeebe80540fa12a066a6e"
+    },
+    "tests": {
+      "path": "experiments/phase_b_setup/2026-10-05-full-tests.txt",
+      "sha256": "080ff33984318c61fbc808c28ec74146c665405128ef6d9e2653fc1347f27e33"
+    }
+  },
+  "missing_implementations": [
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "int4"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "bf16"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "fp8"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "int8"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "int4"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "int4"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp8"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "int8"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "int4"
+    }
+  ],
+  "accuracy": [
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frames": 3769,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/kitti_fp16/accuracy.json",
+        "sha256": "d3ddb6c25fdc0ec2facff96f71a46a27b010b13272577268fb278d2f61c8a985"
+      },
+      "metric": "KITTI Car moderate strict 3D AP_R11 (%)",
+      "value": 77.2934,
+      "full_KITTI_R40_retained": true
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "bf16",
+      "frames": 3769,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/kitti_bf16/accuracy.json",
+        "sha256": "34cd551c2ddf18f81fcb5a32a69ce28cb27f46b1ef33130d86f8de1efe6dca3b"
+      },
+      "metric": "KITTI Car moderate strict 3D AP_R11 (%)",
+      "value": 77.2739,
+      "full_KITTI_R40_retained": true
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp8",
+      "frames": 3769,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/kitti_fp8/accuracy.json",
+        "sha256": "123c7b5aea4a649b32e23839242906f4628aace382552a4f139a4f2961a52fd8"
+      },
+      "metric": "KITTI Car moderate strict 3D AP_R11 (%)",
+      "value": 76.938,
+      "full_KITTI_R40_retained": true
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "int8",
+      "frames": 3769,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/kitti_int8/accuracy.json",
+        "sha256": "12efbdd60ed3a39f3faf6f15df113a5bd255ccd91d0c126968c2d56edf00a5c8"
+      },
+      "metric": "KITTI Car moderate strict 3D AP_R11 (%)",
+      "value": 62.555,
+      "full_KITTI_R40_retained": true
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "fp16",
+      "frames": 6019,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/nuscenes_fp16/accuracy.json",
+        "sha256": "83f9fe700cce59e81a2f7208eb450ba9cb54b321b4ca92dd78b7e23576badf06"
+      },
+      "metric": "nuScenes native mAP / NDS (%)",
+      "value": {
+        "mAP": 44.67276889173511,
+        "NDS": 58.27376931940066
+      },
+      "full_KITTI_R40_retained": null
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "bf16",
+      "frames": 6019,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/nuscenes_bf16/accuracy.json",
+        "sha256": "af60c9ae3fca506f7382d7287c73c2c39f0e7c2c15636fe8b1e51d75f57e2bc9"
+      },
+      "metric": "nuScenes native mAP / NDS (%)",
+      "value": {
+        "mAP": 44.69539979605356,
+        "NDS": 58.26818620293787
+      },
+      "full_KITTI_R40_retained": null
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "fp8",
+      "frames": 6019,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/nuscenes_fp8/accuracy.json",
+        "sha256": "871935b9671e7809fbe08eb38be0a88bb67850f7d40d3468c37dea312322dc5c"
+      },
+      "metric": "nuScenes native mAP / NDS (%)",
+      "value": {
+        "mAP": 43.33281196103192,
+        "NDS": 57.56380362029867
+      },
+      "full_KITTI_R40_retained": null
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "int8",
+      "frames": 6019,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/nuscenes_int8/accuracy.json",
+        "sha256": "d6ba450501b023c3cb3727b5399e6e4da99b2a3ac53eb02d464f4f3b0a46b4a0"
+      },
+      "metric": "nuScenes native mAP / NDS (%)",
+      "value": {
+        "mAP": 23.90042070935012,
+        "NDS": 43.798084925659566
+      },
+      "full_KITTI_R40_retained": null
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "fp16",
+      "frames": 3769,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-second-kitti-fp16-evaluated/accuracy.json",
+        "sha256": "777b7cca60bb35d2b31ce0c434195daea07123d4e9707a0fc13f4a8cae56a510"
+      },
+      "metric": "KITTI Car moderate strict 3D AP_R11 (%)",
+      "value": 78.6033
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frames": 3769,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json",
+        "sha256": "3aceaa5d6bde2317b0f589870865e07f3963d4ed14c6e67108de5a01fd6b783a"
+      },
+      "metric": "KITTI Car moderate strict 3D AP_R11 (%)",
+      "value": 77.2162
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "bf16",
+      "frames": 3769,
+      "evidence": {
+        "path": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-bf16-evaluated/accuracy.json",
+        "sha256": "4d8c0c2a0ad2c109377fbdf456bf93b20c9967b5f1cea1506078339653a473e2"
+      },
+      "metric": "KITTI Car moderate strict 3D AP_R11 (%)",
+      "value": 77.2547
+    }
+  ],
+  "operator_module_counts": {
+    "pointpillars_kitti": 19,
+    "second_kitti": 26,
+    "pointpillars_nuscenes": 19,
+    "dsvt_kitti": 62
+  },
+  "verified_execution_cells": 11,
+  "reviewed_measurement_contract_cells": 0,
+  "ablation_checks": 22,
+  "tests_passed": 97,
+  "perf_gaps": [
+    "LLC-load-misses"
+  ],
+  "required_review": "Native FP4 unavailable for complete CNN backbones in the selected backend; retain six-tier engineering or explicitly revise scope. Fallback/normalization/accumulator policies also require review.",
+  "implementation_sha256": {
+    "scripts/review_phase_b_concerns.py": "890782e8a5038108eaa34824ae8c1280fa13e459a2ed10696f1012197bbd0c26"
+  }
+}
