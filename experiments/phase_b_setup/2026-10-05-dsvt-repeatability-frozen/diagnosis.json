@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-10-05T06:45:01.577660+00:00",
+  "status": "passed",
+  "study_results": false,
+  "accuracy": "not evaluated",
+  "latency": "not measured",
+  "frame": "000033",
+  "precision": "fp16",
+  "diagnostic": "Native repeat vs fixed encoder features",
+  "implementation_sha256": {
+    "scripts/diagnose_dsvt_repeatability.py": "992f53cf285ec423fc0f9d8319792cb122a6f5d8a6ea1a0a4bf26e9246793c2d",
+    "src/pipeline/dsvt.py": "b124ea0956e53d8e731de7f3d1a4903262030b55d7911dbe6c59b6c71dd7f39f",
+    "src/pipeline/stage_harness.py": "3685e4c03cc5cc432e2dcbb1d0619874cc2809285539db96024d6467cb7a630d"
+  },
+  "coordinates_identical": true,
+  "max_encoder_feature_abs_change": 6.973743438720703e-06,
+  "encoder_shape": [
+    6546,
+    192
+  ],
+  "untouched_native_repeat": {
+    "membership_identical": true,
+    "pred_boxes": 0.0003762245178222656,
+    "pred_scores": 0.00016648322343826294
+  },
+  "fixed_encoder_native_repeat": {
+    "membership_identical": true,
+    "pred_boxes": 0.0,
+    "pred_scores": 0.0
+  },
+  "fixed_encoder_staged_repeat": {
+    "membership_identical": true,
+    "pred_boxes": 0.0,
+    "pred_scores": 0.0
+  },
+  "fixed_encoder_native_vs_staged": {
+    "membership_identical": true,
+    "pred_boxes": 0.0,
+    "pred_scores": 0.0
+  }
+}

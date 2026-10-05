@@ -1,0 +1,47 @@
+# Phase B precision and comparison contract
+
+This contract records the six committed tiers without narrowing the four-configuration study.
+It resolves the older fake-quantization allowance in METHODOLOGY.md: simulated quantization is an accuracy diagnostic, never native low-precision throughput evidence. Unsupported cells remain visible and untestable until implemented or an explicit scope revision is approved. The target GPU is the actual RTX 5080, CUDA capability 12.0 (sm_120), not sm_100.
+
+## Tier semantics
+
+| Tier | Weighted arithmetic operands | Scaling |
+|---|---|---|
+| FP16 | IEEE FP16 weights and activations | None |
+| BF16 | BF16 weights and activations | None |
+| FP8 | E4M3 weights and activations | Record per-tensor/channel/block granularity, scale source, clipping and rounding |
+| INT8 | Signed INT8 weights and activations | Record symmetric scales, zero point, granularity, rounding and calibration |
+| FP4 | E2M1 weights and activations | Name NVFP4/MXFP4; record block size, scale dtype, global scale and rounding |
+| INT4 | Signed INT4 weights and activations (W4A4) | Record granularity, zero point, rounding and calibration |
+
+Accumulator and output precision are separate fields. They must be identified from the selected implementation and captured instructions; output dtype does not establish accumulation dtype. Keep unknown values explicit. The existing DSVT FP4 projection uses E2M1, E4M3 scales in blocks of 16, global scale 1, FP32 accumulation, BF16 GEMM output and FP32 bias; that recipe is verified only for the projection prototype, not a completed detector.
+
+TensorRT INT4 weight-only quantization has higher-precision activations/computation and is not the native INT4 tier. Q/DQ nodes, compressed weights, input casts and API enums alone do not establish low-precision weighted arithmetic.
+
+## Scope and coverage
+
+Only the registered backbone modules change precision. VFE/encoder and detection head remain FP32. Record all weighted operations, including sparse and transposed convolutions, positional projections, transformer Q/K/V/output projections, FFNs and functional operations that do not call a child module's forward hook.
+
+For each executed weighted operator record weight/input/output shape and dtype, selected backend/kernel, scaling recipe, accumulator precision, numerical acceptance and native-instruction evidence. Count operators by a documented convention; do not treat module counts as FLOP or latency coverage. Fused normalization and functional attention require explicit policy, rather than being inferred from a module's input dtype.
+
+The existing PointPillars BF16/FP8/INT8 implementations contain FP16 transposed-convolution fallbacks. Retain them as disclosed mixed-precision implementations. Freezing these fallbacks as the study's native-with-fallback comparison requires review; do not describe them as homogeneous low-precision backbones. A stricter no-weighted-fallback target requires further implementation. This document approves neither a fallback expansion nor a scope reduction.
+
+## Comparison and execution boundary
+
+Compare each tier against an FP16 baseline using the same checkpoint, model topology, backend family/version, frame identities, settings and precision scope. If a backend changes, regenerate its matched baseline and final native accuracy. Record higher-precision normalization and nonweighted math consistently; declare any tier-specific exception before measurement.
+
+The timed path includes all deployment-required casts, packing, scale calculation, dequantization, bias, layout changes, padding, launches and synchronization. Offline fixed-weight preparation is excluded only if done once outside inference for every compared tier and recorded. Reference calculations, evidence hooks and profiler overhead are excluded from performance windows, not deployment costs.
+
+DSVT's FP32 encoder uses atomic reductions and can vary slightly between native repeats. Before checking ablations, ten untouched native repeat controls must retain detection membership and remain within the existing 0.005 box / 0.002 score stability ceilings. Compare native and staged/ablated downstream execution on one identical recorded FP32 encoder output, while requiring exact prepared-point and voxel-coordinate agreement. Keep the strict 1e-6 absolute / 1e-5 relative prediction tolerance. This encoder override is diagnostic-only and is removed in a finally block before production timing. Timed full inference still runs the original encoder. Report both native variation and the validation boundary.
+
+Calibration uses exactly the frozen 100 training identities. Training-only diagnostics may use separately frozen controller-training frames. Held-out labels/AP may not choose checkpoints, scales, fallback policy, operators or training recipes. Full official validation is used for final dataset-native accuracy; a poor accuracy result does not invalidate an implementation or justify validation tuning.
+
+## Evidence and acceptance
+
+Execution validation, full-validation accuracy, weighted native arithmetic, complete coverage and measurement readiness are separate statuses. Existing evidence is retained at its actual level: stage dtypes, typed module calls, engine operand formats, or captured executed instructions. Never promote one level to another.
+
+Before a cell is measurement-ready, associate its full operator coverage, scaling/normalization/fallback policy, captured arithmetic/accumulator evidence, frozen artifacts and input identities, complete numerical checks, matching final accuracy, and production timing boundary. Before the full study runs, all 24 cells and the Phase A review must pass. Unsupported cells cannot be skipped by changing a ready flag.
+
+All F1/F2/T2/T5 outputs retain unsupported cells and qualify claims. E1/E2 tests requiring unavailable FP4 are untestable, not false. No new study figure is added for this prerequisite audit.
+
+Primary sources: [NVIDIA quantized types](https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html), [spconv 2.3.8 INT8 guide](https://github.com/traveller59/spconv/blob/v2.3.8/docs/INT8_GUIDE.md), [CUTLASS 3.9.2 SM120 NVFP4 example](https://github.com/NVIDIA/cutlass/blob/v3.9.2/examples/79_blackwell_geforce_gemm/79a_blackwell_geforce_nvfp4_bf16_gemm.cu). These are established backend techniques, not new quantization algorithms.

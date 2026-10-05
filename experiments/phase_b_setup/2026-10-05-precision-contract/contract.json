@@ -1,0 +1,3459 @@
+{
+  "timestamp_utc": "2026-10-05T06:14:20.585958+00:00",
+  "kind": "precision_semantics_audit",
+  "contract_version": 1,
+  "inventory": {
+    "path": "experiments/phase_a_setup/2026-10-04-native-validated-inventory/inventory.json",
+    "sha256": "27f2ec48aa69e49c4ba70c85f013d890b37e24f205a20b66ad0f0739e59ed945"
+  },
+  "contract_review": "pending",
+  "phase_b_ready": false,
+  "study_results": false,
+  "observations": "not evaluated",
+  "implementation_sha256": {
+    "scripts/audit_precision_contract.py": "d01e1093e7c0b99e40c111bc6c15a16354e357dafdd407932cc9031673f60e10",
+    "src/pipeline/precision_contract.py": "845d62adb0b17fc15c4047b075055605cbfc6c87da0540f2a1a5504e26abd49e"
+  },
+  "scope_change_authorized": false,
+  "cells": [
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "fp16",
+      "requested_semantics": {
+        "weights": "IEEE FP16",
+        "activations": "IEEE FP16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "requested_formats_on_all_inspected_weighted_operators",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/fp16/precision.json",
+          "sha256": "b06defc1acbc200740582781d2025b2976d3320f4afe545d88324ab599db3179"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/fp16/layers_fp16.json",
+          "sha256": "2d1d6063bcdd0922d224b5b6497e0e08ef752e39f0eeab9dc38f2a26c277b5ec"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 19,
+      "fallback_operator_count": 0,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "No quantization calibration required"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/fp16/cache/backbone_fp16.engine",
+        "sha256": "b2ba24a7557fca1c169eb4fba0049b377e1df1fdd42ae0514872cc33c0df1105"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks.0/blocks.0.0/Pad_51 + /backbone/blocks.0/blocks.0.1/Conv + /backbone/blocks.0/blocks.0.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.4/Conv + /backbone/blocks.0/blocks.0.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.7/Conv + /backbone/blocks.0/blocks.0.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.10/Conv + /backbone/blocks.0/blocks.0.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.0/Pad_109 + /backbone/blocks.1/blocks.1.1/Conv + /backbone/blocks.1/blocks.1.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.4/Conv + /backbone/blocks.1/blocks.1.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.7/Conv + /backbone/blocks.1/blocks.1.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.10/Conv + /backbone/blocks.1/blocks.1.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.13/Conv + /backbone/blocks.1/blocks.1.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.16/Conv + /backbone/blocks.1/blocks.1.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm75_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_strided",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.0/Pad_167 + /backbone/blocks.2/blocks.2.1/Conv + /backbone/blocks.2/blocks.2.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.4/Conv + /backbone/blocks.2/blocks.2.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.7/Conv + /backbone/blocks.2/blocks.2.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.10/Conv + /backbone/blocks.2/blocks.2.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.13/Conv + /backbone/blocks.2/blocks.2.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.16/Conv + /backbone/blocks.2/blocks.2.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "requested_semantics": {
+        "weights": "BF16",
+        "activations": "BF16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "mixed_precision_backbone",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/bf16/precision.json",
+          "sha256": "d12651af75bcefdc923cb530d488e711f889981af4cf25b53c30cb3da7020b53"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/bf16/layers_bf16.json",
+          "sha256": "43c498781c60afae05876ace4f3e89286a2ce93025433fc91206d1227794c58a"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 16,
+      "fallback_operator_count": 3,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "No quantization calibration required"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Higher-precision weighted fallbacks need frozen comparison policy",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/bf16/cache/backbone_bf16.engine",
+        "sha256": "e4b47e3b3e8eab87a80c425e7e2ec5984d7a1ce8014d437481ccf69a7d8d7379"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks_0/blocks_0_1/Conv_myl1_1",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_4/Conv_myl1_2",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_7/Conv_myl1_3",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_10/Conv_myl1_4",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_1/Conv_myl1_6",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_4/Conv_myl1_7",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_7/Conv_myl1_8",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_10/Conv_myl1_9",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_13/Conv_myl1_10",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_16/Conv_myl1_11",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_1/Conv_myl1_13",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_4/Conv_myl1_14",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_7/Conv_myl1_15",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_10/Conv_myl1_16",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_13/Conv_myl1_17",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_16/Conv_myl1_18",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm75_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "fp8",
+      "requested_semantics": {
+        "weights": "FP8 E4M3",
+        "activations": "FP8 E4M3",
+        "scaling": "frozen training-only scales; record granularity and rounding"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "mixed_precision_backbone",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/fp8/precision.json",
+          "sha256": "359e8e784de78cadc0d5c06876d7016d174a3286189e5ef89a84a2c739eae122"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/fp8/layers_fp8.json",
+          "sha256": "52a86d8e1abd01c66278998e73c06ae945ff3061dc622b95abbe8ed5b1878ddf"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 16,
+      "fallback_operator_count": 3,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "Training-only per-tensor absmax/448 Q/DQ"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Higher-precision weighted fallbacks need frozen comparison policy",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/fp8/cache/backbone_fp8.engine",
+        "sha256": "453d93c8fd6e573f2a22437af27c98525b44605f81d8a873adf10a4e021b2b41"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks_0/blocks_0_1/Conv_myl0_1",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_4/Conv_myl0_2",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_7/Conv_myl0_3",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_10/Conv_myl0_4",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_1/Conv_myl0_6",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_4/Conv_myl0_7",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_7/Conv_myl0_8",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_10/Conv_myl0_9",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_13/Conv_myl0_10",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_16/Conv_myl0_11",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_1/Conv_myl0_13",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_4/Conv_myl0_14",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_7/Conv_myl0_15",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_10/Conv_myl0_16",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_13/Conv_myl0_17",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_16/Conv_myl0_18",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm75_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage1_warpsize2x2x1_g1_tensor16x8x8_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_t1r1s1",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "int8",
+      "requested_semantics": {
+        "weights": "signed INT8",
+        "activations": "signed INT8",
+        "scaling": "symmetric; record calibration, granularity, zero point and rounding"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "mixed_precision_backbone",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/int8/precision.json",
+          "sha256": "2458b8b4d3b97e9f96e4ba6dfb7f7daa1e007d5df0a05aea80628ae01620f032"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/int8/layers_int8.json",
+          "sha256": "f798aa9cc2a1aa9681d0d03ae1bb2aa2a728a334d6e79cd870818e3bc2fc1aff"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 16,
+      "fallback_operator_count": 3,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "Training-only TensorRT entropy calibration"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Higher-precision weighted fallbacks need frozen comparison policy",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/int8/cache/backbone_int8.engine",
+        "sha256": "4c6e559cb5d8cffae85220ac440ea44d9de0d51ead9ce9bd3aaf46cdb3168d30"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks.0/blocks.0.0/Pad_51 + /backbone/blocks.0/blocks.0.1/Conv + /backbone/blocks.0/blocks.0.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.4/Conv + /backbone/blocks.0/blocks.0.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.7/Conv + /backbone/blocks.0/blocks.0.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.10/Conv + /backbone/blocks.0/blocks.0.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.0/Pad_109 + /backbone/blocks.1/blocks.1.1/Conv + /backbone/blocks.1/blocks.1.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize192x128x64_stage3_warpsize4x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.4/Conv + /backbone/blocks.1/blocks.1.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.7/Conv + /backbone/blocks.1/blocks.1.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.10/Conv + /backbone/blocks.1/blocks.1.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.13/Conv + /backbone/blocks.1/blocks.1.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.16/Conv + /backbone/blocks.1/blocks.1.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm75_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage1_warpsize2x2x1_g1_tensor16x8x8_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.0/Pad_167 + /backbone/blocks.2/blocks.2.1/Conv + /backbone/blocks.2/blocks.2.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize192x64x64_stage3_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.4/Conv + /backbone/blocks.2/blocks.2.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.7/Conv + /backbone/blocks.2/blocks.2.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.10/Conv + /backbone/blocks.2/blocks.2.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.13/Conv + /backbone/blocks.2/blocks.2.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.16/Conv + /backbone/blocks.2/blocks.2.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "fp4",
+      "requested_semantics": {
+        "weights": "FP4 E2M1",
+        "activations": "FP4 E2M1",
+        "scaling": "NVFP4 or MXFP4; record block size, scale dtype and global scale"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "int4",
+      "requested_semantics": {
+        "weights": "signed INT4",
+        "activations": "signed INT4",
+        "scaling": "record calibration, granularity, zero point and rounding; W4A4 required"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "precision": "fp16",
+      "requested_semantics": {
+        "weights": "IEEE FP16",
+        "activations": "IEEE FP16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "typed_cuda_execution",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-second-kitti-fp16-evaluated/accuracy.json",
+          "sha256": "777b7cca60bb35d2b31ce0c434195daea07123d4e9707a0fc13f4a8cae56a510"
+        }
+      ],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": {},
+      "study_ready": false,
+      "blockers": [
+        "Complete weighted/functional operator coverage must be associated with this implementation",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "pytorch/spconv",
+      "typed_module_observations": {},
+      "backbone_execution": {
+        "vfe": {
+          "dtype": "torch.float32",
+          "cuda": true
+        },
+        "backbone_3d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        },
+        "backbone_2d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        },
+        "head_input": {
+          "dtype": "torch.float32",
+          "cuda": true
+        }
+      },
+      "evidence_level": "stage_boundary_dtypes"
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "requested_semantics": {
+        "weights": "BF16",
+        "activations": "BF16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "blocked",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-second-bf16/precision.json",
+          "sha256": "d41bf54d432b1896eca180a577d5e7c6269703e6942f676712f808d451854232"
+        }
+      ],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ],
+      "execution_error": {
+        "type": "KeyError",
+        "message": "torch.bfloat16"
+      }
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "precision": "fp8",
+      "requested_semantics": {
+        "weights": "FP8 E4M3",
+        "activations": "FP8 E4M3",
+        "scaling": "frozen training-only scales; record granularity and rounding"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "precision": "int8",
+      "requested_semantics": {
+        "weights": "signed INT8",
+        "activations": "signed INT8",
+        "scaling": "symmetric; record calibration, granularity, zero point and rounding"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "precision": "fp4",
+      "requested_semantics": {
+        "weights": "FP4 E2M1",
+        "activations": "FP4 E2M1",
+        "scaling": "NVFP4 or MXFP4; record block size, scale dtype and global scale"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "second_kitti",
+      "pipeline": "second",
+      "dataset": "kitti",
+      "precision": "int4",
+      "requested_semantics": {
+        "weights": "signed INT4",
+        "activations": "signed INT4",
+        "scaling": "record calibration, granularity, zero point and rounding; W4A4 required"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "precision": "fp16",
+      "requested_semantics": {
+        "weights": "IEEE FP16",
+        "activations": "IEEE FP16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "requested_formats_on_all_inspected_weighted_operators",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/fp16/precision.json",
+          "sha256": "8c01fd01624b5437eaf7a8a07a674a4d90f56fcf6b72e6f404c3f2fae3f82e5b"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/fp16/layers_fp16.json",
+          "sha256": "fbcc6b201478997779fdfd9aa3bd83ee1c4cca57628ebf59333090bf46b75603"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 19,
+      "fallback_operator_count": 0,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "No quantization calibration required"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/fp16/cache/backbone_fp16.engine",
+        "sha256": "798eafa86bea95767ad9b962523f7c015908e2e31287f34034f17855254d2c8a"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks.0/blocks.0.0/Pad_51 + /backbone/blocks.0/blocks.0.1/Conv + /backbone/blocks.0/blocks.0.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.4/Conv + /backbone/blocks.0/blocks.0.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.7/Conv + /backbone/blocks.0/blocks.0.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.10/Conv + /backbone/blocks.0/blocks.0.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.0/deblocks.0.0/Conv + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.0/Pad_109 + /backbone/blocks.1/blocks.1.1/Conv + /backbone/blocks.1/blocks.1.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.4/Conv + /backbone/blocks.1/blocks.1.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.7/Conv + /backbone/blocks.1/blocks.1.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.10/Conv + /backbone/blocks.1/blocks.1.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.13/Conv + /backbone/blocks.1/blocks.1.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.16/Conv + /backbone/blocks.1/blocks.1.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.0/Pad_167 + /backbone/blocks.2/blocks.2.1/Conv + /backbone/blocks.2/blocks.2.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.4/Conv + /backbone/blocks.2/blocks.2.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.7/Conv + /backbone/blocks.2/blocks.2.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.10/Conv + /backbone/blocks.2/blocks.2.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.13/Conv + /backbone/blocks.2/blocks.2.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.16/Conv + /backbone/blocks.2/blocks.2.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "precision": "bf16",
+      "requested_semantics": {
+        "weights": "BF16",
+        "activations": "BF16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "mixed_precision_backbone",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/bf16/precision.json",
+          "sha256": "f9f1902671eae8beeaf730c9003e524299ca9961e8ada24c6f2b4dd3a4c44a3a"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/bf16/layers_bf16.json",
+          "sha256": "e3539c52f385d53ae0ee4fcfc41b0ed796bdeb80ebfa9276ef02c34421d4b089"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 17,
+      "fallback_operator_count": 2,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "No quantization calibration required"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Higher-precision weighted fallbacks need frozen comparison policy",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/bf16/cache/backbone_bf16.engine",
+        "sha256": "8c92fdb1104d829500c32f6093cfddb04c23fa8382dbd89f0dc970d34464a088"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks_0/blocks_0_1/Conv_myl1_1",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_4/Conv_myl1_3",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_7/Conv_myl1_5",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_10/Conv_myl1_7",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_1/Conv_myl1_9",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_4/Conv_myl1_11",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_7/Conv_myl1_13",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_10/Conv_myl1_15",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_13/Conv_myl1_17",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_16/Conv_myl1_19",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_1/Conv_myl1_21",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x256x32_stage4_warpsize1x4x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_4/Conv_myl1_23",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x256x32_stage4_warpsize1x4x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_7/Conv_myl1_25",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x256x32_stage4_warpsize1x4x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_10/Conv_myl1_27",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x256x32_stage4_warpsize1x4x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_13/Conv_myl1_29",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x256x32_stage4_warpsize1x4x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_16/Conv_myl1_31",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x256x32_stage4_warpsize1x4x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_t1r1s1",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks_0/deblocks_0_0/Conv_myl4_1",
+          "layer_type": "correlation",
+          "input_formats": [
+            "BFloat16"
+          ],
+          "output_formats": [
+            "BFloat16"
+          ],
+          "tactic": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "precision": "fp8",
+      "requested_semantics": {
+        "weights": "FP8 E4M3",
+        "activations": "FP8 E4M3",
+        "scaling": "frozen training-only scales; record granularity and rounding"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "mixed_precision_backbone",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/fp8/precision.json",
+          "sha256": "29fbe122d33385da6153a1eee620cc679b51dea68376fc879bb1d6ea1f387d68"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/fp8/layers_fp8.json",
+          "sha256": "65bf0a3ca4589b37c4f42ef9bfddecf73b13d0519267dd0e4d897ffbd5e3559b"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 17,
+      "fallback_operator_count": 2,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "Training-only per-tensor absmax/448 Q/DQ"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Higher-precision weighted fallbacks need frozen comparison policy",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/fp8/cache/backbone_fp8.engine",
+        "sha256": "b7eb344079e201d1b1bf59f40f75c7f06598ae49c5001bca08a980475efc7f10"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks_0/blocks_0_1/Conv_myl0_1",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_4/Conv_myl0_2",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_7/Conv_myl0_3",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_0/blocks_0_10/Conv_myl0_4",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_1/Conv_myl0_6",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_4/Conv_myl0_7",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_7/Conv_myl0_8",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_10/Conv_myl0_9",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_13/Conv_myl0_10",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_1/blocks_1_16/Conv_myl0_11",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_1/Conv_myl0_13",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_4/Conv_myl0_14",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_7/Conv_myl0_15",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_10/Conv_myl0_16",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_13/Conv_myl0_17",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "FP8"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks_2/blocks_2_16/Conv_myl0_18",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks_0/deblocks_0_0/Conv_myl7_1",
+          "layer_type": "correlation",
+          "input_formats": [
+            "FP8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "precision": "int8",
+      "requested_semantics": {
+        "weights": "signed INT8",
+        "activations": "signed INT8",
+        "scaling": "symmetric; record calibration, granularity, zero point and rounding"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "mixed_precision_backbone",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/int8/precision.json",
+          "sha256": "72baedfdd87f2a4ac8b98abc614826a998985068af855d2f970b7cb3b4f2f9e5"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/int8/layers_int8.json",
+          "sha256": "84045520539cfe0234a89130fe3de4b51b0ee04b196acb9f79aab394beb1e878"
+        }
+      ],
+      "weighted_operator_count": 19,
+      "requested_operand_operator_count": 17,
+      "fallback_operator_count": 2,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "TensorRT may fuse normalization; graph/engine policy must be recorded",
+      "calibration_recipe": {
+        "frame_role": "Frozen training calibration",
+        "method": "Training-only TensorRT entropy calibration"
+      },
+      "study_ready": false,
+      "blockers": [
+        "Higher-precision weighted fallbacks need frozen comparison policy",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "tensorrt",
+      "engine": {
+        "path": "experiments/phase_a_setup/2026-10-04-pp-nuscenes-native-calibrated/int8/cache/backbone_int8.engine",
+        "sha256": "626a61310054fa419aaefb98e358404c5f99c4670c77881a3a077c55bbd522e0"
+      },
+      "weighted_layers": [
+        {
+          "name": "/backbone/blocks.0/blocks.0.0/Pad_51 + /backbone/blocks.0/blocks.0.1/Conv + /backbone/blocks.0/blocks.0.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.4/Conv + /backbone/blocks.0/blocks.0.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.7/Conv + /backbone/blocks.0/blocks.0.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.0/blocks.0.10/Conv + /backbone/blocks.0/blocks.0.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.0/deblocks.0.0/Conv + /backbone/deblocks.0/deblocks.0.2/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_indexed_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x128x64_stage3_warpsize4x2x1_g1_tensor16x8x32",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.0/Pad_109 + /backbone/blocks.1/blocks.1.1/Conv + /backbone/blocks.1/blocks.1.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize96x64x64_stage3_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.4/Conv + /backbone/blocks.1/blocks.1.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.7/Conv + /backbone/blocks.1/blocks.1.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.10/Conv + /backbone/blocks.1/blocks.1.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.13/Conv + /backbone/blocks.1/blocks.1.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.1/blocks.1.16/Conv + /backbone/blocks.1/blocks.1.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.0/Pad_167 + /backbone/blocks.2/blocks.2.1/Conv + /backbone/blocks.2/blocks.2.3/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_indexed_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.4/Conv + /backbone/blocks.2/blocks.2.6/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.7/Conv + /backbone/blocks.2/blocks.2.9/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.10/Conv + /backbone/blocks.2/blocks.2.12/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.13/Conv + /backbone/blocks.2/blocks.2.15/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/blocks.2/blocks.2.16/Conv + /backbone/blocks.2/blocks.2.18/Relu",
+          "layer_type": "CaskConvolution",
+          "input_formats": [
+            "Int8"
+          ],
+          "output_formats": [
+            "Int8"
+          ],
+          "tactic": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "requested_operand_format_observed": true,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        },
+        {
+          "name": "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu",
+          "layer_type": "CaskDeconvolutionV2",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ],
+          "tactic": "sm80_xmma_deconv_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_strided",
+          "requested_operand_format_observed": false,
+          "weight_precision": "not independently verified",
+          "accumulator_precision": "not independently verified",
+          "native_instruction_proof": "not supplied by engine inspector"
+        }
+      ],
+      "evidence_level": "engine_inspector_operand_formats"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "precision": "fp4",
+      "requested_semantics": {
+        "weights": "FP4 E2M1",
+        "activations": "FP4 E2M1",
+        "scaling": "NVFP4 or MXFP4; record block size, scale dtype and global scale"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "pipeline": "pointpillars",
+      "dataset": "nuscenes",
+      "precision": "int4",
+      "requested_semantics": {
+        "weights": "signed INT4",
+        "activations": "signed INT4",
+        "scaling": "record calibration, granularity, zero point and rounding; W4A4 required"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "precision": "fp16",
+      "requested_semantics": {
+        "weights": "IEEE FP16",
+        "activations": "IEEE FP16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "typed_cuda_execution",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json",
+          "sha256": "3aceaa5d6bde2317b0f589870865e07f3963d4ed14c6e67108de5a01fd6b783a"
+        }
+      ],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": {},
+      "study_ready": false,
+      "blockers": [
+        "Complete weighted/functional operator coverage must be associated with this implementation",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "pytorch",
+      "typed_module_observations": {},
+      "backbone_execution": {
+        "vfe": {
+          "dtype": "torch.float32",
+          "cuda": true
+        },
+        "backbone_3d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        },
+        "backbone_2d": {
+          "dtype": "torch.float16",
+          "cuda": true
+        },
+        "head_input": {
+          "dtype": "torch.float32",
+          "cuda": true
+        }
+      },
+      "evidence_level": "stage_boundary_dtypes"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "requested_semantics": {
+        "weights": "BF16",
+        "activations": "BF16",
+        "scaling": "none"
+      },
+      "legacy_support_status": "passed",
+      "execution_validated": true,
+      "claim_class": "typed_cuda_execution",
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-04-dsvt-bf16/precision.json",
+          "sha256": "d3da03a8f450aef4ec3607bedcafe175c7915795d06a6ce876341610434b9ee3"
+        }
+      ],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": {},
+      "study_ready": false,
+      "blockers": [
+        "Complete weighted/functional operator coverage must be associated with this implementation",
+        "Accumulator and executed weighted instruction evidence must be associated with implementation",
+        "Normalization and functional-operation precision must be frozen",
+        "Production timing path and matching accuracy provenance require reviewed association"
+      ],
+      "backend": "pytorch",
+      "typed_module_observations": {
+        "backbone_3d.input_layer.posembed_layers.0.0.0.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.0.0.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.0.1.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.0.1.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.1.0.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.1.0.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.1.1.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.1.1.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.2.0.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.2.0.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.2.1.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.2.1.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.3.0.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.3.0.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.3.1.position_embedding_head.0": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.input_layer.posembed_layers.0.3.1.position_embedding_head.3": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.0.encoder_list.0.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.0.encoder_list.0.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.0.encoder_list.0.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.0.encoder_list.1.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.0.encoder_list.1.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.0.encoder_list.1.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.1.encoder_list.0.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.1.encoder_list.0.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.1.encoder_list.0.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.1.encoder_list.1.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.1.encoder_list.1.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.1.encoder_list.1.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.2.encoder_list.0.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.2.encoder_list.0.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.2.encoder_list.0.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.2.encoder_list.1.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.2.encoder_list.1.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.2.encoder_list.1.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.3.encoder_list.0.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.3.encoder_list.0.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.3.encoder_list.0.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.3.encoder_list.1.win_attn.self_attn": {
+          "class": "MultiheadAttention",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.3.encoder_list.1.win_attn.linear1": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_3d.stage_0.3.encoder_list.1.win_attn.linear2": {
+          "class": "Linear",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.0.1": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.0.4": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.0.7": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.0.10": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.0.13": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.0.16": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.deblocks.0.0": {
+          "class": "ConvTranspose2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.1.1": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.1.4": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.1.7": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.1.10": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.1.13": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.blocks.1.16": {
+          "class": "Conv2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        },
+        "backbone_2d.deblocks.1.0": {
+          "class": "ConvTranspose2d",
+          "input_dtype": "torch.bfloat16",
+          "cuda": true
+        }
+      },
+      "backbone_execution": {},
+      "evidence_level": "module_inputs/parameters"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "precision": "fp8",
+      "requested_semantics": {
+        "weights": "FP8 E4M3",
+        "activations": "FP8 E4M3",
+        "scaling": "frozen training-only scales; record granularity and rounding"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "precision": "int8",
+      "requested_semantics": {
+        "weights": "signed INT8",
+        "activations": "signed INT8",
+        "scaling": "symmetric; record calibration, granularity, zero point and rounding"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "precision": "fp4",
+      "requested_semantics": {
+        "weights": "FP4 E2M1",
+        "activations": "FP4 E2M1",
+        "scaling": "NVFP4 or MXFP4; record block size, scale dtype and global scale"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "precision": "int4",
+      "requested_semantics": {
+        "weights": "signed INT4",
+        "activations": "signed INT4",
+        "scaling": "record calibration, granularity, zero point and rounding; W4A4 required"
+      },
+      "legacy_support_status": "unverified",
+      "execution_validated": false,
+      "claim_class": "unverified",
+      "evidence": [],
+      "weighted_operator_count": null,
+      "requested_operand_operator_count": null,
+      "fallback_operator_count": null,
+      "accumulator_precision": "not independently verified",
+      "native_instruction_proof": "not yet associated with a complete study implementation",
+      "normalization_policy": "record per implementation; do not infer from tier",
+      "calibration_recipe": null,
+      "study_ready": false,
+      "blockers": [
+        "Complete validated implementation missing"
+      ]
+    }
+  ],
+  "execution_validated_cells": 11,
+  "study_ready_cells": 0,
+  "interpretation": "Legacy execution support is not a complete measurement contract. Unknown precision is retained explicitly, never inferred as FP32 or zero."
+}

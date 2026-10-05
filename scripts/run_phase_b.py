@@ -17,6 +17,8 @@ from scripts.run_phase0 import measure
 from src.data.kitti_manifest import (SPLIT_HASHES, frame_paths, sha256, validate_roles, verify_files)
 from src.pipeline.configurations import CONFIGURATIONS, PRECISIONS, OPENPCDET_COMMIT, check_artifact
 from src.pipeline.pilot_results import ResultRow, percentile
+from src.pipeline.precision_contract import require_precision_contract
+from src.pipeline.nms_workload import nms_workload
 from src.pipeline.stage_harness import CONDITIONS, STAGES, StageHarness
 
 
@@ -77,6 +79,25 @@ def verify_kitti_inputs(root, manifest):
     return result
 
 
+def verify_nuscenes_job_inputs(wrapper, manifest, frames):
+    from src.data.nuscenes_manifest import lidar_dependencies
+    if len(frames) != len(set(frames)) or not set(frames) <= set(manifest["roles"]["sweep"]):
+        raise ValueError("nuScenes shard must use unique frozen sweep tokens")
+    infos = [wrapper.dataset.infos[wrapper.indices[token]] for token in frames]
+    if [info["token"] for info in infos] != frames:
+        raise ValueError("Native nuScenes infos/token identity mismatch")
+    required = set(lidar_dependencies(infos))
+    records = [item for item in manifest["files"] if item["path"] in required]
+    if len(records) != len(required) or {item["path"] for item in records} != required:
+        raise ValueError("Exact nuScenes shard dependencies missing or duplicated in manifest")
+    result = verify_files(Path(manifest["root"]), records + manifest["tables"])
+    if result["status"] != "passed":
+        raise ValueError("nuScenes shard inputs changed since inventory")
+    return {**result, "frame_ids": frames, "lidar_dependency_count": len(required),
+            "scope": "Exact selected ten-sweep inputs plus frozen scene tables; "
+                     "complete data availability was verified by Phase A inventory"}
+
+
 def verify_job_artifacts(spec, entry, evidence):
     if entry.get("checkpoint_sha256") != spec["checkpoint_sha256"] or entry.get("config_sha256") != spec["config_sha256"]:
         raise ValueError("Inventory model identity differs from pinned registry")
@@ -94,6 +115,8 @@ def verify_job_artifacts(spec, entry, evidence):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path, required=True)
+    parser.add_argument("--precision-contract", type=Path,
+                        help="Reviewed full-grid precision contract; mandatory for measurements/profiling")
     parser.add_argument("--manifest", type=Path, default=Path("experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json"))
     parser.add_argument("--root", type=Path, default=Path("data/kitti"))
     parser.add_argument("--output", type=Path, required=True)
@@ -102,6 +125,8 @@ def main():
     parser.add_argument("--start-frame", type=int, default=0)
     parser.add_argument("--frames", type=int, default=25, help="Measurement shard size, not the fixed 200–500-frame sweep size")
     parser.add_argument("--core", type=int, help="Pin to one permitted CPU core")
+    parser.add_argument("--order-seed", type=int, default=7331,
+                        help="Record the condition-order seed; schedule paired tier runs externally")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--smoke", action="store_true", help="Two real frames; prediction checks only, no latency/energy")
     mode.add_argument("--run", action="store_true", help="Requires completed Phase A inventory and recorded Phase B review")
@@ -132,6 +157,11 @@ def main():
     try:
         if args.run or args.profile_stage:
             require_study_gate(inventory)
+            if args.precision_contract is None:
+                raise ValueError("Reviewed precision contract is required for Phase B measurements/profiling")
+            require_precision_contract(args.precision_contract, args.inventory)
+            record["precision_contract"] = {
+                "path": str(args.precision_contract), "sha256": sha256(args.precision_contract)}
         if args.start_frame < 0 or args.frames < 1:
             raise ValueError("Positive shard size and nonnegative start frame required")
         if (args.run or args.profile_stage) and (len(selected) != 1 or args.precision is None):
@@ -158,7 +188,8 @@ def main():
         if actual_commit != OPENPCDET_COMMIT or inventory.get("openpcdet_commit") != actual_commit:
             raise ValueError("OpenPCDet revision differs from pinned study")
         deadline = time.monotonic() + 3.9 * 3600
-        rng = random.Random(7331); rng.shuffle(jobs)
+        rng = random.Random(args.order_seed); rng.shuffle(jobs)
+        record["condition_order_seed"] = args.order_seed
         record["checks"] = []
         with torch.inference_mode():
             for job in jobs:
@@ -177,10 +208,6 @@ def main():
                     if (sha256(nusc_manifest_path) != inventory["nuscenes"]["source_sha256"]
                             or nusc_manifest["official_scene_splits_sha256"] != scene_split_identity()):
                         raise ValueError("nuScenes frozen manifest changed since inventory")
-                    nusc_integrity = verify_files(Path(nusc_manifest["root"]), nusc_manifest["files"] + nusc_manifest["tables"])
-                    if nusc_integrity["status"] != "passed":
-                        raise ValueError("nuScenes inputs changed since inventory")
-                    record["nuscenes_input_integrity"] = nusc_integrity
                     record["nuscenes_manifest_sha256"] = sha256(nusc_manifest_path)
                     ids = nusc_manifest["roles"]["sweep"]
                 else:
@@ -188,6 +215,8 @@ def main():
                 chosen = ids[:2] if args.smoke else ids[args.start_frame:args.start_frame + args.frames]
                 if not chosen or (not args.smoke and len(chosen) != min(args.frames, len(ids) - args.start_frame)):
                     raise ValueError("Measurement shard outside the frozen frame list")
+                if spec["dataset"] == "nuscenes":
+                    record["nuscenes_input_integrity"] = verify_nuscenes_job_inputs(harness.wrapper, nusc_manifest, chosen)
                 harness.check_frame(harness.load_frame(chosen[0]))
                 harness.remove_diagnostics()
                 record["gpu_state_before"] = subprocess.check_output([
@@ -199,6 +228,7 @@ def main():
                     meter = EnergyMeter()
                     record["idle_energy"] = meter.idle
                 rows, samples, energies = [], [], []
+                record.setdefault("gpu_state_by_frame", [])
                 for index, frame in enumerate(chosen):
                     if time.monotonic() >= deadline:
                         raise TimeoutError("Stopped before four hours; review before continuing")
@@ -208,8 +238,21 @@ def main():
                                              "frame": frame, "prediction_preserving_ablations": list(STAGES),
                                              "native_forward_equivalent": True, "isolated_nms_equivalent": True, "numerical_check": harness.validation,
                                              "detections": detections})
+                    record["checks"][-1]["postprocessing_workload"] = nms_workload(
+                        head_batch, harness.model.model_cfg.POST_PROCESSING)
                     if args.smoke:
+                        save()
                         continue
+                    if args.run:
+                        active = subprocess.check_output([
+                            "nvidia-smi", "--id=0", "--query-compute-apps=pid", "--format=csv,noheader,nounits"],
+                            text=True).strip().splitlines()
+                        if len(set(active)) > 1:
+                            raise RuntimeError("Competing GPU compute process detected; refusing timing")
+                        record["gpu_state_by_frame"].append({"frame": frame, "before": subprocess.check_output([
+                            "nvidia-smi", "--id=0",
+                            "--query-gpu=uuid,temperature.gpu,power.draw,clocks.sm,clocks.mem",
+                            "--format=csv"], text=True).strip()})
                     if args.profile_stage:
                         from src.profiling.hardware import counter_control
                         stage = args.profile_stage
@@ -247,6 +290,10 @@ def main():
                         with (args.output / filename).open("w", newline="") as stream:
                             writer = csv.DictWriter(stream, fieldnames=values[0]); writer.writeheader(); writer.writerows(values)
                     (args.output / "energy.json").write_text(json.dumps(energies, indent=2) + "\n")
+                    record["gpu_state_by_frame"][-1]["after"] = subprocess.check_output([
+                        "nvidia-smi", "--id=0",
+                        "--query-gpu=uuid,temperature.gpu,power.draw,clocks.sm,clocks.mem",
+                        "--format=csv"], text=True).strip()
                     record.update(completed_frames=index + 1, study_results=True)
                     save()
                 del harness
@@ -257,6 +304,8 @@ def main():
         if args.run:
             record.update(result_sha256=sha256(args.output / "results.csv"), sample_sha256=sha256(args.output / "samples.csv"))
             (args.output / "energy_windows.json").write_text(json.dumps(meter.raw_windows, indent=2) + "\n")
+            record["energy_sha256"] = sha256(args.output / "energy.json")
+            record["energy_windows_sha256"] = sha256(args.output / "energy_windows.json")
     except Exception as exc:
         record.update(status="blocked", error={"type": type(exc).__name__, "message": str(exc)})
         (args.output / "error.log").write_text(traceback.format_exc())

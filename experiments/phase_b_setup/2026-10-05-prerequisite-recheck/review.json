@@ -1,0 +1,142 @@
+{
+  "timestamp_utc": "2026-10-05T06:25:42.426659+00:00",
+  "status": "passed",
+  "phase_b_ready": false,
+  "scope_change_authorized": false,
+  "study_observations_generated": false,
+  "calibration": [
+    {
+      "dataset": "kitti",
+      "relative_feature_l2": {
+        "fp16": 0.07821280672214925,
+        "entropy": 0.608879167586565,
+        "minmax": 0.8439530003815889,
+        "explicit_absmax": 0.8018719628453255
+      },
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-05-int8-frozen-kitti-minmax/diagnosis.json",
+          "sha256": "cc0d4a849f3c87e5708890c353656cbe54d4fa8646bb9d0a99b8ba9cabc7c854",
+          "selected_method": "entropy"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-05-int8-frozen-kitti-explicit_absmax/diagnosis.json",
+          "sha256": "3bf49e9ec5f974fc78f063d559904d1a2251fa3d520cebfb5a9af1fc1c850ee3",
+          "selected_method": "entropy"
+        }
+      ],
+      "mean_calibration_input_zero_fraction": 0.9867483371019079,
+      "original_full_validation": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/kitti_int8/accuracy.json",
+        "sha256": "12efbdd60ed3a39f3faf6f15df113a5bd255ccd91d0c126968c2d56edf00a5c8",
+        "frames": 3769,
+        "accuracy": 62.555
+      }
+    },
+    {
+      "dataset": "nuscenes",
+      "relative_feature_l2": {
+        "fp16": 0.04682882456108928,
+        "entropy": 0.8095601610839367,
+        "minmax": 0.8681023605167866,
+        "explicit_absmax": 0.866462791338563
+      },
+      "evidence": [
+        {
+          "path": "experiments/phase_a_setup/2026-10-05-int8-frozen-nuscenes-minmax/diagnosis.json",
+          "sha256": "6adfb6bea633d3473b2416a13a31b04e5fd74feb8852d653b032230086545194",
+          "selected_method": "entropy"
+        },
+        {
+          "path": "experiments/phase_a_setup/2026-10-05-int8-frozen-nuscenes-explicit_absmax/diagnosis.json",
+          "sha256": "3bcee124612ea8278fcf1e781dccb321aed7ee08b5570ad79b1394d38d16e037",
+          "selected_method": "entropy"
+        }
+      ],
+      "mean_calibration_input_zero_fraction": 0.9598307418823242,
+      "original_full_validation": {
+        "path": "experiments/phase_a_setup/2026-10-04-native-full-validation/nuscenes_int8/accuracy.json",
+        "sha256": "d6ba450501b023c3cb3727b5399e6e4da99b2a3ac53eb02d464f4f3b0a46b4a0",
+        "frames": 6019,
+        "accuracy": 23.90042070935012
+      }
+    }
+  ],
+  "second_int8": {
+    "compiler": {
+      "version": [
+        12,
+        8
+      ],
+      "supported_architectures": [
+        50,
+        52,
+        53,
+        60,
+        61,
+        62,
+        70,
+        72,
+        75,
+        80,
+        86,
+        87,
+        89,
+        90,
+        100,
+        101,
+        120
+      ],
+      "symbol_provider": "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93",
+      "sha256": "2bb82d1a34b9fefa46aca357299aed66763d4d6613d015d5a591224c00fa7e5a",
+      "builtins": "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc-builtins.so.12.8.93",
+      "builtins_sha256": "eccaa824230ee7858a94a3055cb01f1cb634df05d313880d0bdcf195161fcb4e",
+      "ld_preload": "/usr/local/cuda/lib64/libnvrtc.so"
+    },
+    "native_instruction": "IMMA.16816.S8.S8",
+    "instruction_sites": 16,
+    "executed": true,
+    "capture": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-int8-native-proof/kernel_capture.json",
+      "sha256": "d81b91d82683db3f1fa9c6940536b3bf12557a5377a94651a45d45880a5ede69"
+    },
+    "integration": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-sparse-int8-aligned/integration.json",
+      "sha256": "9fd6138e9472c40e8e26599aca8f07aeaade9d88e4824461650912b9999f26c7"
+    },
+    "native_sparse_layers": 9,
+    "total_sparse_layers": 12,
+    "study_ready": false,
+    "feature_relative_l2": [
+      0.16390551626682281,
+      0.2098228931427002,
+      0.15161235630512238
+    ],
+    "limit": "Three sparse layers and all dense layers remain FP32; no INT8 AP or speedup."
+  },
+  "inventory_source": {
+    "path": "experiments/phase_a_setup/2026-10-04-native-validated-inventory/inventory.json",
+    "sha256": "27f2ec48aa69e49c4ba70c85f013d890b37e24f205a20b66ad0f0739e59ed945"
+  },
+  "verified_native_tiers": {
+    "pointpillars_kitti": [
+      "fp16",
+      "bf16",
+      "fp8",
+      "int8"
+    ],
+    "second_kitti": [
+      "fp16"
+    ],
+    "pointpillars_nuscenes": [
+      "fp16",
+      "bf16",
+      "fp8",
+      "int8"
+    ],
+    "dsvt_kitti": [
+      "fp16",
+      "bf16"
+    ]
+  }
+}

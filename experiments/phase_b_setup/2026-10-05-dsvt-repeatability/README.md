@@ -1,0 +1,1 @@
+Historical diagnostic attempt: strict near-zero FP32 feature equality failed before the fixed-encoder experiment completed. It is not a passed result. The revised diagnostic measures feature variation explicitly and freezes a legitimate encoder output only to isolate its downstream effect; it does not change production inference or accept an ablation.\n

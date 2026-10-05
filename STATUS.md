@@ -2,15 +2,78 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Calibration diagnosis and sparse INT8 feasibility verified; full Phase B remains gated by unresolved native precision paths and scope review
-**Last updated:** 2026-10-04
+**Current phase:** Precision contracts and measurement safeguards verified; complete native integration and scope review still gate Phase B
+**Last updated:** 2026-10-05
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-05T01:33:15.899490+00:00, user requested the next steps):**
+**Current session (2026-10-05T06:52:45.072522+00:00, user requested the recommendations one by one):**
+Implemented the precision/comparison contract and provenance audit across all 24
+cells. Reconciled the obsolete fake-quant performance fallback in METHODOLOGY.md:
+fake quantization is an accuracy diagnostic, INT4 weight-only is not native W4A4,
+and unavailable cells are retained. Existing PointPillars BF16/FP8/INT8 weighted
+coverage is 16/19 on KITTI and 17/19 on nuScenes; higher-precision transposed
+convolutions remain explicitly mixed precision. No fallback expansion or scope
+reduction is approved. Stage dtypes, engine formats, accumulator types and actual
+executed instructions are separate evidence levels. Measurement/profiling and
+summary now require a reviewed full-grid precision contract; ready flags alone
+cannot clear unknown accumulation, accuracy, coverage or production-boundary gaps.
+
+Captured actual operator shapes on three frozen training frames for each of the
+four configurations: 19 weighted module entries in each PointPillars model,
+26 in SECOND, 62 in DSVT. Eight DSVT output projections execute functionally
+through MHA parents and require explicit coverage. These are module counts, not
+FLOP/latency coverage. All four training inventories pass; no new precision cell
+is promoted from this reference-shape audit.
+
+A supported-path smoke exposed an independent-native DSVT score difference just
+beyond the previous four-repeat-derived tolerance. Preserved the failure and
+isolated the cause: small native FP32 encoder variation, while fixed recorded
+encoder features give exactly equal native/staged predictions. Corrected the
+diagnostic comparison to ten untouched native repeat controls with the existing
+0.005 box / 0.002 score ceilings, then strict 1e-6 absolute / 1e-5 relative
+prediction checks on identical recorded encoder outputs. Prepared points and
+voxel coordinates must agree exactly, and a finally block removes the temporary
+encoder hook before timing. Production inference is unchanged. Tests reject
+wrong preprocessing/cached features and verify hook cleanup on failure.
+All 22 final native/staged/ablation/isolated-NMS checks pass across 11 supported
+cells, two frozen sweep frames each.
+
+Added postprocessing score-filter/top-k workload records outside timing,
+raw-sample median/p95 recomputation before summary, energy artifact hashes,
+competing-compute-process rejection, condition-order seed and per-frame GPU
+clock/temperature/power state. Replaced repeated whole-nuScenes rehashing with
+exact selected ten-sweep dependencies plus frozen scene-table verification;
+complete dataset provenance remains in the Phase A inventory. Missing, corrupted,
+duplicated or incorrectly mapped shard inputs are rejected.
+
+Synthetic instrument sanity passes for N=200 NVML cumulative-energy/power samples,
+the mounted AMD package RAPL counter, primary CPU perf counters and scoped GPU
+Nsight metrics. Generic LLC-load-misses is unsupported and remains a reported
+gap, never zero. Instrument timings/energy are not detector study results.
+Original calibration/compiler evidence rechecks pass; existing 11 final native
+accuracy evaluations are associated with their validated implementations. Failed
+calibration alternatives and poor INT8 accuracy remain findings; no retraining
+or held-out quantizer selection was started.
+
+Validation: 97 Docker/GPU tests pass (7 upstream warnings), all four frozen
+operator inventories pass, 22 ablation checks pass, raw instrument sanity passes
+with the LLC gap, and frozen concern review passes. Evidence:
+experiments/phase_b_setup/2026-10-05-concerns-review-final/README.md.
+Historical debug/failed/superseded evidence is retained separately.
+
+Execution support remains 11/24; 13 complete implementations remain missing or
+unverified. Reviewed full measurement-contract cells are 0/24, a separate
+acceptance status rather than loss of the existing 11 execution paths.
+No Phase B sweep, E1–E4 observation, publication figure, Phase C work or new
+configuration/evaluation axis was produced. Full Phase B remains incomplete.
+The remaining dependent work requires the AGENTS.md unavailable-native-FP4 scope
+review; the full six-tier requirement remains intact until that decision.
+
+**Previous session (2026-10-05T01:33:15.899490+00:00, user requested the next steps):**
 Implemented the bounded INT8 calibration diagnosis and missing sparse-backend
 feasibility work. No Phase B sweep or E1–E4 observation was generated.
 All jobs were bounded below four hours; no detector retraining occurred.
@@ -569,13 +632,14 @@ edits/new setup files were preserved; remote state was not fetched.
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Review the unavailable-native-FP4 scope decision using
-experiments/phase_a_setup/2026-10-05-precision-prerequisite-review/README.md.
-The installed sparse INT8 compiler gap is resolved for an audited opt-in runtime;
-nine sparse layers pass integrated numerical checks, but full SECOND INT8
-integration/accuracy remain open. Alternative PointPillars calibration methods
-failed the training-only selection criterion; retain the original measured losses.
-Preserve all four controls and the full Phase B gate until the scope decision.
+**Next action:** Review the unavailable-native-FP4 scope decision and comparison
+policy using experiments/phase_b_setup/2026-10-05-concerns-review-final/README.md.
+Keep all six tiers and budget complete backend integration, or explicitly narrow
+unsupported precision claims with instructor acknowledgment. The 13 missing cells
+and every remaining recommendation are listed in the review. SECOND INT8 still
+needs three ineligible sparse layers and its dense backbone; partial/projection
+proofs never clear the full-backbone gate. Preserve all four controls, the six-tier
+requirement and the full measurement gate until an explicit scope decision.
 
 **Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and
@@ -893,6 +957,20 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-10-05 User-authorized concern implementation: freeze precision semantics
+  and evidence levels without narrowing the 24-cell target. Native operands,
+  accumulators, functional operations, normalization and fallback policy require
+  explicit association. Reuse the committed cached-stage method to test whether
+  identical recorded FP32 encoder features eliminate DSVT native/staged mismatch:
+  they do in the isolation experiment, while original inference retains small
+  atomic-reduction variation. The intervention is diagnostic-only; strict
+  prediction comparison and original native stability ceilings remain, exact
+  points/coordinates are checked, and hook cleanup is mandatory before timing.
+  NMS workload and raw-sample/energy checks support existing E1–E4 methodology;
+  no new detector, kernel, training technique, evaluation axis or figure is added.
+  Existing GPU-native support and six-tier scope remain unapproved for full Phase B.
+
 
 - 2026-10-04 User-authorized bounded native precision feasibility: test whether
   the RTX 5080 can execute native FP4 on a real captured DSVT FFN projection,

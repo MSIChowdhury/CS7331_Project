@@ -219,10 +219,19 @@ reported accuracy metrics only.
 
 ## Quantization Spectrum
 
-Six points, backbone only, applied identically across all 4 configs:
-`FP16 → BF16 → FP8 → INT8 → FP4 → INT4`. Use Blackwell-native
-NVFP4/MXFP4 where kernel support allows; fall back to fake-quant
-otherwise. Record which path was used per measurement, per config.
+Six committed points, backbone only, across all four configurations:
+`FP16 → BF16 → FP8 → INT8 → FP4 → INT4`. The authoritative precision,
+coverage, fallback and comparison rules are in [PRECISION_CONTRACT.md](PRECISION_CONTRACT.md).
+Native weighted arithmetic must be established for the selected implementation;
+fake quantization is an accuracy diagnostic and cannot substitute for native
+performance. TensorRT INT4 weight-only execution is not native W4A4 arithmetic.
+Unsupported cells remain visible and untestable until implemented or an explicit
+scope revision is approved. Existing PointPillars higher-precision transposed
+convolutions remain disclosed mixed-precision paths, pending a frozen comparison
+policy; this clarification neither expands fallback permissions nor narrows scope.
+Record weights, activations, accumulator/output types, scaling, normalization,
+functional operators and deployment conversion costs separately. Stage dtypes,
+engine operand formats and captured instructions are distinct evidence levels.
 
 ## HPC Tooling — Explaining *Why*, Not Just Reporting Numbers
 
