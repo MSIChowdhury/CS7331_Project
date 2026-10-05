@@ -75,3 +75,12 @@ RUN python -c "from pathlib import Path; p=Path('/usr/local/lib/python3.10/dist-
 RUN pip install --no-cache-dir numba==0.61.2 llvmlite==0.44.0 cuda-python==12.8.0
 # Official bindings avoid the legacy ctypes CUDA context query crash.
 ENV NUMBA_CUDA_USE_NVIDIA_BINDING=1
+
+# Repository inspection tools stay inside the development container.
+RUN apt-get update && apt-get install -y --no-install-recommends ripgrep \
+    && rm -rf /var/lib/apt/lists/*
+
+# Opt-in sparse INT8 compatibility image. The default keeps the original loader
+# policy; build bmq:sparse-int8 with this argument to audit CUDA 12.8 NVRTC.
+ARG BMQ_NVRTC_PRELOAD=""
+ENV LD_PRELOAD=$BMQ_NVRTC_PRELOAD

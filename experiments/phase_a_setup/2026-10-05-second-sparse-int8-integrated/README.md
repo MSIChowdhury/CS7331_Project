@@ -1,0 +1,1 @@
+Failed initial sparse integration audit: row ordering differed. Preserved as failure evidence. The coordinate-aligned rerun is ../2026-10-05-second-sparse-int8-aligned/. No native complete-backbone support is claimed.

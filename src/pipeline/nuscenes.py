@@ -108,6 +108,17 @@ class PointPillarsNuScenes:
     def load_calibration_frame(self,token):
         if token not in self.manifest["roles"]["calibration"]:
             raise ValueError("Only frozen training calibration tokens are accepted")
+        return self._load_training_points(token)
+
+    def load_training_frame(self,token):
+        roles=self.manifest["roles"]
+        heldout=set().union(*(set(roles.get(role,[])) for role in
+                              ("full_validation","controller_validation","controller_test")))
+        if token not in roles["controller_train"] or token in heldout:
+            raise ValueError("Only disjoint controller-training tokens are accepted")
+        return self._load_training_points(token)
+
+    def _load_training_points(self,token):
         if not hasattr(self,"calibration_reader"):
             import copy, pickle
             info=self.manifest["infos"]["train"]

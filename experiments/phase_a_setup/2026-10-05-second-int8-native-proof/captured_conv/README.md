@@ -1,0 +1,1 @@
+Numerical probe only. This attempt did not produce a usable profiler capture (filter/counter permission). Final native instruction proof is ../kernel_capture.json and ../captured_privileged/precision.json.

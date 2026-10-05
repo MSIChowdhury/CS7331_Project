@@ -1,0 +1,360 @@
+{
+  "timestamp_utc": "2026-10-05T01:26:40.986893+00:00",
+  "kind": "precision_setup",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "requested_precision": "int8",
+  "status": "passed",
+  "backend": "tensorrt",
+  "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+  "config_sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8",
+  "dataset_config_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "data_manifest": "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "tensorrt": "10.9.0.34",
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "calibration": {
+    "ids": [
+      "000095",
+      "000131",
+      "000142",
+      "000198",
+      "000221",
+      "000294",
+      "000339",
+      "000344",
+      "000539",
+      "000573",
+      "000786",
+      "000906",
+      "000910",
+      "000927",
+      "001160",
+      "001220",
+      "001361",
+      "001362",
+      "001373",
+      "001393",
+      "001406",
+      "001447",
+      "001493",
+      "001668",
+      "001677",
+      "001716",
+      "001806",
+      "001916",
+      "001922",
+      "002020",
+      "002065",
+      "002106",
+      "002141",
+      "002175",
+      "002301",
+      "002360",
+      "002426",
+      "002443",
+      "002459",
+      "002536",
+      "002762",
+      "002946",
+      "003064",
+      "003097",
+      "003472",
+      "003510",
+      "003513",
+      "003537",
+      "003687",
+      "003817",
+      "003846",
+      "003919",
+      "003974",
+      "004043",
+      "004052",
+      "004114",
+      "004194",
+      "004200",
+      "004351",
+      "004358",
+      "004522",
+      "004876",
+      "004883",
+      "004950",
+      "005003",
+      "005130",
+      "005171",
+      "005344",
+      "005387",
+      "005403",
+      "005491",
+      "005493",
+      "005569",
+      "005627",
+      "005674",
+      "005690",
+      "005701",
+      "005795",
+      "005846",
+      "006094",
+      "006160",
+      "006207",
+      "006259",
+      "006485",
+      "006600",
+      "006631",
+      "006639",
+      "006684",
+      "006691",
+      "006699",
+      "006716",
+      "006835",
+      "007018",
+      "007108",
+      "007137",
+      "007151",
+      "007191",
+      "007226",
+      "007236",
+      "007268"
+    ],
+    "frame_role": "Frozen training calibration",
+    "method": "Training-only TensorRT minmax calibration",
+    "source": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
+    "cache_sha256": "4032128753f685198fc83ba46a430f3d22f01d9ad08ee94787b4117567ff6a4e",
+    "activation_ranges": null,
+    "weights": "TensorRT implicit per-channel"
+  },
+  "deconvolution_precision": "fp16",
+  "coverage": {
+    "convolution_layers": 19,
+    "int8_convolution_layers": 16,
+    "native_convolution_layers": 16,
+    "int8_layers": [
+      "/backbone/blocks.0/blocks.0.0/Pad_51 + /backbone/blocks.0/blocks.0.1/Conv + /backbone/blocks.0/blocks.0.3/Relu",
+      "/backbone/blocks.0/blocks.0.4/Conv + /backbone/blocks.0/blocks.0.6/Relu",
+      "/backbone/blocks.0/blocks.0.7/Conv + /backbone/blocks.0/blocks.0.9/Relu",
+      "/backbone/blocks.0/blocks.0.10/Conv + /backbone/blocks.0/blocks.0.12/Relu",
+      "/backbone/blocks.1/blocks.1.0/Pad_109 + /backbone/blocks.1/blocks.1.1/Conv + /backbone/blocks.1/blocks.1.3/Relu",
+      "/backbone/blocks.1/blocks.1.4/Conv + /backbone/blocks.1/blocks.1.6/Relu",
+      "/backbone/blocks.1/blocks.1.7/Conv + /backbone/blocks.1/blocks.1.9/Relu",
+      "/backbone/blocks.1/blocks.1.10/Conv + /backbone/blocks.1/blocks.1.12/Relu",
+      "/backbone/blocks.1/blocks.1.13/Conv + /backbone/blocks.1/blocks.1.15/Relu",
+      "/backbone/blocks.1/blocks.1.16/Conv + /backbone/blocks.1/blocks.1.18/Relu",
+      "/backbone/blocks.2/blocks.2.0/Pad_167 + /backbone/blocks.2/blocks.2.1/Conv + /backbone/blocks.2/blocks.2.3/Relu",
+      "/backbone/blocks.2/blocks.2.4/Conv + /backbone/blocks.2/blocks.2.6/Relu",
+      "/backbone/blocks.2/blocks.2.7/Conv + /backbone/blocks.2/blocks.2.9/Relu",
+      "/backbone/blocks.2/blocks.2.10/Conv + /backbone/blocks.2/blocks.2.12/Relu",
+      "/backbone/blocks.2/blocks.2.13/Conv + /backbone/blocks.2/blocks.2.15/Relu",
+      "/backbone/blocks.2/blocks.2.16/Conv + /backbone/blocks.2/blocks.2.18/Relu"
+    ],
+    "fallback_layers": [
+      "/backbone/deblocks.0/deblocks.0.0/ConvTranspose + /backbone/deblocks.0/deblocks.0.1/BatchNormalization + /backbone/deblocks.0/deblocks.0.2/Relu",
+      "/backbone/deblocks.1/deblocks.1.0/ConvTranspose + /backbone/deblocks.1/deblocks.1.1/BatchNormalization + /backbone/deblocks.1/deblocks.1.2/Relu",
+      "/backbone/deblocks.2/deblocks.2.0/ConvTranspose + /backbone/deblocks.2/deblocks.2.1/BatchNormalization + /backbone/deblocks.2/deblocks.2.2/Relu"
+    ]
+  },
+  "engine_sha256": "5365a5312022b6dabe3ec121a5a94525f856f2f3d9c1aff1c0d787cf58f3f80a",
+  "inspector_sha256": "8dbb3b5797e76dd25eda2a68a21149be52d19da5eb10f901264f685bf6bbfff6",
+  "onnx_sha256": "fc6f9274abbb6911eed8f7beb0d8a1fb02cf9a21d594dc57fa04068b3f44f9a3",
+  "checks": [
+    {
+      "frame": "002573",
+      "relative_l2_vs_pytorch_fp32": 0.8694707155227661,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "005253",
+      "relative_l2_vs_pytorch_fp32": 0.8641737103462219,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "005502",
+      "relative_l2_vs_pytorch_fp32": 0.7996372580528259,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "004969",
+      "relative_l2_vs_pytorch_fp32": 0.8507900238037109,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "006367",
+      "relative_l2_vs_pytorch_fp32": 0.7972856760025024,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "005651",
+      "relative_l2_vs_pytorch_fp32": 0.8094156384468079,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "001190",
+      "relative_l2_vs_pytorch_fp32": 0.8773024678230286,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "000200",
+      "relative_l2_vs_pytorch_fp32": 0.8102975487709045,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "001968",
+      "relative_l2_vs_pytorch_fp32": 0.8288128972053528,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "006051",
+      "relative_l2_vs_pytorch_fp32": 0.8514028787612915,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "004387",
+      "relative_l2_vs_pytorch_fp32": 0.8456873893737793,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "002339",
+      "relative_l2_vs_pytorch_fp32": 0.8801835179328918,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "004854",
+      "relative_l2_vs_pytorch_fp32": 0.8884312510490417,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "001202",
+      "relative_l2_vs_pytorch_fp32": 0.8065782189369202,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "002733",
+      "relative_l2_vs_pytorch_fp32": 0.8384901285171509,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "005132",
+      "relative_l2_vs_pytorch_fp32": 0.8497190475463867,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "002776",
+      "relative_l2_vs_pytorch_fp32": 0.8207815289497375,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "003291",
+      "relative_l2_vs_pytorch_fp32": 0.8461723327636719,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "003541",
+      "relative_l2_vs_pytorch_fp32": 0.8122130036354065,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "005993",
+      "relative_l2_vs_pytorch_fp32": 0.8780516982078552,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "001024",
+      "relative_l2_vs_pytorch_fp32": 0.8365712761878967,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "001003",
+      "relative_l2_vs_pytorch_fp32": 0.8567983508110046,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "000900",
+      "relative_l2_vs_pytorch_fp32": 0.8980020880699158,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "001911",
+      "relative_l2_vs_pytorch_fp32": 0.8869361877441406,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "002622",
+      "relative_l2_vs_pytorch_fp32": 0.8528503179550171,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "002968",
+      "relative_l2_vs_pytorch_fp32": 0.8529894351959229,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "000580",
+      "relative_l2_vs_pytorch_fp32": 0.8405281901359558,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "003317",
+      "relative_l2_vs_pytorch_fp32": 0.8575178980827332,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "002335",
+      "relative_l2_vs_pytorch_fp32": 0.8377957940101624,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "003929",
+      "relative_l2_vs_pytorch_fp32": 0.8744679689407349,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "000640",
+      "relative_l2_vs_pytorch_fp32": 0.7911644577980042,
+      "finite": true,
+      "finite_predictions": true
+    },
+    {
+      "frame": "001500",
+      "relative_l2_vs_pytorch_fp32": 0.7959771156311035,
+      "finite": true,
+      "finite_predictions": true
+    }
+  ],
+  "claim": "Native INT8 weighted coverage; disclosed FP16 transposed-convolution fallback",
+  "execution": {
+    "finite": true,
+    "finite_predictions": true
+  }
+}

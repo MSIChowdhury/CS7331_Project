@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Native precision feasibility/quality checks complete; full Phase B remains gated by unresolved backbone precision paths
+**Current phase:** Calibration diagnosis and sparse INT8 feasibility verified; full Phase B remains gated by unresolved native precision paths and scope review
 **Last updated:** 2026-10-04
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,53 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-04T23:28:46.015563+00:00, user-authorized native precision implementation):**
+**Current session (2026-10-05T01:33:15.899490+00:00, user requested the next steps):**
+Implemented the bounded INT8 calibration diagnosis and missing sparse-backend
+feasibility work. No Phase B sweep or E1–E4 observation was generated.
+All jobs were bounded below four hours; no detector retraining occurred.
+
+For both PointPillars datasets, regenerated and byte-verified the original 100
+frozen calibration tensors. Compared NVIDIA min/max and explicit per-tensor
+absmax activation/per-channel weight Q/DQ against the original entropy engine
+on 32 separate controller-training frames, disjoint from calibration and held-out
+roles. Declared selection criterion was mean relative backbone feature L2;
+neither alternative improved it. KITTI entropy/minmax/explicit errors:
+60.89%/84.40%/80.19%; nuScenes: 80.96%/86.81%/86.65%.
+These are feature errors, not AP. Existing full-validation losses are retained.
+Input zero fractions of 98.67%/95.98% do not prove a causal explanation.
+No held-out AP was used to choose a recipe or repeatedly tune the quantizer.
+
+Resolved Cumm's sm_120 runtime-compilation rejection with an audited opt-in
+CUDA 12.8 NVRTC preload; ordinary image retains its original loader policy.
+Active symbol provider/version/supported targets and library hashes are recorded.
+Nsight captured actual IMMA.16816.S8.S8 execution on one real SECOND layer:
+16 instruction sites, all executed. All nine eligible sparse layers then ran
+inside the detector and passed 27 layer/frame numerical checks. Three sparse
+layers and all dense layers remain FP32; this prototype is explicitly NOT
+complete-backbone native INT8 study support. Its audit computations are not a
+production timing path. SECOND full INT8 AP/performance remain unmeasured.
+
+The first integrated check rejected differing sparse row order. Corrected the
+audit to align by voxel coordinates, isolate reference index caches, and reject
+changed coordinate sets; saved both failed and passing evidence. Nsight initially
+had no matching kernel filter and then lacked counter capability; the final
+correct-filter run with Docker SYS_ADMIN passed. No failed profiler run is
+presented as instruction proof. Final Docker tests: 75 passed, 7 upstream warnings.
+
+Evidence: experiments/phase_a_setup/2026-10-05-precision-prerequisite-review/.
+Four final calibration runs fingerprint the current implementations. Historical
+diagnostic/profiler attempts remain labeled as superseded or failed.
+Original native-tier inventory and readiness gates are unchanged: 11 verified
+configuration×tier cells out of 24. Full FP4/INT4 and SECOND/DSVT paths remain
+unresolved. No new publication figure/config/evaluation axis was added.
+
+The next dependent step needs the explicit unavailable-FP4 scope review required
+by AGENTS.md. Concrete choices are in the review README: bound the study to
+verified native paths with unsupported cells/untestable FP4 observations disclosed,
+or retain all six tiers and review the larger backend integration budget.
+No narrowing or fake-quant performance substitution is authorized by this session.
+
+**Previous session (2026-10-04T23:28:46.015563+00:00, user-authorized native precision implementation):**
 Sameer requested implementing the bounded native feasibility and real-supported-path
 plan. This resolves the previous decision about whether to attempt native FP4;
 it does not authorize presenting floating-point convolution fallbacks as FP4.
@@ -523,12 +569,13 @@ edits/new setup files were preserved; remote state was not fetched.
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Resolve complete-backbone native FP4/INT4 and SECOND/DSVT
-precision paths.
-Investigate the installed spconv NVRTC compatibility gap and the INT8 entropy
-calibration quality loss using training data. Do not claim an acceptable
-accuracy/speed tradeoff from native datatype support alone. Preserve the four
-committed controls and the remaining Phase B readiness gate.
+**Next action:** Review the unavailable-native-FP4 scope decision using
+experiments/phase_a_setup/2026-10-05-precision-prerequisite-review/README.md.
+The installed sparse INT8 compiler gap is resolved for an audited opt-in runtime;
+nine sparse layers pass integrated numerical checks, but full SECOND INT8
+integration/accuracy remain open. Alternative PointPillars calibration methods
+failed the training-only selection criterion; retain the original measured losses.
+Preserve all four controls and the full Phase B gate until the scope decision.
 
 **Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and

@@ -23,6 +23,12 @@ def main():
               'frames': [], 'study_results': False, 'latency': 'not benchmarked',
               'accuracy': 'not evaluated', 'native_backbone_precision_verified': False}
     try:
+        import importlib.metadata
+        from src.pipeline.blackwell_runtime import nvrtc_identity
+        record["compiler"] = nvrtc_identity() if __import__("os").environ.get("LD_PRELOAD") else {"override": False}
+        record["implementation_sha256"] = {str(path): sha256(path) for path in
+            (Path(__file__), Path("src/pipeline/blackwell_runtime.py"))}
+        record["environment"] = {name: importlib.metadata.version(name) for name in ("torch", "spconv-cu126", "cumm-cu126")}
         from spconv.core import ConvAlgo
         from spconv.pytorch.conv import SparseConvolution
         from spconv.pytorch.quantization.quantized.conv import SparseConv
@@ -78,6 +84,13 @@ def main():
         with torch.inference_mode():
             for frame, source, original in samples:
                 qinput = source.replace_feature(torch.quantize_per_tensor(source.features, input_scale, 0, torch.qint8))
+                # Finish native kernel selection before the profiled range.
+                # This evidence must capture inference, not an autotuning candidate.
+                if not record['frames']:
+                    for _ in range(10):
+                        probe(qinput)
+                    torch.cuda.synchronize()
+                    record['profiler_warmup_calls'] = 10
                 with torch.cuda.nvtx.range('bmq_second_int8_probe'):
                     output = probe(qinput)
                 values = output.features.dequantize()

@@ -1,0 +1,1 @@
+Historical first native instruction capture. It could include autotuning candidates. Final proof is ../captured_steady/precision.json and ../kernel_capture.json, captured after ten unprofiled warmups. The historical report is ../kernel_capture_autotune.json.
