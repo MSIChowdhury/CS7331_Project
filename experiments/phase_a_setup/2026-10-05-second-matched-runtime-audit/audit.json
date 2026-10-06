@@ -1,0 +1,2914 @@
+{
+  "timestamp_utc": "2026-10-05T23:58:45.678612+00:00",
+  "status": "passed",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "setup_sha256": "6001a0196e7df2cf501ccf5d7c3ed8c701751c8a3bbd87ed09b8d150447b1a3c",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "training_frame_ids": [
+    "000095",
+    "000131",
+    "000142"
+  ],
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "capability": [
+      12,
+      0
+    ],
+    "torch": "2.7.1+cu128",
+    "torch_cuda": "12.8",
+    "tensorrt": "10.9.0.34",
+    "spconv": "2.3.8",
+    "nvrtc": {
+      "version": [
+        12,
+        8
+      ],
+      "supported_architectures": [
+        50,
+        52,
+        53,
+        60,
+        61,
+        62,
+        70,
+        72,
+        75,
+        80,
+        86,
+        87,
+        89,
+        90,
+        100,
+        101,
+        120
+      ],
+      "symbol_provider": "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc.so.12.8.93",
+      "sha256": "2bb82d1a34b9fefa46aca357299aed66763d4d6613d015d5a591224c00fa7e5a",
+      "builtins": "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libnvrtc-builtins.so.12.8.93",
+      "builtins_sha256": "eccaa824230ee7858a94a3055cb01f1cb634df05d313880d0bdcf195161fcb4e",
+      "ld_preload": "/usr/local/cuda/lib64/libnvrtc.so"
+    },
+    "threads": 1,
+    "seed": 7331,
+    "tf32": false
+  },
+  "tiers": {
+    "fp16": {
+      "sparse_geometry": {
+        "conv_input.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 4,
+          "logical_output_channels": 16,
+          "native_input_channels": 4,
+          "native_output_channels": 16,
+          "weight_shape": [
+            16,
+            3,
+            3,
+            3,
+            4
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv1.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 16,
+          "native_input_channels": 16,
+          "native_output_channels": 16,
+          "weight_shape": [
+            16,
+            3,
+            3,
+            3,
+            16
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv2.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 32,
+          "native_input_channels": 16,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            16
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv2.1.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv2.2.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv3.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 64,
+          "native_input_channels": 32,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv3.1.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv3.2.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv4.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            0,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv4.1.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv4.2.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv_out.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 128,
+          "native_input_channels": 64,
+          "native_output_channels": 128,
+          "weight_shape": [
+            128,
+            3,
+            1,
+            1,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            1,
+            1
+          ],
+          "stride": [
+            2,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        }
+      },
+      "frames": {
+        "000095": {
+          "sparse": {
+            "conv_input.0": {
+              "input_shape": [
+                14724,
+                4
+              ],
+              "output_shape": [
+                14724,
+                16
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                14724,
+                4
+              ],
+              "output_coordinate_shape": [
+                14724,
+                4
+              ]
+            },
+            "conv1.0.0": {
+              "input_shape": [
+                14724,
+                16
+              ],
+              "output_shape": [
+                14724,
+                16
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                14724,
+                4
+              ],
+              "output_coordinate_shape": [
+                14724,
+                4
+              ]
+            },
+            "conv2.0.0": {
+              "input_shape": [
+                14724,
+                16
+              ],
+              "output_shape": [
+                27268,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                14724,
+                4
+              ],
+              "output_coordinate_shape": [
+                27268,
+                4
+              ]
+            },
+            "conv2.1.0": {
+              "input_shape": [
+                27268,
+                32
+              ],
+              "output_shape": [
+                27268,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                27268,
+                4
+              ],
+              "output_coordinate_shape": [
+                27268,
+                4
+              ]
+            },
+            "conv2.2.0": {
+              "input_shape": [
+                27268,
+                32
+              ],
+              "output_shape": [
+                27268,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                27268,
+                4
+              ],
+              "output_coordinate_shape": [
+                27268,
+                4
+              ]
+            },
+            "conv3.0.0": {
+              "input_shape": [
+                27268,
+                32
+              ],
+              "output_shape": [
+                17055,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                27268,
+                4
+              ],
+              "output_coordinate_shape": [
+                17055,
+                4
+              ]
+            },
+            "conv3.1.0": {
+              "input_shape": [
+                17055,
+                64
+              ],
+              "output_shape": [
+                17055,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                17055,
+                4
+              ],
+              "output_coordinate_shape": [
+                17055,
+                4
+              ]
+            },
+            "conv3.2.0": {
+              "input_shape": [
+                17055,
+                64
+              ],
+              "output_shape": [
+                17055,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                17055,
+                4
+              ],
+              "output_coordinate_shape": [
+                17055,
+                4
+              ]
+            },
+            "conv4.0.0": {
+              "input_shape": [
+                17055,
+                64
+              ],
+              "output_shape": [
+                7281,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                17055,
+                4
+              ],
+              "output_coordinate_shape": [
+                7281,
+                4
+              ]
+            },
+            "conv4.1.0": {
+              "input_shape": [
+                7281,
+                64
+              ],
+              "output_shape": [
+                7281,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                7281,
+                4
+              ],
+              "output_coordinate_shape": [
+                7281,
+                4
+              ]
+            },
+            "conv4.2.0": {
+              "input_shape": [
+                7281,
+                64
+              ],
+              "output_shape": [
+                7281,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                7281,
+                4
+              ],
+              "output_coordinate_shape": [
+                7281,
+                4
+              ]
+            },
+            "conv_out.0": {
+              "input_shape": [
+                7281,
+                64
+              ],
+              "output_shape": [
+                5521,
+                128
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                7281,
+                4
+              ],
+              "output_coordinate_shape": [
+                5521,
+                4
+              ]
+            }
+          },
+          "deconv": {
+            "deblocks.0.0": {
+              "input_shape": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                128,
+                256
+              ],
+              "matrix_weight_dtype": "torch.float16",
+              "logical_matrix_k": 128,
+              "native_matrix_k": 128,
+              "matrix_rows": 35200,
+              "native_matrix_columns": 256,
+              "kernel_equals_stride": [
+                1,
+                1
+              ]
+            },
+            "deblocks.1.0": {
+              "input_shape": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                256,
+                1024
+              ],
+              "matrix_weight_dtype": "torch.float16",
+              "logical_matrix_k": 256,
+              "native_matrix_k": 256,
+              "matrix_rows": 8800,
+              "native_matrix_columns": 1024,
+              "kernel_equals_stride": [
+                2,
+                2
+              ]
+            }
+          },
+          "finite_predictions": true
+        },
+        "000131": {
+          "sparse": {
+            "conv_input.0": {
+              "input_shape": [
+                14672,
+                4
+              ],
+              "output_shape": [
+                14672,
+                16
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                14672,
+                4
+              ],
+              "output_coordinate_shape": [
+                14672,
+                4
+              ]
+            },
+            "conv1.0.0": {
+              "input_shape": [
+                14672,
+                16
+              ],
+              "output_shape": [
+                14672,
+                16
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                14672,
+                4
+              ],
+              "output_coordinate_shape": [
+                14672,
+                4
+              ]
+            },
+            "conv2.0.0": {
+              "input_shape": [
+                14672,
+                16
+              ],
+              "output_shape": [
+                27189,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                14672,
+                4
+              ],
+              "output_coordinate_shape": [
+                27189,
+                4
+              ]
+            },
+            "conv2.1.0": {
+              "input_shape": [
+                27189,
+                32
+              ],
+              "output_shape": [
+                27189,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                27189,
+                4
+              ],
+              "output_coordinate_shape": [
+                27189,
+                4
+              ]
+            },
+            "conv2.2.0": {
+              "input_shape": [
+                27189,
+                32
+              ],
+              "output_shape": [
+                27189,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                27189,
+                4
+              ],
+              "output_coordinate_shape": [
+                27189,
+                4
+              ]
+            },
+            "conv3.0.0": {
+              "input_shape": [
+                27189,
+                32
+              ],
+              "output_shape": [
+                19484,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                27189,
+                4
+              ],
+              "output_coordinate_shape": [
+                19484,
+                4
+              ]
+            },
+            "conv3.1.0": {
+              "input_shape": [
+                19484,
+                64
+              ],
+              "output_shape": [
+                19484,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                19484,
+                4
+              ],
+              "output_coordinate_shape": [
+                19484,
+                4
+              ]
+            },
+            "conv3.2.0": {
+              "input_shape": [
+                19484,
+                64
+              ],
+              "output_shape": [
+                19484,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                19484,
+                4
+              ],
+              "output_coordinate_shape": [
+                19484,
+                4
+              ]
+            },
+            "conv4.0.0": {
+              "input_shape": [
+                19484,
+                64
+              ],
+              "output_shape": [
+                9520,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                19484,
+                4
+              ],
+              "output_coordinate_shape": [
+                9520,
+                4
+              ]
+            },
+            "conv4.1.0": {
+              "input_shape": [
+                9520,
+                64
+              ],
+              "output_shape": [
+                9520,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                9520,
+                4
+              ],
+              "output_coordinate_shape": [
+                9520,
+                4
+              ]
+            },
+            "conv4.2.0": {
+              "input_shape": [
+                9520,
+                64
+              ],
+              "output_shape": [
+                9520,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                9520,
+                4
+              ],
+              "output_coordinate_shape": [
+                9520,
+                4
+              ]
+            },
+            "conv_out.0": {
+              "input_shape": [
+                9520,
+                64
+              ],
+              "output_shape": [
+                9112,
+                128
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                9520,
+                4
+              ],
+              "output_coordinate_shape": [
+                9112,
+                4
+              ]
+            }
+          },
+          "deconv": {
+            "deblocks.0.0": {
+              "input_shape": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                128,
+                256
+              ],
+              "matrix_weight_dtype": "torch.float16",
+              "logical_matrix_k": 128,
+              "native_matrix_k": 128,
+              "matrix_rows": 35200,
+              "native_matrix_columns": 256,
+              "kernel_equals_stride": [
+                1,
+                1
+              ]
+            },
+            "deblocks.1.0": {
+              "input_shape": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                256,
+                1024
+              ],
+              "matrix_weight_dtype": "torch.float16",
+              "logical_matrix_k": 256,
+              "native_matrix_k": 256,
+              "matrix_rows": 8800,
+              "native_matrix_columns": 1024,
+              "kernel_equals_stride": [
+                2,
+                2
+              ]
+            }
+          },
+          "finite_predictions": true
+        },
+        "000142": {
+          "sparse": {
+            "conv_input.0": {
+              "input_shape": [
+                12203,
+                4
+              ],
+              "output_shape": [
+                12203,
+                16
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                12203,
+                4
+              ],
+              "output_coordinate_shape": [
+                12203,
+                4
+              ]
+            },
+            "conv1.0.0": {
+              "input_shape": [
+                12203,
+                16
+              ],
+              "output_shape": [
+                12203,
+                16
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                12203,
+                4
+              ],
+              "output_coordinate_shape": [
+                12203,
+                4
+              ]
+            },
+            "conv2.0.0": {
+              "input_shape": [
+                12203,
+                16
+              ],
+              "output_shape": [
+                17247,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                12203,
+                4
+              ],
+              "output_coordinate_shape": [
+                17247,
+                4
+              ]
+            },
+            "conv2.1.0": {
+              "input_shape": [
+                17247,
+                32
+              ],
+              "output_shape": [
+                17247,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                17247,
+                4
+              ],
+              "output_coordinate_shape": [
+                17247,
+                4
+              ]
+            },
+            "conv2.2.0": {
+              "input_shape": [
+                17247,
+                32
+              ],
+              "output_shape": [
+                17247,
+                32
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                17247,
+                4
+              ],
+              "output_coordinate_shape": [
+                17247,
+                4
+              ]
+            },
+            "conv3.0.0": {
+              "input_shape": [
+                17247,
+                32
+              ],
+              "output_shape": [
+                10536,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                17247,
+                4
+              ],
+              "output_coordinate_shape": [
+                10536,
+                4
+              ]
+            },
+            "conv3.1.0": {
+              "input_shape": [
+                10536,
+                64
+              ],
+              "output_shape": [
+                10536,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                10536,
+                4
+              ],
+              "output_coordinate_shape": [
+                10536,
+                4
+              ]
+            },
+            "conv3.2.0": {
+              "input_shape": [
+                10536,
+                64
+              ],
+              "output_shape": [
+                10536,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                10536,
+                4
+              ],
+              "output_coordinate_shape": [
+                10536,
+                4
+              ]
+            },
+            "conv4.0.0": {
+              "input_shape": [
+                10536,
+                64
+              ],
+              "output_shape": [
+                4621,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                10536,
+                4
+              ],
+              "output_coordinate_shape": [
+                4621,
+                4
+              ]
+            },
+            "conv4.1.0": {
+              "input_shape": [
+                4621,
+                64
+              ],
+              "output_shape": [
+                4621,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                4621,
+                4
+              ],
+              "output_coordinate_shape": [
+                4621,
+                4
+              ]
+            },
+            "conv4.2.0": {
+              "input_shape": [
+                4621,
+                64
+              ],
+              "output_shape": [
+                4621,
+                64
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                4621,
+                4
+              ],
+              "output_coordinate_shape": [
+                4621,
+                4
+              ]
+            },
+            "conv_out.0": {
+              "input_shape": [
+                4621,
+                64
+              ],
+              "output_shape": [
+                3771,
+                128
+              ],
+              "input_dtype": "torch.float16",
+              "output_dtype": "torch.float16",
+              "input_coordinate_shape": [
+                4621,
+                4
+              ],
+              "output_coordinate_shape": [
+                3771,
+                4
+              ]
+            }
+          },
+          "deconv": {
+            "deblocks.0.0": {
+              "input_shape": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                128,
+                256
+              ],
+              "matrix_weight_dtype": "torch.float16",
+              "logical_matrix_k": 128,
+              "native_matrix_k": 128,
+              "matrix_rows": 35200,
+              "native_matrix_columns": 256,
+              "kernel_equals_stride": [
+                1,
+                1
+              ]
+            },
+            "deblocks.1.0": {
+              "input_shape": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                256,
+                1024
+              ],
+              "matrix_weight_dtype": "torch.float16",
+              "logical_matrix_k": 256,
+              "native_matrix_k": 256,
+              "matrix_rows": 8800,
+              "native_matrix_columns": 1024,
+              "kernel_equals_stride": [
+                2,
+                2
+              ]
+            }
+          },
+          "finite_predictions": true
+        }
+      },
+      "diagnostic_hooks_removed": true,
+      "normalization": "Identical checkpoint FP32 sparse/deblock BN; TRT block BN folded",
+      "sparse_normalization_checkpoint_exact": true,
+      "sparse_normalization_layers": [
+        "conv_input.1",
+        "conv1.0.1",
+        "conv2.0.1",
+        "conv2.1.1",
+        "conv2.2.1",
+        "conv3.0.1",
+        "conv3.1.1",
+        "conv3.2.1",
+        "conv4.0.1",
+        "conv4.1.1",
+        "conv4.2.1",
+        "conv_out.1"
+      ],
+      "deblock_normalization": "Checkpoint FP32; no normalization precision change",
+      "dense_normalization": "Inference BatchNorm folded into each paired TRT block",
+      "weighted_fallbacks": [],
+      "deployment_costs_inside_forward": [
+        "Sparse input conversion/quantization, channel padding and output dequantization/slicing",
+        "TRT input binding, stream coordination, reusable output clone",
+        "Deconvolution matrix layout, casts/quantization, row/channel padding, GEMM, scales, bias and reshape",
+        "FP32 normalization, BEV reshape and branch concatenation"
+      ],
+      "offline_costs": "Fixed weights/weight scales and engine build once before inference; activation transforms stay in forward",
+      "precision_scope": "26 weighted backbone operations; encoder/VFE and head remain FP32"
+    },
+    "int8": {
+      "sparse_geometry": {
+        "conv_input.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 4,
+          "logical_output_channels": 16,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv1.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 16,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv2.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv2.1.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv2.2.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv3.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 64,
+          "native_input_channels": 32,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv3.1.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv3.2.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv4.0.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            0,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv4.1.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv4.2.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "conv_out.0": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 128,
+          "native_input_channels": 64,
+          "native_output_channels": 128,
+          "weight_shape": [
+            128,
+            3,
+            1,
+            1,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            1,
+            1
+          ],
+          "stride": [
+            2,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        }
+      },
+      "frames": {
+        "000095": {
+          "sparse": {
+            "conv_input.0": {
+              "input_shape": [
+                14724,
+                32
+              ],
+              "output_shape": [
+                14724,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                14724,
+                4
+              ],
+              "output_coordinate_shape": [
+                14724,
+                4
+              ]
+            },
+            "conv1.0.0": {
+              "input_shape": [
+                14724,
+                32
+              ],
+              "output_shape": [
+                14724,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                14724,
+                4
+              ],
+              "output_coordinate_shape": [
+                14724,
+                4
+              ]
+            },
+            "conv2.0.0": {
+              "input_shape": [
+                14724,
+                32
+              ],
+              "output_shape": [
+                27268,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                14724,
+                4
+              ],
+              "output_coordinate_shape": [
+                27268,
+                4
+              ]
+            },
+            "conv2.1.0": {
+              "input_shape": [
+                27268,
+                32
+              ],
+              "output_shape": [
+                27268,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                27268,
+                4
+              ],
+              "output_coordinate_shape": [
+                27268,
+                4
+              ]
+            },
+            "conv2.2.0": {
+              "input_shape": [
+                27268,
+                32
+              ],
+              "output_shape": [
+                27268,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                27268,
+                4
+              ],
+              "output_coordinate_shape": [
+                27268,
+                4
+              ]
+            },
+            "conv3.0.0": {
+              "input_shape": [
+                27268,
+                32
+              ],
+              "output_shape": [
+                17055,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                27268,
+                4
+              ],
+              "output_coordinate_shape": [
+                17055,
+                4
+              ]
+            },
+            "conv3.1.0": {
+              "input_shape": [
+                17055,
+                64
+              ],
+              "output_shape": [
+                17055,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                17055,
+                4
+              ],
+              "output_coordinate_shape": [
+                17055,
+                4
+              ]
+            },
+            "conv3.2.0": {
+              "input_shape": [
+                17055,
+                64
+              ],
+              "output_shape": [
+                17055,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                17055,
+                4
+              ],
+              "output_coordinate_shape": [
+                17055,
+                4
+              ]
+            },
+            "conv4.0.0": {
+              "input_shape": [
+                17055,
+                64
+              ],
+              "output_shape": [
+                7281,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                17055,
+                4
+              ],
+              "output_coordinate_shape": [
+                7281,
+                4
+              ]
+            },
+            "conv4.1.0": {
+              "input_shape": [
+                7281,
+                64
+              ],
+              "output_shape": [
+                7281,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                7281,
+                4
+              ],
+              "output_coordinate_shape": [
+                7281,
+                4
+              ]
+            },
+            "conv4.2.0": {
+              "input_shape": [
+                7281,
+                64
+              ],
+              "output_shape": [
+                7281,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                7281,
+                4
+              ],
+              "output_coordinate_shape": [
+                7281,
+                4
+              ]
+            },
+            "conv_out.0": {
+              "input_shape": [
+                7281,
+                64
+              ],
+              "output_shape": [
+                5521,
+                128
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                7281,
+                4
+              ],
+              "output_coordinate_shape": [
+                5521,
+                4
+              ]
+            }
+          },
+          "deconv": {
+            "deblocks.0.0": {
+              "input_shape": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                128,
+                256
+              ],
+              "matrix_weight_dtype": "torch.int8",
+              "logical_matrix_k": 128,
+              "native_matrix_k": 128,
+              "matrix_rows": 35200,
+              "native_matrix_columns": 256,
+              "kernel_equals_stride": [
+                1,
+                1
+              ]
+            },
+            "deblocks.1.0": {
+              "input_shape": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                256,
+                1024
+              ],
+              "matrix_weight_dtype": "torch.int8",
+              "logical_matrix_k": 256,
+              "native_matrix_k": 256,
+              "matrix_rows": 8800,
+              "native_matrix_columns": 1024,
+              "kernel_equals_stride": [
+                2,
+                2
+              ]
+            }
+          },
+          "finite_predictions": true
+        },
+        "000131": {
+          "sparse": {
+            "conv_input.0": {
+              "input_shape": [
+                14672,
+                32
+              ],
+              "output_shape": [
+                14672,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                14672,
+                4
+              ],
+              "output_coordinate_shape": [
+                14672,
+                4
+              ]
+            },
+            "conv1.0.0": {
+              "input_shape": [
+                14672,
+                32
+              ],
+              "output_shape": [
+                14672,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                14672,
+                4
+              ],
+              "output_coordinate_shape": [
+                14672,
+                4
+              ]
+            },
+            "conv2.0.0": {
+              "input_shape": [
+                14672,
+                32
+              ],
+              "output_shape": [
+                27189,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                14672,
+                4
+              ],
+              "output_coordinate_shape": [
+                27189,
+                4
+              ]
+            },
+            "conv2.1.0": {
+              "input_shape": [
+                27189,
+                32
+              ],
+              "output_shape": [
+                27189,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                27189,
+                4
+              ],
+              "output_coordinate_shape": [
+                27189,
+                4
+              ]
+            },
+            "conv2.2.0": {
+              "input_shape": [
+                27189,
+                32
+              ],
+              "output_shape": [
+                27189,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                27189,
+                4
+              ],
+              "output_coordinate_shape": [
+                27189,
+                4
+              ]
+            },
+            "conv3.0.0": {
+              "input_shape": [
+                27189,
+                32
+              ],
+              "output_shape": [
+                19484,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                27189,
+                4
+              ],
+              "output_coordinate_shape": [
+                19484,
+                4
+              ]
+            },
+            "conv3.1.0": {
+              "input_shape": [
+                19484,
+                64
+              ],
+              "output_shape": [
+                19484,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                19484,
+                4
+              ],
+              "output_coordinate_shape": [
+                19484,
+                4
+              ]
+            },
+            "conv3.2.0": {
+              "input_shape": [
+                19484,
+                64
+              ],
+              "output_shape": [
+                19484,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                19484,
+                4
+              ],
+              "output_coordinate_shape": [
+                19484,
+                4
+              ]
+            },
+            "conv4.0.0": {
+              "input_shape": [
+                19484,
+                64
+              ],
+              "output_shape": [
+                9520,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                19484,
+                4
+              ],
+              "output_coordinate_shape": [
+                9520,
+                4
+              ]
+            },
+            "conv4.1.0": {
+              "input_shape": [
+                9520,
+                64
+              ],
+              "output_shape": [
+                9520,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                9520,
+                4
+              ],
+              "output_coordinate_shape": [
+                9520,
+                4
+              ]
+            },
+            "conv4.2.0": {
+              "input_shape": [
+                9520,
+                64
+              ],
+              "output_shape": [
+                9520,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                9520,
+                4
+              ],
+              "output_coordinate_shape": [
+                9520,
+                4
+              ]
+            },
+            "conv_out.0": {
+              "input_shape": [
+                9520,
+                64
+              ],
+              "output_shape": [
+                9112,
+                128
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                9520,
+                4
+              ],
+              "output_coordinate_shape": [
+                9112,
+                4
+              ]
+            }
+          },
+          "deconv": {
+            "deblocks.0.0": {
+              "input_shape": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                128,
+                256
+              ],
+              "matrix_weight_dtype": "torch.int8",
+              "logical_matrix_k": 128,
+              "native_matrix_k": 128,
+              "matrix_rows": 35200,
+              "native_matrix_columns": 256,
+              "kernel_equals_stride": [
+                1,
+                1
+              ]
+            },
+            "deblocks.1.0": {
+              "input_shape": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                256,
+                1024
+              ],
+              "matrix_weight_dtype": "torch.int8",
+              "logical_matrix_k": 256,
+              "native_matrix_k": 256,
+              "matrix_rows": 8800,
+              "native_matrix_columns": 1024,
+              "kernel_equals_stride": [
+                2,
+                2
+              ]
+            }
+          },
+          "finite_predictions": true
+        },
+        "000142": {
+          "sparse": {
+            "conv_input.0": {
+              "input_shape": [
+                12203,
+                32
+              ],
+              "output_shape": [
+                12203,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                12203,
+                4
+              ],
+              "output_coordinate_shape": [
+                12203,
+                4
+              ]
+            },
+            "conv1.0.0": {
+              "input_shape": [
+                12203,
+                32
+              ],
+              "output_shape": [
+                12203,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                12203,
+                4
+              ],
+              "output_coordinate_shape": [
+                12203,
+                4
+              ]
+            },
+            "conv2.0.0": {
+              "input_shape": [
+                12203,
+                32
+              ],
+              "output_shape": [
+                17247,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                12203,
+                4
+              ],
+              "output_coordinate_shape": [
+                17247,
+                4
+              ]
+            },
+            "conv2.1.0": {
+              "input_shape": [
+                17247,
+                32
+              ],
+              "output_shape": [
+                17247,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                17247,
+                4
+              ],
+              "output_coordinate_shape": [
+                17247,
+                4
+              ]
+            },
+            "conv2.2.0": {
+              "input_shape": [
+                17247,
+                32
+              ],
+              "output_shape": [
+                17247,
+                32
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                17247,
+                4
+              ],
+              "output_coordinate_shape": [
+                17247,
+                4
+              ]
+            },
+            "conv3.0.0": {
+              "input_shape": [
+                17247,
+                32
+              ],
+              "output_shape": [
+                10536,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                17247,
+                4
+              ],
+              "output_coordinate_shape": [
+                10536,
+                4
+              ]
+            },
+            "conv3.1.0": {
+              "input_shape": [
+                10536,
+                64
+              ],
+              "output_shape": [
+                10536,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                10536,
+                4
+              ],
+              "output_coordinate_shape": [
+                10536,
+                4
+              ]
+            },
+            "conv3.2.0": {
+              "input_shape": [
+                10536,
+                64
+              ],
+              "output_shape": [
+                10536,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                10536,
+                4
+              ],
+              "output_coordinate_shape": [
+                10536,
+                4
+              ]
+            },
+            "conv4.0.0": {
+              "input_shape": [
+                10536,
+                64
+              ],
+              "output_shape": [
+                4621,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                10536,
+                4
+              ],
+              "output_coordinate_shape": [
+                4621,
+                4
+              ]
+            },
+            "conv4.1.0": {
+              "input_shape": [
+                4621,
+                64
+              ],
+              "output_shape": [
+                4621,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                4621,
+                4
+              ],
+              "output_coordinate_shape": [
+                4621,
+                4
+              ]
+            },
+            "conv4.2.0": {
+              "input_shape": [
+                4621,
+                64
+              ],
+              "output_shape": [
+                4621,
+                64
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                4621,
+                4
+              ],
+              "output_coordinate_shape": [
+                4621,
+                4
+              ]
+            },
+            "conv_out.0": {
+              "input_shape": [
+                4621,
+                64
+              ],
+              "output_shape": [
+                3771,
+                128
+              ],
+              "input_dtype": "torch.qint8",
+              "output_dtype": "torch.qint8",
+              "input_coordinate_shape": [
+                4621,
+                4
+              ],
+              "output_coordinate_shape": [
+                3771,
+                4
+              ]
+            }
+          },
+          "deconv": {
+            "deblocks.0.0": {
+              "input_shape": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                128,
+                256
+              ],
+              "matrix_weight_dtype": "torch.int8",
+              "logical_matrix_k": 128,
+              "native_matrix_k": 128,
+              "matrix_rows": 35200,
+              "native_matrix_columns": 256,
+              "kernel_equals_stride": [
+                1,
+                1
+              ]
+            },
+            "deblocks.1.0": {
+              "input_shape": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "output_shape": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "boundary_input_dtype": "torch.float32",
+              "boundary_output_dtype": "torch.float32",
+              "matrix_weight_shape": [
+                256,
+                1024
+              ],
+              "matrix_weight_dtype": "torch.int8",
+              "logical_matrix_k": 256,
+              "native_matrix_k": 256,
+              "matrix_rows": 8800,
+              "native_matrix_columns": 1024,
+              "kernel_equals_stride": [
+                2,
+                2
+              ]
+            }
+          },
+          "finite_predictions": true
+        }
+      },
+      "diagnostic_hooks_removed": true,
+      "normalization": "Identical checkpoint FP32 sparse/deblock BN; TRT block BN folded",
+      "sparse_normalization_checkpoint_exact": true,
+      "sparse_normalization_layers": [
+        "conv_input.1",
+        "conv1.0.1",
+        "conv2.0.1",
+        "conv2.1.1",
+        "conv2.2.1",
+        "conv3.0.1",
+        "conv3.1.1",
+        "conv3.2.1",
+        "conv4.0.1",
+        "conv4.1.1",
+        "conv4.2.1",
+        "conv_out.1"
+      ],
+      "deblock_normalization": "Checkpoint FP32; no normalization precision change",
+      "dense_normalization": "Inference BatchNorm folded into each paired TRT block",
+      "weighted_fallbacks": [],
+      "deployment_costs_inside_forward": [
+        "Sparse input conversion/quantization, channel padding and output dequantization/slicing",
+        "TRT input binding, stream coordination, reusable output clone",
+        "Deconvolution matrix layout, casts/quantization, row/channel padding, GEMM, scales, bias and reshape",
+        "FP32 normalization, BEV reshape and branch concatenation"
+      ],
+      "offline_costs": "Fixed weights/weight scales and engine build once before inference; activation transforms stay in forward",
+      "precision_scope": "26 weighted backbone operations; encoder/VFE and head remain FP32"
+    }
+  },
+  "study_results": false,
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_second_gemm_backend.py": "c261b9f5c46040402e0bb55290ee038468f09259ce3d0027912a158d9850e8af",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/padded_sparse_int8.py": "cd226550b9421e8b18f1ad50b0888d048c44ac2d9d4ffd56d8dd2968980d686a",
+    "src/pipeline/second.py": "7611f468c44433f6c96bcf3846ae6248e5e8f6c1c30d2695ead47cb5645e8144",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/audit_second_matched_family.py": "2e535d174137df106d54fa2d1f82df86707be3f638dabe90d9034693566fe1a0",
+    "src/pipeline/second_matched_backend.py": "3aa5ab604223922f98a1c93193c8d0ce8cab05ec08728dfc14cc7f04c8a0449b",
+    "src/pipeline/stage_harness.py": "3685e4c03cc5cc432e2dcbb1d0619874cc2809285539db96024d6467cb7a630d",
+    "src/pipeline/blackwell_runtime.py": "2ee23c7cba18a01030975f17ef5ff96150958777646467e0ba8eb3a4e1c6fc78"
+  },
+  "finished_utc": "2026-10-05T23:59:47.041949+00:00",
+  "elapsed_seconds": 61.37658590404317,
+  "comparison_policy": "Same logical model/checkpoint, MaskImplicitGemm sparse family, paired TRT blocks and GEMM deconvolutions; precision-specific padding/tactics are real deployment costs"
+}

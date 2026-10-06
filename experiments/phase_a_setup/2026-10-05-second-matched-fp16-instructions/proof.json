@@ -1,0 +1,895 @@
+{
+  "timestamp_utc": "2026-10-05T23:56:48.793393+00:00",
+  "status": "passed",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "precision": "fp16",
+  "setup_sha256": "6001a0196e7df2cf501ccf5d7c3ed8c701751c8a3bbd87ed09b8d150447b1a3c",
+  "frame": "000095",
+  "warmup_calls": 10,
+  "native_weighted_kernel_count": 26,
+  "coverage": {
+    "sparse": 12,
+    "dense_conv": 12,
+    "deconv_gemm": 2
+  },
+  "kernels": [
+    {
+      "kernel_id": 0,
+      "component": "sparse",
+      "logical_range": "conv_input.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Turing_f16f16f16f32f32tnt_m64n32k16m32n16k16A0T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f32f32tnt_m64n32k16m32n16k16A0T1688_200_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv_input.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F32"
+      ],
+      "static_native_instruction_sites": 8,
+      "executed_native_instruction_sites": 8,
+      "native_instruction_execution_sum": 54720,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0",
+      "grid": [
+        231,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 1,
+      "component": "sparse",
+      "logical_range": "conv1.0.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Turing_f16f16f16f16f16tnt_m32n16k16m16n16k16A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f16f16tnt_m32n16k16m16n16k16A1T1688_200_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv1.0.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 4,
+      "executed_native_instruction_sites": 4,
+      "native_instruction_execution_sum": 22624,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        461,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 2,
+      "component": "sparse",
+      "logical_range": "conv2.0.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Turing_f16f16f16f16f16tnt_m64n32k16m32n16k16A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f16f16tnt_m64n32k16m32n16k16A1T1688_200_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv2.0.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 8,
+      "executed_native_instruction_sites": 8,
+      "native_instruction_execution_sum": 78880,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        427,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 3,
+      "component": "sparse",
+      "logical_range": "conv2.1.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv2.1.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1003776,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        427,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 4,
+      "component": "sparse",
+      "logical_range": "conv2.2.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv2.2.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1003776,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        427,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 5,
+      "component": "sparse",
+      "logical_range": "conv3.0.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_400_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_400_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv3.0.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 512768,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        267,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 6,
+      "component": "sparse",
+      "logical_range": "conv3.1.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv3.1.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1375744,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        267,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 7,
+      "component": "sparse",
+      "logical_range": "conv3.2.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv3.2.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1375744,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        267,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 8,
+      "component": "sparse",
+      "logical_range": "conv4.0.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv4.0.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 537088,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        114,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 9,
+      "component": "sparse",
+      "logical_range": "conv4.1.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv4.1.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 617472,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        114,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 10,
+      "component": "sparse",
+      "logical_range": "conv4.2.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv4.2.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 617472,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        114,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 11,
+      "component": "sparse",
+      "logical_range": "conv_out.0",
+      "engine_layer": null,
+      "kernel_name": "cumm::conv::main::Turing_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::ConvParams)",
+      "nvtx_stack": [
+        "bmq_second_sparse_fp16:conv_out.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.1688.F16"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 77312,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        87,
+        2,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 12,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "engine_layer": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 5068800,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        2,
+        275,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 13,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "engine_layer": "/block/block.4/Conv + /block/block.6/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        138,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 14,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "engine_layer": "/block/block.7/Conv + /block/block.9/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        138,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 15,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "engine_layer": "/block/block.10/Conv + /block/block.12/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        138,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 16,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "engine_layer": "/block/block.13/Conv + /block/block.15/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        138,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 17,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "engine_layer": "/block/block.16/Conv + /block/block.18/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        138,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 18,
+      "component": "deconv_gemm",
+      "logical_range": "deblocks.0.0",
+      "engine_layer": null,
+      "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_nn_align8>(T1::Params)",
+      "nvtx_stack": [
+        "bmq_second_deconv_fp16:deblocks.0.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 563200,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0",
+      "grid": [
+        2200,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 19,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "engine_layer": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.1"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 1271808,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        69,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 20,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "engine_layer": "/block/block.4/Conv + /block/block.6/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.1"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        69,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 21,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "engine_layer": "/block/block.7/Conv + /block/block.9/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.1"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        69,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 22,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "engine_layer": "/block/block.10/Conv + /block/block.12/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.1"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        69,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 23,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "engine_layer": "/block/block.13/Conv + /block/block.15/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.1"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        69,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 24,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "engine_layer": "/block/block.16/Conv + /block/block.18/Relu",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_second_dense_block_fp16:blocks.1"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F16"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 2543616,
+      "matrix_accumulator_precisions": [
+        "FP16"
+      ],
+      "accumulator_precision": "FP16",
+      "compute_capability": "12.0",
+      "grid": [
+        1,
+        69,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "kernel_id": 25,
+      "component": "deconv_gemm",
+      "logical_range": "deblocks.1.0",
+      "engine_layer": null,
+      "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x64_32x6_nn_align8>(T1::Params)",
+      "nvtx_stack": [
+        "bmq_second_deconv_fp16:deblocks.1.0"
+      ],
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 1130496,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0",
+      "grid": [
+        1104,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ]
+    }
+  ],
+  "matrix_accumulator_operator_counts": {
+    "FP32": 3,
+    "FP16": 23
+  },
+  "weighted_operand_instruction_precision": "FP16/FP16",
+  "accumulator_precision": "per operator; not homogeneous",
+  "accumulator_basis": "Executed HMMA .F16/.F32 suffixes; output casts do not establish matrix accumulation",
+  "capture_hooks_removed": true,
+  "counter_reader": "Nsight Compute Python Report Interface, PC-correlated inst_executed",
+  "artifacts": {
+    "report": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-fp16-instructions/cache/native_fp16.ncu-rep",
+      "sha256": "472239c6003ff03be5ee2346b49d6d73f299f75f8106c602fc26b2e009e61527"
+    },
+    "capture": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-fp16-instructions/capture/capture.json",
+      "sha256": "6f92eb9e4e4c9c05f839f7df2cbc1d18db965cedb219628d509ec717fdcd8ec7"
+    },
+    "filtered_instructions": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-fp16-instructions/native_instructions.txt",
+      "sha256": "aa11949f34f6eba7ee226caa4e3c408e4220f6cc0413ef5fcd5efe7aae2bcf85"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_second_gemm_backend.py": "c261b9f5c46040402e0bb55290ee038468f09259ce3d0027912a158d9850e8af",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/padded_sparse_int8.py": "cd226550b9421e8b18f1ad50b0888d048c44ac2d9d4ffd56d8dd2968980d686a",
+    "src/pipeline/second.py": "7611f468c44433f6c96bcf3846ae6248e5e8f6c1c30d2695ead47cb5645e8144",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/capture_second_matched_fp16.py": "7f572bcb81fba29c54cae7ecb2a2addceca151f420cc1a4b584288e2a4bb29c0",
+    "src/pipeline/second_matched_backend.py": "3aa5ab604223922f98a1c93193c8d0ce8cab05ec08728dfc14cc7f04c8a0449b",
+    "/workspace/scripts/summarize_second_fp16_instructions.py": "de3a8f4e93d2d18daca403ed954d4754819095333f014d1aabba50c23c79eec7"
+  },
+  "study_results": false,
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "scope": "One frozen steady training shape; spconv defaults may select different tactics/accumulators for other shapes",
+  "limitations": [
+    "This verifies matrix accumulation, not a claim about every nonweighted epilogue intermediate",
+    "No inference that FP32 boundary outputs imply homogeneous FP32 accumulation",
+    "No validation tuning or alteration of the already evaluated baseline"
+  ]
+}

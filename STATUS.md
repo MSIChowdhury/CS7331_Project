@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering authorized; SECOND native INT8 candidate verified; full-grid integration/contracts still gate Phase B
+**Current phase:** Six-tier backend engineering; SECOND matched arithmetic/deployment evidence prepared; full-grid integration/contracts still gate Phase B
 **Last updated:** 2026-10-05
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,54 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-05T23:12:07.161687+00:00, user selected option A):**
+**Current session (2026-10-06T00:02:55.741939+00:00, next required steps):**
+Completed the matched SECOND FP16 arithmetic/accumulator audit before performance
+comparison. One real frozen training frame after ten untouched warmups covers
+all 26 weighted operators: 12 sparse, 12 dense convolutions and two deconvolution
+GEMMs. PC-correlated Nsight instruction counters prove executed FP16 matrix
+arithmetic. Matrix accumulation is heterogeneous on this frame: 23 FP16
+operators and three FP32 operators (the first sparse convolution and both
+deconvolution GEMMs). FP32 feature outputs do not imply FP32 accumulation.
+No production baseline setting or already evaluated checkpoint was changed.
+
+Runtime audits on three training calibration frames in each compared tier
+verify native sparse/deconvolution geometry, finite predictions, exact FP32
+checkpoint sparse normalization and diagnostic-hook cleanup. Both sparse
+backends use MaskImplicitGemm; the INT8 path's necessary channel padding and
+precision-dependent native tactics remain part of deployment cost. Future
+timing includes casts, padding, quantization/dequantization, layouts, stream
+coordination, scales, bias, concatenation and normalization. Fixed weights and
+engines are prepared once outside inference.
+
+Rechecked all earlier SECOND INT8 setup/calibration/instruction/full-validation/
+stage evidence without changing frozen sources. All 120 current regression
+tests passed in Docker/GPU (eight upstream warnings), including rejection of
+static-only and BF16/TF32/integer/unknown variants as FP16 instruction proof.
+The prepared paired review maps 26 logical operators per tier to evidence,
+geometry and accumulation:
+experiments/phase_a_setup/2026-10-05-second-paired-contract-review/.
+New raw profiler reports remain in ignored local cache.
+
+The existing matched full-val accuracy remains linked, not reselected:
+Car moderate strict 3D R11 78.6112% FP16 vs 68.3327% INT8; Pedestrian easy
+strict 3D R40 55.9264% vs 13.3674%. These large losses remain visible.
+No held-out tuning, QAT or detector training was started.
+
+A concrete contract issue remains: the global measurement schema supports only
+one accumulator value per cell, while the actual FP16 backbone is heterogeneous
+and sparse fp32_accum=None permits tactic/shape-dependent selection. The prepared
+review records per-operator matrix accumulation bounded to the captured frame;
+it does not invent a homogeneous accumulator or generalize one capture to all
+validation shapes. Extend the schema and integrate the frozen family into the
+study factory/inventory next. Full-study contract review remains pending.
+
+Execution inventory remains eleven registered paths plus one complete SECOND
+INT8 candidate; twelve other complete native paths remain missing/unverified.
+Reviewed full-study contracts remain 0/24; all 24 and A5 must pass before Phase B.
+No E1-E4, latency/energy claim, new publication figure or Phase C work.
+All jobs finished below four hours; no experiment remains running.
+
+**Previous session (2026-10-05T23:12:07.161687+00:00, user selected option A):**
 The user explicitly chose continued backend engineering toward all six native
 tiers, retaining the original four-configuration/24-cell scope. This resolves
 the prior unavailable-FP4 scope decision; no scope narrowing, new configuration,
@@ -1026,6 +1073,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-10-05 Preserve actual per-operator matrix accumulation in the SECOND
+  comparison. Executed native FP16 matrix instructions on the captured steady
+  frame use FP16 accumulators at 23 operators and FP32 at three. Do not infer
+  accumulation from FP32 boundary tensors or change a validated baseline merely
+  to fit the current single-accumulator schema. Extend the schema before formal
+  acceptance; retain tactic/shape bounds, matched checkpoint normalization,
+  all deployment overhead and the poor INT8 full-validation accuracy. This is
+  completion of the existing precision contract, not a new study axis.
+
 
 - 2026-10-05 User selected A: continue backend engineering for all six native
   precision tiers across all four configurations. Resolve the unavailable-FP4

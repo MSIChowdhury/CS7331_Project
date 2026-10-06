@@ -1,0 +1,4554 @@
+{
+  "timestamp_utc": "2026-10-06T00:01:32.200200+00:00",
+  "status": "passed",
+  "configuration": "second_kitti",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "kind": "prepared_matched_backend_contract",
+  "factory": "SecondMatchedGemmBackend",
+  "phase_b_ready": false,
+  "measurement_contract_review": "pending",
+  "registered_study_factory": false,
+  "study_results": false,
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "evidence": {
+    "int8_recheck": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-runtime-audit/int8_recheck.json",
+      "sha256": "2f957f365ef00ed55dc22c737a27662cad4f2aacd457c26edd3d98c625e073b6"
+    },
+    "fp16_instructions": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-fp16-instructions/proof.json",
+      "sha256": "ac2b4daeea5164039e8130380300868b76c4cb864252c4abf12a0a23b51c5242"
+    },
+    "runtime": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-runtime-audit/audit.json",
+      "sha256": "2224aa7a7868375927ce4cff97cbd0d0b985ffe53df6a87952469e901e0f7495"
+    },
+    "sparse": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-padded-int8-prototype/integration.json",
+      "sha256": "0d58611a6cf17635ae3b601f5b367ef97e87c6537ce387a8fd1c1d9546686835"
+    },
+    "setup": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/setup.json",
+      "sha256": "6001a0196e7df2cf501ccf5d7c3ed8c701751c8a3bbd87ed09b8d150447b1a3c"
+    },
+    "accuracy": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-matched-full-validation/accuracy.json",
+      "sha256": "6c14984a22212ea4758f6803fe25895b6b6b6539a9151cce0ac1f60b33d0a641"
+    },
+    "instructions": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-instruction-proof/proof.json",
+      "sha256": "0532d6f7c3ed1ab154fccdbe9fc7bbb783eba0153060ed6eab04c27fe7b91e62"
+    },
+    "stages": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-gemm-stages/stages.json",
+      "sha256": "c76ed2fb9880ad68fa3ed2b9f8301b5d24705b52646daaed97ab5e252e705d35"
+    }
+  },
+  "operators": {
+    "fp16": [
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 5068800,
+        "engine_layer_metadata": {
+          "Name": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 294912
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS",
+          "TacticValue": "0x263a38afd75e3a43",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.0/Pad]\u001e[ONNX Layer: /block/block.1/Conv]\u001e[ONNX Layer: /block/block.3/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/fp16/layers.json",
+          "sha256": "6765f919341de1f8ed38dda56a10006020a1bcf6c95ea93dc6400cfd9575dae9"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.10/Conv + /block/block.12/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.10/Conv + /block/block.12/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "TacticValue": "0xb17d53d15dfbfc9e",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001e[ONNX Layer: /block/block.12/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/fp16/layers.json",
+          "sha256": "6765f919341de1f8ed38dda56a10006020a1bcf6c95ea93dc6400cfd9575dae9"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.13/Conv + /block/block.15/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.13/Conv + /block/block.15/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "TacticValue": "0xb17d53d15dfbfc9e",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.13/Conv]\u001e[ONNX Layer: /block/block.15/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/fp16/layers.json",
+          "sha256": "6765f919341de1f8ed38dda56a10006020a1bcf6c95ea93dc6400cfd9575dae9"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.16/Conv + /block/block.18/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.16/Conv + /block/block.18/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "Reformatted Output Tensor 0 to /block/block.16/Conv + /block/block.18/Relu",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "TacticValue": "0xb17d53d15dfbfc9e",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001e[ONNX Layer: /block/block.18/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/fp16/layers.json",
+          "sha256": "6765f919341de1f8ed38dda56a10006020a1bcf6c95ea93dc6400cfd9575dae9"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.4/Conv + /block/block.6/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.4/Conv + /block/block.6/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "TacticValue": "0xb17d53d15dfbfc9e",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001e[ONNX Layer: /block/block.6/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/fp16/layers.json",
+          "sha256": "6765f919341de1f8ed38dda56a10006020a1bcf6c95ea93dc6400cfd9575dae9"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.7/Conv + /block/block.9/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.7/Conv + /block/block.9/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+          "TacticValue": "0xb17d53d15dfbfc9e",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001e[ONNX Layer: /block/block.9/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/fp16/layers.json",
+          "sha256": "6765f919341de1f8ed38dda56a10006020a1bcf6c95ea93dc6400cfd9575dae9"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 1271808,
+        "engine_layer_metadata": {
+          "Name": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            2,
+            2
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 294912
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16",
+          "TacticValue": "0x7005d10718f6c22d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.0/Pad]\u001e[ONNX Layer: /block/block.1/Conv]\u001e[ONNX Layer: /block/block.3/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/fp16/layers.json",
+          "sha256": "5c8d89d1aded7ea80f4b659aa710adb892408130ad931d433086b247ba32f081"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.10/Conv + /block/block.12/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.10/Conv + /block/block.12/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16",
+          "TacticValue": "0x7005d10718f6c22d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001e[ONNX Layer: /block/block.12/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/fp16/layers.json",
+          "sha256": "5c8d89d1aded7ea80f4b659aa710adb892408130ad931d433086b247ba32f081"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.13/Conv + /block/block.15/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.13/Conv + /block/block.15/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16",
+          "TacticValue": "0x7005d10718f6c22d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.13/Conv]\u001e[ONNX Layer: /block/block.15/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/fp16/layers.json",
+          "sha256": "5c8d89d1aded7ea80f4b659aa710adb892408130ad931d433086b247ba32f081"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.16/Conv + /block/block.18/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.16/Conv + /block/block.18/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "Reformatted Output Tensor 0 to /block/block.16/Conv + /block/block.18/Relu",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16",
+          "TacticValue": "0x7005d10718f6c22d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001e[ONNX Layer: /block/block.18/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/fp16/layers.json",
+          "sha256": "5c8d89d1aded7ea80f4b659aa710adb892408130ad931d433086b247ba32f081"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.4/Conv + /block/block.6/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.4/Conv + /block/block.6/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16",
+          "TacticValue": "0x7005d10718f6c22d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001e[ONNX Layer: /block/block.6/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/fp16/layers.json",
+          "sha256": "5c8d89d1aded7ea80f4b659aa710adb892408130ad931d433086b247ba32f081"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.7/Conv + /block/block.9/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_execute_kernel_trt",
+        "native_instruction_variants": [
+          "HMMA.16816.F16"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 2543616,
+        "engine_layer_metadata": {
+          "Name": "/block/block.7/Conv + /block/block.9/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Half",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Half",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16",
+          "TacticValue": "0x7005d10718f6c22d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001e[ONNX Layer: /block/block.9/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/fp16/layers.json",
+          "sha256": "5c8d89d1aded7ea80f4b659aa710adb892408130ad931d433086b247ba32f081"
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.deblocks.0.0",
+        "component": "deconv_gemm",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP32"
+        ],
+        "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_nn_align8>(T1::Params)",
+        "native_instruction_variants": [
+          "HMMA.16816.F32"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 563200,
+        "captured_frame_shape": {
+          "input_shape": [
+            1,
+            128,
+            200,
+            176
+          ],
+          "output_shape": [
+            1,
+            256,
+            200,
+            176
+          ],
+          "boundary_input_dtype": "torch.float32",
+          "boundary_output_dtype": "torch.float32",
+          "matrix_weight_shape": [
+            128,
+            256
+          ],
+          "matrix_weight_dtype": "torch.float16",
+          "logical_matrix_k": 128,
+          "native_matrix_k": 128,
+          "matrix_rows": 35200,
+          "native_matrix_columns": 256,
+          "kernel_equals_stride": [
+            1,
+            1
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_2d.deblocks.1.0",
+        "component": "deconv_gemm",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP32"
+        ],
+        "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x64_32x6_nn_align8>(T1::Params)",
+        "native_instruction_variants": [
+          "HMMA.16816.F32"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1130496,
+        "captured_frame_shape": {
+          "input_shape": [
+            1,
+            256,
+            100,
+            88
+          ],
+          "output_shape": [
+            1,
+            256,
+            200,
+            176
+          ],
+          "boundary_input_dtype": "torch.float32",
+          "boundary_output_dtype": "torch.float32",
+          "matrix_weight_shape": [
+            256,
+            1024
+          ],
+          "matrix_weight_dtype": "torch.float16",
+          "logical_matrix_k": 256,
+          "native_matrix_k": 256,
+          "matrix_rows": 8800,
+          "native_matrix_columns": 1024,
+          "kernel_equals_stride": [
+            2,
+            2
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv1.0.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Turing_f16f16f16f16f16tnt_m32n16k16m16n16k16A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f16f16tnt_m32n16k16m16n16k16A1T1688_200_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 4,
+        "instruction_execution_sum": 22624,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 16,
+          "native_input_channels": 16,
+          "native_output_channels": 16,
+          "weight_shape": [
+            16,
+            3,
+            3,
+            3,
+            16
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            14724,
+            16
+          ],
+          "output_shape": [
+            14724,
+            16
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            14724,
+            4
+          ],
+          "output_coordinate_shape": [
+            14724,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv2.0.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Turing_f16f16f16f16f16tnt_m64n32k16m32n16k16A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f16f16tnt_m64n32k16m32n16k16A1T1688_200_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 8,
+        "instruction_execution_sum": 78880,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 32,
+          "native_input_channels": 16,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            16
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            14724,
+            16
+          ],
+          "output_shape": [
+            27268,
+            32
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            14724,
+            4
+          ],
+          "output_coordinate_shape": [
+            27268,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv2.1.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1003776,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            27268,
+            32
+          ],
+          "output_shape": [
+            27268,
+            32
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            27268,
+            4
+          ],
+          "output_coordinate_shape": [
+            27268,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv2.2.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1003776,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            27268,
+            32
+          ],
+          "output_shape": [
+            27268,
+            32
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            27268,
+            4
+          ],
+          "output_coordinate_shape": [
+            27268,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv3.0.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_400_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_400_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 512768,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 64,
+          "native_input_channels": 32,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            27268,
+            32
+          ],
+          "output_shape": [
+            17055,
+            64
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            27268,
+            4
+          ],
+          "output_coordinate_shape": [
+            17055,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv3.1.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1375744,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            17055,
+            64
+          ],
+          "output_shape": [
+            17055,
+            64
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            17055,
+            4
+          ],
+          "output_coordinate_shape": [
+            17055,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv3.2.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1375744,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            17055,
+            64
+          ],
+          "output_shape": [
+            17055,
+            64
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            17055,
+            4
+          ],
+          "output_coordinate_shape": [
+            17055,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv4.0.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 537088,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            0,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            17055,
+            64
+          ],
+          "output_shape": [
+            7281,
+            64
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            17055,
+            4
+          ],
+          "output_coordinate_shape": [
+            7281,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv4.1.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 617472,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            7281,
+            64
+          ],
+          "output_shape": [
+            7281,
+            64
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            7281,
+            4
+          ],
+          "output_coordinate_shape": [
+            7281,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv4.2.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Ampere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::conv_kernel(cumm::conv::main::cpAmpere_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_300_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 617472,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            7281,
+            64
+          ],
+          "output_shape": [
+            7281,
+            64
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            7281,
+            4
+          ],
+          "output_coordinate_shape": [
+            7281,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv_input.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP32"
+        ],
+        "kernel_name": "cumm::conv::main::Turing_f16f16f16f32f32tnt_m64n32k16m32n16k16A0T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f32f32tnt_m64n32k16m32n16k16A0T1688_200_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F32"
+        ],
+        "executed_native_instruction_sites": 8,
+        "instruction_execution_sum": 54720,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 4,
+          "logical_output_channels": 16,
+          "native_input_channels": 4,
+          "native_output_channels": 16,
+          "weight_shape": [
+            16,
+            3,
+            3,
+            3,
+            4
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            14724,
+            4
+          ],
+          "output_shape": [
+            14724,
+            16
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            14724,
+            4
+          ],
+          "output_coordinate_shape": [
+            14724,
+            4
+          ]
+        },
+        "scaling": "none"
+      },
+      {
+        "logical_operator": "backbone_3d.conv_out.0",
+        "component": "sparse",
+        "weighted_weights": "FP16",
+        "weighted_activations": "FP16",
+        "matrix_accumulator_precisions": [
+          "FP16"
+        ],
+        "kernel_name": "cumm::conv::main::Turing_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::conv_kernel(cumm::conv::main::cpTuring_f16f16f16f16f16tnt_m64n64k32m32n32k32A1T1688_200_C301LLL_SK::ConvParams)",
+        "native_instruction_variants": [
+          "HMMA.1688.F16"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 77312,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 128,
+          "native_input_channels": 64,
+          "native_output_channels": 128,
+          "weight_shape": [
+            128,
+            3,
+            1,
+            1,
+            64
+          ],
+          "weight_dtype": "torch.float16",
+          "kernel": [
+            3,
+            1,
+            1
+          ],
+          "stride": [
+            2,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            7281,
+            64
+          ],
+          "output_shape": [
+            5521,
+            128
+          ],
+          "input_dtype": "torch.float16",
+          "output_dtype": "torch.float16",
+          "input_coordinate_shape": [
+            7281,
+            4
+          ],
+          "output_coordinate_shape": [
+            5521,
+            4
+          ]
+        },
+        "scaling": "none"
+      }
+    ],
+    "int8": [
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 288,
+        "instruction_execution_sum": 2534400,
+        "engine_layer_metadata": {
+          "Name": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 294912
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x214f03e23f252333",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.0/Pad]\u001e[ONNX Layer: /block/block.1/Conv]\u001e[ONNX Layer: /block/block.3/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/int8/layers.json",
+          "sha256": "f728344b37fa81f251525a3738473bc0dafbec4baee7d575546568385e82c5e9"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.10/Conv + /block/block.12/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 288,
+        "instruction_execution_sum": 1267200,
+        "engine_layer_metadata": {
+          "Name": "/block/block.10/Conv + /block/block.12/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x214f03e23f252333",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001e[ONNX Layer: /block/block.12/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/int8/layers.json",
+          "sha256": "f728344b37fa81f251525a3738473bc0dafbec4baee7d575546568385e82c5e9"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.13/Conv + /block/block.15/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 288,
+        "instruction_execution_sum": 1267200,
+        "engine_layer_metadata": {
+          "Name": "/block/block.13/Conv + /block/block.15/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x214f03e23f252333",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.13/Conv]\u001e[ONNX Layer: /block/block.15/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/int8/layers.json",
+          "sha256": "f728344b37fa81f251525a3738473bc0dafbec4baee7d575546568385e82c5e9"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.16/Conv + /block/block.18/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_alignc4_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1267200,
+        "engine_layer_metadata": {
+          "Name": "/block/block.16/Conv + /block/block.18/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "spatial_features_2d",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Float"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_alignc4",
+          "TacticValue": "0x23b890da05937b9e",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001e[ONNX Layer: /block/block.18/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/int8/layers.json",
+          "sha256": "f728344b37fa81f251525a3738473bc0dafbec4baee7d575546568385e82c5e9"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.4/Conv + /block/block.6/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 288,
+        "instruction_execution_sum": 1267200,
+        "engine_layer_metadata": {
+          "Name": "/block/block.4/Conv + /block/block.6/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x214f03e23f252333",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001e[ONNX Layer: /block/block.6/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/int8/layers.json",
+          "sha256": "f728344b37fa81f251525a3738473bc0dafbec4baee7d575546568385e82c5e9"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.0//block/block.7/Conv + /block/block.9/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 288,
+        "instruction_execution_sum": 1267200,
+        "engine_layer_metadata": {
+          "Name": "/block/block.7/Conv + /block/block.9/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 128,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 147456
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 128
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize64x128x32_tapsperload3_threadspercta128_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x214f03e23f252333",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001e[ONNX Layer: /block/block.9/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_0/int8/layers.json",
+          "sha256": "f728344b37fa81f251525a3738473bc0dafbec4baee7d575546568385e82c5e9"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 64,
+        "instruction_execution_sum": 635904,
+        "engine_layer_metadata": {
+          "Name": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                128,
+                200,
+                176
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            2,
+            2
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 294912
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3",
+          "TacticValue": "0x554e2e252e28b3fd",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.0/Pad]\u001e[ONNX Layer: /block/block.1/Conv]\u001e[ONNX Layer: /block/block.3/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/int8/layers.json",
+          "sha256": "eb7d5210eac71ebc2dc93b540d48149800a09483e2cf6d063fb7fcd5986bd29e"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.10/Conv + /block/block.12/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 576,
+        "instruction_execution_sum": 1548288,
+        "engine_layer_metadata": {
+          "Name": "/block/block.10/Conv + /block/block.12/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x5faf0e15e3864b9d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001e[ONNX Layer: /block/block.12/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/int8/layers.json",
+          "sha256": "eb7d5210eac71ebc2dc93b540d48149800a09483e2cf6d063fb7fcd5986bd29e"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.13/Conv + /block/block.15/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 576,
+        "instruction_execution_sum": 1548288,
+        "engine_layer_metadata": {
+          "Name": "/block/block.13/Conv + /block/block.15/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.12/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x5faf0e15e3864b9d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.13/Conv]\u001e[ONNX Layer: /block/block.15/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/int8/layers.json",
+          "sha256": "eb7d5210eac71ebc2dc93b540d48149800a09483e2cf6d063fb7fcd5986bd29e"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.16/Conv + /block/block.18/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_alignc4_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1271808,
+        "engine_layer_metadata": {
+          "Name": "/block/block.16/Conv + /block/block.18/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.15/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "spatial_features_2d",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Float"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_alignc4",
+          "TacticValue": "0x23b890da05937b9e",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001e[ONNX Layer: /block/block.18/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/int8/layers.json",
+          "sha256": "eb7d5210eac71ebc2dc93b540d48149800a09483e2cf6d063fb7fcd5986bd29e"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.4/Conv + /block/block.6/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 576,
+        "instruction_execution_sum": 1548288,
+        "engine_layer_metadata": {
+          "Name": "/block/block.4/Conv + /block/block.6/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.3/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x5faf0e15e3864b9d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001e[ONNX Layer: /block/block.6/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/int8/layers.json",
+          "sha256": "eb7d5210eac71ebc2dc93b540d48149800a09483e2cf6d063fb7fcd5986bd29e"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.blocks.1//block/block.7/Conv + /block/block.9/Relu",
+        "component": "dense_conv",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu_execute_kernel_trt",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 576,
+        "instruction_execution_sum": 1548288,
+        "engine_layer_metadata": {
+          "Name": "/block/block.7/Conv + /block/block.9/Relu",
+          "LayerType": "CaskConvolution",
+          "Inputs": [
+            {
+              "Name": "/block/block.6/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/block/block.9/Relu_output_0",
+              "Location": "Device",
+              "Dimensions": [
+                1,
+                256,
+                100,
+                88
+              ],
+              "Format/Datatype": "Int8"
+            }
+          ],
+          "ParameterType": "Convolution",
+          "Kernel": [
+            3,
+            3
+          ],
+          "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+          "PrePadding": [
+            1,
+            1
+          ],
+          "PostPadding": [
+            1,
+            1
+          ],
+          "Stride": [
+            1,
+            1
+          ],
+          "Dilation": [
+            1,
+            1
+          ],
+          "OutMaps": 256,
+          "Groups": 1,
+          "Weights": {
+            "Type": "Int8",
+            "Count": 589824
+          },
+          "Bias": {
+            "Type": "Float",
+            "Count": 256
+          },
+          "HasBias": 1,
+          "HasReLU": 1,
+          "HasSparseWeights": 0,
+          "HasDynamicFilter": 0,
+          "HasDynamicBias": 0,
+          "HasResidual": 0,
+          "ConvXAsActInputIdx": -1,
+          "BiasAsActInputIdx": -1,
+          "ResAsActInputIdx": -1,
+          "Activation": "RELU",
+          "TacticName": "sm80_xmma_fprop_avdt_dense_int8int8_tilesize128x256x32_tapsperload3_threadspercta256_r3s3_u1v1_scalebias_relu",
+          "TacticValue": "0x5faf0e15e3864b9d",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001e[ONNX Layer: /block/block.9/Relu]"
+        },
+        "engine_inspector": {
+          "path": "experiments/phase_a_setup/2026-10-05-second-gemm-native-int8/block_1/int8/layers.json",
+          "sha256": "eb7d5210eac71ebc2dc93b540d48149800a09483e2cf6d063fb7fcd5986bd29e"
+        },
+        "scaling": {
+          "recipe": "Pinned TensorRT implicit signed W8A8 entropy calibration; symmetric internal engine scales",
+          "calibration": "100 frozen deployed sparse outputs; block 1 fed by deployed INT8 block 0",
+          "exact_internal_scales": "Serialized frozen engine; not exposed as independent inspector scale values"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.deblocks.0.0",
+        "component": "deconv_gemm",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_i161616gemm_s8_forwardCompat_128x128_32x2_nn_align4>(T1::Params)",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8.SAT"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 563200,
+        "captured_frame_shape": {
+          "input_shape": [
+            1,
+            128,
+            200,
+            176
+          ],
+          "output_shape": [
+            1,
+            256,
+            200,
+            176
+          ],
+          "boundary_input_dtype": "torch.float32",
+          "boundary_output_dtype": "torch.float32",
+          "matrix_weight_shape": [
+            128,
+            256
+          ],
+          "matrix_weight_dtype": "torch.int8",
+          "logical_matrix_k": 128,
+          "native_matrix_k": 128,
+          "matrix_rows": 35200,
+          "native_matrix_columns": 256,
+          "kernel_equals_stride": [
+            1,
+            1
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.04254272040419691,
+          "zero_point": 0,
+          "weights": "symmetric per-matrix-column absmax/127",
+          "activation": "frozen 100 deployed-INT8-block training output absmax/127",
+          "rounding": "torch round ties-to-even; clamp [-127,127]"
+        }
+      },
+      {
+        "logical_operator": "backbone_2d.deblocks.1.0",
+        "component": "deconv_gemm",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_i161616gemm_s8_forwardCompat_128x128_32x2_nn_align4>(T1::Params)",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8.SAT"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 1130496,
+        "captured_frame_shape": {
+          "input_shape": [
+            1,
+            256,
+            100,
+            88
+          ],
+          "output_shape": [
+            1,
+            256,
+            200,
+            176
+          ],
+          "boundary_input_dtype": "torch.float32",
+          "boundary_output_dtype": "torch.float32",
+          "matrix_weight_shape": [
+            256,
+            1024
+          ],
+          "matrix_weight_dtype": "torch.int8",
+          "logical_matrix_k": 256,
+          "native_matrix_k": 256,
+          "matrix_rows": 8800,
+          "native_matrix_columns": 1024,
+          "kernel_equals_stride": [
+            2,
+            2
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.05580499228530043,
+          "zero_point": 0,
+          "weights": "symmetric per-matrix-column absmax/127",
+          "activation": "frozen 100 deployed-INT8-block training output absmax/127",
+          "rounding": "torch round ties-to-even; clamp [-127,127]"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv1.0.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 52624,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 16,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            14724,
+            32
+          ],
+          "output_shape": [
+            14724,
+            32
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            14724,
+            4
+          ],
+          "output_coordinate_shape": [
+            14724,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.03330383150596318,
+          "output_scale": 0.06408737212654174,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv2.0.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 72368,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 16,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            14724,
+            32
+          ],
+          "output_shape": [
+            27268,
+            32
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            14724,
+            4
+          ],
+          "output_coordinate_shape": [
+            27268,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.0396833795262134,
+          "output_scale": 0.09970199404739019,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv2.1.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 228816,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            27268,
+            32
+          ],
+          "output_shape": [
+            27268,
+            32
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            27268,
+            4
+          ],
+          "output_coordinate_shape": [
+            27268,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.07065792534295029,
+          "output_scale": 0.4238262627068467,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv2.2.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 228816,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 32,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            27268,
+            32
+          ],
+          "output_shape": [
+            27268,
+            32
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            27268,
+            4
+          ],
+          "output_coordinate_shape": [
+            27268,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.07131347506065068,
+          "output_scale": 0.21993872875303733,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv3.0.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 256384,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 32,
+          "logical_output_channels": 64,
+          "native_input_channels": 32,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            27268,
+            32
+          ],
+          "output_shape": [
+            17055,
+            64
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            27268,
+            4
+          ],
+          "output_coordinate_shape": [
+            17055,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.05694224890761488,
+          "output_scale": 0.3037913765494279,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv3.1.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 370432,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            17055,
+            64
+          ],
+          "output_shape": [
+            17055,
+            64
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            17055,
+            4
+          ],
+          "output_coordinate_shape": [
+            17055,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.12958591190848764,
+          "output_scale": 0.7524380421075295,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv3.2.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 370432,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            17055,
+            64
+          ],
+          "output_shape": [
+            17055,
+            64
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            17055,
+            4
+          ],
+          "output_coordinate_shape": [
+            17055,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.046713506142924154,
+          "output_scale": 0.34368650181086985,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv4.0.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 146432,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2,
+            2
+          ],
+          "padding": [
+            0,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            17055,
+            64
+          ],
+          "output_shape": [
+            7281,
+            64
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            17055,
+            4
+          ],
+          "output_coordinate_shape": [
+            7281,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.053068119709885966,
+          "output_scale": 0.3408670200137641,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv4.1.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 161920,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            7281,
+            64
+          ],
+          "output_shape": [
+            7281,
+            64
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            7281,
+            4
+          ],
+          "output_coordinate_shape": [
+            7281,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.08701801300048828,
+          "output_scale": 0.4445739205427996,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv4.2.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 32,
+        "instruction_execution_sum": 161920,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 64,
+          "native_input_channels": 64,
+          "native_output_channels": 64,
+          "weight_shape": [
+            64,
+            3,
+            3,
+            3,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            7281,
+            64
+          ],
+          "output_shape": [
+            7281,
+            64
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            7281,
+            4
+          ],
+          "output_coordinate_shape": [
+            7281,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.06361483776663232,
+          "output_scale": 0.3694568543922244,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv_input.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16816.S8.S8"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 52624,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 4,
+          "logical_output_channels": 16,
+          "native_input_channels": 32,
+          "native_output_channels": 32,
+          "weight_shape": [
+            32,
+            3,
+            3,
+            3,
+            32
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            3,
+            3
+          ],
+          "stride": [
+            1,
+            1,
+            1
+          ],
+          "padding": [
+            1,
+            1,
+            1
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": true,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            14724,
+            32
+          ],
+          "output_shape": [
+            14724,
+            32
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            14724,
+            4
+          ],
+          "output_coordinate_shape": [
+            14724,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.5543228509857898,
+          "output_scale": 0.3355448565145177,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      },
+      {
+        "logical_operator": "backbone_3d.conv_out.0",
+        "component": "sparse",
+        "weighted_weights": "signed INT8",
+        "weighted_activations": "signed INT8",
+        "matrix_accumulator_precisions": [
+          "INT32"
+        ],
+        "kernel_name": "spconv::conv_kernel()",
+        "native_instruction_variants": [
+          "IMMA.16832.S8.S8"
+        ],
+        "executed_native_instruction_sites": 16,
+        "instruction_execution_sum": 30464,
+        "runtime_geometry": {
+          "algorithm": "ConvAlgo.MaskImplicitGemm",
+          "logical_input_channels": 64,
+          "logical_output_channels": 128,
+          "native_input_channels": 64,
+          "native_output_channels": 128,
+          "weight_shape": [
+            128,
+            3,
+            1,
+            1,
+            64
+          ],
+          "weight_dtype": "torch.qint8",
+          "kernel": [
+            3,
+            1,
+            1
+          ],
+          "stride": [
+            2,
+            1,
+            1
+          ],
+          "padding": [
+            0,
+            0,
+            0
+          ],
+          "dilation": [
+            1,
+            1,
+            1
+          ],
+          "submanifold": false,
+          "fp32_accum_setting": null,
+          "accumulator_policy": "spconv default/tactic-selected; use captured instructions, not output dtype",
+          "boundary_dtype": "torch.float32"
+        },
+        "captured_frame_shape": {
+          "input_shape": [
+            7281,
+            64
+          ],
+          "output_shape": [
+            5521,
+            128
+          ],
+          "input_dtype": "torch.qint8",
+          "output_dtype": "torch.qint8",
+          "input_coordinate_shape": [
+            7281,
+            4
+          ],
+          "output_coordinate_shape": [
+            5521,
+            4
+          ]
+        },
+        "scaling": {
+          "input_scale": 0.09580787148062639,
+          "output_scale": 0.19095914945827694,
+          "zero_point": 0,
+          "weight": "symmetric per-output-channel absmax/127",
+          "activation": "frozen per-layer training absmax/127",
+          "rounding": "torch quantization",
+          "calibration": "100 frozen training identities; output ranges from original FP32 sparse model"
+        }
+      }
+    ]
+  },
+  "weighted_operators_per_tier": 26,
+  "weighted_fallbacks": [],
+  "fp16_matrix_accumulator_operator_counts": {
+    "FP32": 3,
+    "FP16": 23
+  },
+  "int8_matrix_accumulator_operator_counts": {
+    "INT32": 26
+  },
+  "accumulator_scope": "Executed matrix instructions on frozen 000095; not a promise of every runtime tactic or epilogue precision",
+  "comparison_policy": "Same logical model/checkpoint, MaskImplicitGemm sparse family, paired TRT blocks and GEMM deconvolutions; precision-specific padding/tactics are real deployment costs",
+  "normalization": "Identical checkpoint FP32 sparse/deblock BN; TRT block BN folded",
+  "cost_policy": "Precision-dependent sparse channel padding/tactics and all deployment transforms included; fixed weight preparation excluded",
+  "accuracy": {
+    "fp16": 78.6112,
+    "int8": 68.3327,
+    "int8_minus_fp16_pp": -10.278499999999994
+  },
+  "strict_3d_AP_R40_int8_minus_fp16_pp": {
+    "Car_3d/easy_R40": -15.056715252405311,
+    "Car_3d/moderate_R40": -13.84105961135434,
+    "Car_3d/hard_R40": -13.200691974218401,
+    "Pedestrian_3d/easy_R40": -42.55899524237381,
+    "Pedestrian_3d/moderate_R40": -39.08288937996233,
+    "Pedestrian_3d/hard_R40": -34.0881920942318,
+    "Cyclist_3d/easy_R40": -31.360064406426474,
+    "Cyclist_3d/moderate_R40": -30.91634350040232,
+    "Cyclist_3d/hard_R40": -29.069275559925444
+  },
+  "accuracy_results": {
+    "path": "results/csvs/phase_a_second_matched_gemm_accuracy.csv",
+    "sha256": "8eaf2c07a46767142253b48c431f345a69e265567eb338438957842754ef20de"
+  },
+  "tests": {
+    "path": "experiments/phase_a_setup/2026-10-05-second-matched-fp16-instructions/tests.txt",
+    "sha256": "a014710a590cd5007afaa779d9eb86b96273318cad91bff96366137ad02ce60d",
+    "passed": 120
+  },
+  "registered_execution_cells": 11,
+  "additional_complete_execution_candidates": 1,
+  "reviewed_measurement_contract_cells": 0,
+  "remaining_complete_paths": 12,
+  "remaining": [
+    "Integrate this frozen matched family into the registered study factory/inventory",
+    "Extend the measurement contract schema to carry per-operator heterogeneous/tactic-dependent accumulation",
+    "Finish the other 12 complete native precision implementations with matched evidence",
+    "Review all 24 measurement contracts and A5 before the full Phase B sweep"
+  ],
+  "limitations": [
+    "Per-operator accumulation varies within the FP16 backbone; the current global schema only accepts a single accumulator value",
+    "Sparse default fp32_accum=None leaves tactic-dependent accumulation; one-frame proof is explicitly bounded",
+    "The INT8 accuracy losses remain; no held-out selection, new training, QAT or accuracy claim",
+    "Internal TRT quantization scales reside in the pinned engine; do not invent unavailable values",
+    "No E1-E4 observations, publication figures or Phase C work"
+  ],
+  "implementation_sha256": {
+    "/workspace/scripts/review_second_matched_family.py": "8d6fa389bb489815a7b5502e5de014164600109b5baac050b749511e60433bbb",
+    "tests/test_second_fp16_instructions.py": "7ba2ebdf434ce629ae15e0e1f9cc2a9ade61a9ad61d76242a4e19348d03c2fec"
+  }
+}
