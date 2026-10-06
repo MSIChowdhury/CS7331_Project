@@ -2,15 +2,89 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering; matched native PointPillars INT8 candidates audited; severe accuracy losses retained; Phase B remains gated
-**Last updated:** 2026-10-05
+**Current phase:** Six-tier backend engineering; PointPillars INT8 feature drift localized to convolution blocks; Phase B remains gated
+**Last updated:** 2026-10-06
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-06T03:01:32.724733+00:00, next required steps):**
+**Current session (2026-10-06T20:51:28.212198+00:00, next required steps):**
+Completed the frozen training-only PointPillars INT8 drift diagnosis. Both
+datasets reuse the exact 32 identities already fixed by the prior calibration
+diagnostic, disjoint from the 100 calibration identities and all held-out
+roles. Raw input hashes, candidate setup/source/engine evidence and manifests
+are verified. Original FP32, matched FP16, native INT8, historical mixed INT8
+and nine fixed FP32 substitution controls use identical encoded inputs.
+No held-out AP feedback, recipe selection or detector training occurred.
+
+The convolution blocks dominate final feature drift. Restoring the first
+block to FP32 as a debugging control reduces mean final error by 67.44% on
+KITTI and 25.05% on nuScenes. Restoring all three blocks reduces it by 97.02%
+and 73.18%; restoring all branches changes it by -0.03% and +1.35%.
+These substitutions retain downstream frozen quantizers, so interactions and
+input-distribution changes are included; they are never production fallbacks.
+
+| Training feature relative L2 vs original FP32 (mean, 32 frames) | KITTI | nuScenes |
+|---|---:|---:|
+| Matched FP16 | 0.078183 | 0.046824 |
+| Native INT8 | 0.626185 | 0.861232 |
+| INT8 with FP32 first block (debug control) | 0.203890 | 0.645456 |
+| INT8 with FP32 all blocks (debug control) | 0.018632 | 0.230955 |
+| INT8 with FP32 all branches (debug control) | 0.626352 | 0.849592 |
+
+Same-input INT8 block errors are 0.319/0.269/0.261 on KITTI and
+0.309/0.580/0.476 on nuScenes. Local GEMM branch errors are smaller:
+0.072/0.013/0.010 and 0.029/0.027 respectively. nuScenes branch zero is a
+downsampling Conv2d with a separate substantial local error of 0.314.
+GEMM input clipping is effectively zero, while 2.75–6.75% of nonzero
+inputs round to zero across branches. This does not describe internal TRT
+quantizers, isolate an individual faulty convolution, or prove a recipe can
+recover detection accuracy. Existing min/max and explicit-absmax alternatives
+were worse for the earlier family and must not be repeated blindly.
+
+Complete per-frame propagated/local/weighted/pre-ReLU BN metrics, all
+controls, mean±population std and quantization diagnostics are saved.
+2,944 tagged training-feature rows are consolidated in
+results/csvs/phase_a_pointpillars_training_feature_drift.csv. These prerequisite
+diagnostics are not AP/NDS or latency ResultRows and add no publication figure.
+Full FP32 substitution is exact; original OpenPCDet dictionary forward
+independently matches the reference trace exactly on two training frames per
+dataset. Candidate traces match actual production forward exactly on the first
+diagnostic frame in each dataset/tier.
+
+Validation: 184 regressions passed in Docker/GPU, with 26 warnings retained.
+The two diagnosis jobs took 8.83 and 60.82 seconds; no job exceeded four hours
+and no project experiment remains running. Existing PointPillars full native
+validation, instruction/setup links and registered SECOND source hashes are
+unchanged. Severe INT8 AP/NDS losses remain reported; no correction or
+accuracy-preserving claim is accepted.
+
+Session checklist:
+- [x] Locate feature drift on existing disjoint training identities.
+- [x] Verify reference/production equivalence, preserve old evidence, save
+  tagged diagnostics/comparison table and complete full regression checks.
+- [ ] Isolate internal activation/per-layer drift in the first convolution
+  block, followed by nuScenes downsampling/later blocks; assess any proposed
+  calibration correction solely with frozen training evidence.
+- [ ] Close BF16/FP8 weighted gaps and twelve unavailable precision cells,
+  integrate matched families and review all 24 contracts/A5.
+
+Evidence: experiments/phase_a_setup/2026-10-06-pp-int8-drift-review/
+and the dataset-specific 2026-10-06-pp-{kitti,nuscenes}-int8-drift/ snapshots.
+Registered execution availability remains 12/24; reviewed measurement
+contracts remain 0/24. All six tiers/four configurations remain committed.
+Phase B is not complete. No latency/energy, E1–E4 or Phase C result was produced.
+
+Next immediate accuracy task: inspect first-block internal activation
+quantizers/per-layer errors with the frozen training roles, then the separate
+nuScenes downsampling branch. A correction must earn support on training
+features before a new candidate is frozen; keep current valid-but-poor native
+results. Detector retraining, FP32 production fallbacks and validation-based
+recipe selection remain unauthorized.
+
+**Previous session (2026-10-06T03:01:32.724733+00:00, next required steps):**
 Completed the next native-backend substep: PointPillars FP16/INT8 matched
 candidates for KITTI and nuScenes. Both execute the requested arithmetic at
 all 19 weighted backbone operators with zero weighted FP16 fallback in INT8.
@@ -1236,6 +1310,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       differ meaningfully across configs — check after Phase B
 
 ## Decisions Log
+
+- **2026-10-06 — Prioritize convolution-block diagnosis from frozen training
+  evidence, preserving the native INT8 target.** Fixed FP32 debugging
+  substitutions show that PointPillars convolution blocks dominate final
+  feature drift; GEMM upsampling alone does not explain it. nuScenes also
+  requires attention to the downsampling branch. Reuse the established
+  cached-stage/reference comparison for internal debugging only, with the
+  prior 32 disjoint training identities. No new config, research axis,
+  figure, algorithm or detector training is added. Do not install diagnostic
+  FP32 substitutions as native INT8 fallbacks, select a correction from
+  validation AP, or claim this feature diagnosis already restores accuracy.
 
 - **2026-10-05 — Reuse the existing non-overlapping GEMM lowering for the
   committed PointPillars INT8 precision gap.** Falsifiable setup claim: both

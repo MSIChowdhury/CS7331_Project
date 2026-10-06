@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "timestamp_utc": "2026-10-06T20:50:34.164867+00:00",
+  "study_results": false,
+  "phase_b_ready": false,
+  "recipe_selected": false,
+  "validation_feedback_used": false,
+  "configs": {
+    "pointpillars_kitti": {
+      "training_frames": 32,
+      "relative_l2": {
+        "fp16/final": {
+          "mean": 0.07818252650197903,
+          "std": 0.007315254440110933,
+          "count": 32
+        },
+        "int8/final": {
+          "mean": 0.6261845928891502,
+          "std": 0.030705175468692277,
+          "count": 32
+        },
+        "control/fp32_block_0": {
+          "mean": 0.20389042604393598,
+          "std": 0.02309908656156871,
+          "count": 32
+        },
+        "control/fp32_all_blocks": {
+          "mean": 0.018632055234256834,
+          "std": 0.0011703735430553747,
+          "count": 32
+        },
+        "control/fp32_all_branches": {
+          "mean": 0.6263524259526994,
+          "std": 0.03079158368754698,
+          "count": 32
+        },
+        "historical_mixed_int8/final": {
+          "mean": 0.6088791667670744,
+          "std": 0.03805942632810955,
+          "count": 32
+        }
+      },
+      "fp32_block_0_error_reduction_fraction": 0.6743924581356961,
+      "fp32_all_blocks_error_reduction_fraction": 0.9702451075196685,
+      "fp32_all_branches_error_reduction_fraction": -0.00026802490105160004,
+      "reference_production_checks": [
+        {
+          "frame": "002573",
+          "reference_trace_matches_original_forward_exactly": true,
+          "metrics": {
+            "relative_l2": 0.0,
+            "cosine": 0.999999934710437,
+            "norm_ratio": 1.0,
+            "zero_fraction": 0.552983820438385,
+            "reference_zero_fraction": 0.552983820438385,
+            "shape": [
+              1,
+              384,
+              248,
+              216
+            ],
+            "finite": true
+          }
+        },
+        {
+          "frame": "005253",
+          "reference_trace_matches_original_forward_exactly": true,
+          "metrics": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "norm_ratio": 1.0,
+            "zero_fraction": 0.5505646467208862,
+            "reference_zero_fraction": 0.5505646467208862,
+            "shape": [
+              1,
+              384,
+              248,
+              216
+            ],
+            "finite": true
+          }
+        }
+      ],
+      "diagnosis_seconds": 8.83166409295518
+    },
+    "pointpillars_nuscenes": {
+      "training_frames": 32,
+      "relative_l2": {
+        "fp16/final": {
+          "mean": 0.0468235029554642,
+          "std": 0.007566049884914544,
+          "count": 32
+        },
+        "int8/final": {
+          "mean": 0.8612322735244267,
+          "std": 0.08344932911469988,
+          "count": 32
+        },
+        "control/fp32_block_0": {
+          "mean": 0.6454557864660622,
+          "std": 0.029333705813727608,
+          "count": 32
+        },
+        "control/fp32_all_blocks": {
+          "mean": 0.23095542916612255,
+          "std": 0.017558670125115645,
+          "count": 32
+        },
+        "control/fp32_all_branches": {
+          "mean": 0.8495916905258536,
+          "std": 0.09149638920751009,
+          "count": 32
+        },
+        "historical_mixed_int8/final": {
+          "mean": 0.8095601612050118,
+          "std": 0.1214858611366608,
+          "count": 32
+        }
+      },
+      "fp32_block_0_error_reduction_fraction": 0.25054389354841633,
+      "fp32_all_blocks_error_reduction_fraction": 0.7318314277506321,
+      "fp32_all_branches_error_reduction_fraction": 0.013516194592820163,
+      "reference_production_checks": [
+        {
+          "frame": "34b99bee7dee49cab8975cc71aa1f207",
+          "reference_trace_matches_original_forward_exactly": true,
+          "metrics": {
+            "relative_l2": 0.0,
+            "cosine": 0.9999999386283622,
+            "norm_ratio": 1.0,
+            "zero_fraction": 0.5677151679992676,
+            "reference_zero_fraction": 0.5677151679992676,
+            "shape": [
+              1,
+              384,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        },
+        {
+          "frame": "f69c35da80224659883037b232a4bb7b",
+          "reference_trace_matches_original_forward_exactly": true,
+          "metrics": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "norm_ratio": 1.0,
+            "zero_fraction": 0.5889298319816589,
+            "reference_zero_fraction": 0.5889298319816589,
+            "shape": [
+              1,
+              384,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ],
+      "diagnosis_seconds": 60.81917166907806
+    }
+  },
+  "linked_evidence_sha256": {
+    "experiments/phase_a_setup/2026-10-05-pp-gemm-review/review.json": "20ea4d0382faa3318dbe0ad246cf91790c7f2302d6149559edbafe2869a90b90",
+    "experiments/phase_a_setup/2026-10-05-second-registered-family/family.json": "868d3c3f1a340601441d1b1d70a0e62984c8e9c5117736c9b1bffed47cab38bc",
+    "experiments/phase_a_setup/2026-10-06-pp-kitti-int8-drift/diagnosis.json": "16eb93539f35475dcf66936d732fb44d5d1be1169598a2976f2ecfdad224c866",
+    "experiments/phase_a_setup/2026-10-06-pp-nuscenes-int8-drift/diagnosis.json": "f6d9af5af13d60279721eb2250e88857c4a29169dd445788e4b2ecf1276e8d93"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/review_pointpillars_drift.py": "1f6a122052a5ee0489cb87fc0fdd713850f30449271a3f60f827e42cd3e37cdd"
+  },
+  "tests": {
+    "path": "experiments/phase_a_setup/2026-10-06-pp-int8-drift-review/full-tests.txt",
+    "sha256": "718ecf69bd3ed9a96d773a650edd4e8efbaa15d420b3c9d856dabbc01669e737",
+    "passed": 184
+  },
+  "merged_csv": {
+    "path": "results/csvs/phase_a_pointpillars_training_feature_drift.csv",
+    "sha256": "8335a891f0caa9c29a39641317e868d7b72d427b48ade24b68abb76e97cd42f8",
+    "rows": 2944
+  },
+  "original_native_evidence_preserved": true,
+  "registered_second_source_hashes_preserved": true,
+  "registered_execution_paths": 12,
+  "required_cells": 24,
+  "reviewed_measurement_contracts": 0,
+  "limitations": [
+    "Features are a training diagnostic, not AP, NDS, latency or an E1-E4 observation",
+    "FP32 substitutions are debugging controls; never deployed or claimed as native INT8",
+    "Substitutions keep all frozen downstream quantizers; effects can interact",
+    "No individual internal convolution/quantizer or correction recipe has yet been isolated",
+    "nuScenes downsampling branch has additional substantial local drift",
+    "Historical mixed path differs in partitioning/calibration; not a deconvolution-only comparison",
+    "No quality acceptance threshold, detector retraining, new figure or scope change"
+  ]
+}
