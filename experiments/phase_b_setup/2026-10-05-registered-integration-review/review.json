@@ -1,0 +1,172 @@
+{
+  "timestamp_utc": "2026-10-06T00:18:51.994997+00:00",
+  "status": "registry_and_schema_verified_phase_b_blocked",
+  "phase_b_ready": false,
+  "scope": "Original four configurations/six tiers; no new training or precision selection",
+  "evidence": {
+    "inventory": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-registered-family/inventory.json",
+      "sha256": "8de9ff9866ed6219281ecf2eee3bd2b825cacefa8b4b9f340ae63d0046d9c805"
+    },
+    "contract": {
+      "path": "experiments/phase_b_setup/2026-10-05-registered-contract-v2/contract.json",
+      "sha256": "9b53284fc753282cdc4345a072433282cee79fa2add05a3c3ffd66498f6d76c3"
+    },
+    "smoke": {
+      "path": "experiments/phase_b_setup/2026-10-05-registered-family-smoke/run.json",
+      "sha256": "2d3f3df6c1cdb06d46ed8453867f6a914f17b07d799c0813d31bd55ad6015533"
+    },
+    "operators": {
+      "path": "experiments/phase_b_setup/2026-10-05-registered-operator-audit/operators.json",
+      "sha256": "ff6916395e738ad6adfa64cda737b83f38cae61803fc27e0f6ea0d074e9a3eee"
+    },
+    "plan": {
+      "path": "experiments/phase_b_setup/2026-10-05-registered-family-plan/run.json",
+      "sha256": "8e47519cf2736fa5ba528dd35285552ddf22c866a4d849e2f4ec9d0ac0610b9c"
+    },
+    "measurement_gate": {
+      "path": "experiments/phase_b_setup/2026-10-05-registered-measurement-gate/run.json",
+      "sha256": "2d2592a49b167d9d8240d39a2b13d96249dda1e8190343e71707604db19e1f40"
+    },
+    "family": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-registered-family/family.json",
+      "sha256": "868d3c3f1a340601441d1b1d70a0e62984c8e9c5117736c9b1bffed47cab38bc"
+    },
+    "tests": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-registered-family/full-tests.txt",
+      "sha256": "54e56eb1c1fd12e080ff864a9183f59edff97f7cc6e83940b64edc359dfc441b"
+    }
+  },
+  "contract_version": 2,
+  "registered_execution_cells": 12,
+  "unavailable_execution_cells": 12,
+  "reviewed_measurement_contract_cells": 0,
+  "smoke_checks": 24,
+  "reference_operator_audit_frames": 12,
+  "tests_passed": 147,
+  "second_weighted_native_operators_each_tier": 26,
+  "second_fp16_accumulator_counts": {
+    "FP32": 3,
+    "FP16": 23
+  },
+  "second_int8_accumulator_counts": {
+    "INT32": 26
+  },
+  "accumulator_policy": "Captured training shape only; native tactic/shape generalization not established, formal policy review pending",
+  "measurement_cli_refused": true,
+  "contract_gate_refusal": "Precision contract is incomplete or unreviewed; refusing Phase B measurements",
+  "second_accuracy": {
+    "fp16": 78.6112,
+    "int8": 68.3327,
+    "int8_minus_fp16_pp": -10.278499999999994
+  },
+  "remaining_execution_paths": [
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "int4"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "bf16"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "fp8"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "second_kitti",
+      "precision": "int4"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "int4"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp8"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "int8"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp4"
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "int4"
+    }
+  ],
+  "registered_mixed_pointpillars_cells": [
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "bf16",
+      "requested_weighted_operators": 16,
+      "total_weighted_operators": 19,
+      "weighted_fp16_fallbacks": 3
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp8",
+      "requested_weighted_operators": 16,
+      "total_weighted_operators": 19,
+      "weighted_fp16_fallbacks": 3
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "int8",
+      "requested_weighted_operators": 16,
+      "total_weighted_operators": 19,
+      "weighted_fp16_fallbacks": 3
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "bf16",
+      "requested_weighted_operators": 17,
+      "total_weighted_operators": 19,
+      "weighted_fp16_fallbacks": 2
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "fp8",
+      "requested_weighted_operators": 17,
+      "total_weighted_operators": 19,
+      "weighted_fp16_fallbacks": 2
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "int8",
+      "requested_weighted_operators": 17,
+      "total_weighted_operators": 19,
+      "weighted_fp16_fallbacks": 2
+    }
+  ],
+  "results": {
+    "path": "results/csvs/phase_b_precision_readiness.csv",
+    "sha256": "e1c973bfe2d2b5163950f0f0823ef0512298c8833813092da36db66b743caf34"
+  },
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "observations": "not evaluated",
+  "remaining": [
+    "Close the six existing PointPillars lower-precision paths' weighted FP16 fallbacks",
+    "Implement/validate the twelve unavailable execution paths with matched native evidence",
+    "Review bounded accumulator/comparison policies for every cell and A5 before Phase B"
+  ],
+  "implementation_sha256": {
+    "/workspace/scripts/review_registered_backends.py": "f980540b27670dd51c30b0f3a40b3e2a9de226a839056bc412e63cb6d566d412"
+  }
+}

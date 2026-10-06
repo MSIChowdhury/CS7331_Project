@@ -19,6 +19,7 @@ from src.pipeline.configurations import CONFIGURATIONS, PRECISIONS, OPENPCDET_CO
 from src.pipeline.pilot_results import ResultRow, percentile
 from src.pipeline.precision_contract import require_precision_contract
 from src.pipeline.nms_workload import nms_workload
+from src.pipeline.study_backends import study_harness_from_spec
 from src.pipeline.stage_harness import CONDITIONS, STAGES, StageHarness
 
 
@@ -200,7 +201,7 @@ def main():
                 record.setdefault("executed_jobs", []).append({"configuration": spec["id"],
                     "precision": job["backbone_precision"], "checkpoint_sha256": spec["checkpoint_sha256"],
                     "config_sha256": spec["config_sha256"], "precision_evidence": evidence})
-                harness = StageHarness.from_spec(spec, job["backbone_precision"], args.root.resolve(), evidence)
+                harness = study_harness_from_spec(spec, job["backbone_precision"], args.root.resolve(), evidence)
                 if spec["dataset"] == "nuscenes":
                     from src.data.nuscenes_manifest import scene_split_identity
                     nusc_manifest_path = Path(evidence["data_manifest"])

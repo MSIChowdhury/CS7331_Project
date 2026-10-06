@@ -5,7 +5,7 @@ from pathlib import Path
 from src.data.kitti_manifest import sha256
 from src.pipeline.configurations import CONFIGURATIONS, PRECISIONS
 
-CONTRACT_VERSION = 1
+CONTRACT_VERSION = 2
 TIER_DEFINITIONS = {
     "fp16": {"weights": "IEEE FP16", "activations": "IEEE FP16", "scaling": "none"},
     "bf16": {"weights": "BF16", "activations": "BF16", "scaling": "none"},
@@ -58,6 +58,77 @@ def inspect_weighted_layers(details, tier):
     return rows
 
 
+
+def weighted_operator_key(kernel):
+    """Canonical identity shared by executed kernel evidence and the contract."""
+    if kernel.get("logical_operator"):
+        return kernel["logical_operator"]
+    if kernel.get("component") == "sparse":
+        return "backbone_3d." + kernel["logical_range"]
+    if kernel.get("component") == "deconv_gemm":
+        return "backbone_2d." + kernel["logical_range"]
+    if kernel.get("component") == "dense_conv" and kernel.get("engine_layer"):
+        return "backbone_2d." + kernel["logical_range"] + "/" + kernel["engine_layer"]
+    raise ValueError("Accumulator evidence has no logical operator identity")
+
+
+def validate_accumulator_contract(cell, require_review=False):
+    """Separate matrix accumulation from output precision; never extrapolate a capture."""
+    scalar = cell.get("accumulator_precision")
+    entries = cell.get("operator_accumulators")
+    allowed = {"FP16", "BF16", "FP32", "INT32"}
+    if scalar not in allowed | {"per_operator"}:
+        raise ValueError("Accumulator precision must be identified separately from output")
+    expected_count = cell.get("weighted_operator_count")
+    if (not isinstance(entries, list) or not entries
+            or type(expected_count) is not int or expected_count <= 0 or len(entries) != expected_count):
+        raise ValueError("Accumulator map requires complete weighted operator coverage")
+    names = [entry.get("logical_operator") for entry in entries]
+    if any(not isinstance(name, str) or not name for name in names) or len(set(names)) != len(names):
+        raise ValueError("Accumulator map contains missing or duplicate operators")
+    policy = cell.get("accumulator_policy", {})
+    if (policy.get("selection") not in ("fixed", "backend_tactic")
+            or policy.get("evidence_scope") != "captured_training_frames"
+            or policy.get("shape_generalization") != "not established"
+            or not policy.get("captured_frames")):
+        raise ValueError("Accumulator evidence scope/tactic policy must be explicit")
+    if require_review and policy.get("review") != "passed":
+        raise ValueError("Accumulator shape/tactic policy remains unreviewed")
+    observed, frames, reports = set(), set(), {}
+    for entry in entries:
+        precisions = entry.get("matrix_accumulator_precisions")
+        if (not isinstance(precisions, list) or not precisions or len(set(precisions)) != len(precisions)
+                or not set(precisions) <= allowed):
+            raise ValueError("Unknown matrix accumulator precision")
+        identity = entry.get("evidence", {})
+        if not identity.get("path") or not identity.get("sha256"):
+            raise ValueError("Accumulator instruction evidence provenance missing")
+        key = (identity["path"], identity["sha256"])
+        if key not in reports:
+            proof, _ = checked_json(*key)
+            if (proof.get("status") != "passed" or proof.get("pipeline") != cell["pipeline"]
+                    or proof.get("dataset") != cell["dataset"] or proof.get("precision") != cell["precision"]):
+                raise ValueError("Accumulator proof differs from configuration/precision")
+            reports[key] = proof
+        proof = reports[key]
+        matches = [kernel for kernel in proof.get("kernels", [])
+                   if weighted_operator_key(kernel) == entry["logical_operator"]]
+        if len(matches) != 1:
+            raise ValueError("Accumulator operator missing/duplicated in instruction proof")
+        kernel = matches[0]
+        actual = kernel.get("matrix_accumulator_precisions", [kernel.get("accumulator_precision")])
+        if (set(actual) != set(precisions) or not kernel.get("executed_native_instruction_sites")
+                or kernel.get("native_instruction_execution_sum", 0) <= 0):
+            raise ValueError("Accumulator types require matching executed instruction evidence")
+        if entry.get("frame") != proof.get("frame") or not entry.get("frame"):
+            raise ValueError("Accumulator capture-frame identity mismatch")
+        observed.update(precisions)
+        frames.add(entry["frame"])
+    if frames != set(policy["captured_frames"]) or len(frames) != len(policy["captured_frames"]):
+        raise ValueError("Accumulator captured-frame coverage mismatch")
+    if scalar != "per_operator" and observed != {scalar}:
+        raise ValueError("Uniform accumulator claim disagrees with per-operator evidence")
+
 def require_precision_contract(path, inventory_path):
     report, _ = checked_json(path)
     if (report.get("contract_version") != CONTRACT_VERSION
@@ -82,8 +153,7 @@ def require_precision_contract(path, inventory_path):
                     "normalization", "fallback_policy", "production_boundary")
         if any(acceptance.get(key) != "passed" for key in required):
             raise ValueError("Precision contract acceptance evidence is incomplete")
-        if cell.get("accumulator_precision") not in ("FP32", "INT32", "FP16", "BF16"):
-            raise ValueError("Accumulator precision must be identified separately from output")
+        validate_accumulator_contract(cell, require_review=True)
         if cell.get("requested_semantics") != TIER_DEFINITIONS[cell["precision"]]:
             raise ValueError("Precision tier semantics differ from frozen contract")
         for evidence in cell["evidence"]:

@@ -18,6 +18,33 @@ Accumulator and output precision are separate fields. They must be identified fr
 
 TensorRT INT4 weight-only quantization has higher-precision activations/computation and is not the native INT4 tier. Q/DQ nodes, compressed weights, input casts and API enums alone do not establish low-precision weighted arithmetic.
 
+## Version 2: per-operator matrix accumulation
+
+Uniform accumulators remain representable as an explicit scalar backed by a complete operator map; a scalar label alone is insufficient. Heterogeneous
+backbones use accumulator_precision=per_operator plus a complete
+operator_accumulators map. Each unique logical weighted operator links its
+matrix accumulator types to SHA256-pinned, configuration/precision-matched
+executed instruction evidence and the captured frame identity. Missing,
+duplicate, stale, unexecuted and unknown evidence is rejected; FP32 output
+tensors never establish FP32 accumulation.
+
+An accumulator_policy records fixed versus backend-tactic selection, the
+captured training frames, the absence of demonstrated shape generalization,
+and review status. The complete measurement gate additionally requires that
+this bounded policy be reviewed. A capture describes its actual shape/tactic;
+it does not silently promise the same accumulator for every validation/sweep
+shape. Uniform scalar claims must agree with every
+recorded accumulator. Version-1 frozen snapshots remain historical evidence
+and cannot satisfy the version-2 measurement gate.
+
+The matched SECOND FP16 path on captured frame 000095 uses FP16 matrix
+accumulation at 23 operators and FP32 at three (first sparse convolution and
+both deconvolution GEMMs); INT8 uses INT32 at all 26. Sparse fp32_accum=None
+permits backend selection. Preserve these actual settings and their matched
+full-validation accuracy rather than forcing a new baseline to fit a scalar.
+Both sparse paths use MaskImplicitGemm, with precision-dependent channels and
+tactics; necessary padding/conversion overhead remains inside deployment.
+
 ## Scope and coverage
 
 Only the registered backbone modules change precision. VFE/encoder and detection head remain FP32. Record all weighted operations, including sparse and transposed convolutions, positional projections, transformer Q/K/V/output projections, FFNs and functional operations that do not call a child module's forward hook.

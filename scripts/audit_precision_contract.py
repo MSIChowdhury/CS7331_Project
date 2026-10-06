@@ -9,6 +9,7 @@ from src.data.kitti_manifest import sha256
 from src.pipeline.configurations import CONFIGURATIONS, PRECISIONS
 from src.pipeline.precision_contract import (
     CONTRACT_VERSION, TIER_DEFINITIONS, checked_json, inspect_weighted_layers,
+    validate_accumulator_contract, weighted_operator_key,
 )
 
 BASE = Path("experiments/phase_a_setup")
@@ -43,6 +44,46 @@ def audit_cell(spec, tier, entry):
     cell["backend"] = support.get("backend", record.get("backend", "pytorch/spconv or pytorch"))
     cell["calibration_recipe"] = {
         k: v for k, v in (record.get("calibration") or {}).items() if k != "ids"}
+    if support.get("family"):
+        from src.pipeline.study_backends import verified_second_family
+        family, records = verified_second_family(
+            support["family"]["path"], support["family"]["sha256"], spec, support["data_manifest"], tier)
+        name = "fp16_instructions" if tier == "fp16" else "instructions"
+        proof = records[name]
+        proof_identity = family["evidence"][name]
+        cell.update(
+            claim_class="native_backbone_all_weighted", evidence_level="executed_weighted_instructions",
+            weighted_operator_count=26, requested_operand_operator_count=26, fallback_operator_count=0,
+            accumulator_precision="per_operator",
+            operator_accumulators=[{
+                "logical_operator": weighted_operator_key(kernel),
+                "matrix_accumulator_precisions": kernel.get(
+                    "matrix_accumulator_precisions", [kernel["accumulator_precision"]]),
+                "evidence": proof_identity, "frame": proof["frame"]
+            } for kernel in proof["kernels"]],
+            accumulator_policy={
+                "selection": "backend_tactic", "evidence_scope": "captured_training_frames",
+                "captured_frames": [proof["frame"]], "shape_generalization": "not established", "review": "pending",
+                "description": "Executed matrix types at captured shape; sparse fp32_accum=None and native tactic choice remain explicit"
+            },
+            native_instruction_proof=proof_identity,
+            normalization_policy=family["normalization"], comparison_policy=family["comparison_policy"],
+            production_boundary=records["runtime"]["tiers"][tier]["deployment_costs_inside_forward"],
+            accuracy_evidence=family["evidence"]["accuracy"],
+            weighted_layers=records["paired_review"]["operators"][tier],
+            acceptance={
+                "coverage": "passed", "native_arithmetic": "passed",
+                "accumulator": "evidence_verified_policy_pending", "accuracy": "passed",
+                "normalization": "passed", "fallback_policy": "passed",
+                "production_boundary": "passed"
+            })
+        cell["evidence"].extend(family["evidence"].values())
+        validate_accumulator_contract(cell)
+        cell["blockers"].extend([
+            "Captured-shape/tactic-dependent accumulator policy requires formal measurement review",
+            "Complete 24-cell precision grid and A5 acceptance remain required before measurement"
+        ])
+        return cell
     if support.get("inspector"):
         artifact = support["inspector"]
         details, source = checked_json(artifact["path"], artifact["expected_sha256"])
@@ -83,7 +124,7 @@ def audit_cell(spec, tier, entry):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path,
-                        default=BASE / "2026-10-04-native-validated-inventory/inventory.json")
+                        default=BASE / "2026-10-05-second-registered-family/inventory.json")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -128,7 +169,7 @@ def main():
         lines.append(f"| {c['configuration']} | {c['precision']} | {c['claim_class']} | {count} | {fallback} |")
     lines.extend(["", f"Execution-validated cells: {report['execution_validated_cells']}/24. "
                   "Reviewed measurement-contract cells: 0/24.",
-                  "", "The latter is an additional evidence gate, not a claim that the 11 implementations stopped working.",
+                  "", "Execution registration is separate from formal measurement readiness; mixed/tactic-dependent accumulation is retained.",
                   "Operand formats do not establish weight storage, accumulator precision or executed instruction coverage.",
                   "Three KITTI and two nuScenes transposed convolutions use FP16 in each non-FP16 PointPillars path.",
                   "No unsupported/fake-quant/weight-only path is relabeled native.",

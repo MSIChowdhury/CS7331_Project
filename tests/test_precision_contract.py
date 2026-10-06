@@ -27,11 +27,30 @@ def complete_contract(tmp_path):
     cells = []
     for spec in CONFIGURATIONS:
         for tier in PRECISIONS:
+            accumulator = "INT32" if tier.startswith("int") else "FP32"
+            proof = tmp_path / (spec["id"] + "_" + tier + "_instructions.json")
+            proof.write_text(json.dumps({
+                "synthetic_test_fixture": True, "status": "passed", "pipeline": spec["pipeline"],
+                "dataset": spec["dataset"], "precision": tier, "frame": "synthetic-training-frame",
+                "kernels": [{"logical_operator": "synthetic-weighted-op",
+                             "matrix_accumulator_precisions": [accumulator],
+                             "executed_native_instruction_sites": 1, "native_instruction_execution_sum": 1}]
+            }))
             cells.append({
-                "configuration": spec["id"], "precision": tier, "study_ready": True,
+                "configuration": spec["id"], "pipeline": spec["pipeline"], "dataset": spec["dataset"],
+                "precision": tier, "study_ready": True,
                 "blockers": [], "claim_class": "native_backbone_all_weighted",
                 "requested_semantics": TIER_DEFINITIONS[tier],
-                "accumulator_precision": "INT32" if tier.startswith("int") else "FP32",
+                "accumulator_precision": accumulator, "weighted_operator_count": 1,
+                "operator_accumulators": [{
+                    "logical_operator": "synthetic-weighted-op", "matrix_accumulator_precisions": [accumulator],
+                    "frame": "synthetic-training-frame", "evidence": {"path": str(proof), "sha256": digest(proof)}
+                }],
+                "accumulator_policy": {
+                    "selection": "fixed", "evidence_scope": "captured_training_frames",
+                    "captured_frames": ["synthetic-training-frame"],
+                    "shape_generalization": "not established", "review": "passed"
+                },
                 "acceptance": {key: "passed" for key in (
                     "coverage", "native_arithmetic", "accumulator", "accuracy",
                     "normalization", "fallback_policy", "production_boundary")},

@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering; SECOND matched arithmetic/deployment evidence prepared; full-grid integration/contracts still gate Phase B
+**Current phase:** Six-tier backend engineering; SECOND matched family registered; v2 contract implemented; Phase B remains gated
 **Last updated:** 2026-10-05
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,77 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-06T00:02:55.741939+00:00, next required steps):**
+**Current session (2026-10-06T00:19:36.172353+00:00, next required steps):**
+Completed the per-operator accumulator contract and matched SECOND registration.
+Version 2 separates weighted operand, matrix accumulator and boundary/output
+precision. Every operator map must be complete and unique, refer to SHA256-pinned
+executed instruction evidence matching pipeline/dataset/tier, and retain the
+capture identity and bounded shape/tactic policy. A uniform scalar also requires
+a complete agreeing map; removing metadata cannot hide heterogeneous accumulation.
+Unknown/stale/duplicate/unexecuted evidence and unreviewed policies fail closed.
+Version-1 snapshots are preserved as historical evidence and cannot satisfy
+the v2 measurement gate.
+
+Registered SecondMatchedGemmBackend for SECOND/KITTI FP16 and INT8 via the new
+verified deployment dispatcher used by scripts/run_phase_b.py. Existing forward
+implementations and StageHarness.from_spec are unchanged, preserving the
+previously validated checkpoint, numerical and full-native-accuracy provenance.
+The loader verifies setup/engine/inspector/source hashes, exact 100 training
+calibration identities, complete native 26-operator instruction mappings,
+matched full-validation accuracy and stage evidence. Offline registration also
+rechecks all cached calibration tensor identities once. The original eleven-path
+inventory and historical SECOND FP16 baseline remain preserved; the current
+inventory replaces SECOND FP16 with its matched family and adds SECOND INT8.
+
+Validation: 147 full Docker/GPU tests passed (eight upstream warnings); 24
+actual job-runner smoke checks passed, two frozen frames for each of the twelve
+registered paths. Current reference operator audits passed on three training
+frames per configuration (four configurations). All stage ablations, native
+forward comparisons and isolated NMS agree; DSVT diagnostic overrides are removed.
+The real measurement CLI refuses the incomplete prerequisites before inference
+or timing. The full 24-cell plan retains unsupported cells.
+
+The first integration snapshot passed its 24 checks and was then superseded
+while closing scalar-only metadata acceptance. Two old synthetic test fixtures
+needed the newly required pipeline/dataset proof identities; corrected fixtures
+and the final full suite pass. Intermediate snapshots/test output remain only
+in ignored development cache; canonical final artifacts use current source hashes.
+
+Current execution availability is 12/24, with 12 unavailable paths and 0/24
+reviewed full-study measurement contracts. Six registered PointPillars BF16/
+FP8/INT8 paths are still mixed: three weighted FP16 transposed-convolution
+fallbacks per KITTI path, two per nuScenes path. These require backend work in
+addition to the twelve unavailable cells under the full-native target.
+SECOND's captured FP16 matrix accumulators remain 23 FP16/three FP32, INT8 all
+26 INT32; shape/tactic generalization is not established and review remains
+pending. Required deployment casts, padding, layout, scales, synchronization,
+bias and normalization remain inside future timing.
+
+No new validation recipe/checkpoint was selected or trained. Linked existing
+SECOND full KITTI validation remains Car moderate strict 3D R11 78.6112% FP16
+versus 68.3327% INT8; large Pedestrian/Cyclist losses remain explicit.
+No latency/energy result, E1-E4 observation, new publication figure or Phase C
+result was produced. All jobs completed below four hours; no experiment running.
+
+Current canonical evidence:
+- experiments/phase_a_setup/2026-10-05-second-registered-family/inventory.json
+- experiments/phase_b_setup/2026-10-05-registered-contract-v2/contract.json
+- experiments/phase_b_setup/2026-10-05-registered-integration-review/
+- results/csvs/phase_b_precision_readiness.csv (setup matrix, not timing ResultRows)
+
+Session checklist:
+- [x] Version-2 per-operator accumulation with explicit bounded evidence.
+- [x] Register matched SECOND FP16/INT8 in the actual study job dispatcher.
+- [x] Current 12-path smoke, four-config operator audit and full regression checks.
+- [ ] Close PointPillars weighted fallbacks and implement the 12 unavailable cells.
+- [ ] Formal per-cell comparison/accumulator policies and A5 before Phase B.
+
+Next concrete backend task: close PointPillars' transposed-convolution precision
+gap using the verified non-overlapping GEMM lowering, with its own frozen
+training calibration, matched FP16 baseline, instruction/numerical checks and
+full dataset-native accuracy. Retain the four-config/six-tier scope.
+
+**Previous session (2026-10-06T00:02:55.741939+00:00, next required steps):**
 Completed the matched SECOND FP16 arithmetic/accumulator audit before performance
 comparison. One real frozen training frame after ten untouched warmups covers
 all 26 weighted operators: 12 sparse, 12 dense convolutions and two deconvolution
@@ -1073,6 +1143,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 ## Decisions Log
 
 Only decisions that constrain future work — not narrative history.
+
+- 2026-10-05 Complete the existing contract/registry infrastructure: version 2
+  requires a complete operator evidence map even for uniform accumulator claims,
+  records bounded captured-shape/tactic selection, and keeps formal review
+  separate from execution registration. Dispatch the unchanged, matched SECOND
+  implementation through verified family metadata; do not load the provisional
+  FP16 normalization baseline. Twelve execution paths are registered, but six
+  PointPillars paths still have weighted FP16 fallbacks and twelve paths are
+  unavailable. Preserve this distinction and all accuracy losses; no scope,
+  detector training, precision-selection or Phase B gate change is authorized.
+
 
 - 2026-10-05 Preserve actual per-operator matrix accumulation in the SECOND
   comparison. Executed native FP16 matrix instructions on the captured steady
