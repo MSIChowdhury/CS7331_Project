@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering; SECOND matched family registered; v2 contract implemented; Phase B remains gated
+**Current phase:** Six-tier backend engineering; matched native PointPillars INT8 candidates audited; severe accuracy losses retained; Phase B remains gated
 **Last updated:** 2026-10-05
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,102 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-06T00:19:36.172353+00:00, next required steps):**
+**Current session (2026-10-06T03:01:32.724733+00:00, next required steps):**
+Completed the next native-backend substep: PointPillars FP16/INT8 matched
+candidates for KITTI and nuScenes. Both execute the requested arithmetic at
+all 19 weighted backbone operators with zero weighted FP16 fallback in INT8.
+The established non-overlapping GEMM lowering is reused for the existing
+transposed convolutions, preserving detector topology. KITTI uses three TRT
+blocks (4/6/6 convolutions) and three GEMM deblocks; nuScenes uses the same
+three block counts, a separately compiled downsampling convolution in branch
+zero, and two GEMM deblocks. Both compared tiers retain FP32 VFE/head and
+explicit deblock BatchNorm; inference BN inside TRT convolutions is folded.
+Necessary conversions, padding, layouts, quantization/scales, bias, concatenation,
+stream coordination and normalization remain inside production forward.
+
+Training-only calibration: exactly the original 100 frozen identities per
+dataset, disjoint from validation. Producer tensor SHA256 identities are
+rechecked and independently reproduced exactly on three training frames per
+dataset. Subsequent INT8 blocks and deblocks are calibrated on their actual
+deployed INT8 upstream outputs; all tensor, engine, inspector and source hashes
+are retained. Independent quantized-reference checks pass for 15 training
+branch/frame pairs. Actual OpenPCDet forward, all stage ablations and isolated
+NMS agree on two training frames in each of the four candidate dataset/tier
+pairs; diagnostics are removed.
+
+Four real steady-frame instruction captures after ten warmups map all 19
+weighted operators per candidate with PC-correlated execution counters.
+KITTI FP16 has 16 FP16 convolution accumulators and three FP32 GEMM accumulators;
+nuScenes FP16 has 17 FP16 and two FP32 respectively. INT8 accumulates in INT32
+at all 19 operators in both datasets. KITTI deblocks.0.0 executes signed
+IDP.4A.S8.S8 on SIMT cores, while its other 18 operators use Tensor Core IMMA;
+nuScenes uses IMMA for all 19. The first MMA-only reader correctly withheld
+proof for the SIMT branch. The final narrow reader additionally accepts this
+executed signed integer dot-product instruction, rejecting unsigned/mixed-sign,
+unknown and unexecuted variants. Production arithmetic was unchanged; no
+all-Tensor-Core claim is made for KITTI. All four complete 19-entry accumulator
+records pass the existing v2 metadata validator; formal policy review is pending.
+
+Full native accuracy is now saved on all 3,769 KITTI validation frames and all
+6,019 nuScenes validation keyframes (ten sweeps). The result exposes a severe
+accuracy regression:
+
+| Dataset / native metric (%) | Matched FP16 | Native INT8 | Delta (pp) |
+|---|---:|---:|---:|
+| KITTI Car moderate strict 3D AP_R11 | 77.3253 | 45.2737 | -32.0516 |
+| nuScenes center-distance mAP | 44.6699 | 3.0318 | -41.6380 |
+| nuScenes NDS | 58.2732 | 14.3655 | -43.9076 |
+
+All nine strict KITTI class/difficulty AP values at R11 and R40, and complete
+nuScenes per-class native summaries, are preserved. These protocols differ;
+accuracy is compared within each dataset. Forty tagged accuracy ResultRows
+are consolidated in results/csvs/phase_a_matched_pointpillars_gemm_accuracy.csv.
+No held-out recipe/checkpoint selection, validation tuning or retraining occurred.
+Changing block partitioning and deployed-path calibration means comparison with
+historical mixed paths does not isolate deconvolution arithmetic alone.
+As PRECISION_CONTRACT.md states, poor AP does not invalidate a correct native
+implementation or authorize validation-based selection; accuracy-preserving
+claims are unsupported by these results.
+
+Validation: 175 full regression tests pass in Docker/GPU; 26 warnings are
+retained in the test log. Preparation, instruction, full accuracy and regression
+jobs all finished below four hours (nuScenes full two-tier evaluation: 917 s).
+No project experiment is left running. The existing SECOND family source
+fingerprints remain valid. No existing registered production path or historical
+evidence was overwritten.
+
+The new four candidate cells (two FP16 baselines and two INT8 paths) remain
+separate from the twelve-path study registry. Registered execution availability
+remains 12/24 and reviewed full-study measurement contracts remain 0/24.
+The two PointPillars INT8 fallback gaps are closed at candidate evidence level;
+the registered historical INT8 entries are still mixed until integration.
+PointPillars BF16/FP8 weighted deblock gaps, twelve unavailable precision cells,
+family integration, formal acceptance of all 24 contracts and A5 remain.
+All four configurations and all six tiers stay committed under option A.
+No latency/energy, E1-E4 observation, new publication figure or Phase C result
+was produced.
+
+Current candidate evidence:
+- experiments/phase_a_setup/2026-10-05-pp-gemm-review/ (review and comparison table)
+- experiments/phase_a_setup/2026-10-05-pp-{kitti,nuscenes}-gemm-int8/ (deployment setup)
+- experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/ (four executed proofs and tests)
+- experiments/phase_a_setup/2026-10-05-pp-{kitti,nuscenes}-gemm-accuracy/ (complete native evaluation)
+- results/csvs/phase_a_matched_pointpillars_gemm_accuracy.csv
+
+Session checklist:
+- [x] Matched native PointPillars FP16/INT8 candidates, both datasets, 19/19 operators.
+- [x] Frozen training calibration, numerical/production/stage equivalence and instruction proof.
+- [x] Full dataset-native validation, complete poor-accuracy results retained, 175 regressions.
+- [ ] Locate quantization drift using frozen disjoint training diagnostics, without AP-based selection.
+- [ ] Close PointPillars BF16/FP8 weighted fallbacks and implement the 12 unavailable cells.
+- [ ] Integrate matched families and accept all 24 contracts/A5 before Phase B.
+
+Next immediate task: use the existing frozen training-only diagnostic identities
+to locate where the new INT8 family loses feature fidelity, while preserving
+these fixed full-validation results. Then continue BF16/FP8 deblock engineering
+and matched-family integration. No additional detector training is authorized.
+
+**Previous session (2026-10-06T00:19:36.172353+00:00, next required steps):**
 Completed the per-operator accumulator contract and matched SECOND registration.
 Version 2 separates weighted operand, matrix accumulator and boundary/output
 precision. Every operator map must be complete and unique, refer to SHA256-pinned
@@ -1141,6 +1236,21 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       differ meaningfully across configs — check after Phase B
 
 ## Decisions Log
+
+- **2026-10-05 — Reuse the existing non-overlapping GEMM lowering for the
+  committed PointPillars INT8 precision gap.** Falsifiable setup claim: both
+  KITTI and nuScenes PointPillars execute all 19 weighted backbone operators
+  with signed W8A8 and no weighted FP16 fallback, using a matched FP16 family.
+  Real training-frame instruction counters and full native evaluation now
+  support execution coverage, while exposing severe accuracy loss. This is
+  an application of the existing SECOND lowering and established integer
+  dot-product/GEMM operations, not a novel algorithm or new scope/config/axis.
+  KITTI's signed SIMT dot-product branch is disclosed separately from Tensor
+  Core IMMA. Keep all six tiers and four configs, retain poor AP without
+  validation-driven recipe selection, and keep candidate registration and
+  formal measurement acceptance pending. Source semantics:
+  https://docs.nvidia.com/cuda/archive/12.8.0/parallel-thread-execution/index.html#integer-arithmetic-instructions-dp4a
+
 
 Only decisions that constrain future work — not narrative history.
 

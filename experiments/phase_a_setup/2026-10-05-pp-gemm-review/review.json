@@ -1,0 +1,1021 @@
+{
+  "timestamp_utc": "2026-10-06T02:59:04.497512+00:00",
+  "status": "passed",
+  "study_results": false,
+  "phase_b_ready": false,
+  "measurement_contract_acceptance": "pending",
+  "registry_integration": "pending; existing 12-path study inventory preserved",
+  "accuracy_preservation_claim": "not supported by full native results; no new acceptance threshold or validation-based recipe selection",
+  "regression_tests": {
+    "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/full-tests.txt",
+    "sha256": "0c066532904568e15609570e6f9b6e38db8d0417226980cdc86f67a786b04cf6",
+    "passed": 175
+  },
+  "configs": {
+    "pointpillars_kitti": {
+      "matched_factory": "pointpillars_gemm_from_setup",
+      "weighted_operators": 19,
+      "weighted_fallbacks": [],
+      "tiers": {
+        "fp16": {
+          "native_backbone_precision_verified": true,
+          "weighted_operator_count": 19,
+          "accumulators": {
+            "FP16": 16,
+            "FP32": 3
+          },
+          "integer_execution": null,
+          "normalization": "VFE/head and GEMM deblock BatchNorm FP32; inference BatchNorm folded into TRT convolutions in both tiers",
+          "full_native_accuracy": {
+            "Car_moderate_R11": 77.3253,
+            "all_classes_and_difficulties": true
+          },
+          "pipeline": "pointpillars",
+          "dataset": "kitti",
+          "precision": "fp16",
+          "accumulator_precision": "per_operator",
+          "accumulator_policy": {
+            "selection": "backend_tactic",
+            "evidence_scope": "captured_training_frames",
+            "captured_frames": [
+              "000095"
+            ],
+            "shape_generalization": "not established",
+            "review": "pending"
+          },
+          "operator_accumulators": [
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.0.0",
+              "matrix_accumulator_precisions": [
+                "FP32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.1.0",
+              "matrix_accumulator_precisions": [
+                "FP32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.2.0",
+              "matrix_accumulator_precisions": [
+                "FP32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json",
+                "sha256": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab"
+              }
+            }
+          ],
+          "accumulator_metadata_validation": "passed"
+        },
+        "int8": {
+          "native_backbone_precision_verified": true,
+          "weighted_operator_count": 19,
+          "accumulators": {
+            "INT32": 19
+          },
+          "integer_execution": {
+            "SIMT signed dp4a": 14,
+            "Tensor Core MMA": 5
+          },
+          "normalization": "VFE/head and GEMM deblock BatchNorm FP32; inference BatchNorm folded into TRT convolutions in both tiers",
+          "full_native_accuracy": {
+            "Car_moderate_R11": 45.2737,
+            "all_classes_and_difficulties": true
+          },
+          "pipeline": "pointpillars",
+          "dataset": "kitti",
+          "precision": "int8",
+          "accumulator_precision": "INT32",
+          "accumulator_policy": {
+            "selection": "fixed",
+            "evidence_scope": "captured_training_frames",
+            "captured_frames": [
+              "000095"
+            ],
+            "shape_generalization": "not established",
+            "review": "pending"
+          },
+          "operator_accumulators": [
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.0.0",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.1.0",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.2.0",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "000095",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json",
+                "sha256": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555"
+              }
+            }
+          ],
+          "accumulator_metadata_validation": "passed"
+        }
+      }
+    },
+    "pointpillars_nuscenes": {
+      "matched_factory": "pointpillars_gemm_from_setup",
+      "weighted_operators": 19,
+      "weighted_fallbacks": [],
+      "tiers": {
+        "fp16": {
+          "native_backbone_precision_verified": true,
+          "weighted_operator_count": 19,
+          "accumulators": {
+            "FP16": 17,
+            "FP32": 2
+          },
+          "integer_execution": null,
+          "normalization": "VFE/head and GEMM deblock BatchNorm FP32; inference BatchNorm folded into TRT convolutions in both tiers",
+          "full_native_accuracy": {
+            "mAP": 44.669870186438,
+            "NDS": 58.27317367054583,
+            "per_class_summary_preserved": true
+          },
+          "pipeline": "pointpillars",
+          "dataset": "nuscenes",
+          "precision": "fp16",
+          "accumulator_precision": "per_operator",
+          "accumulator_policy": {
+            "selection": "backend_tactic",
+            "evidence_scope": "captured_training_frames",
+            "captured_frames": [
+              "03dab2f26ac2455fbda1567321c706cf"
+            ],
+            "shape_generalization": "not established",
+            "review": "pending"
+          },
+          "operator_accumulators": [
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.0//block/block.0/Conv + /block/block.2/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.1.0",
+              "matrix_accumulator_precisions": [
+                "FP32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "FP16"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.2.0",
+              "matrix_accumulator_precisions": [
+                "FP32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json",
+                "sha256": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715"
+              }
+            }
+          ],
+          "accumulator_metadata_validation": "passed"
+        },
+        "int8": {
+          "native_backbone_precision_verified": true,
+          "weighted_operator_count": 19,
+          "accumulators": {
+            "INT32": 19
+          },
+          "integer_execution": {
+            "SIMT signed dp4a": 13,
+            "Tensor Core MMA": 6
+          },
+          "normalization": "VFE/head and GEMM deblock BatchNorm FP32; inference BatchNorm folded into TRT convolutions in both tiers",
+          "full_native_accuracy": {
+            "mAP": 3.0318421899047396,
+            "NDS": 14.365545216485042,
+            "per_class_summary_preserved": true
+          },
+          "pipeline": "pointpillars",
+          "dataset": "nuscenes",
+          "precision": "int8",
+          "accumulator_precision": "INT32",
+          "accumulator_policy": {
+            "selection": "fixed",
+            "evidence_scope": "captured_training_frames",
+            "captured_frames": [
+              "03dab2f26ac2455fbda1567321c706cf"
+            ],
+            "shape_generalization": "not established",
+            "review": "pending"
+          },
+          "operator_accumulators": [
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.0//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.0//block/block.0/Conv + /block/block.2/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.1//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.1.0",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.4/Conv + /block/block.6/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.7/Conv + /block/block.9/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.10/Conv + /block/block.12/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.13/Conv + /block/block.15/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.blocks.2//block/block.16/Conv + /block/block.18/Relu",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            },
+            {
+              "logical_operator": "backbone_2d.deblocks.2.0",
+              "matrix_accumulator_precisions": [
+                "INT32"
+              ],
+              "frame": "03dab2f26ac2455fbda1567321c706cf",
+              "evidence": {
+                "path": "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json",
+                "sha256": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+              }
+            }
+          ],
+          "accumulator_metadata_validation": "passed"
+        }
+      }
+    }
+  },
+  "native_candidate_cells": 4,
+  "closed_int8_weighted_fallback_cells": 2,
+  "linked_evidence_sha256": {
+    "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/setup.json": "20ccd55745616e95874c1c5bc3d8bd4905a7a36be05a2f6de3bb48c39d7c8ed3",
+    "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-accuracy/accuracy.json": "601bf02cad91fd647627c7381e571649898849102664eec23f779ce92d4c5ef5",
+    "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_fp16/proof.json": "d9b30d15240759c0fde8580c335d5f74df8858984a10015c05c47d2e94a92eab",
+    "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/kitti_int8/proof.json": "813d8c4b2cc61ff6b1b6952523fb4ef0ed22041f6dfa265bd29f75f5e86a0555",
+    "experiments/phase_a_setup/2026-10-05-pp-nuscenes-gemm-int8/setup.json": "36176575e97fb79ba66cb0d06ce3267f4998ee95b0c1a585d58c6068599c2417",
+    "experiments/phase_a_setup/2026-10-05-pp-nuscenes-gemm-accuracy/accuracy.json": "1e3598a7c0a81c6c3564e5e36b6060677cfbccbbfda6f6753f8f0c3c2112f9fa",
+    "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_fp16/proof.json": "15b75761eb4edc1a1c949edf3c67a44b3fede2760a858a19f80dc373de3e4715",
+    "experiments/phase_a_setup/2026-10-05-pp-gemm-instructions/nuscenes_int8/proof.json": "5cc8934b5b14eb8e6fc03259e9e2c7816818c263da200250da464ac93fe2f936"
+  },
+  "contract_version": 2,
+  "implementation_sha256": {
+    "/workspace/scripts/review_pointpillars_gemm_backend.py": "f6b56d01e10acb6332db6b17797fb3a948d479373cb81180902d3c7de2ee7258",
+    "src/pipeline/precision_contract.py": "ead2d4cab8d53fe920d28c04efbd12f4d508ebf88bb314b7fe06ae2f7d0f725b"
+  },
+  "limitations": [
+    "Candidate setup closure, not a reviewed study measurement contract",
+    "All four configs and six tiers remain committed; BF16/FP8 PointPillars deblocks and twelve unavailable cells remain",
+    "Arithmetic capture covers one frozen training frame per dataset/tier; shape/tactic generalization not established",
+    "Large INT8 accuracy losses are retained; no validation-based recipe selection or retraining",
+    "No latency, energy, E1-E4 or Phase C result"
+  ],
+  "merged_accuracy_results": {
+    "path": "results/csvs/phase_a_matched_pointpillars_gemm_accuracy.csv",
+    "sha256": "092d552e8603cd7821ddaf580d44988dc796c2e4fd447f50aa968efca7a721f9",
+    "rows": 40
+  }
+}
