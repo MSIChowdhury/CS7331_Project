@@ -1,0 +1,152 @@
+{
+  "timestamp_utc": "2026-10-07T19:08:48.044620+00:00",
+  "status": "passed",
+  "kind": "trt_fusion_visibility_feasibility",
+  "setup_sha256": "adabb00c080688dc344777acec2cb85dc33a58d9a4e9d7d2a6644059d5cb1dea",
+  "checks": [
+    {
+      "precision": "bf16",
+      "builder_optimization_level": 0,
+      "coverage": {
+        "convolution_layers": 4,
+        "bf16_convolution_layers": 4,
+        "native_convolution_layers": 4,
+        "bf16_layers": [
+          "/block/block_1/Conv_myl1_1",
+          "/block/block_4/Conv_myl1_2",
+          "/block/block_7/Conv_myl1_3",
+          "/block/block_10/Conv_myl1_4"
+        ],
+        "fallback_layers": []
+      },
+      "foreign_execution_groups": [],
+      "numerical_checks": [
+        {
+          "input_sha256": "ed08411d2fd09e5ce25847cfc3d17011ee7e510fd6d777c3c33efa3866616a24",
+          "relative_l2_vs_original": 0.00013209215831011534
+        },
+        {
+          "input_sha256": "77da45a0641d524d36d7f3cf0f94b7155c50904bb8abccbc670ee39832397697",
+          "relative_l2_vs_original": 0.0001989781012525782
+        },
+        {
+          "input_sha256": "d374fe772bea701b88f14426f17e259e48b12f23f0e503871229f00b1d0089f3",
+          "relative_l2_vs_original": 0.0001274292153539136
+        }
+      ],
+      "engine_sha256": "0c8733c8388ac00a747baf606ff5b00607b83814a051835e5df8bbde40809f94",
+      "inspector_path": "experiments/phase_a_setup/2026-10-07-trt-visibility-audit/bf16-level0/layers.json",
+      "inspector_sha256": "4ec465a710e84d125a3fc950996d118191a5fecf5883b1214aa2aa91eade0bcb"
+    },
+    {
+      "precision": "bf16",
+      "builder_optimization_level": 1,
+      "coverage": {
+        "convolution_layers": 4,
+        "bf16_convolution_layers": 4,
+        "native_convolution_layers": 4,
+        "bf16_layers": [
+          "/block/block_1/Conv_myl1_1",
+          "/block/block_4/Conv_myl1_2",
+          "/block/block_7/Conv_myl1_3",
+          "/block/block_10/Conv_myl1_4"
+        ],
+        "fallback_layers": []
+      },
+      "foreign_execution_groups": [],
+      "numerical_checks": [
+        {
+          "input_sha256": "ed08411d2fd09e5ce25847cfc3d17011ee7e510fd6d777c3c33efa3866616a24",
+          "relative_l2_vs_original": 6.491802196251228e-05
+        },
+        {
+          "input_sha256": "77da45a0641d524d36d7f3cf0f94b7155c50904bb8abccbc670ee39832397697",
+          "relative_l2_vs_original": 0.00010438438039273024
+        },
+        {
+          "input_sha256": "d374fe772bea701b88f14426f17e259e48b12f23f0e503871229f00b1d0089f3",
+          "relative_l2_vs_original": 8.420267113251612e-05
+        }
+      ],
+      "engine_sha256": "b0d181b7f67d80774d810df9c01fb8fb7289feeaebf147e6ffdc9a91830745a8",
+      "inspector_path": "experiments/phase_a_setup/2026-10-07-trt-visibility-audit/bf16-level1/layers.json",
+      "inspector_sha256": "219ab2db6e128ab49ef1d1215c13456eb16a0e294490ab801655ba7d9ff5937b"
+    },
+    {
+      "precision": "fp8",
+      "builder_optimization_level": 0,
+      "coverage": {
+        "convolution_layers": 4,
+        "fp8_convolution_layers": 4,
+        "native_convolution_layers": 4,
+        "fp8_layers": [
+          "/block/block_1/Conv_myl0_1",
+          "/block/block_4/Conv_myl0_2",
+          "/block/block_7/Conv_myl0_3",
+          "/block/block_10/Conv_myl0_4"
+        ],
+        "fallback_layers": []
+      },
+      "foreign_execution_groups": [],
+      "numerical_checks": [
+        {
+          "input_sha256": "ed08411d2fd09e5ce25847cfc3d17011ee7e510fd6d777c3c33efa3866616a24",
+          "relative_l2_vs_original": 0.0
+        },
+        {
+          "input_sha256": "77da45a0641d524d36d7f3cf0f94b7155c50904bb8abccbc670ee39832397697",
+          "relative_l2_vs_original": 0.0
+        },
+        {
+          "input_sha256": "d374fe772bea701b88f14426f17e259e48b12f23f0e503871229f00b1d0089f3",
+          "relative_l2_vs_original": 0.0
+        }
+      ],
+      "engine_sha256": "13beb04c14bf246753bd741e672acb5fbd11c5db2be29226b0a06eddd71a6f25",
+      "inspector_path": "experiments/phase_a_setup/2026-10-07-trt-visibility-audit/fp8-level0/layers.json",
+      "inspector_sha256": "99b9b476e6c4d9cd754cb339f9459444882f06a266610d0bcfd79f6b004ddcc5"
+    },
+    {
+      "precision": "fp8",
+      "builder_optimization_level": 1,
+      "coverage": {
+        "convolution_layers": 4,
+        "fp8_convolution_layers": 4,
+        "native_convolution_layers": 4,
+        "fp8_layers": [
+          "/block/block_1/Conv_myl0_1",
+          "/block/block_4/Conv_myl0_2",
+          "/block/block_7/Conv_myl0_3",
+          "/block/block_10/Conv_myl0_4"
+        ],
+        "fallback_layers": []
+      },
+      "foreign_execution_groups": [],
+      "numerical_checks": [
+        {
+          "input_sha256": "ed08411d2fd09e5ce25847cfc3d17011ee7e510fd6d777c3c33efa3866616a24",
+          "relative_l2_vs_original": 0.0
+        },
+        {
+          "input_sha256": "77da45a0641d524d36d7f3cf0f94b7155c50904bb8abccbc670ee39832397697",
+          "relative_l2_vs_original": 0.0
+        },
+        {
+          "input_sha256": "d374fe772bea701b88f14426f17e259e48b12f23f0e503871229f00b1d0089f3",
+          "relative_l2_vs_original": 0.0
+        }
+      ],
+      "engine_sha256": "d229d1d2dba10218a566a2091ea5c249344cf9a4451172f409d10e7c4600df78",
+      "inspector_path": "experiments/phase_a_setup/2026-10-07-trt-visibility-audit/fp8-level1/layers.json",
+      "inspector_sha256": "1ea17ab3bb763d22ab6f0c28c4a6a373ba9ea6499d68c094e9a71f69eda9af1c"
+    }
+  ],
+  "study_results": false,
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "implementation_sha256": {
+    "/workspace/scripts/check_pointpillars_fusion_visibility.py": "613fc6a3744a43133be9a28385aaee561e9114d83556e6c6a94d645d9d2e691e"
+  },
+  "elapsed_seconds": 4.913036845999159
+}

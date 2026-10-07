@@ -1,0 +1,782 @@
+{
+  "timestamp_utc": "2026-10-07T19:08:10.115223+00:00",
+  "status": "passed",
+  "kind": "int4_target_optimization_and_jit_audit",
+  "probes": [
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "sm_80",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_80",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm80-O2/probe"
+      ],
+      "binary_sha256": "7b5130574b823684e1805b8008ab57cf98336d7aca6b2d5ebc1792003463c31a",
+      "numeric_known_sign_checks": "not run on this target",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm80-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm80-O2/static_sass.txt",
+          "sha256": "bdb4934efe19b384782005533ed8aabc0cf195d4ed8a1f661c15ee100b25735d"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16864.S4.S4.SAT"
+      ],
+      "static_physical_operands": [
+        "S4/S4"
+      ]
+    },
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "sm_89",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_89",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm89-O2/probe"
+      ],
+      "binary_sha256": "8c31484d9f7ab27b0ba15d4af7e74258298b8ce94b07a45fc32837e9406c1a7c",
+      "numeric_known_sign_checks": "not run on this target",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm89-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm89-O2/static_sass.txt",
+          "sha256": "64318c17597c493489a9e0140a588a7e1e0fba1f3347eb428b45d1a29d47a0e1"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16864.S4.S4.SAT"
+      ],
+      "static_physical_operands": [
+        "S4/S4"
+      ]
+    },
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "sm_90",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_90",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm90-O2/probe"
+      ],
+      "binary_sha256": "82fbd21e988eba91e4cd89971c81f5ee0951e3133c72fff0e240983d911f5787",
+      "numeric_known_sign_checks": "not run on this target",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm90-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm90-O2/static_sass.txt",
+          "sha256": "d561cf036f361ea9ca9c47863c9a705f21a8ea8960725e9fe39b4be7897870d7"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ]
+    },
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "sm_120",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120-O2/probe"
+      ],
+      "binary_sha256": "8e00492a502f7fd52b4c70f1759f031e6f8cebd3afc12721ab758be530370a69",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O2/static_sass.txt",
+          "sha256": "57debc0e6ba67a46acf6f61f6e3f4b137c11769772989617505fc99397b92a8c"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120-O2/executed.ncu-rep",
+          "sha256": "67354f3d438b9719e264462bae174d105154355579ba34b9cc0bd74696dec980"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O2/capture.txt",
+          "sha256": "e6b71181f60da45810ebead732e0f3121458aa242c080d2d55c0986c9706fb1c"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R4, R4.ROW, R12.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R8, R8.ROW, R12.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "sm_120a",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120a",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120a-O2/probe"
+      ],
+      "binary_sha256": "e810d1ba7ba8cd2277f4a7bcb0fc146f3a7f7cb8c34c84418ee1ce8b84bf2584",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120a-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120a-O2/static_sass.txt",
+          "sha256": "f03ff5264c6ce8b66d0316c2241c07be6bd578fb09d4743b52a0546c8d3873ff"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120a-O2/executed.ncu-rep",
+          "sha256": "e7be22050080f7588323be274ee7c1baeef65c4114be4077ee0b4c144b6f4ae2"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120a-O2/capture.txt",
+          "sha256": "975fb6da2325625f45990bd821356bf9a740bfd2494a13f16899efaf707249c5"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R4, R4.ROW, R12.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R8, R8.ROW, R12.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "sm_120",
+      "optimization_level": 0,
+      "compile_command": [
+        "nvcc",
+        "-O0",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120-O0/probe"
+      ],
+      "binary_sha256": "02ba5ae835cf3a929cba05d712224ec0b75f99945aa15b129ba2c295cda14dab",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O0/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O0/static_sass.txt",
+          "sha256": "57debc0e6ba67a46acf6f61f6e3f4b137c11769772989617505fc99397b92a8c"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120-O0/executed.ncu-rep",
+          "sha256": "ffe31bebcb4c2e5e73545789f181704ca4ac8222a1afbb45dc248784c4e53d86"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O0/capture.txt",
+          "sha256": "8a3a2dc663a1b9dbab4502ea34c74c7ae8b4e5b7f9d62ef130936bfd7682bc3b"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R4, R4.ROW, R12.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R8, R8.ROW, R12.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "sm_120",
+      "optimization_level": 3,
+      "compile_command": [
+        "nvcc",
+        "-O3",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120-O3/probe"
+      ],
+      "binary_sha256": "6cc73eb050cddd56eea8d492371db56945590a24672d5fd5f8af98781288523d",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O3/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O3/static_sass.txt",
+          "sha256": "57debc0e6ba67a46acf6f61f6e3f4b137c11769772989617505fc99397b92a8c"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm120-O3/executed.ncu-rep",
+          "sha256": "ed0cc9520fb079369f490c5cf733d394c6b5522b6cceb37672c888cd65531fb3"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm120-O3/capture.txt",
+          "sha256": "989c2ed3561f39a523c9dfd8fe905072f75e5c14c7e02cbae264314a8134f2c4"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16832.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R4, R4.ROW, R12.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R8, R8.ROW, R12.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m16n8k64",
+      "target": "compute_80 PTX only",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-gencode=arch=compute_80,code=compute_80",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm80-O2-jit/probe"
+      ],
+      "binary_sha256": "794e3c971b7076a1ffd7e014c7ea2530079f4169c44c0cff12f337233eda93c7",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm80-O2-jit/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m16n8k64-sm80-O2-jit/executed.ncu-rep",
+          "sha256": "0f8bb9bdfc1f7575fc8d3bc8f3de24a0cfa8170e9b3d47544727bf1289f56e13"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m16n8k64-sm80-O2-jit/capture.txt",
+          "sha256": "cbc48a8a400fe8f072f71a5da170edb803f24c4a40cfb312223391d372a90d05"
+        }
+      },
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R4, R4.ROW, R12.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R8, R8.ROW, R12.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "sm_80",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_80",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm80-O2/probe"
+      ],
+      "binary_sha256": "37a376c7d57e02411d49d1b993c94706c8186d2b050f14ae7e579deecbb5a3ac",
+      "numeric_known_sign_checks": "not run on this target",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm80-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm80-O2/static_sass.txt",
+          "sha256": "b56f85bf8c1931a8508cdeffacd3ca13c9321fd76023a1fbb1b5665e74dfccac"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.8832.S4.S4.SAT"
+      ],
+      "static_physical_operands": [
+        "S4/S4"
+      ]
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "sm_89",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_89",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm89-O2/probe"
+      ],
+      "binary_sha256": "a68596e0d98816340db168a4c070f2cd34f2128cdbf99aa17bf0b68aeebda7ce",
+      "numeric_known_sign_checks": "not run on this target",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm89-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm89-O2/static_sass.txt",
+          "sha256": "8a1ca6a9de8180395e68d90675bc83c78f0210eece9c45dea866f17228b0d432"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.8832.S4.S4.SAT"
+      ],
+      "static_physical_operands": [
+        "S4/S4"
+      ]
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "sm_90",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_90",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm90-O2/probe"
+      ],
+      "binary_sha256": "d7e132e95d695efc0e627d6684d767eebcfa4fcacbcafc3414745fb1d209791e",
+      "numeric_known_sign_checks": "not run on this target",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm90-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm90-O2/static_sass.txt",
+          "sha256": "35f4db932e61983217ccc31e555fc276e3d551b76135b38e65af01b553af1804"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.8816.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ]
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "sm_120",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120-O2/probe"
+      ],
+      "binary_sha256": "6f2e192e24a95bfa3310520023fcf1bed203ab67c1993b9a31f5ddfee43d6aea",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O2/static_sass.txt",
+          "sha256": "6c8b5ac85c006eab6f17a7815cc0749eaf295680c0ef9417278d5bb677e5a591"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120-O2/executed.ncu-rep",
+          "sha256": "247ae0ac2c309f84d9ba05163ba91c50a785c2d69d254779a705a6a0790109fb"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O2/capture.txt",
+          "sha256": "6e5a0dc01631a9f1d71387cbde7cb9f4b85b8eef2c3b9998a987add4b3456695"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R4, R6.ROW, R10.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R8, R2.ROW, R10.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "sm_120a",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120a",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120a-O2/probe"
+      ],
+      "binary_sha256": "55b68ccf1ff4ae37ddcad5113924e7b0d2f0ac9e7ea180e4e39d7980c4987cae",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120a-O2/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120a-O2/static_sass.txt",
+          "sha256": "c56bf6f6096956526803caea0e1ce15f80d5e851ac47313f8f9b7a28ae5941c5"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120a-O2/executed.ncu-rep",
+          "sha256": "bf2bcbdb91a33dcf6a9e708add2f694496936dc8852326e7bbfbcadfca377397"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120a-O2/capture.txt",
+          "sha256": "8d7576259281b14a25e6cb4d2e1611de53d263474e2982e6e4226dfc181be181"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R4, R6.ROW, R10.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R8, R2.ROW, R10.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "sm_120",
+      "optimization_level": 0,
+      "compile_command": [
+        "nvcc",
+        "-O0",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120-O0/probe"
+      ],
+      "binary_sha256": "cbdc69b6d3e7d8104650be7ad2f6577ec2660da60f5a53d99e2c7cdce12eeddd",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O0/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O0/static_sass.txt",
+          "sha256": "6c8b5ac85c006eab6f17a7815cc0749eaf295680c0ef9417278d5bb677e5a591"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120-O0/executed.ncu-rep",
+          "sha256": "4d9a1a6bbdc1a5c8f2e74076655cf6d508004b73ca80a240771b55b89b7d4957"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O0/capture.txt",
+          "sha256": "94562143498cdc452b186e63226a450269e8fc316cb81c3a28769f98d2db2f06"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R4, R6.ROW, R10.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R8, R2.ROW, R10.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "sm_120",
+      "optimization_level": 3,
+      "compile_command": [
+        "nvcc",
+        "-O3",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-arch=sm_120",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120-O3/probe"
+      ],
+      "binary_sha256": "19e4c3bcf3043ce60353088a0adc61ef71b5d5b96e91166023b5da8832f1f6e4",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O3/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "static_sass": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O3/static_sass.txt",
+          "sha256": "6c8b5ac85c006eab6f17a7815cc0749eaf295680c0ef9417278d5bb677e5a591"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm120-O3/executed.ncu-rep",
+          "sha256": "3bb311a18c937825eb8bac6c5859ea84fdffa655dfc14d4ea8c4377128366919"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm120-O3/capture.txt",
+          "sha256": "90828e5832cc97e313836d10dcb6d7b0ea287b53dc828142b091d2efb8ecc29d"
+        }
+      },
+      "static_weighted_opcodes": [
+        "IMMA.16816.S8.S8"
+      ],
+      "static_physical_operands": [
+        "S8/S8"
+      ],
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R4, R6.ROW, R10.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R8, R2.ROW, R10.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "target": "compute_80 PTX only",
+      "optimization_level": 2,
+      "compile_command": [
+        "nvcc",
+        "-O2",
+        "-lineinfo",
+        "-Wno-deprecated-gpu-targets",
+        "-gencode=arch=compute_80,code=compute_80",
+        "-DBMQ_SMALL_MMA",
+        "src/pipeline/native/int4_probe.cu",
+        "-o",
+        "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm80-O2-jit/probe"
+      ],
+      "binary_sha256": "6e4aac3a6800e5daae8bf58f1c989723e73d871c3714e872c3020b13456b1be1",
+      "numeric_known_sign_checks": "passed; 256 stored positive/negative results, synthetic known pattern",
+      "artifacts": {
+        "compile_log": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm80-O2-jit/compile.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "report": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/cache/m8n8k32-sm80-O2-jit/executed.ncu-rep",
+          "sha256": "a455314ad37dd06f020f5165a317ea30d1fbf39dc66e0d179dddc73f3fd4489d"
+        },
+        "capture": {
+          "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/m8n8k32-sm80-O2-jit/capture.txt",
+          "sha256": "ced4263c494cc98c024dcf3a468cb43214316741af460e3fb3cafbd7ece85527"
+        }
+      },
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R4, R6.ROW, R10.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R8, R2.ROW, R10.COL, RZ"
+        }
+      ],
+      "executed_physical_operands": [
+        "S8/S8"
+      ],
+      "native_int4_verified": false
+    }
+  ],
+  "study_results": false,
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0\n",
+  "implementation_sha256": {
+    "/workspace/scripts/audit_int4_lowering_matrix.py": "e39fe3f180aec8fc6ca8a596e69cd32819a9f27d51bf19720f1cd9f0873785b7",
+    "src/pipeline/native/int4_probe.cu": "acccba3f39953b8d8e2222ba71ace57d3e90db17c6c94669bc6bb62740d7bf6e"
+  },
+  "sources": [
+    "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html#sub-byte-operations",
+    "https://docs.nvidia.com/cuda/archive/12.8.0/parallel-thread-execution/index.html#warp-level-matrix-multiply-accumulate-instructions"
+  ],
+  "elapsed_seconds": 27.01756090100025,
+  "native_int4_verified": false,
+  "compiled_routes": 16,
+  "sm120_executed_routes": 10,
+  "scope": "Two legal signed INT4 warp MMA forms; five compiled targets, O0/O2/O3 on SM120, and driver JIT from portable compute_80 PTX. Earlier targets are static controls, not executions on those GPUs.",
+  "limitation": "Synthetic instruction feasibility only; no throughput, arbitrary operand packing or detector claim; no assertion about every possible toolchain."
+}

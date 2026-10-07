@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering; PointPillars BF16/FP8 candidates validated; native INT4 and fused operator identities remain blockers
+**Current phase:** Six-tier backend engineering; exact PointPillars operator identities resolved in matched floating candidates; native INT4 scope decision pending
 **Last updated:** 2026-10-07
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,34 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-07T14:03:32.956179+00:00, executing the next prerequisite steps):**
+**Current session (2026-10-07T19:39:48.251205+00:00, native INT4 feasibility and exact PointPillars identities):**
+Completed the bounded native-INT4 target matrix and rebuilt matched PointPillars FP16/BF16/FP8 families with TensorRT builder level 1. All six candidates pass complete, unique logical-operator audits: 114 weighted operator/tier pairs, each backed by executed instruction counters after ten real production warmups. Dense operators use individual TensorRT names or exact Myelin operator NVTX names matched to SHA256-pinned inspectors inside fused runtime groups. No operators are assigned by launch order. Missing, ambiguous and unknown identities fail closed; a singleton nuScenes downsampling group requires exactly one static-weight convolution in its pinned graph and no other weighted/control-flow nodes.
+
+All three tiers now use identical GEMM geometry/padding, the same builder setting, original checkpoint, frozen training-only FP8 graphs/scales and FP32 encoder/head and explicit deblock normalization. The new FP16 baseline is independently evaluated for each dataset. Actual detector/stage/ablation and isolated NMS checks pass on two training frames per tier, with diagnostic hooks removed.
+
+| Tier | KITTI Car moderate strict 3D AP_R11 (%) | nuScenes mAP (%) | nuScenes NDS (%) |
+|---|---:|---:|---:|
+| FP16 | 77.2678 | 44.6699 | 58.2732 |
+| BF16 | 77.2865 | 44.6866 | 58.2705 |
+| FP8 | 77.0347 | 43.2571 | 57.4769 |
+
+KITTI uses all 3,769 validation frames; nuScenes uses all 6,019 with its native center-distance protocol. FP16 dense operators use FP16 matrix accumulation (33 across both datasets), while the five FP16 deconvolution GEMMs use FP32. All 76 BF16/FP8 operators use FP32 matrix accumulation. Captures cover one frozen training frame per dataset/tier; formal shape/tactic and comparison-policy review remains pending.
+
+The INT4 audit compiled sixteen routes and executed ten on the RTX 5080. Both legal signed-INT4 PTX shapes, sm_120/sm_120a, O0/O2/O3 and portable compute_80 driver JIT execute physical S8/S8 arithmetic. Static sm_80/sm_89 controls emit S4/S4; sm_90 emits S8/S8. The older-target controls were compiled, not run on those GPUs. The tested routes cannot establish native W4A4; this is not a universal claim about every future toolchain. A concrete five-native-tier versus explicitly-emulated-sixth-regime decision is prepared in experiments/phase_a_setup/2026-10-07-int4-target-matrix/DECISION.md. Neither scope option has been applied; an explicit decision is pending.
+
+Session checklist:
+- [x] Compile sixteen INT4 routes and capture ten actual SM120 executions with positive/negative numerical checks.
+- [x] Resolve exact individual operator identities in six matched floating candidates, preserving historical source hashes and rejected opaque proofs.
+- [x] Finish all six full native accuracy evaluations and save 60 ResultRows.
+- [x] Pass 246 Docker/GPU regression tests (26 retained warnings), including ambiguous/unknown mapping rejection, direct FP16 weight rounding and actual six-tier detector checks.
+- [x] Prepare and freeze the concrete INT4 scope decision, without applying a scope change.
+- [ ] Receive an explicit INT4 scope decision; the current 24-cell requirement remains active.
+- [ ] Integrate matched PointPillars families into the study dispatcher and complete the twelve currently missing registered native paths (eight if five native tiers are explicitly approved).
+- [ ] Complete all active measurement contracts, including comparison and captured shape/tactic policies, and obtain explicit A5 acceptance before Phase B.
+
+Evidence: experiments/phase_a_setup/2026-10-07-visible-family-review/review.json and README.md, linked setup/accuracy/capture proofs and INT4 matrix; results/csvs/phase_a_pointpillars_visible_family_accuracy.csv. The unchanged inventory remains 12/24 execution cells and 0/24 reviewed measurement contracts. These are prerequisite accuracy/arithmetic results; no new latency, energy, stage-share, Observation E1–E4 or replay result is claimed. No new study figure is added.
+
+**Previous session (2026-10-07T14:03:32.956179+00:00, executing the next prerequisite steps):**
 Tested two narrowly specified, training-only INT8 calibration corrections on
 KITTI before consulting held-out accuracy: NVIDIA-style histogram MSE ranges
 and an activation-only output-reconstruction variant inspired by EasyQuant.
@@ -1469,6 +1496,27 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       differ meaningfully across configs — check after Phase B
 
 ## Decisions Log
+
+- **2026-10-07 — Bind every floating operator to its exact runtime identity.**
+  Falsifiable prerequisite: do TensorRT level-1 engines expose identities that
+  let every weighted PointPillars operator be audited while preserving the
+  frozen checkpoint and a matched FP16 baseline? Six candidates pass 114
+  executed operator/tier proofs using exact Myelin/inspector identities or
+  unique ordinary layers; no launch-order assignment. Singleton downsampling
+  is accepted only with a pinned one-weighted-operator graph. These are
+  established backend/compiler controls, not a new quantization technique.
+  The builder setting and graph/scale inheritance were fixed before full AP.
+  Historical opaque proofs stay rejected; policy review and registration
+  remain pending.
+
+- **2026-10-07 — Bound native INT4 feasibility before changing study scope.**
+  Sixteen compile routes and ten SM120 executions reject the tested PTX
+  target/optimization/JIT remedies as native INT4: all executions are S8/S8.
+  Older-target controls are static evidence; no universal future-toolchain
+  impossibility claim is made. Five native tiers and an explicitly emulated
+  sixth regime are prepared as concrete scope options, neither applied.
+  Retain all 24 current cells and the A5 gate pending an explicit decision.
+
 
 - **2026-10-07 — Test established calibration objectives without adding
   training or relaxing the INT8 scope.** Falsifiable claim: training-only

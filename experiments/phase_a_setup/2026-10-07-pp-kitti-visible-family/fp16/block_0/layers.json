@@ -1,0 +1,382 @@
+{
+  "Layers": [
+    {
+      "Name": "Reformatting CopyNode for Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "spatial_features",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            496,
+            432
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            496,
+            432
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    },
+    {
+      "Name": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            496,
+            432
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.3/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        2,
+        2
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 64,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Half",
+        "Count": 36864
+      },
+      "Bias": {
+        "Type": "Half",
+        "Count": 64
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+      "TacticValue": "0xb4bec086187edcfc",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.0/Pad]\u001e[ONNX Layer: /block/block.1/Conv]\u001e[ONNX Layer: /block/block.3/Relu]"
+    },
+    {
+      "Name": "/block/block.4/Conv + /block/block.6/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.3/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.6/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 64,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Half",
+        "Count": 36864
+      },
+      "Bias": {
+        "Type": "Half",
+        "Count": 64
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+      "TacticValue": "0xb4bec086187edcfc",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001e[ONNX Layer: /block/block.6/Relu]"
+    },
+    {
+      "Name": "/block/block.7/Conv + /block/block.9/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.6/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.9/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 64,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Half",
+        "Count": 36864
+      },
+      "Bias": {
+        "Type": "Half",
+        "Count": 64
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+      "TacticValue": "0xb4bec086187edcfc",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001e[ONNX Layer: /block/block.9/Relu]"
+    },
+    {
+      "Name": "/block/block.10/Conv + /block/block.12/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.9/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /block/block.10/Conv + /block/block.12/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 64,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Half",
+        "Count": 36864
+      },
+      "Bias": {
+        "Type": "Half",
+        "Count": 64
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+      "TacticValue": "0xb4bec086187edcfc",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001e[ONNX Layer: /block/block.12/Relu]"
+    },
+    {
+      "Name": "Reformatting CopyNode for Output Tensor 0 to /block/block.10/Conv + /block/block.12/Relu",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to /block/block.10/Conv + /block/block.12/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            248,
+            216
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    }
+  ],
+  "Bindings": [
+    "spatial_features",
+    "spatial_features_2d"
+  ]
+}

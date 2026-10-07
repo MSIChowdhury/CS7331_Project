@@ -1,0 +1,101 @@
+{
+  "Layers": [
+    {
+      "Name": "__myl_CastMulMinMaxCast_myl0_0",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "spatial_features",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d_fp16'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "TacticName": "__myl_CastMulMinMaxCast_0x71e0dd9c3668e92006a6228ba270352b",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: fp32_to_fp16_boundary]\u001f[ONNX Layer: /block/block.0/Conv_activation_q]"
+    },
+    {
+      "Name": "/block/block_0/Conv_myl0_1",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "spatial_features_2d_fp16'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_3",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "TacticName": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x32_bias_f16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.0/Conv]\u001f[ONNX Layer: /block/block.0/Conv_activation_dq]\u001f[ONNX Layer: /block/block.0/Conv_weight_dq]\u001f[ONNX Layer: /block/block.2/Relu]"
+    },
+    {
+      "Name": "__myl_Cast_myl0_2",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_3",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "TacticName": "__myl_Cast_0xc21cecd39b72ce1f0c7d703988a58029",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: fp16_to_fp32_boundary]"
+    }
+  ],
+  "Bindings": [
+    "spatial_features",
+    "spatial_features_2d"
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "manifest_path": "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "calibration_ids": [
+    "000095",
+    "000131",
+    "000142",
+    "000198",
+    "000221",
+    "000294",
+    "000339",
+    "000344",
+    "000539",
+    "000573",
+    "000786",
+    "000906",
+    "000910",
+    "000927",
+    "001160",
+    "001220",
+    "001361",
+    "001362",
+    "001373",
+    "001393",
+    "001406",
+    "001447",
+    "001493",
+    "001668",
+    "001677",
+    "001716",
+    "001806",
+    "001916",
+    "001922",
+    "002020",
+    "002065",
+    "002106",
+    "002141",
+    "002175",
+    "002301",
+    "002360",
+    "002426",
+    "002443",
+    "002459",
+    "002536",
+    "002762",
+    "002946",
+    "003064",
+    "003097",
+    "003472",
+    "003510",
+    "003513",
+    "003537",
+    "003687",
+    "003817",
+    "003846",
+    "003919",
+    "003974",
+    "004043",
+    "004052",
+    "004114",
+    "004194",
+    "004200",
+    "004351",
+    "004358",
+    "004522",
+    "004876",
+    "004883",
+    "004950",
+    "005003",
+    "005130",
+    "005171",
+    "005344",
+    "005387",
+    "005403",
+    "005491",
+    "005493",
+    "005569",
+    "005627",
+    "005674",
+    "005690",
+    "005701",
+    "005795",
+    "005846",
+    "006094",
+    "006160",
+    "006207",
+    "006259",
+    "006485",
+    "006600",
+    "006631",
+    "006639",
+    "006684",
+    "006691",
+    "006699",
+    "006716",
+    "006835",
+    "007018",
+    "007108",
+    "007137",
+    "007151",
+    "007191",
+    "007226",
+    "007236",
+    "007268"
+  ],
+  "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+  "config_sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8",
+  "dataset_config_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "normalization": "VFE/head and GEMM deblock BatchNorm FP32; convolution inference BN folded into TRT weighted kernels",
+  "timestamp_utc": "2026-10-07T19:12:19.528921+00:00",
+  "status": "passed",
+  "kind": "pointpillars_visible_float_candidate",
+  "precisions": [
+    "fp16",
+    "bf16",
+    "fp8"
+  ],
+  "total_weighted_operator_count": 19,
+  "weighted_fallbacks": [],
+  "blocks": [
+    {
+      "block": 0,
+      "engines": {
+        "fp16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_0/cache/backbone_fp16.engine",
+          "engine_sha256": "7c401a10b0517472070ce6eeea5a1ab1f1c226c11241c508cfb0e9b296a53fa2",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_0/layers.json",
+          "inspector_sha256": "229867d39fcae979a8cf09d84681bb9567842116161b0dbe27a2067c33aae150",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_0/cache/block.onnx",
+          "onnx_sha256": "07b6b3a238739901438b534c696ccb6229fbc9a454d156806109c2c04764a237",
+          "coverage": {
+            "convolution_layers": 4,
+            "fp16_convolution_layers": 4,
+            "native_convolution_layers": 4,
+            "fp16_layers": [
+              "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "/block/block.4/Conv + /block/block.6/Relu",
+              "/block/block.7/Conv + /block/block.9/Relu",
+              "/block/block.10/Conv + /block/block.12/Relu"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.005394885316491127
+            },
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.004987847991287708
+            },
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.006200922653079033
+            }
+          ]
+        },
+        "bf16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_0/cache/backbone_bf16.engine",
+          "engine_sha256": "583b3bc45b6f64d6cc2ccb9f618f10b1f5c855e7d4a09d7d99fd615c5496ce5f",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_0/layers.json",
+          "inspector_sha256": "219ab2db6e128ab49ef1d1215c13456eb16a0e294490ab801655ba7d9ff5937b",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_0/cache/block.onnx",
+          "onnx_sha256": "07b6b3a238739901438b534c696ccb6229fbc9a454d156806109c2c04764a237",
+          "coverage": {
+            "convolution_layers": 4,
+            "bf16_convolution_layers": 4,
+            "native_convolution_layers": 4,
+            "bf16_layers": [
+              "/block/block_1/Conv_myl1_1",
+              "/block/block_4/Conv_myl1_2",
+              "/block/block_7/Conv_myl1_3",
+              "/block/block_10/Conv_myl1_4"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 6.491802196251228e-05
+            },
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.00010438438039273024
+            },
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 8.420267113251612e-05
+            }
+          ]
+        },
+        "fp8": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_0/cache/backbone_fp8.engine",
+          "engine_sha256": "d229d1d2dba10218a566a2091ea5c249344cf9a4451172f409d10e7c4600df78",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_0/layers.json",
+          "inspector_sha256": "1ea17ab3bb763d22ab6f0c28c4a6a373ba9ea6499d68c094e9a71f69eda9af1c",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_0/cache/block.onnx",
+          "onnx_sha256": "194c7b38f461bc1f9e992952cf08292b94bb9b2b549481a15445df48a5bdc94e",
+          "coverage": {
+            "convolution_layers": 4,
+            "fp8_convolution_layers": 4,
+            "native_convolution_layers": 4,
+            "fp8_layers": [
+              "/block/block_1/Conv_myl0_1",
+              "/block/block_4/Conv_myl0_2",
+              "/block/block_7/Conv_myl0_3",
+              "/block/block_10/Conv_myl0_4"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                496,
+                432
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "block": 1,
+      "engines": {
+        "fp16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_1/cache/backbone_fp16.engine",
+          "engine_sha256": "50c442b9fadd6ea4862315108958f093147850c7aab8e09a81d0f476b920917b",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_1/layers.json",
+          "inspector_sha256": "143435f7775f8f363f147561c7d5906e1f48f7810ad084a97b9b74622e4d5895",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_1/cache/block.onnx",
+          "onnx_sha256": "71efdeb1e3a3bb63c76c35e77b3c85365a317267c4c6c3b3f2a287b67d069089",
+          "coverage": {
+            "convolution_layers": 6,
+            "fp16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "fp16_layers": [
+              "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "/block/block.4/Conv + /block/block.6/Relu",
+              "/block/block.7/Conv + /block/block.9/Relu",
+              "/block/block.10/Conv + /block/block.12/Relu",
+              "/block/block.13/Conv + /block/block.15/Relu",
+              "/block/block.16/Conv + /block/block.18/Relu"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        },
+        "bf16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_1/cache/backbone_bf16.engine",
+          "engine_sha256": "1710f9c1a9714b9d2e78dba08cf6af1d9816726d2f38e76e29ac49c205bb3dec",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_1/layers.json",
+          "inspector_sha256": "31ccc75e1c1a21fe77b95a0f2906953a4fb84e21441e8e287b3391045975f234",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_1/cache/block.onnx",
+          "onnx_sha256": "71efdeb1e3a3bb63c76c35e77b3c85365a317267c4c6c3b3f2a287b67d069089",
+          "coverage": {
+            "convolution_layers": 6,
+            "bf16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "bf16_layers": [
+              "/block/block_1/Conv_myl1_1",
+              "/block/block_4/Conv_myl1_2",
+              "/block/block_7/Conv_myl1_3",
+              "/block/block_10/Conv_myl1_4",
+              "/block/block_13/Conv_myl1_5",
+              "/block/block_16/Conv_myl1_6"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0004992565372958779
+            },
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0005190283409319818
+            },
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.00029794417787343264
+            }
+          ]
+        },
+        "fp8": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_1/cache/backbone_fp8.engine",
+          "engine_sha256": "208bfd8e58daaf1d89acb5b405eb07e11bae092be13f01f5e179e46343793d2b",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_1/layers.json",
+          "inspector_sha256": "192687ce13380d8ce446e66dbbf04b1992f1445963c05b9885831c1a52aac2cf",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_1/cache/block.onnx",
+          "onnx_sha256": "0996cdeaa44ca6ae50e5534625003babb6ede3bc8752a2c9e3b488211da65bf6",
+          "coverage": {
+            "convolution_layers": 6,
+            "fp8_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "fp8_layers": [
+              "/block/block_1/Conv_myl0_1",
+              "/block/block_4/Conv_myl0_2",
+              "/block/block_7/Conv_myl0_3",
+              "/block/block_10/Conv_myl0_4",
+              "/block/block_13/Conv_myl0_5",
+              "/block/block_16/Conv_myl0_6"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                248,
+                216
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "block": 2,
+      "engines": {
+        "fp16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_2/cache/backbone_fp16.engine",
+          "engine_sha256": "7ac77701e14406f78db23b8fa8a5b01913beec0906856c94c64656ae332767d1",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_2/layers.json",
+          "inspector_sha256": "0174366b9740199e7adbf720ed6cf01fe039c21f571233346f269970f8979ab2",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp16/block_2/cache/block.onnx",
+          "onnx_sha256": "1718d8b6786a031bd76852a8df5e9605445e469189865df397e303881567260c",
+          "coverage": {
+            "convolution_layers": 6,
+            "fp16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "fp16_layers": [
+              "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "/block/block.4/Conv + /block/block.6/Relu",
+              "/block/block.7/Conv + /block/block.9/Relu",
+              "/block/block.10/Conv + /block/block.12/Relu",
+              "/block/block.13/Conv + /block/block.15/Relu",
+              "/block/block.16/Conv + /block/block.18/Relu"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        },
+        "bf16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_2/cache/backbone_bf16.engine",
+          "engine_sha256": "c4888affa2a75b7e2585b2b091b912ac3c2bb4e7ac1e3b6a541e293765d958ac",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_2/layers.json",
+          "inspector_sha256": "688291515e4fd1ea4efc857f5ab957c9bb0c82f8d6566e1745fb42e26a7f38c8",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/bf16/block_2/cache/block.onnx",
+          "onnx_sha256": "1718d8b6786a031bd76852a8df5e9605445e469189865df397e303881567260c",
+          "coverage": {
+            "convolution_layers": 6,
+            "bf16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "bf16_layers": [
+              "/block/block_1/Conv_myl1_1",
+              "/block/block_4/Conv_myl1_2",
+              "/block/block_7/Conv_myl1_3",
+              "/block/block_10/Conv_myl1_4",
+              "/block/block_13/Conv_myl1_5",
+              "/block/block_16/Conv_myl1_6"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        },
+        "fp8": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_2/cache/backbone_fp8.engine",
+          "engine_sha256": "66a5568bd612e833f2d0c659129346fe0f85796fafe442aae014404516b85a56",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_2/layers.json",
+          "inspector_sha256": "5e6b55983ab62f5df16e795d2e5250fe878027e9ad650c128ce145bab2080dee",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/fp8/block_2/cache/block.onnx",
+          "onnx_sha256": "e2f55e0bea2a996898536a2007e830725eaab8955b1132da46736b8797933272",
+          "coverage": {
+            "convolution_layers": 6,
+            "fp8_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "fp8_layers": [
+              "/block/block_1/Conv_myl0_1",
+              "/block/block_4/Conv_myl0_2",
+              "/block/block_7/Conv_myl0_3",
+              "/block/block_10/Conv_myl0_4",
+              "/block/block_13/Conv_myl0_5",
+              "/block/block_16/Conv_myl0_6"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                124,
+                108
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "deconv_input_scales": {
+    "fp16": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bf16": [
+      0.04827008928571429,
+      0.014578683035714286,
+      0.017857142857142856
+    ],
+    "fp8": [
+      0.048130580357142856,
+      0.014133998325892858,
+      0.020682198660714284
+    ]
+  },
+  "builder_optimization_level": 1,
+  "pipeline_checks": {
+    "fp16": [
+      {
+        "frame": "000095",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 23
+      },
+      {
+        "frame": "000131",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 26
+      }
+    ],
+    "bf16": [
+      {
+        "frame": "000095",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 24
+      },
+      {
+        "frame": "000131",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 27
+      }
+    ],
+    "fp8": [
+      {
+        "frame": "000095",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 25
+      },
+      {
+        "frame": "000131",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 29
+      }
+    ]
+  },
+  "deconv_checks": [
+    {
+      "precision": "fp16",
+      "branch": 0,
+      "frame": "000095",
+      "relative_l2": 0.0002091764035867527
+    },
+    {
+      "precision": "fp16",
+      "branch": 0,
+      "frame": "000131",
+      "relative_l2": 0.00020901640527881682
+    },
+    {
+      "precision": "fp16",
+      "branch": 0,
+      "frame": "000142",
+      "relative_l2": 0.00021000001288484782
+    },
+    {
+      "precision": "fp16",
+      "branch": 1,
+      "frame": "000095",
+      "relative_l2": 0.00021068693604320288
+    },
+    {
+      "precision": "fp16",
+      "branch": 1,
+      "frame": "000131",
+      "relative_l2": 0.00020870522712357342
+    },
+    {
+      "precision": "fp16",
+      "branch": 1,
+      "frame": "000142",
+      "relative_l2": 0.00021180833573453128
+    },
+    {
+      "precision": "fp16",
+      "branch": 2,
+      "frame": "000095",
+      "relative_l2": 0.00020697673608083278
+    },
+    {
+      "precision": "fp16",
+      "branch": 2,
+      "frame": "000131",
+      "relative_l2": 0.0002072162606054917
+    },
+    {
+      "precision": "fp16",
+      "branch": 2,
+      "frame": "000142",
+      "relative_l2": 0.0002067306195385754
+    },
+    {
+      "precision": "bf16",
+      "branch": 0,
+      "frame": "000095",
+      "relative_l2": 0.0016605086857452989
+    },
+    {
+      "precision": "bf16",
+      "branch": 0,
+      "frame": "000131",
+      "relative_l2": 0.0016626035794615746
+    },
+    {
+      "precision": "bf16",
+      "branch": 0,
+      "frame": "000142",
+      "relative_l2": 0.0016638906672596931
+    },
+    {
+      "precision": "bf16",
+      "branch": 1,
+      "frame": "000095",
+      "relative_l2": 0.0016684484435245395
+    },
+    {
+      "precision": "bf16",
+      "branch": 1,
+      "frame": "000131",
+      "relative_l2": 0.0016620517708361149
+    },
+    {
+      "precision": "bf16",
+      "branch": 1,
+      "frame": "000142",
+      "relative_l2": 0.001665252959355712
+    },
+    {
+      "precision": "bf16",
+      "branch": 2,
+      "frame": "000095",
+      "relative_l2": 0.0016621323302388191
+    },
+    {
+      "precision": "bf16",
+      "branch": 2,
+      "frame": "000131",
+      "relative_l2": 0.0016614582855254412
+    },
+    {
+      "precision": "bf16",
+      "branch": 2,
+      "frame": "000142",
+      "relative_l2": 0.001646445132791996
+    },
+    {
+      "precision": "fp8",
+      "branch": 0,
+      "frame": "000095",
+      "relative_l2": 0.0016335610998794436
+    },
+    {
+      "precision": "fp8",
+      "branch": 0,
+      "frame": "000131",
+      "relative_l2": 0.0016435757279396057
+    },
+    {
+      "precision": "fp8",
+      "branch": 0,
+      "frame": "000142",
+      "relative_l2": 0.0016281408024951816
+    },
+    {
+      "precision": "fp8",
+      "branch": 1,
+      "frame": "000095",
+      "relative_l2": 0.0016912739956751466
+    },
+    {
+      "precision": "fp8",
+      "branch": 1,
+      "frame": "000131",
+      "relative_l2": 0.0016669654287397861
+    },
+    {
+      "precision": "fp8",
+      "branch": 1,
+      "frame": "000142",
+      "relative_l2": 0.0016963264206424356
+    },
+    {
+      "precision": "fp8",
+      "branch": 2,
+      "frame": "000095",
+      "relative_l2": 0.0016620547976344824
+    },
+    {
+      "precision": "fp8",
+      "branch": 2,
+      "frame": "000131",
+      "relative_l2": 0.0016621319809928536
+    },
+    {
+      "precision": "fp8",
+      "branch": 2,
+      "frame": "000142",
+      "relative_l2": 0.0016592203173786402
+    }
+  ],
+  "calibration_policy": "Inherit original frozen 100-training-identity FP8 graphs/scales; no recipe re-selection or held-out feedback",
+  "matched_baseline_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+  "study_results": false,
+  "phase_b_ready": false,
+  "accuracy": "not evaluated",
+  "latency": "not benchmarked",
+  "linked_evidence_sha256": {
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-float-backend/setup.json": "adabb00c080688dc344777acec2cb85dc33a58d9a4e9d7d2a6644059d5cb1dea",
+    "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/setup.json": "20ccd55745616e95874c1c5bc3d8bd4905a7a36be05a2f6de3bb48c39d7c8ed3"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_pointpillars_gemm_backend.py": "8c02f6c958b65e55b6b944b1052088f71a3a77fc14747d0258741f4b3ad343f0",
+    "src/pipeline/pointpillars_gemm_backend.py": "88d62441697684d061e1329f570df50cf6200647f0c38dc86d05309796905f9f",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/prepare_pointpillars_float_backend.py": "ea158f6db9dd7d74816f9037ed812e8c39feb2f817cb65d961590c5d4d417c07",
+    "src/pipeline/pointpillars_float_backend.py": "710470d5f183818f47622c7550fb911a603b286e7d7b1cdb484ccfb22321fe08",
+    "src/pipeline/native_float_deconv.py": "266ca4791d012c10f313209eaf2f55a918f22ee1ab7d9233746f70db875c9cdb",
+    "src/pipeline/native_fp4.py": "b7958bdcb75b70f79d65f09a209b10301e6948c15d00e101ac38d7b5ca55a3aa",
+    "/workspace/scripts/prepare_visible_pointpillars.py": "b7c3ae9de4ede9c39c98a369d68d8fa745507b10ae93f260c34bbfccb062b889",
+    "src/pipeline/visible_pointpillars_backend.py": "968bf02e3d98c17b3dbf881a9b2dc9b039702ba5f444c5695691518a39fd4648",
+    "src/pipeline/visible_trt.py": "29296b3ba412d3346754a9b3afc83902508bc407ee76871a66f6a5547d02e04b"
+  },
+  "elapsed_seconds": 21.078803735999827
+}

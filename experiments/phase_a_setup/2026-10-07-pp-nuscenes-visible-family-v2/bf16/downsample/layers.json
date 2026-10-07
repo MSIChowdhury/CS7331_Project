@@ -1,0 +1,171 @@
+{
+  "Layers": [
+    {
+      "Name": "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[/block/block.0/Conv.../block/block.2/Relu]}",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "spatial_features",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to {ForeignNode[/block/block.0/Conv.../block/block.2/Relu]}",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    },
+    {
+      "Name": "__myl_Cast_myl1_0",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to {ForeignNode[/block/block.0/Conv.../block/block.2/Relu]}",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_0/Conv_output_0'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_Cast_0xbced0279fade1d163ee95c09b81df94f",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.0/Conv]"
+    },
+    {
+      "Name": "/block/block_0/Conv_myl1_1",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_0/Conv_output_0'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_3",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_indexed_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x32x32_stage3_warpsize4x1x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.0/Conv]"
+    },
+    {
+      "Name": "__myl_CastRelu_myl1_2",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_3",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to {ForeignNode[/block/block.0/Conv.../block/block.2/Relu]}",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "TacticName": "__myl_CastRelu_0xea05653d308de720186792fdbb5b4ebc",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.2/Relu]"
+    },
+    {
+      "Name": "Reformatting CopyNode for Output Tensor 0 to {ForeignNode[/block/block.0/Conv.../block/block.2/Relu]}",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to {ForeignNode[/block/block.0/Conv.../block/block.2/Relu]}",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    }
+  ],
+  "Bindings": [
+    "spatial_features",
+    "spatial_features_2d"
+  ]
+}

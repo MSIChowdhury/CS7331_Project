@@ -1,0 +1,318 @@
+{
+  "Layers": [
+    {
+      "Name": "__myl_Cast_myl0_0",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "spatial_features",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to {ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_Cast_0x7a9d820fd1f08208baecdf3fdd65f7f1",
+      "StreamId": 0,
+      "Metadata": ""
+    },
+    {
+      "Name": "__myl_Move_myl1_0",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to {ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_3/Relu_output_0'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_Move_0x65afceca3d01ae7bd98cdfe6e5844e1d",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.1/Conv]\u001f[ONNX Layer: /block/block.3/Relu]"
+    },
+    {
+      "Name": "/block/block_1/Conv_myl1_1",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_3/Relu_output_0'.1_2",
+          "Dimensions": [
+            1,
+            64,
+            256,
+            256
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_6/Relu_output_0'.1_3",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.1/Conv]\u001f[ONNX Layer: /block/block.3/Relu]"
+    },
+    {
+      "Name": "/block/block_4/Conv_myl1_2",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_6/Relu_output_0'.1_3",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_9/Relu_output_0'.1_4",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001f[ONNX Layer: /block/block.6/Relu]"
+    },
+    {
+      "Name": "/block/block_7/Conv_myl1_3",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_9/Relu_output_0'.1_4",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_12/Relu_output_0'.1_5",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001f[ONNX Layer: /block/block.9/Relu]"
+    },
+    {
+      "Name": "/block/block_10/Conv_myl1_4",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_12/Relu_output_0'.1_5",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_15/Relu_output_0'.1_6",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001f[ONNX Layer: /block/block.12/Relu]"
+    },
+    {
+      "Name": "/block/block_13/Conv_myl1_5",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_15/Relu_output_0'.1_6",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__mye899_7",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.13/Conv]\u001f[ONNX Layer: /block/block.15/Relu]"
+    },
+    {
+      "Name": "/block/block_16/Conv_myl1_6",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "__mye899_7",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_8",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x16",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001f[ONNX Layer: /block/block.18/Relu]"
+    },
+    {
+      "Name": "__myl_Tran_myl1_7",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_8",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to {ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "TacticName": "__myl_Tran_0x4e1ab5fca75a352a9b43877361b20d3a",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001f[ONNX Layer: /block/block.18/Relu]"
+    },
+    {
+      "Name": "__myl_Cast_myl2_0",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to {ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "BFloat16"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "TacticName": "__myl_Cast_0x57411468929b3eaf2f0e97ef167ce557",
+      "StreamId": 0,
+      "Metadata": ""
+    }
+  ],
+  "Bindings": [
+    "spatial_features",
+    "spatial_features_2d"
+  ]
+}

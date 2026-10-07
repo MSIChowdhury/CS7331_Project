@@ -1,0 +1,199 @@
+{
+  "timestamp_utc": "2026-10-07T19:39:48.251205+00:00",
+  "status": "passed",
+  "kind": "matched_pointpillars_visible_operator_review",
+  "configurations": {
+    "pointpillars_kitti": {
+      "validation_frames": 3769,
+      "tiers": {
+        "fp16": {
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 77.2678
+          },
+          "individually_identified_weighted_operators": 19,
+          "accumulator_operator_counts": {
+            "FP16": 16,
+            "FP32": 3
+          },
+          "native_proof": {
+            "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/kitti-fp16/proof.json",
+            "sha256": "8c564d22b33dc23edf83ec11845f6e4b3880cc4ffde705217eaac18adc702411"
+          },
+          "comparison_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+          "shape_tactic_generalization": "not established",
+          "measurement_contract_review": "pending"
+        },
+        "bf16": {
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 77.2865
+          },
+          "individually_identified_weighted_operators": 19,
+          "accumulator_operator_counts": {
+            "FP32": 19
+          },
+          "native_proof": {
+            "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/kitti-bf16/proof.json",
+            "sha256": "9167ed01ef8311919cc311440420f1f99519572119c38ea3a2ddb455113fe3fb"
+          },
+          "comparison_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+          "shape_tactic_generalization": "not established",
+          "measurement_contract_review": "pending"
+        },
+        "fp8": {
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 77.0347
+          },
+          "individually_identified_weighted_operators": 19,
+          "accumulator_operator_counts": {
+            "FP32": 19
+          },
+          "native_proof": {
+            "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/kitti-fp8/proof.json",
+            "sha256": "d2d9cef8ef56b0d8960f9befaf34c780bdbd877591e4c0b2df8ad887f1e2bf87"
+          },
+          "comparison_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+          "shape_tactic_generalization": "not established",
+          "measurement_contract_review": "pending"
+        }
+      },
+      "normalization": "VFE/head and GEMM deblock BatchNorm FP32; convolution inference BN folded into TRT weighted kernels",
+      "calibration_policy": "Inherit original frozen 100-training-identity FP8 graphs/scales; no recipe re-selection or held-out feedback"
+    },
+    "pointpillars_nuscenes": {
+      "validation_frames": 6019,
+      "tiers": {
+        "fp16": {
+          "full_accuracy": {
+            "mAP_percent": 44.669870186438,
+            "NDS_percent": 58.27317367054583
+          },
+          "individually_identified_weighted_operators": 19,
+          "accumulator_operator_counts": {
+            "FP16": 17,
+            "FP32": 2
+          },
+          "native_proof": {
+            "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/nuscenes-fp16/proof.json",
+            "sha256": "e62bf6f9c3504ef84416dcab6836b7ec2a31e34c7ab89697bf0bad8db561950e"
+          },
+          "comparison_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+          "shape_tactic_generalization": "not established",
+          "measurement_contract_review": "pending"
+        },
+        "bf16": {
+          "full_accuracy": {
+            "mAP_percent": 44.68657568664245,
+            "NDS_percent": 58.2705290936355
+          },
+          "individually_identified_weighted_operators": 19,
+          "accumulator_operator_counts": {
+            "FP32": 19
+          },
+          "native_proof": {
+            "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/nuscenes-bf16/proof.json",
+            "sha256": "b8c759bce0ed2248cdd5ad6fd8263ab055b38679f87e6c5dffd40b3b6ce1ffb7"
+          },
+          "comparison_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+          "shape_tactic_generalization": "not established",
+          "measurement_contract_review": "pending"
+        },
+        "fp8": {
+          "full_accuracy": {
+            "mAP_percent": 43.25706874082278,
+            "NDS_percent": 57.47688658477094
+          },
+          "individually_identified_weighted_operators": 19,
+          "accumulator_operator_counts": {
+            "FP32": 19
+          },
+          "native_proof": {
+            "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/nuscenes-fp8/proof.json",
+            "sha256": "b1c1cbcea006f39e92e587027c113e27e69e1c5f9ee409411e95c80ffbd5fe86"
+          },
+          "comparison_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+          "shape_tactic_generalization": "not established",
+          "measurement_contract_review": "pending"
+        }
+      },
+      "normalization": "VFE/head and GEMM deblock BatchNorm FP32; convolution inference BN folded into TRT weighted kernels",
+      "calibration_policy": "Inherit original frozen 100-training-identity FP8 graphs/scales; no recipe re-selection or held-out feedback"
+    }
+  },
+  "native_operator_precision_pairs": 114,
+  "matrix_accumulator_operator_counts": {
+    "FP16": 33,
+    "FP32": 81
+  },
+  "int4_audit": {
+    "compiled_routes": 16,
+    "executed_sm120_routes": 10,
+    "native_int4_verified": false,
+    "executed_physical_operands": "S8/S8",
+    "scope_revision": "prepared, awaiting explicit decision"
+  },
+  "regression_tests": {
+    "passed": 246,
+    "warnings": 26,
+    "elapsed_seconds": 90.29
+  },
+  "accuracy_ResultRows": 60,
+  "evidence": {
+    "int4_target_matrix": {
+      "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/review.json",
+      "sha256": "770713f3613ab524424da9dceca698520da7ea96f83e43d744b44ac4f9e5e115"
+    },
+    "scope_decision_prepared_not_applied": {
+      "path": "experiments/phase_a_setup/2026-10-07-int4-target-matrix/DECISION.md",
+      "sha256": "7ffbd6d49010bccb967d4a677d7a209acc574739b0ff2ac27f5e2e29d05420cb"
+    },
+    "visibility_audit": {
+      "path": "experiments/phase_a_setup/2026-10-07-trt-visibility-audit/review.json",
+      "sha256": "5681ae767483245de315705d9d495fa4d7abeec005f7999f805133d12e7bbf73"
+    },
+    "kitti_setup": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-family/setup.json",
+      "sha256": "1a78a1211ecb8c8950a152b63f0b9634d2621f5b5eb45c888516a7e145f37e39"
+    },
+    "kitti_accuracy": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+      "sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b"
+    },
+    "nuscenes_setup": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family-v2/setup.json",
+      "sha256": "2bad1298f8056d4ee03fd75f55dab6a3c06e1b1cae4a0be5be9f526e73a7043c"
+    },
+    "nuscenes_accuracy": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-accuracy/accuracy.json",
+      "sha256": "1debb5b3d773c8e546fc139a23d756848940756a96ecb11468258183fd247126"
+    },
+    "regressions": {
+      "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/full-tests.txt",
+      "sha256": "3130341acec6c1f55e52ff8a93c02b1b818567991da44aa48c8c5e3141f94fa6"
+    },
+    "preserved_historical_review": {
+      "path": "experiments/phase_a_setup/2026-10-07-backend-progress-review/review.json",
+      "sha256": "8c9709c94dac508dfc5c0bfb69c4fc5a292fc7fcf4f478d6ddcdd36ad2974eec"
+    },
+    "full_native_accuracy_ResultRows": {
+      "path": "results/csvs/phase_a_pointpillars_visible_family_accuracy.csv",
+      "sha256": "ebf13916a47ac36203924b5a27f464b43c7a12d1eac94488471a41534d217952"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/review_visible_pointpillars.py": "8c0bd08493ba8628923be37f74c9bd854a497ede1639322312552c335c40f3b3"
+  },
+  "execution_inventory_updated": false,
+  "registered_execution_cells": 12,
+  "reviewed_measurement_contract_cells": 0,
+  "required_current_contract_cells": 24,
+  "phase_b_ready": false,
+  "study_results": false,
+  "observations_E1_E4": "not measured",
+  "blockers": [
+    "INT4 tested native paths widen to S8/S8; explicit scope decision pending",
+    "Twelve missing complete native precision cells remain unregistered in the current inventory",
+    "New matched PointPillars families require dispatcher integration",
+    "Captured shape/tactic and comparison policies require review",
+    "All 24 current measurement contracts and explicit A5 remain required"
+  ]
+}

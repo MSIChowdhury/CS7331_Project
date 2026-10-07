@@ -1,0 +1,580 @@
+{
+  "timestamp_utc": "2026-10-07T19:22:42.559730+00:00",
+  "status": "passed",
+  "pipeline": "pointpillars",
+  "dataset": "nuscenes",
+  "precision": "fp8",
+  "setup_sha256": "2bad1298f8056d4ee03fd75f55dab6a3c06e1b1cae4a0be5be9f526e73a7043c",
+  "frame": "03dab2f26ac2455fbda1567321c706cf",
+  "warmup_calls": 10,
+  "native_weighted_kernel_count": 19,
+  "weighted_fallbacks": [],
+  "coverage": {
+    "dense_conv": 17,
+    "deconv_gemm": 2
+  },
+  "kernels": [
+    {
+      "kernel_id": 1,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "logical_operator": "backbone_2d.blocks.0//block/block_1/Conv_myl0_1",
+      "engine_layer": "/block/block_1/Conv_myl0_1",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_62...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.0"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 2,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "logical_operator": "backbone_2d.blocks.0//block/block_4/Conv_myl0_2",
+      "engine_layer": "/block/block_4/Conv_myl0_2",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_62...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.0"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 3,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "logical_operator": "backbone_2d.blocks.0//block/block_7/Conv_myl0_3",
+      "engine_layer": "/block/block_7/Conv_myl0_3",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_62...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.0"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 4,
+      "component": "dense_conv",
+      "logical_range": "blocks.0",
+      "logical_operator": "backbone_2d.blocks.0//block/block_10/Conv_myl0_4",
+      "engine_layer": "/block/block_10/Conv_myl0_4",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_62...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.0"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 7,
+      "component": "dense_conv",
+      "logical_range": "deblocks.0",
+      "logical_operator": "backbone_2d.deblocks.0//block/block_0/Conv_myl0_1",
+      "engine_layer": "/block/block_0/Conv_myl0_1",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_11...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x32_bias_f16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:deblocks.0"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 131072,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 10,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "logical_operator": "backbone_2d.blocks.1//block/block_1/Conv_myl0_1",
+      "engine_layer": "/block/block_1/Conv_myl0_1",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.1"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 294912,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 11,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "logical_operator": "backbone_2d.blocks.1//block/block_4/Conv_myl0_2",
+      "engine_layer": "/block/block_4/Conv_myl0_2",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.1"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 12,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "logical_operator": "backbone_2d.blocks.1//block/block_7/Conv_myl0_3",
+      "engine_layer": "/block/block_7/Conv_myl0_3",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.1"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 13,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "logical_operator": "backbone_2d.blocks.1//block/block_10/Conv_myl0_4",
+      "engine_layer": "/block/block_10/Conv_myl0_4",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.1"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 14,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "logical_operator": "backbone_2d.blocks.1//block/block_13/Conv_myl0_5",
+      "engine_layer": "/block/block_13/Conv_myl0_5",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.1"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 15,
+      "component": "dense_conv",
+      "logical_range": "blocks.1",
+      "logical_operator": "backbone_2d.blocks.1//block/block_16/Conv_myl0_6",
+      "engine_layer": "/block/block_16/Conv_myl0_6",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.1"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 22,
+      "component": "deconv_gemm",
+      "logical_range": "deblocks.1.0",
+      "logical_operator": "backbone_2d.deblocks.1.0",
+      "engine_layer": null,
+      "mapping_basis": "Unique deconvolution NVTX scope",
+      "trt_execution_group": null,
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_gemm_e4m3bf16_e4m3f32_f32_tn_n_tilesize64x128x64_stage4_warpsize2x2x1_tensor16x8x32_execute_kernel__5x_cublas",
+      "nvtx_stack": [
+        "bmq_pointpillars_deconv_fp8:deblocks.1.0",
+        "bmq_native_float_deconv_fp8:deblocks.1.0"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 32,
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 65536,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 29,
+      "component": "dense_conv",
+      "logical_range": "blocks.2",
+      "logical_operator": "backbone_2d.blocks.2//block/block_1/Conv_myl0_1",
+      "engine_layer": "/block/block_1/Conv_myl0_1",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.2"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 294912,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 30,
+      "component": "dense_conv",
+      "logical_range": "blocks.2",
+      "logical_operator": "backbone_2d.blocks.2//block/block_4/Conv_myl0_2",
+      "engine_layer": "/block/block_4/Conv_myl0_2",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.2"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 31,
+      "component": "dense_conv",
+      "logical_range": "blocks.2",
+      "logical_operator": "backbone_2d.blocks.2//block/block_7/Conv_myl0_3",
+      "engine_layer": "/block/block_7/Conv_myl0_3",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.2"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 32,
+      "component": "dense_conv",
+      "logical_range": "blocks.2",
+      "logical_operator": "backbone_2d.blocks.2//block/block_10/Conv_myl0_4",
+      "engine_layer": "/block/block_10/Conv_myl0_4",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.2"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 33,
+      "component": "dense_conv",
+      "logical_range": "blocks.2",
+      "logical_operator": "backbone_2d.blocks.2//block/block_13/Conv_myl0_5",
+      "engine_layer": "/block/block_13/Conv_myl0_5",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f32_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.2"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 34,
+      "component": "dense_conv",
+      "logical_range": "blocks.2",
+      "logical_operator": "backbone_2d.blocks.2//block/block_16/Conv_myl0_6",
+      "engine_layer": "/block/block_16/Conv_myl0_6",
+      "mapping_basis": "Exact Myelin operator NVTX identity matched to pinned inspector",
+      "trt_execution_group": "{ForeignNode[onnx::Conv_80...fp16_to_fp32_boundary]}",
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_t1r3s3_execute_kernel_trt",
+      "nvtx_stack": [
+        "bmq_pointpillars_dense_block_fp8:blocks.2"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 589824,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    },
+    {
+      "kernel_id": 41,
+      "component": "deconv_gemm",
+      "logical_range": "deblocks.2.0",
+      "logical_operator": "backbone_2d.deblocks.2.0",
+      "engine_layer": null,
+      "mapping_basis": "Unique deconvolution NVTX scope",
+      "trt_execution_group": null,
+      "source_graph_sha256": null,
+      "kernel_name": "sm89_xmma_gemm_e4m3bf16_e4m3f32_f32_tn_n_tilesize128x128x64_stage3_warpsize2x2x1_tensor16x8x32_execute_kernel__5x_cublas",
+      "nvtx_stack": [
+        "bmq_pointpillars_deconv_fp8:deblocks.2.0",
+        "bmq_native_float_deconv_fp8:deblocks.2.0"
+      ],
+      "compute_capability": "12.0",
+      "weighted_operand_instruction_precision": "E4M3/E4M3",
+      "native_instruction_variants": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 131072,
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "integer_weighted_execution": null,
+      "accumulator_precision": "FP32"
+    }
+  ],
+  "matrix_accumulator_operator_counts": {
+    "FP32": 19
+  },
+  "artifacts": {
+    "report": {
+      "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/nuscenes-fp8/cache/native_fp8.ncu-rep",
+      "sha256": "881d1ccd2d3f7028e50b63fbf74147d1ce384324fdb2739b17db72edbacc07f5"
+    },
+    "capture": {
+      "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/nuscenes-fp8/capture/capture.json",
+      "sha256": "67c3587c03bea110e8756fbcdbade4e2304e80905628b0bb760c3de968dabb70"
+    },
+    "filtered_instructions": {
+      "path": "experiments/phase_a_setup/2026-10-07-visible-family-proof/nuscenes-fp8/native_instructions.txt",
+      "sha256": "4e7d306b3e903ab0bf3efc184c9868067567a2d2d0979bd4a8a8874e59091dc6"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_pointpillars_gemm_backend.py": "8c02f6c958b65e55b6b944b1052088f71a3a77fc14747d0258741f4b3ad343f0",
+    "src/pipeline/pointpillars_gemm_backend.py": "88d62441697684d061e1329f570df50cf6200647f0c38dc86d05309796905f9f",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/prepare_pointpillars_float_backend.py": "ea158f6db9dd7d74816f9037ed812e8c39feb2f817cb65d961590c5d4d417c07",
+    "src/pipeline/pointpillars_float_backend.py": "710470d5f183818f47622c7550fb911a603b286e7d7b1cdb484ccfb22321fe08",
+    "src/pipeline/native_float_deconv.py": "266ca4791d012c10f313209eaf2f55a918f22ee1ab7d9233746f70db875c9cdb",
+    "src/pipeline/native_fp4.py": "b7958bdcb75b70f79d65f09a209b10301e6948c15d00e101ac38d7b5ca55a3aa",
+    "/workspace/scripts/prepare_visible_pointpillars_singleton.py": "2b9196c1709c6546afab74a3c71d0ed8f20ccb601493910eb4c3d80a986e31e9",
+    "src/pipeline/visible_pointpillars_backend.py": "968bf02e3d98c17b3dbf881a9b2dc9b039702ba5f444c5695691518a39fd4648",
+    "src/pipeline/visible_trt.py": "29296b3ba412d3346754a9b3afc83902508bc407ee76871a66f6a5547d02e04b",
+    "/workspace/scripts/capture_visible_pointpillars.py": "bc15fbf784f6554d2035640bb07b9b90ac2aaf88fb35064e9dc252925f3897ec",
+    "/workspace/scripts/summarize_visible_pointpillars.py": "7baed0ee5f2d3c6edab46d036aedd0898caa838d74c9813f1b58a9481738dc8e",
+    "scripts/summarize_native_float_deconv.py": "2bb0de119da5f72cf2c0e4acb6f9e4e2fcea89eb77fe429e807f08d97c6935e5",
+    "scripts/summarize_second_fp16_instructions.py": "de3a8f4e93d2d18daca403ed954d4754819095333f014d1aabba50c23c79eec7"
+  },
+  "study_results": false,
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "scope": "Executed weighted arithmetic on one frozen training frame; shape/tactic generalization not established",
+  "accumulator_basis": "Executed HMMA FP16/BF16 or QMMA E4M3 instruction types and PC-correlated counters; separate from BF16 GEMM output and FP32 bias/scaling/BN",
+  "deconv_output_dtype": "FP16 for FP16, BF16 for BF16/FP8 GEMM output; converted to FP32 before checkpoint bias/BatchNorm",
+  "counter_reader": "Nsight Compute Python Report Interface; inst_executed PC-correlated with sass_by_pc"
+}

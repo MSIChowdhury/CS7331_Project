@@ -1,0 +1,625 @@
+{
+  "pipeline": "pointpillars",
+  "dataset": "nuscenes",
+  "manifest_path": "experiments/phase_a_setup/2026-10-04-nuscenes-prepared/data_manifest.json",
+  "manifest_sha256": "b8326d28d4bef9d80d6787e6b39189e30321273ddebf99d8cd868bccaeea1ea4",
+  "calibration_ids": [
+    "03dab2f26ac2455fbda1567321c706cf",
+    "056a07a8b0824067acf26e5bbee5fc53",
+    "05b2ec9084ee476380b72ed417fd37b8",
+    "07eb4a3bd406496ea68f0b52d6d2dc26",
+    "08c2cce900654ce7a8dd8619efeed9fa",
+    "0b1c6e75aa3941f48fe90224f0b7ef0e",
+    "0ca38bc58e514d41ac3315eecb19c143",
+    "0ccae58ca1a44dc3ac2be3fd48389dd7",
+    "130140121c7d468d9b34e4513d5d210d",
+    "13fd69999dbd40729e20f1581533c20a",
+    "1c408f60c78c47f7b340c2b37b343bd2",
+    "215cacd4f1b04666b872e56d8c438813",
+    "218ee1af10404bec80a55540ce02da7c",
+    "2222b51be4744df0ac59aa9011e38f07",
+    "29d4913d7179422194076f15b78c8705",
+    "2be4dd3606fc497b849958c978e75ded",
+    "305fe92a00384ee4b5ba2f2a299e9476",
+    "3077b196c41f412abff03ce21dc59e96",
+    "30df6f9fbfb24535bd6170390910363a",
+    "31494c4ea0144bf7af429e4fe718a26d",
+    "31ee5418a48447979a4c0988acc0f7a9",
+    "33745dfe839a48c8818c035794125372",
+    "35a22665b0064e5a8af969de1dac93c1",
+    "3c058af2737a405186cf131e0747f30c",
+    "3c8837f0f11e4727b2f0400104dbc368",
+    "3dada2dc8f19436a9dbe7fe74ccecbd1",
+    "3e86ee01d3434a0590c8c9d8b99677dc",
+    "4106128b5c5047df85c115a60348b025",
+    "4542e4123a00495885573777bbfcec46",
+    "459348b417a841158ee74797913c6c38",
+    "489dab84f27d4a988ad7b7775d6ace83",
+    "49fadbef173a4828a266905a3212760d",
+    "4b6c01dfd845463f862dfa061ce5eb04",
+    "4c59ad832b3a4f78aeede9d7be1df5c3",
+    "4da483152c61425ea2d44a8fafea9380",
+    "525340874a8d4a7aa72d6822bf0d2353",
+    "525c43e5bf0a4855bdcb66601e03ee64",
+    "549394bde6e74752bb1af40ed4b6882b",
+    "56a15ee5e37b498badac3e8bce0ede54",
+    "5740fb549195468995aabd40d2d5b4fd",
+    "57eff8c75c0b415496e47d9084888fc4",
+    "5ab8ffed087249f4ad62b3d1bf10c741",
+    "5febf213de074246b3f2ad33b3a98df7",
+    "62a408ceec594d07969186735d32a036",
+    "6815668f201949a1a61673b4037ac7c0",
+    "69bc35440f5545169c6c29a713a138ce",
+    "6d9d99ad7cbb498ba899bd789d7b2283",
+    "6efdcfd5c8464008be6129bc0bf7cfad",
+    "76d25c04bbc24467a3477a1d3072675d",
+    "7d4136992f1843dcab09dd92ca70b09b",
+    "7e79994249324e1fb5a8c7668fc1da36",
+    "7ea06e26655b4b409aabd7a374820d4a",
+    "7f611811c7d14a8193cd183412e23960",
+    "85259150adbf4cdfab72f9cc07c0702e",
+    "8a99358aa5114f42b5d7628d61ed7095",
+    "8be44144802246d1b7e7970f47bd404d",
+    "8ea09347b46c4ef084fedc0b642b01f2",
+    "90c389eae9c44cdb98d145fa7282946b",
+    "930ddc579e87498d9e265808f18db6c5",
+    "93581f7f7f414972ab569e80cd924e00",
+    "956c13c68e904c4c86e6833221fc02b8",
+    "97a077ca84b04926bef7aea6962680fe",
+    "97f0a665ad5f4442a2ca3fab97154d56",
+    "9cc574a0a0a0400aaa17669e4bbb0e99",
+    "9d1c31e0704b4f72a19cee7690477cae",
+    "a2c2bbd110f64b778b0a1c65169c8968",
+    "aee73ddae17e49f78136666382a05fa3",
+    "af4f7f5e3781484bb50394d7354fd252",
+    "b19e53a336bb41b491b7ce09a2ac9ddf",
+    "b3900a0055514315b7bb623954605052",
+    "b7ecc51d6ddf4e57aef9de9f7bc85c25",
+    "b8fdce65e90e4ed0891dc7f61b87f779",
+    "bea93defafe64b4a89b0842b4a3057b4",
+    "c03f9999d9344a9d8627eeccadf12701",
+    "c15f8261acfd4013a735798770fad71a",
+    "c49a385c6640426c8b4f910e5193b02f",
+    "c4bd1a6b226a4b3388a1ddc2fcea53af",
+    "c7ce8d0c255b48a9af8be3d77a3fc644",
+    "c9f75a294be24dd7b4f87cd1f7f319e1",
+    "cb83f1ffae9d4334b48328a79fbddc98",
+    "cc3c8334ddaf4f308c23f8996a347783",
+    "ccdbd683229448da8f03672971529bd7",
+    "d0cfb0043d234fe9aaa81c364af0a0f8",
+    "d2da6367645b482993f10094b2f403d9",
+    "db276f2010264019b76b7f3cf383343f",
+    "dd6d4ee38100416cac3cf1c29f7902c4",
+    "df95f26f74a84d89a954b510e12be78c",
+    "e1ef13d0bc334c9eb9a2c2660df1dda8",
+    "e9ad7c60d62843c2adde192e96efbddc",
+    "edded82fabae41388130272abdc91e03",
+    "eef4e5f9a5bf4574baad61c25ac32582",
+    "ef148767741a4f759fb40af0e8de82cf",
+    "f0b8ea61ac634bf998a27708aeb94de5",
+    "f11c2e3423b24f13b81c5ef395a099e2",
+    "f139922ac2f648b3977212d3543ca897",
+    "f1ce824cdf754a9d8680aa480ed4387e",
+    "f57645069f9a481f8a388c49ddf9f78f",
+    "fb9e4f862df94b0e9528483ac5aec4ae",
+    "fea6d8e3a5a44d688673007e2de1a86a",
+    "ff995fe0d2fb41dc8133a1c42ac277ea"
+  ],
+  "checkpoint_sha256": "0d241edcfc089a1d1901c2747ea9cb8cb3eec80c9e86a551727ac526e063e77d",
+  "config_sha256": "1f628098208d1619d9373ab8ff90904a4e3582227d5676ea9ef5a94530848dad",
+  "dataset_config_sha256": "a9a561d3da8a05e0537da55c15817b19dd5ff60c968a562d9475bc71094e1036",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "normalization": "VFE/head and GEMM deblock BatchNorm FP32; convolution inference BN folded into TRT weighted kernels",
+  "timestamp_utc": "2026-10-07T19:13:16.378837+00:00",
+  "status": "blocked",
+  "kind": "pointpillars_visible_float_candidate",
+  "precisions": [
+    "fp16",
+    "bf16",
+    "fp8"
+  ],
+  "total_weighted_operator_count": 19,
+  "weighted_fallbacks": [],
+  "blocks": [
+    {
+      "block": 0,
+      "engines": {
+        "fp16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_0/cache/backbone_fp16.engine",
+          "engine_sha256": "4f2900cd4b030aa2aa15e8b8f48290c2304128a1859a2912be3a0572f0afe49e",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_0/layers.json",
+          "inspector_sha256": "9e87c009fb15e5e3f6ec059af44e203af737b9f4da33f96aa1bbf46d659bb30f",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_0/cache/block.onnx",
+          "onnx_sha256": "f43426022145946a1b720cbc74dd306a2ebef6e1449e56dc11ea7ba781e13c27",
+          "coverage": {
+            "convolution_layers": 4,
+            "fp16_convolution_layers": 4,
+            "native_convolution_layers": 4,
+            "fp16_layers": [
+              "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "/block/block.4/Conv + /block/block.6/Relu",
+              "/block/block.7/Conv + /block/block.9/Relu",
+              "/block/block.10/Conv + /block/block.12/Relu"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                512,
+                512
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                512,
+                512
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                512,
+                512
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        },
+        "bf16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_0/cache/backbone_bf16.engine",
+          "engine_sha256": "21c8202801a1961fb8c5c36d145375146de62044976d56bcbc8ddd34c131d10f",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_0/layers.json",
+          "inspector_sha256": "d3e59d0fb8b386b953fc57aef3614a6afeda6428d54128590ce77f0f6baa784f",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_0/cache/block.onnx",
+          "onnx_sha256": "f43426022145946a1b720cbc74dd306a2ebef6e1449e56dc11ea7ba781e13c27",
+          "coverage": {
+            "convolution_layers": 4,
+            "bf16_convolution_layers": 4,
+            "native_convolution_layers": 4,
+            "bf16_layers": [
+              "/block/block_1/Conv_myl1_1",
+              "/block/block_4/Conv_myl1_2",
+              "/block/block_7/Conv_myl1_3",
+              "/block/block_10/Conv_myl1_4"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                512,
+                512
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                512,
+                512
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                512,
+                512
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "block": 1,
+      "engines": {
+        "fp16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_1/cache/backbone_fp16.engine",
+          "engine_sha256": "7582d00ae3bcdd89d55c795ed9a70c475bc95307e4739407197b94fb1cf621f7",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_1/layers.json",
+          "inspector_sha256": "05ed8745dbcaee08b8a126cc62e1f4333ef76aaa891ec58c9333ad77ad01e565",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_1/cache/block.onnx",
+          "onnx_sha256": "fadea9d7e560741579dd7460110cc494eff2c6d112572038ebb2e93e56b06e1d",
+          "coverage": {
+            "convolution_layers": 6,
+            "fp16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "fp16_layers": [
+              "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "/block/block.4/Conv + /block/block.6/Relu",
+              "/block/block.7/Conv + /block/block.9/Relu",
+              "/block/block.10/Conv + /block/block.12/Relu",
+              "/block/block.13/Conv + /block/block.15/Relu",
+              "/block/block.16/Conv + /block/block.18/Relu"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                256,
+                256
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                256,
+                256
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                64,
+                256,
+                256
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        },
+        "bf16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_1/cache/backbone_bf16.engine",
+          "engine_sha256": "37eeb654fcab96093c520a7598f1db3aa94e5c89b7909da4fa4368baee47c54a",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_1/layers.json",
+          "inspector_sha256": "22f0cf4d37c7dca8d24716e5d8b2e70c4891a5aae45edf3e7a58a5d2b47a9bfe",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_1/cache/block.onnx",
+          "onnx_sha256": "fadea9d7e560741579dd7460110cc494eff2c6d112572038ebb2e93e56b06e1d",
+          "coverage": {
+            "convolution_layers": 6,
+            "bf16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "bf16_layers": [
+              "/block/block_1/Conv_myl1_1",
+              "/block/block_4/Conv_myl1_2",
+              "/block/block_7/Conv_myl1_3",
+              "/block/block_10/Conv_myl1_4",
+              "/block/block_13/Conv_myl1_5",
+              "/block/block_16/Conv_myl1_6"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                64,
+                256,
+                256
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0008381832740269601
+            },
+            {
+              "shape": [
+                1,
+                64,
+                256,
+                256
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0008125806343741715
+            },
+            {
+              "shape": [
+                1,
+                64,
+                256,
+                256
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0007685862947255373
+            }
+          ]
+        }
+      }
+    },
+    {
+      "block": 2,
+      "engines": {
+        "fp16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_2/cache/backbone_fp16.engine",
+          "engine_sha256": "cd7da5e00890c664eb81d7c4715c157f0d4e1da564776342cf683980a37235c9",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_2/layers.json",
+          "inspector_sha256": "65c0cb8e22e78e49239c029db275a964495728c05b277077dc431c3ff07c49e0",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/block_2/cache/block.onnx",
+          "onnx_sha256": "0aec55765f277a6979921e842a35d81f37f839504e1a9554d25995d5588b63a6",
+          "coverage": {
+            "convolution_layers": 6,
+            "fp16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "fp16_layers": [
+              "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+              "/block/block.4/Conv + /block/block.6/Relu",
+              "/block/block.7/Conv + /block/block.9/Relu",
+              "/block/block.10/Conv + /block/block.12/Relu",
+              "/block/block.13/Conv + /block/block.15/Relu",
+              "/block/block.16/Conv + /block/block.18/Relu"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                128,
+                128,
+                128
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                128,
+                128
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                128,
+                128
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        },
+        "bf16": {
+          "engine_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_2/cache/backbone_bf16.engine",
+          "engine_sha256": "9860c97315ba9690445db97be39754531238634817a01aff507cd35753b10d8e",
+          "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_2/layers.json",
+          "inspector_sha256": "e42e7281f7a2d4a93e6027b8a828c98a0188db667f729c351a3b14b50fccb632",
+          "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/bf16/block_2/cache/block.onnx",
+          "onnx_sha256": "0aec55765f277a6979921e842a35d81f37f839504e1a9554d25995d5588b63a6",
+          "coverage": {
+            "convolution_layers": 6,
+            "bf16_convolution_layers": 6,
+            "native_convolution_layers": 6,
+            "bf16_layers": [
+              "/block/block_1/Conv_myl1_1",
+              "/block/block_4/Conv_myl1_2",
+              "/block/block_7/Conv_myl1_3",
+              "/block/block_10/Conv_myl1_4",
+              "/block/block_13/Conv_myl1_5",
+              "/block/block_16/Conv_myl1_6"
+            ],
+            "fallback_layers": []
+          },
+          "builder_optimization_level": 1,
+          "training_boundary_checks": [
+            {
+              "shape": [
+                1,
+                128,
+                128,
+                128
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                128,
+                128
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            },
+            {
+              "shape": [
+                1,
+                128,
+                128,
+                128
+              ],
+              "relative_l2_vs_parent_on_same_boundary": 0.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "deconv_input_scales": {
+    "fp16": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bf16": [
+      0.026088169642857144,
+      0.018136160714285716,
+      0.017020089285714284
+    ],
+    "fp8": [
+      0.026524135044642856,
+      0.017595563616071428,
+      0.012791224888392858
+    ]
+  },
+  "builder_optimization_level": 1,
+  "pipeline_checks": {},
+  "deconv_checks": [
+    {
+      "precision": "fp16",
+      "branch": 1,
+      "frame": "03dab2f26ac2455fbda1567321c706cf",
+      "relative_l2": 0.00020658578432630748
+    },
+    {
+      "precision": "fp16",
+      "branch": 1,
+      "frame": "056a07a8b0824067acf26e5bbee5fc53",
+      "relative_l2": 0.00020582435536198318
+    },
+    {
+      "precision": "fp16",
+      "branch": 1,
+      "frame": "05b2ec9084ee476380b72ed417fd37b8",
+      "relative_l2": 0.0002053743228316307
+    },
+    {
+      "precision": "fp16",
+      "branch": 2,
+      "frame": "03dab2f26ac2455fbda1567321c706cf",
+      "relative_l2": 0.00020692670659627765
+    },
+    {
+      "precision": "fp16",
+      "branch": 2,
+      "frame": "056a07a8b0824067acf26e5bbee5fc53",
+      "relative_l2": 0.00019571097800508142
+    },
+    {
+      "precision": "fp16",
+      "branch": 2,
+      "frame": "05b2ec9084ee476380b72ed417fd37b8",
+      "relative_l2": 0.00019630350288935006
+    },
+    {
+      "precision": "bf16",
+      "branch": 1,
+      "frame": "03dab2f26ac2455fbda1567321c706cf",
+      "relative_l2": 0.0016573957400396466
+    },
+    {
+      "precision": "bf16",
+      "branch": 1,
+      "frame": "056a07a8b0824067acf26e5bbee5fc53",
+      "relative_l2": 0.0016606709687039256
+    },
+    {
+      "precision": "bf16",
+      "branch": 1,
+      "frame": "05b2ec9084ee476380b72ed417fd37b8",
+      "relative_l2": 0.0016592994797974825
+    },
+    {
+      "precision": "bf16",
+      "branch": 2,
+      "frame": "03dab2f26ac2455fbda1567321c706cf",
+      "relative_l2": 0.0016595778288319707
+    },
+    {
+      "precision": "bf16",
+      "branch": 2,
+      "frame": "056a07a8b0824067acf26e5bbee5fc53",
+      "relative_l2": 0.001603074953891337
+    },
+    {
+      "precision": "bf16",
+      "branch": 2,
+      "frame": "05b2ec9084ee476380b72ed417fd37b8",
+      "relative_l2": 0.0016048656543716788
+    }
+  ],
+  "calibration_policy": "Inherit original frozen 100-training-identity FP8 graphs/scales; no recipe re-selection or held-out feedback",
+  "matched_baseline_policy": "All three tiers use level-1 TRT blocks and identical GEMM geometry/padding; FP16 baseline rebuilt and independently evaluated",
+  "study_results": false,
+  "phase_b_ready": false,
+  "accuracy": "not evaluated",
+  "latency": "not benchmarked",
+  "linked_evidence_sha256": {
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-float-backend/setup.json": "1ddd773adbe33c9e504302edf61b64bc97f12b492f536e0910e45ad4234ea541",
+    "experiments/phase_a_setup/2026-10-05-pp-nuscenes-gemm-int8/setup.json": "36176575e97fb79ba66cb0d06ce3267f4998ee95b0c1a585d58c6068599c2417"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_pointpillars_gemm_backend.py": "8c02f6c958b65e55b6b944b1052088f71a3a77fc14747d0258741f4b3ad343f0",
+    "src/pipeline/pointpillars_gemm_backend.py": "88d62441697684d061e1329f570df50cf6200647f0c38dc86d05309796905f9f",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/prepare_pointpillars_float_backend.py": "ea158f6db9dd7d74816f9037ed812e8c39feb2f817cb65d961590c5d4d417c07",
+    "src/pipeline/pointpillars_float_backend.py": "710470d5f183818f47622c7550fb911a603b286e7d7b1cdb484ccfb22321fe08",
+    "src/pipeline/native_float_deconv.py": "266ca4791d012c10f313209eaf2f55a918f22ee1ab7d9233746f70db875c9cdb",
+    "src/pipeline/native_fp4.py": "b7958bdcb75b70f79d65f09a209b10301e6948c15d00e101ac38d7b5ca55a3aa",
+    "/workspace/scripts/prepare_visible_pointpillars.py": "b7c3ae9de4ede9c39c98a369d68d8fa745507b10ae93f260c34bbfccb062b889",
+    "src/pipeline/visible_pointpillars_backend.py": "968bf02e3d98c17b3dbf881a9b2dc9b039702ba5f444c5695691518a39fd4648",
+    "src/pipeline/visible_trt.py": "29296b3ba412d3346754a9b3afc83902508bc407ee76871a66f6a5547d02e04b"
+  },
+  "downsample": {
+    "engines": {
+      "fp16": {
+        "engine_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/downsample/cache/backbone_fp16.engine",
+        "engine_sha256": "6f28755c3d4a11867ea5387ff307913f2a59be0d9c03005a1e6c017235fbb163",
+        "inspector_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/downsample/layers.json",
+        "inspector_sha256": "47f26c3fc391b4f31aafea38c2a92b58a34133f4c44b24e33ee530a172f1e885",
+        "onnx_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-family/fp16/downsample/cache/block.onnx",
+        "onnx_sha256": "13d4527f95b44a5009c28a9bea37fb9aed1828471d4b94b1827ebab6b304618b",
+        "coverage": {
+          "convolution_layers": 1,
+          "fp16_convolution_layers": 1,
+          "native_convolution_layers": 1,
+          "fp16_layers": [
+            "/block/block.0/Conv + /block/block.2/Relu"
+          ],
+          "fallback_layers": []
+        },
+        "builder_optimization_level": 1,
+        "training_boundary_checks": [
+          {
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "relative_l2_vs_parent_on_same_boundary": 0.0
+          },
+          {
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "relative_l2_vs_parent_on_same_boundary": 0.0
+          },
+          {
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "relative_l2_vs_parent_on_same_boundary": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "error": {
+    "type": "ValueError",
+    "message": "Individual convolution scopes still opaque"
+  }
+}
