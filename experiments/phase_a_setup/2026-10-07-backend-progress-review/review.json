@@ -1,0 +1,202 @@
+{
+  "timestamp_utc": "2026-10-07T14:03:32.956179+00:00",
+  "status": "passed",
+  "kind": "phase_a_backend_progress_review",
+  "corrections": {
+    "mse": {
+      "training_support": false,
+      "decision": "reject before held-out AP",
+      "summary": {
+        "matched_fp16": {
+          "mean": 0.07818252650197903,
+          "std": 0.007315254440110933
+        },
+        "original_entropy_int8": {
+          "mean": 0.6261845928891502,
+          "std": 0.030705175468692277
+        },
+        "mse_int8": {
+          "mean": 0.788987469541355,
+          "std": 0.052777866553307025
+        }
+      },
+      "native_weighted_operators_inspected": 19,
+      "held_out_accuracy_evaluated": false,
+      "source": "https://github.com/NVIDIA/TensorRT/blob/main/tools/pytorch-quantization/pytorch_quantization/calib/histogram.py"
+    },
+    "output": {
+      "training_support": false,
+      "decision": "reject before held-out AP",
+      "summary": {
+        "matched_fp16": {
+          "mean": 0.07818252650197903,
+          "std": 0.007315254440110933
+        },
+        "original_entropy_int8": {
+          "mean": 0.6261845928891502,
+          "std": 0.030705175468692277
+        },
+        "output_int8": {
+          "mean": 0.6369011088752425,
+          "std": 0.05135938550148767
+        }
+      },
+      "native_weighted_operators_inspected": 19,
+      "held_out_accuracy_evaluated": false,
+      "source": "https://arxiv.org/abs/2006.16669"
+    }
+  },
+  "native_pointpillars_candidates": {
+    "pointpillars_kitti": {
+      "validation_frames": 3769,
+      "tiers": {
+        "bf16": {
+          "inspected_weighted_operator_count": 19,
+          "executed_requested_precision_weighted_kernels": 19,
+          "individually_identified_weighted_operators": 3,
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 77.2815
+          },
+          "actual_openpcdet_forward_and_stage_checks": "passed",
+          "measurement_contract_review": "pending"
+        },
+        "fp8": {
+          "inspected_weighted_operator_count": 19,
+          "executed_requested_precision_weighted_kernels": 19,
+          "individually_identified_weighted_operators": 3,
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 77.0347
+          },
+          "actual_openpcdet_forward_and_stage_checks": "passed",
+          "measurement_contract_review": "pending"
+        }
+      }
+    },
+    "pointpillars_nuscenes": {
+      "validation_frames": 6019,
+      "tiers": {
+        "bf16": {
+          "inspected_weighted_operator_count": 19,
+          "executed_requested_precision_weighted_kernels": 19,
+          "individually_identified_weighted_operators": 2,
+          "full_accuracy": {
+            "mAP_percent": 44.680781408203075,
+            "NDS_percent": 58.26520158875464
+          },
+          "actual_openpcdet_forward_and_stage_checks": "passed",
+          "measurement_contract_review": "pending"
+        },
+        "fp8": {
+          "inspected_weighted_operator_count": 19,
+          "executed_requested_precision_weighted_kernels": 19,
+          "individually_identified_weighted_operators": 2,
+          "full_accuracy": {
+            "mAP_percent": 43.25706874082278,
+            "NDS_percent": 57.47688658477094
+          },
+          "actual_openpcdet_forward_and_stage_checks": "passed",
+          "measurement_contract_review": "pending"
+        }
+      }
+    }
+  },
+  "native_deconvolution_operator_precision_pairs": 15,
+  "native_int4_status": "blocked",
+  "regression_tests": {
+    "passed": 227,
+    "warnings": 26,
+    "elapsed_seconds": 84.1
+  },
+  "calibration_feature_rows": 192,
+  "accuracy_ResultRows": 40,
+  "evidence": {
+    "correction_mse_setup": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-mse-int8/setup.json",
+      "sha256": "a398c3fb558a1a0ba0bb8ae52d214a962aafb01919e07b78ae55121810770e37"
+    },
+    "correction_mse_training": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-mse-int8/training_comparison.json",
+      "sha256": "ebcefc8502ee7b4f228cf09d2bde1a9278c1dd52e4f2bbdd2db0229621b9dc55"
+    },
+    "correction_output_setup": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-output-int8/setup.json",
+      "sha256": "2d8deeae382af1faa8b727d2d098f484f9d5a0e211f7d099b4336d7489c1327f"
+    },
+    "correction_output_training": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-output-int8/training_comparison.json",
+      "sha256": "dc756abd681e058b8f0630705254ef5843f4fa59e926607150c9a95ef5a5438c"
+    },
+    "correction_feature_rows": {
+      "path": "results/csvs/phase_a_pointpillars_calibration_candidates.csv",
+      "sha256": "87664f92ef60414481d78e162684b2e4589b2ac271f45074efb19c87d4e9cdb3"
+    },
+    "deconvolution_prerequisites": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-native-float-deconv-proof/proof.json",
+      "sha256": "6383553aacb87d4204ee54a2034131f24e8a5dc8b5edd8b9d092d3dafab21c2b"
+    },
+    "int4_probe": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/review.json",
+      "sha256": "47514f9344cf622a0bd2244e99c1ce0878aedfcab370f7e7c5d3985c3181c5a7"
+    },
+    "kitti_setup": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-float-backend/setup.json",
+      "sha256": "adabb00c080688dc344777acec2cb85dc33a58d9a4e9d7d2a6644059d5cb1dea"
+    },
+    "kitti_accuracy": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-float-accuracy/accuracy.json",
+      "sha256": "a66596122b915ea5ca5cef4e43bfbf1dbe557e169e2ee8b66bfb2674adeb85a7"
+    },
+    "kitti_bf16_block_proof": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/kitti-bf16/block_proof.json",
+      "sha256": "20eff8f6ca6f50da1b7ca58d9adcd4f124c8dc7b433697282c749803c183bd52"
+    },
+    "kitti_fp8_block_proof": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/kitti-fp8/block_proof.json",
+      "sha256": "88a24cfb97ee0c49c0f2d815657c8af1e1aa32df5d3f11c99433e8096de3f75d"
+    },
+    "nuscenes_setup": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-float-backend/setup.json",
+      "sha256": "1ddd773adbe33c9e504302edf61b64bc97f12b492f536e0910e45ad4234ea541"
+    },
+    "nuscenes_accuracy": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-float-accuracy/accuracy.json",
+      "sha256": "6cf41162c5b4e5d8c54906066e2f705cfd33dae67ce44aed8e19134baa38a6b5"
+    },
+    "nuscenes_bf16_block_proof": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/nuscenes-bf16/block_proof.json",
+      "sha256": "6b3d1660f2feccbe0d9ee81ae6e6c7f9ffb153d5840d5e14911267c026dc8d25"
+    },
+    "nuscenes_fp8_block_proof": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/nuscenes-fp8/block_proof.json",
+      "sha256": "bfeaa4729be22c27ac0b710542e513aea31e68f87a7796fac53f3dccdd00bdd5"
+    },
+    "native_accuracy_ResultRows": {
+      "path": "results/csvs/phase_a_pointpillars_native_float_accuracy.csv",
+      "sha256": "bea3f113f5224f04ce88fa781d5b1f404e3247c3b2cd5101f925fb33224bbe4f"
+    },
+    "regressions": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/full-tests.txt",
+      "sha256": "364b75b51aa27885167c0a6985c469695e59a676c483462cfc72c970ce97d8fd"
+    },
+    "unchanged_execution_inventory": {
+      "path": "experiments/phase_a_setup/2026-10-05-second-registered-family/inventory.json",
+      "sha256": "8de9ff9866ed6219281ecf2eee3bd2b825cacefa8b4b9f340ae63d0046d9c805"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/review_phase_a_backend_progress.py": "a9c4e681d8ebc4a0a7b57f4c1587f3e45f497be84a648526ceb97582c7f319b5"
+  },
+  "phase_b_ready": false,
+  "study_results": false,
+  "observations_E1_E4": "not measured",
+  "execution_inventory_updated": false,
+  "registered_execution_cells": 12,
+  "reviewed_measurement_contract_cells": 0,
+  "blockers": [
+    "Twelve previously missing complete native precision cells remain unregistered",
+    "Current signed-INT4 PTX forms widen to S8/S8; cannot count as native W4A4",
+    "BF16/FP8 TensorRT foreign-node fusion hides individual internal convolution identities",
+    "New PointPillars families still require dispatcher integration and reviewed comparison/tactic contracts",
+    "All 24 measurement contracts and explicit A5 review remain required"
+  ]
+}

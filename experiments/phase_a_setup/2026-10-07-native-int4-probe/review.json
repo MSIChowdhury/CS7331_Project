@@ -1,0 +1,101 @@
+{
+  "timestamp_utc": "2026-10-07T13:55:37.666997+00:00",
+  "status": "passed",
+  "kind": "int4_ptx_physical_precision_audit",
+  "native_int4_status": "blocked",
+  "gpu": "RTX 5080",
+  "compute_capability": "12.0",
+  "compiler": "Pinned image CUDA 12.8 nvcc, sm_120a, O2",
+  "probes": [
+    {
+      "ptx_shape": "m16n8k64",
+      "ptx_operand_types": "S4/S4",
+      "numeric_known_pattern_checks": "passed",
+      "stored_positive_and_negative_results_checked": 256,
+      "independent_random_packing_test": false,
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R4, R4.ROW, R12.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16832.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16832.S8.S8 R8, R8.ROW, R12.COL, RZ"
+        }
+      ],
+      "native_int4_verified": false,
+      "physical_operand_types": [
+        "S8/S8"
+      ],
+      "scope": "Synthetic known-sign all-one warp MMA feasibility, not a detector backend or accuracy result"
+    },
+    {
+      "ptx_shape": "m8n8k32",
+      "ptx_operand_types": "S4/S4",
+      "numeric_known_pattern_checks": "passed",
+      "stored_positive_and_negative_results_checked": 256,
+      "independent_random_packing_test": false,
+      "executed_weighted_instructions": [
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R4, R6.ROW, R10.COL, RZ"
+        },
+        {
+          "opcode": "IMMA.16816.S8.S8",
+          "executions": 1,
+          "assembly": "IMMA.16816.S8.S8 R8, R2.ROW, R10.COL, RZ"
+        }
+      ],
+      "native_int4_verified": false,
+      "physical_operand_types": [
+        "S8/S8"
+      ],
+      "scope": "Synthetic known-sign all-one warp MMA feasibility, not a detector backend or accuracy result"
+    }
+  ],
+  "artifacts": {
+    "native_int4_final": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/cache/native_int4_final.ncu-rep",
+      "sha256": "5590f85726fd5a2cef96cc9c024e6e32c51f66de3dc9a1b4c412b2afcf23ca91"
+    },
+    "probe_final": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/cache/probe_final",
+      "sha256": "670edd1d92006b755beb855785ab62a6b8b93fb890f9c11a1b236b9e64080eea"
+    },
+    "capture-final.txt": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/capture-final.txt",
+      "sha256": "56f4c2a3b595e7d41a9bee1d5af47c529d4690eef736a24b0a80c0261b0c72a7"
+    },
+    "native_int4_small": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/cache/native_int4_small.ncu-rep",
+      "sha256": "6760f762d9d31ac6e933933332be52c04d84460d3a5f4ebebaff0cf9dd9fb77c"
+    },
+    "probe_small": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/cache/probe_small",
+      "sha256": "f4739bbfb6217b6981a02de0e5fabd9777a40dc71831dca666c01dc0f56cf8b6"
+    },
+    "capture-small.txt": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/capture-small.txt",
+      "sha256": "ef209d7b94c3e54161e57b199f9435be7d06d148d781ac05b0feb6881f959835"
+    },
+    "instructions": {
+      "path": "experiments/phase_a_setup/2026-10-07-native-int4-probe/executed_instructions.txt",
+      "sha256": "dbd4af4c8cf49f156b5cb96a169efa2e732f46f700e516520787e730b4b35468"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/review_native_int4_probe.py": "4a218bafc21ad86b91002653899953245fdada759168c3945e0c970014167b58",
+    "src/pipeline/native/int4_probe.cu": "acccba3f39953b8d8e2222ba71ace57d3e90db17c6c94669bc6bb62740d7bf6e"
+  },
+  "study_results": false,
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "finding": "Both legal signed-INT4 PTX warp-MMA forms execute widened signed-INT8 physical instructions in the current pinned toolchain",
+  "limitation": "This rules out these two implementations as native W4A4 evidence; it is not proof that every possible compiler/toolchain/hardware path lacks native INT4",
+  "decision": "Do not register INT4 cells or substitute INT8 arithmetic under a native-INT4 claim",
+  "source": "https://docs.nvidia.com/cuda/archive/12.8.0/parallel-thread-execution/index.html#warp-level-matrix-multiply-accumulate-instructions"
+}

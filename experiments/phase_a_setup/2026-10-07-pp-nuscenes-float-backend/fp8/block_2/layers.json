@@ -1,0 +1,256 @@
+{
+  "Layers": [
+    {
+      "Name": "__myl_CastMulMinMaxCast_myl0_0",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "spatial_features",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_4/Conv_activation_quantized'.1_2",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "TacticName": "__myl_CastMulMinMaxCast_0x1a043e892df21ca2ea3630b524e09f44",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: fp32_to_fp16_boundary]\u001f[ONNX Layer: /block/block.1/Conv_activation_q]"
+    },
+    {
+      "Name": "/block/block_1/Conv_myl0_1",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_4/Conv_activation_quantized'.1_2",
+          "Dimensions": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_7/Conv_activation_quantized'.1_3",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "TacticName": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.1/Conv]\u001f[ONNX Layer: /block/block.1/Conv_activation_dq]\u001f[ONNX Layer: /block/block.1/Conv_weight_dq]\u001f[ONNX Layer: /block/block.4/Conv_activation_q]\u001f[ONNX Layer: /block/block.3/Relu]"
+    },
+    {
+      "Name": "/block/block_4/Conv_myl0_2",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_7/Conv_activation_quantized'.1_3",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_10/Conv_activation_quantized'.1_4",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "TacticName": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001f[ONNX Layer: /block/block.4/Conv_activation_dq]\u001f[ONNX Layer: /block/block.4/Conv_weight_dq]\u001f[ONNX Layer: /block/block.7/Conv_activation_q]\u001f[ONNX Layer: /block/block.6/Relu]"
+    },
+    {
+      "Name": "/block/block_7/Conv_myl0_3",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_10/Conv_activation_quantized'.1_4",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_13/Conv_activation_quantized'.1_5",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "TacticName": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001f[ONNX Layer: /block/block.7/Conv_activation_dq]\u001f[ONNX Layer: /block/block.7/Conv_weight_dq]\u001f[ONNX Layer: /block/block.10/Conv_activation_q]\u001f[ONNX Layer: /block/block.9/Relu]"
+    },
+    {
+      "Name": "/block/block_10/Conv_myl0_4",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_13/Conv_activation_quantized'.1_5",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block_16/Conv_activation_quantized'.1_6",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "TacticName": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001f[ONNX Layer: /block/block.10/Conv_activation_dq]\u001f[ONNX Layer: /block/block.10/Conv_weight_dq]\u001f[ONNX Layer: /block/block.13/Conv_activation_q]\u001f[ONNX Layer: /block/block.12/Relu]"
+    },
+    {
+      "Name": "/block/block_13/Conv_myl0_5",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/block/block_16/Conv_activation_quantized'.1_6",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d_fp16'.1_7",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "TacticName": "sm89_xmma_fprop_implicit_gemm_e4m3e4m3_e4m3f32_f32_nhwckrsc_nhwc_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_bias_f32_t1r3s3",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.13/Conv]\u001f[ONNX Layer: /block/block.13/Conv_activation_dq]\u001f[ONNX Layer: /block/block.13/Conv_weight_dq]\u001f[ONNX Layer: /block/block.16/Conv_activation_q]\u001f[ONNX Layer: /block/block.15/Relu]"
+    },
+    {
+      "Name": "/block/block_16/Conv_myl0_6",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "spatial_features_2d_fp16'.1_7",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "FP8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_8",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "TacticName": "sm89_xmma_fprop_implicit_gemm_e4m3f16_e4m3f32_f32_nhwckrsc_nhwc_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_bias_f16_t1r3s3",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001f[ONNX Layer: /block/block.16/Conv_activation_dq]\u001f[ONNX Layer: /block/block.16/Conv_weight_dq]\u001f[ONNX Layer: /block/block.18/Relu]"
+    },
+    {
+      "Name": "__myl_Cast_myl0_7",
+      "LayerType": "kgen",
+      "Inputs": [
+        {
+          "Name": "__myln_k_arg__bb1_8",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "Half"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Dimensions": [
+            1,
+            256,
+            64,
+            64
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "TacticName": "__myl_Cast_0x385a55ef8fca27448c73dd041946af29",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: fp16_to_fp32_boundary]"
+    }
+  ],
+  "Bindings": [
+    "spatial_features",
+    "spatial_features_2d"
+  ]
+}

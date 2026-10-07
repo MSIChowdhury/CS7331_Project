@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering; PointPillars INT8 activation clipping localized inside convolution blocks; Phase B remains gated
+**Current phase:** Six-tier backend engineering; PointPillars BF16/FP8 candidates validated; native INT4 and fused operator identities remain blockers
 **Last updated:** 2026-10-07
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,96 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-07, investigation of the INT8 accuracy collapse):**
+**Current session (2026-10-07T14:03:32.956179+00:00, executing the next prerequisite steps):**
+Tested two narrowly specified, training-only INT8 calibration corrections on
+KITTI before consulting held-out accuracy: NVIDIA-style histogram MSE ranges
+and an activation-only output-reconstruction variant inspired by EasyQuant.
+Both use the original fixed checkpoint, signed W8A8, the same 100 frozen
+training calibration identities and 32 disjoint frozen training diagnostics.
+Mean final feature relative L2 versus original FP32 was 0.626185 for entropy,
+0.788987 for histogram MSE and 0.636901 for output reconstruction.
+Neither candidate passes its predeclared improvement criterion. Both retain
+inspected native INT8 weighted coverage and numerical/stage checks, but are
+rejected before held-out AP; no detector training or validation recipe
+selection occurred. The second variant is not a full EasyQuant reproduction.
+
+Implemented native floating GEMM lowering for the five original PointPillars
+non-overlapping transposed convolutions. All 15 BF16/FP8/FP4 operator/tier
+pairs have executed instruction evidence with FP32 accumulation; 45 real
+frozen training boundary comparisons agree with restored-operand FP32 to
+relative L2 0.001604–0.001714. These boundaries are explicitly the original
+native INT8 producer tensors for this operator prerequisite. FP4 is verified
+only for these operators, not a complete PointPillars FP4 backbone.
+
+Built complete BF16/FP8 PointPillars candidates for both datasets using
+three TensorRT convolution blocks and native floating deconvolution GEMMs,
+plus the nuScenes downsampling convolution. Calibration uses all 100 frozen
+training identities and the actual deployed upstream outputs at block
+boundaries. Encoder/head and explicit deblock BatchNorm remain FP32;
+checkpoint/topology, original bias/BN and all required packing/casts/scaling,
+padding/layout operations and stream coordination are preserved. Actual
+OpenPCDet forward, cached stage ablations and isolated NMS agree on two
+training frames per candidate, with diagnostic hooks removed.
+
+| Candidate | Full validation frames | Native accuracy |
+|---|---:|---|
+| PointPillars/KITTI BF16 | 3,769 | Car moderate strict 3D AP_R11 77.2815% |
+| PointPillars/KITTI FP8 | 3,769 | Car moderate strict 3D AP_R11 77.0347% |
+| PointPillars/nuScenes BF16 | 6,019 | mAP 44.6808%, NDS 58.2652% |
+| PointPillars/nuScenes FP8 | 6,019 | mAP 43.2571%, NDS 57.4769% |
+
+Existing matched FP16 context: KITTI Car moderate AP_R11 77.3253%;
+nuScenes mAP 44.6699%, NDS 58.2732%. New candidates have no weighted FP16
+fallbacks. These are prerequisite accuracy results; matched-family comparison
+policy and precision-specific padding/casting still require formal review.
+No new Phase B latency, energy, stage-share, Observation E1–E4 or replay
+result is claimed.
+
+Nsight captures after ten warmups prove 19 requested-precision weighted
+kernels at the expected block/deblock boundaries in each of four candidates
+(76 kernels total). TensorRT foreign-node fusion conceals the individual
+internal convolution names: only KITTI's three and nuScenes' two
+deconvolution identities are individually verified per tier. The strict
+per-operator reader rejects these as full precision contracts; block-level
+evidence is retained explicitly, without assigning hidden operators by
+kernel launch order. This identity gap, shape/tactic review and dispatcher
+integration remain required.
+
+Audited both legal signed-INT4 PTX MMA forms, m8n8k32 and m16n8k64, with
+CUDA 12.8 on the actual SM120. Known positive/negative patterns compute
+correctly, but executed physical instructions are widened IMMA S8/S8,
+not S4/S4. These two implementations cannot establish native INT4.
+This is not proof that every possible toolchain/hardware path lacks native
+INT4. Do not register these as W4A4, reduce the tier count or silently
+substitute INT8 arithmetic under the native INT4 label.
+
+Session checklist:
+- [x] Test and preserve two training-only calibration corrections; reject both
+  before held-out accuracy because neither improves the frozen criterion.
+- [x] Implement/prove all 15 floating deconvolution operator/tier prerequisites.
+- [x] Build four complete BF16/FP8 PointPillars candidates and pass actual
+  detector/stage equivalence, without altering historical frozen sources.
+- [x] Finish full native KITTI/nuScenes accuracy for all four candidates.
+- [x] Capture all 76 scoped weighted kernels and preserve strict rejection
+  of opaque internal operator mapping.
+- [x] Audit both signed-INT4 PTX forms and record the physical INT8 lowering.
+- [x] Save 192 calibration feature rows and 40 full native accuracy ResultRows;
+  pass all 227 Docker/GPU regressions (26 retained warnings).
+- [ ] Resolve individual TensorRT operator mapping and matched-family policy.
+- [ ] Integrate the original matched PointPillars INT8 and new floating families
+  into the study dispatcher without erasing prior evidence.
+- [ ] Complete/register the twelve missing precision paths, including genuine
+  native INT4; all 24 measurement contracts and explicit A5 remain required.
+
+Evidence: experiments/phase_a_setup/2026-10-07-backend-progress-review/review.json
+and README.md, with linked setup, accuracy, native instruction and negative
+calibration evidence; results/csvs/phase_a_pointpillars_calibration_candidates.csv
+and results/csvs/phase_a_pointpillars_native_float_accuracy.csv.
+Registry remains 12/24 execution-validated cells and 0/24 reviewed contracts.
+No existing registration or gate was changed. No publication figure is added
+outside FIGURES.md. All jobs finished below four hours.
+
+**Previous session (2026-10-07, investigation of the INT8 accuracy collapse):**
 Reconstructed the entropy scales for all three PointPillars convolution blocks
 on both datasets, plus nuScenes' downsampling branch, using each original
 100-identity frozen training calibration input stream. Saved private caches,
@@ -1380,6 +1469,29 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       differ meaningfully across configs — check after Phase B
 
 ## Decisions Log
+
+- **2026-10-07 — Test established calibration objectives without adding
+  training or relaxing the INT8 scope.** Falsifiable claim: training-only
+  activation range selection by histogram MSE or convolution-output error
+  reduces mean final feature drift relative to frozen entropy calibration.
+  Histogram MSE is established in NVIDIA's quantization toolkit; output
+  reconstruction is established by EasyQuant, while this activation-only
+  normalized-MSE variant is explicitly not its full alternating/cosine
+  procedure. Both fail the frozen KITTI criterion and are rejected before
+  held-out AP. No new algorithm, config or study axis is claimed.
+
+- **2026-10-07 — Extend the established GEMM lowering to committed floating
+  tiers and reject PTX labels as physical precision proof.** Falsifiable
+  setup claims: the existing five transposed convolutions execute BF16/FP8/
+  FP4 weighted instructions with matching restored-operand outputs; complete
+  BF16/FP8 PointPillars candidates execute nineteen requested-precision
+  weighted kernels without FP16 fallbacks; signed INT4 PTX MMA executes
+  physical S4/S4 arithmetic on SM120. The first two are supported at the
+  documented operator/block levels; the last fails for both tested forms
+  because the compiler widens to S8/S8. These apply existing PyTorch/CUTLASS/
+  TensorRT GEMM machinery to committed tiers, not a new research component.
+  Keep the precision contract strict: opaque fused convolution names remain
+  unresolved, native INT4 remains blocked, and no tier/config is dropped.
 
 - **2026-10-06 — Prioritize convolution-block diagnosis from frozen training
   evidence, preserving the native INT8 target.** Fixed FP32 debugging

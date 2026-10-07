@@ -1,0 +1,376 @@
+{
+  "timestamp_utc": "2026-10-07T13:50:35.951084+00:00",
+  "status": "passed",
+  "kind": "pointpillars_block_scoped_float_arithmetic_prerequisite",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "precision": "bf16",
+  "setup_sha256": "adabb00c080688dc344777acec2cb85dc33a58d9a4e9d7d2a6644059d5cb1dea",
+  "weighted_kernel_count": 19,
+  "weighted_fallbacks": [],
+  "kernels": [
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.0",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.12/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 965376
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.0",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.12/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 965376
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.0",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.12/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 965376
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.0",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.12/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 965376
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "deblocks.0.0",
+      "logical_operator": "backbone_2d.deblocks.0.0",
+      "operator_identity_verified": true,
+      "trt_execution_group": null,
+      "component": "deconv_gemm",
+      "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_nn_align8>(T1::Params)",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 4,
+      "native_instruction_execution_sum": 214272
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.1",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 483840
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.1",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 967680
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.1",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 967680
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.1",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 967680
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.1",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 967680
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.1",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 967680
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "deblocks.1.0",
+      "logical_operator": "backbone_2d.deblocks.1.0",
+      "operator_identity_verified": true,
+      "trt_execution_group": null,
+      "component": "deconv_gemm",
+      "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(T1::Params)",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 430080
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.2",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 488448
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.2",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 976896
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.2",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 976896
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.2",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 976896
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.2",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 976896
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "blocks.2",
+      "logical_operator": null,
+      "operator_identity_verified": false,
+      "trt_execution_group": "{ForeignNode[/block/block.0/Pad_51.../block/block.18/Relu]}",
+      "component": "dense_conv",
+      "kernel_name": "sm86_xmma_fprop_implicit_gemm_bf16bf16_bf16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 976896
+    },
+    {
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "logical_range": "deblocks.2.0",
+      "logical_operator": "backbone_2d.deblocks.2.0",
+      "operator_identity_verified": true,
+      "trt_execution_group": null,
+      "component": "deconv_gemm",
+      "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_nn_align8>(T1::Params)",
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "accumulator_precision": "FP32",
+      "executed_native_instruction_sites": 32,
+      "native_instruction_execution_sum": 868352
+    }
+  ],
+  "individually_identified_weighted_operators": 3,
+  "scope": "Nineteen executed requested-precision weighted kernels scoped to backbone blocks/deblocks; opaque TRT foreign nodes do not establish individual internal operator mapping",
+  "measurement_contract_review": "pending; individual fused operator identity and shape/tactic policy remain required",
+  "phase_b_ready": false,
+  "study_results": false,
+  "latency": "not benchmarked",
+  "accuracy": "not evaluated",
+  "artifacts": {
+    "report": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/kitti-bf16/cache/native_bf16.ncu-rep",
+      "sha256": "aadf67099855afc648aa9222d388391d4fe4f1973618de9c7114ad360e771ebf"
+    },
+    "capture": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/kitti-bf16/capture/capture.json",
+      "sha256": "da4c442bcffa397c02953c86114d67ae3eb329149b2862af3d24181c36abb8f4"
+    },
+    "instructions": {
+      "path": "experiments/phase_a_setup/2026-10-07-pp-float-instructions/kitti-bf16/block_native_instructions.txt",
+      "sha256": "5939db381b27ad621e4fc4e980d3a7f0696adfad90e01376fe07063442aa95c5"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/prepare_pointpillars_gemm_backend.py": "8c02f6c958b65e55b6b944b1052088f71a3a77fc14747d0258741f4b3ad343f0",
+    "src/pipeline/pointpillars_gemm_backend.py": "88d62441697684d061e1329f570df50cf6200647f0c38dc86d05309796905f9f",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "scripts/prepare_native_pointpillars.py": "98bf0d04142547b59b6ce5b2329f856fbb3636788ee6fbe47cc149692083801a",
+    "scripts/check_backbone_precision.py": "192014cfc63769be60ed3197279e17c6d3d77c3171e5f66ef1907529c537f7ee",
+    "/workspace/scripts/prepare_pointpillars_float_backend.py": "ea158f6db9dd7d74816f9037ed812e8c39feb2f817cb65d961590c5d4d417c07",
+    "src/pipeline/pointpillars_float_backend.py": "710470d5f183818f47622c7550fb911a603b286e7d7b1cdb484ccfb22321fe08",
+    "src/pipeline/native_float_deconv.py": "266ca4791d012c10f313209eaf2f55a918f22ee1ab7d9233746f70db875c9cdb",
+    "src/pipeline/native_fp4.py": "b7958bdcb75b70f79d65f09a209b10301e6948c15d00e101ac38d7b5ca55a3aa",
+    "/workspace/scripts/capture_pointpillars_float_backend.py": "2ee97757d9cb97c2ded5cb5a46337105a791b9aef4c64237b5b038d8c64a7382",
+    "/workspace/scripts/summarize_pointpillars_float_blocks.py": "1c7d7199b336065c9076ba9f3d676bbdffb993e6c1afcef653cfacd8cb7e2262",
+    "scripts/summarize_native_float_deconv.py": "2bb0de119da5f72cf2c0e4acb6f9e4e2fcea89eb77fe429e807f08d97c6935e5"
+  }
+}

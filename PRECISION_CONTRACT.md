@@ -51,7 +51,13 @@ Only the registered backbone modules change precision. VFE/encoder and detection
 
 For each executed weighted operator record weight/input/output shape and dtype, selected backend/kernel, scaling recipe, accumulator precision, numerical acceptance and native-instruction evidence. Count operators by a documented convention; do not treat module counts as FLOP or latency coverage. Fused normalization and functional attention require explicit policy, rather than being inferred from a module's input dtype.
 
-The existing PointPillars BF16/FP8/INT8 implementations contain FP16 transposed-convolution fallbacks. Retain them as disclosed mixed-precision implementations. Freezing these fallbacks as the study's native-with-fallback comparison requires review; do not describe them as homogeneous low-precision backbones. A stricter no-weighted-fallback target requires further implementation. This document approves neither a fallback expansion nor a scope reduction.
+The historical registered PointPillars BF16/FP8/INT8 implementations contain FP16 transposed-convolution fallbacks. Retain them as disclosed mixed-precision implementations. Freezing these fallbacks as the study's native-with-fallback comparison requires review; do not describe them as homogeneous low-precision backbones.
+
+The 2026-10-07 PointPillars BF16/FP8 candidates replace weighted deconvolution fallbacks with native floating GEMM and retain FP32 explicit deblock normalization. Each complete candidate executes nineteen requested-precision weighted kernels at the expected block/deblock boundaries. TensorRT foreign nodes conceal individual internal convolution identities; a block-level count and requested opcode types cannot stand in for the complete per-operator map required above. Their strict per-operator audit remains rejected until that identity gap is resolved. Full native accuracy and stage equivalence do not override it. Candidate registration, matched-family comparison policy and shape/tactic review remain pending.
+
+The current CUDA 12.8 SM120 probes for both signed-INT4 PTX MMA forms (m8n8k32 and m16n8k64) execute widened physical S8/S8 IMMA instructions despite correct known-sign numerical outputs. These implementations cannot establish the native INT4 tier. This is a limitation of the two verified paths, not an assertion that every compiler/toolchain/hardware implementation lacks native INT4. Preserve unsupported INT4 cells unless a genuinely native path is verified or an explicit scope revision is approved. Evidence is in experiments/phase_a_setup/2026-10-07-native-int4-probe/review.json.
+
+This document approves neither a fallback expansion nor a scope reduction.
 
 ## Comparison and execution boundary
 
