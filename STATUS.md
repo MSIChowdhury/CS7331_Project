@@ -2,15 +2,85 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering; PointPillars INT8 feature drift localized to convolution blocks; Phase B remains gated
-**Last updated:** 2026-10-06
+**Current phase:** Six-tier backend engineering; PointPillars INT8 activation clipping localized inside convolution blocks; Phase B remains gated
+**Last updated:** 2026-10-07
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-06T20:51:28.212198+00:00, next required steps):**
+**Current session (2026-10-07, investigation of the INT8 accuracy collapse):**
+Reconstructed the entropy scales for all three PointPillars convolution blocks
+on both datasets, plus nuScenes' downsampling branch, using each original
+100-identity frozen training calibration input stream. Saved private caches,
+engine inspectors and hashes; no production engine or source was changed.
+Reconstructed engine outputs match the existing native engines exactly on all
+224 component/frame pairs (the same 32 disjoint frozen diagnostic identities
+per dataset). Folded FP32 convolutions independently match original module
+outputs. Numerical Q/DQ emulation agrees with native outputs to mean relative
+L2 0.000187–0.004974 depending on component; it remains a diagnostic, not
+native throughput evidence.
+
+Activation quantization dominates the local feature error. First-block results
+(mean relative L2, 32 training diagnostics; percentages below are feature error,
+not detection AP loss):
+
+| First-block control | KITTI | nuScenes |
+|---|---:|---:|
+| Native INT8 vs FP32 | 31.92% | 30.89% |
+| Activation quantization only | 30.76% | 31.17% |
+| Weight quantization only | 3.25% | 4.23% |
+| Activation clipping only | 25.41% | 30.44% |
+| Activation rounding only, without clipping | 17.07% | 6.95% |
+
+KITTI's largest first-block jump occurs at convolution 2: its input positive
+endpoint is 2.4435, but diagnostic maxima average 6.41 times that endpoint.
+Only 0.1239% of tensor elements exceed the range, yet they carry 23.18% of
+squared feature magnitude. At nuScenes first-block convolution 4, endpoint
+0.9196 clips a tail carrying 39.54% of squared magnitude. These tails are
+already present on the original calibration tensors: corresponding fractions
+are 22.71% and 40.12%. This rules out unseen diagnostic-frame distribution
+shift as the sole explanation; it does not isolate the calibrator's histogram
+or batching mechanism as the cause of its narrow chosen scales.
+
+Conditional later-block checks use actual deployed upstream INT8 outputs.
+Clipping-only error is 24.10% / 15.99% in KITTI blocks 2/3 and 47.01% / 7.64%
+in nuScenes blocks 2/3. The nuScenes downsample branch has 31.42% native
+local error, 31.40% clipping-only error and 0.59% rounding-only error.
+Its input tail above endpoint 0.4929 carries 47.77% of squared feature magnitude.
+These are interacting conditional feature errors, not additive stage costs,
+AP attribution percentages or hardware energy measurements.
+
+All controls retain fixed scales/checkpoints. Removing clipping uses unbounded
+floating-point diagnostic arithmetic and is not a deployable INT8 correction.
+No recipe was selected, no held-out AP chose a remedy, no training was performed,
+and the existing poor native accuracy results remain unchanged.
+
+Session checklist:
+- [x] Inspect internal activation scales/per-layer errors and separate clipping
+  from rounding/weight effects on frozen training evidence.
+- [x] Inspect all three convolution blocks and nuScenes' downsample branch.
+- [x] Check first-block clipping on the original 100 calibration identities.
+- [x] Preserve source/engine evidence, consolidate 9,248 tagged feature rows,
+  and pass all 187 Docker/GPU regressions (26 retained warnings).
+- [ ] Test a narrowly specified, literature-supported calibration correction
+  on frozen training evidence before selecting/freezing a candidate.
+- [ ] Close BF16/FP8 weighted gaps, twelve unavailable cells, family integration,
+  all 24 measurement contracts and A5.
+
+Evidence: experiments/phase_a_setup/2026-10-07-pp-int8-quantization-review/review.json
+and the linked per-component reconstruction/clipping/calibration snapshots;
+results/csvs/phase_a_pointpillars_internal_quantization.csv.
+No publication figure is added outside FIGURES.md; these are prerequisite
+diagnostics, not AP/performance ResultRows or Observation E1–E4.
+Registered availability remains 12/24 and reviewed contracts 0/24.
+No Phase B sweep or Phase C result was produced. All jobs finished below four
+hours. Next: evaluate a training-supported correction that balances activation
+tail clipping against quantization resolution; prior min/max and absmax
+failures remain relevant, so simply widening every scale is not established.
+
+**Previous session (2026-10-06T20:51:28.212198+00:00, next required steps):**
 Completed the frozen training-only PointPillars INT8 drift diagnosis. Both
 datasets reuse the exact 32 identities already fixed by the prior calibration
 diagnostic, disjoint from the 100 calibration identities and all held-out

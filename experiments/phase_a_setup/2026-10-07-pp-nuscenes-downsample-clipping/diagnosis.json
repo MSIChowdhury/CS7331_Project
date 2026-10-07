@@ -1,0 +1,5919 @@
+{
+  "status": "passed",
+  "timestamp_utc": "2026-10-07T13:03:12.684275+00:00",
+  "pipeline": "pointpillars",
+  "dataset": "nuscenes",
+  "component": "downsample",
+  "study_results": false,
+  "held_out_feedback_used": false,
+  "recipe_selected": false,
+  "production_changed": false,
+  "diagnosis_path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-downsample-quantization/diagnosis.json",
+  "diagnosis_sha256": "358c1caf96eeaa16ad0f6b911bab9fdeb99fcbb54c7f20bc2486ad36dc0fe2de",
+  "script_sha256": "7b7b36a03759212b0c1e2cc9fd215e93cadaca5c5c8b517be42d4cdd5d922f63",
+  "helper_sha256": "d9201617461ba4e245e5534d7ea38028fb3e816f0e374170032c4b9299f72943",
+  "diagnostic_frame_ids": [
+    "34b99bee7dee49cab8975cc71aa1f207",
+    "f69c35da80224659883037b232a4bb7b",
+    "caad1c8285524ed6a1c1c02ce036f4e5",
+    "d9b8ab418bcb492ca02b38941c5d4aa6",
+    "3fab9921d28348d08560d8191f0bc549",
+    "a53e4e899d5e4fae8466a71a45158067",
+    "81ce10577c0f4c06bf0836dec33f3dd5",
+    "a805bca13ad241a3a9b9785a1ab8896f",
+    "d297927bf813452cb1f8dd9f83b64f7b",
+    "18ef7b1c057441e581b914297505d01c",
+    "9b3baa20092447cc9c5d644a4e95a2a0",
+    "0c6013f2ffd8405794d09dff6f7f412d",
+    "252b65dd79ce4712af1b898b64ea3b98",
+    "2ab26ebc278742cdb0bb9bb910ceabfc",
+    "97336364d5194aab8db02b2ecf793d72",
+    "080734324c9641c4b11d19ba854a55de",
+    "92587a3a079d4d969d110ec74835215f",
+    "a5d07774b59940dba26be31734e6291f",
+    "8aac5f0c242b4e1bbab68e1a1b0eb411",
+    "0b4c4cff050d46fa8baa515aa9b05a92",
+    "a71e6ec8cb3c4734bf46ea9c13b408a2",
+    "b4c6d87f8b1e4397b635da6b8d207e0f",
+    "d94945a8d34346188b61fce5e38b7d72",
+    "2b833198861b4c2e8dd87d8b55360b3e",
+    "7f8df762ead4454f961f126977c153c3",
+    "8ab3c683bed54a5286a34d7491578ee7",
+    "9e56af8bc8b3480d99f28d5e29de0184",
+    "69daf180f46040a7aacb5b495be16f7a",
+    "2b0f4027e0534aa6bd2eae92fa769a6a",
+    "ce5726a49261461fb4493ff2485de7d2",
+    "5daab10452974b96bafb0513356159e2",
+    "bfc56e1de22e4edaa4adc99fc3974850"
+  ],
+  "frames": [
+    {
+      "frame": "34b99bee7dee49cab8975cc71aa1f207",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.2963056409099879,
+          "cosine": 0.9550936425375359,
+          "norm_ratio": 0.9560086520805751,
+          "zero_fraction": 0.39672183990478516,
+          "reference_zero_fraction": 0.42378854751586914,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023695617174352606,
+          "cosine": 0.9999999862147828,
+          "norm_ratio": 1.0000420841553155,
+          "zero_fraction": 0.39672183990478516,
+          "reference_zero_fraction": 0.39672183990478516,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.2962134246767773,
+          "cosine": 0.9551232949430122,
+          "norm_ratio": 0.9568624883953276,
+          "zero_fraction": 0.39698028564453125,
+          "reference_zero_fraction": 0.42378854751586914,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.2961407745303542,
+          "cosine": 0.955146217655013,
+          "norm_ratio": 0.957055425778594,
+          "zero_fraction": 0.396970272064209,
+          "reference_zero_fraction": 0.42378854751586914,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006329116182658857,
+          "cosine": 0.9999799663587995,
+          "norm_ratio": 0.9998197722115698,
+          "zero_fraction": 0.42377185821533203,
+          "reference_zero_fraction": 0.42378854751586914,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.2962392977805512,
+          "cosine": 0.9551143315277709,
+          "norm_ratio": 0.9562036918028369,
+          "zero_fraction": 0.39220333099365234,
+          "reference_zero_fraction": 0.42378854751586914,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.01371894899056671,
+          "cosine": 0.9999061709786162,
+          "norm_ratio": 0.9991008678359813,
+          "zero_fraction": 0.42343664169311523,
+          "reference_zero_fraction": 0.42378854751586914,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 7.264303997826626,
+          "clipping_input_error": {
+            "relative_l2": 0.2957948243053431,
+            "cosine": 0.9598004087412324,
+            "norm_ratio": 0.8664650550409063,
+            "zero_fraction": 0.4554026126861572,
+            "reference_zero_fraction": 0.4554026126861572,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0029916921075964567,
+            "cosine": 0.9999956254398384,
+            "norm_ratio": 0.9995095998049877,
+            "zero_fraction": 0.4661219120025635,
+            "reference_zero_fraction": 0.4554026126861572,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.2961407745303542,
+            "cosine": 0.955146217655013,
+            "norm_ratio": 0.957055425778594,
+            "zero_fraction": 0.396970272064209,
+            "reference_zero_fraction": 0.42378854751586914,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006329116182658857,
+            "cosine": 0.9999799663587995,
+            "norm_ratio": 0.9998197722115698,
+            "zero_fraction": 0.42377185821533203,
+            "reference_zero_fraction": 0.42378854751586914,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.4031360447406769,
+          "clipping_localization": {
+            "relative_l2": 0.01371894899056671,
+            "cosine": 0.9999061709786162,
+            "norm_ratio": 0.9991008678359813,
+            "zero_fraction": 0.42343664169311523,
+            "reference_zero_fraction": 0.42378854751586914,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "f69c35da80224659883037b232a4bb7b",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3135915760242704,
+          "cosine": 0.9495614346714129,
+          "norm_ratio": 0.9521200123373341,
+          "zero_fraction": 0.4512619972229004,
+          "reference_zero_fraction": 0.4832892417907715,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023252951749683763,
+          "cosine": 0.99999988926401,
+          "norm_ratio": 1.0000378430045114,
+          "zero_fraction": 0.4512619972229004,
+          "reference_zero_fraction": 0.4512619972229004,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.31351323509040474,
+          "cosine": 0.9495902849501276,
+          "norm_ratio": 0.9530538457505175,
+          "zero_fraction": 0.45137929916381836,
+          "reference_zero_fraction": 0.4832892417907715,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3134461534435546,
+          "cosine": 0.9496128067156726,
+          "norm_ratio": 0.9532261246937356,
+          "zero_fraction": 0.45140981674194336,
+          "reference_zero_fraction": 0.4832892417907715,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.00591072716362963,
+          "cosine": 0.9999825989786661,
+          "norm_ratio": 0.9998383403422197,
+          "zero_fraction": 0.48328590393066406,
+          "reference_zero_fraction": 0.4832892417907715,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3135300647615226,
+          "cosine": 0.9495821389007651,
+          "norm_ratio": 0.9522939031363775,
+          "zero_fraction": 0.44723033905029297,
+          "reference_zero_fraction": 0.4832892417907715,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012943775612507584,
+          "cosine": 0.9999168678443454,
+          "norm_ratio": 0.9989662315256433,
+          "zero_fraction": 0.4829983711242676,
+          "reference_zero_fraction": 0.4832892417907715,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.940335282659139,
+          "clipping_input_error": {
+            "relative_l2": 0.33811718703787136,
+            "cosine": 0.9499339005067594,
+            "norm_ratio": 0.8207137145213076,
+            "zero_fraction": 0.46686339378356934,
+            "reference_zero_fraction": 0.46686339378356934,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0027816784262536653,
+            "cosine": 0.9999960459509291,
+            "norm_ratio": 0.9996225138730321,
+            "zero_fraction": 0.47657299041748047,
+            "reference_zero_fraction": 0.46686339378356934,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3134461534435546,
+            "cosine": 0.9496128067156726,
+            "norm_ratio": 0.9532261246937356,
+            "zero_fraction": 0.45140981674194336,
+            "reference_zero_fraction": 0.4832892417907715,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.00591072716362963,
+            "cosine": 0.9999825989786661,
+            "norm_ratio": 0.9998383403422197,
+            "zero_fraction": 0.48328590393066406,
+            "reference_zero_fraction": 0.4832892417907715,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.5167620778083801,
+          "clipping_localization": {
+            "relative_l2": 0.012943775612507584,
+            "cosine": 0.9999168678443454,
+            "norm_ratio": 0.9989662315256433,
+            "zero_fraction": 0.4829983711242676,
+            "reference_zero_fraction": 0.4832892417907715,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "caad1c8285524ed6a1c1c02ce036f4e5",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3268255868559766,
+          "cosine": 0.9452011807785112,
+          "norm_ratio": 0.9303593661694303,
+          "zero_fraction": 0.39540529251098633,
+          "reference_zero_fraction": 0.42066097259521484,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023595888112095526,
+          "cosine": 0.999999990562707,
+          "norm_ratio": 1.0000406881023196,
+          "zero_fraction": 0.39540529251098633,
+          "reference_zero_fraction": 0.39540529251098633,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.32656152566584684,
+          "cosine": 0.9452790088005675,
+          "norm_ratio": 0.9313248000864796,
+          "zero_fraction": 0.3955507278442383,
+          "reference_zero_fraction": 0.42066097259521484,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.32650010550618536,
+          "cosine": 0.9452977602300285,
+          "norm_ratio": 0.9315032370243999,
+          "zero_fraction": 0.3955521583557129,
+          "reference_zero_fraction": 0.42066097259521484,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006044220712160837,
+          "cosine": 0.9999818332837261,
+          "norm_ratio": 0.9998385787211267,
+          "zero_fraction": 0.42066478729248047,
+          "reference_zero_fraction": 0.42066097259521484,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3267694442804046,
+          "cosine": 0.9452180611686551,
+          "norm_ratio": 0.930539531971104,
+          "zero_fraction": 0.3908557891845703,
+          "reference_zero_fraction": 0.42066097259521484,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013338112769596967,
+          "cosine": 0.9999115172497639,
+          "norm_ratio": 0.9988532173744984,
+          "zero_fraction": 0.42038583755493164,
+          "reference_zero_fraction": 0.42066097259521484,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.2820549620185835,
+          "clipping_input_error": {
+            "relative_l2": 0.3274515838853585,
+            "cosine": 0.9511724227216635,
+            "norm_ratio": 0.8418404425510186,
+            "zero_fraction": 0.4529407024383545,
+            "reference_zero_fraction": 0.4529407024383545,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0028908655803326507,
+            "cosine": 0.9999958893354008,
+            "norm_ratio": 0.999544693012259,
+            "zero_fraction": 0.46365904808044434,
+            "reference_zero_fraction": 0.4529407024383545,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.32650010550618536,
+            "cosine": 0.9452977602300285,
+            "norm_ratio": 0.9315032370243999,
+            "zero_fraction": 0.3955521583557129,
+            "reference_zero_fraction": 0.42066097259521484,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006044220712160837,
+            "cosine": 0.9999818332837261,
+            "norm_ratio": 0.9998385787211267,
+            "zero_fraction": 0.42066478729248047,
+            "reference_zero_fraction": 0.42066097259521484,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.44856518507003784,
+          "clipping_localization": {
+            "relative_l2": 0.013338112769596967,
+            "cosine": 0.9999115172497639,
+            "norm_ratio": 0.9988532173744984,
+            "zero_fraction": 0.42038583755493164,
+            "reference_zero_fraction": 0.42066097259521484,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d9b8ab418bcb492ca02b38941c5d4aa6",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3235492093569469,
+          "cosine": 0.9462113399970167,
+          "norm_ratio": 0.9463615285299976,
+          "zero_fraction": 0.4489002227783203,
+          "reference_zero_fraction": 0.47869062423706055,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023183042940885286,
+          "cosine": 0.9999999767320535,
+          "norm_ratio": 1.000036463987997,
+          "zero_fraction": 0.4489002227783203,
+          "reference_zero_fraction": 0.4489002227783203,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.32368205606857936,
+          "cosine": 0.9461664312604651,
+          "norm_ratio": 0.9472559875257711,
+          "zero_fraction": 0.4490532875061035,
+          "reference_zero_fraction": 0.47869062423706055,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3236328744202637,
+          "cosine": 0.9461833643323717,
+          "norm_ratio": 0.9474156755087675,
+          "zero_fraction": 0.449063777923584,
+          "reference_zero_fraction": 0.47869062423706055,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005830690772074051,
+          "cosine": 0.9999830763275072,
+          "norm_ratio": 0.9998577529828505,
+          "zero_fraction": 0.47867679595947266,
+          "reference_zero_fraction": 0.47869062423706055,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.32350497400405287,
+          "cosine": 0.9462265320743075,
+          "norm_ratio": 0.946522810579765,
+          "zero_fraction": 0.4449582099914551,
+          "reference_zero_fraction": 0.47869062423706055,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012987692714467853,
+          "cosine": 0.9999160524898153,
+          "norm_ratio": 0.9991495184933781,
+          "zero_fraction": 0.4784073829650879,
+          "reference_zero_fraction": 0.47869062423706055,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.4003877465263255,
+          "clipping_input_error": {
+            "relative_l2": 0.3398539297400794,
+            "cosine": 0.9495355908851612,
+            "norm_ratio": 0.8186972818722231,
+            "zero_fraction": 0.4637875556945801,
+            "reference_zero_fraction": 0.4637875556945801,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002771194781661279,
+            "cosine": 0.9999962059800988,
+            "norm_ratio": 0.9996345104124877,
+            "zero_fraction": 0.47328925132751465,
+            "reference_zero_fraction": 0.4637875556945801,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3236328744202637,
+            "cosine": 0.9461833643323717,
+            "norm_ratio": 0.9474156755087675,
+            "zero_fraction": 0.449063777923584,
+            "reference_zero_fraction": 0.47869062423706055,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005830690772074051,
+            "cosine": 0.9999830763275072,
+            "norm_ratio": 0.9998577529828505,
+            "zero_fraction": 0.47867679595947266,
+            "reference_zero_fraction": 0.47869062423706055,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.5221153497695923,
+          "clipping_localization": {
+            "relative_l2": 0.012987692714467853,
+            "cosine": 0.9999160524898153,
+            "norm_ratio": 0.9991495184933781,
+            "zero_fraction": 0.4784073829650879,
+            "reference_zero_fraction": 0.47869062423706055,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "3fab9921d28348d08560d8191f0bc549",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.32000598847908757,
+          "cosine": 0.947430687295566,
+          "norm_ratio": 0.9420860636575327,
+          "zero_fraction": 0.40600109100341797,
+          "reference_zero_fraction": 0.43565988540649414,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023316500877654668,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000366741279774,
+          "zero_fraction": 0.40600109100341797,
+          "reference_zero_fraction": 0.40600109100341797,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.31996056816846974,
+          "cosine": 0.9474415522435182,
+          "norm_ratio": 0.9429466541676359,
+          "zero_fraction": 0.40625810623168945,
+          "reference_zero_fraction": 0.43565988540649414,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3198982879859593,
+          "cosine": 0.9474618047377055,
+          "norm_ratio": 0.9431178325390921,
+          "zero_fraction": 0.40630006790161133,
+          "reference_zero_fraction": 0.43565988540649414,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005932951419039218,
+          "cosine": 0.9999825270241987,
+          "norm_ratio": 0.999845036587304,
+          "zero_fraction": 0.43561697006225586,
+          "reference_zero_fraction": 0.43565988540649414,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.31994886760163715,
+          "cosine": 0.947449066077045,
+          "norm_ratio": 0.9422589003770439,
+          "zero_fraction": 0.40196800231933594,
+          "reference_zero_fraction": 0.43565988540649414,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013321161557649477,
+          "cosine": 0.999911667006091,
+          "norm_ratio": 0.9991263269663516,
+          "zero_fraction": 0.43527746200561523,
+          "reference_zero_fraction": 0.43565988540649414,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.812993706221215,
+          "clipping_input_error": {
+            "relative_l2": 0.3158288634439359,
+            "cosine": 0.9548043894925644,
+            "norm_ratio": 0.8480374559612163,
+            "zero_fraction": 0.4589691162109375,
+            "reference_zero_fraction": 0.4589691162109375,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0029212401516628683,
+            "cosine": 0.9999958562401606,
+            "norm_ratio": 0.9995782258209596,
+            "zero_fraction": 0.46891331672668457,
+            "reference_zero_fraction": 0.4589691162109375,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3198982879859593,
+            "cosine": 0.9474618047377055,
+            "norm_ratio": 0.9431178325390921,
+            "zero_fraction": 0.40630006790161133,
+            "reference_zero_fraction": 0.43565988540649414,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005932951419039218,
+            "cosine": 0.9999825270241987,
+            "norm_ratio": 0.999845036587304,
+            "zero_fraction": 0.43561697006225586,
+            "reference_zero_fraction": 0.43565988540649414,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.4490562975406647,
+          "clipping_localization": {
+            "relative_l2": 0.013321161557649477,
+            "cosine": 0.999911667006091,
+            "norm_ratio": 0.9991263269663516,
+            "zero_fraction": 0.43527746200561523,
+            "reference_zero_fraction": 0.43565988540649414,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a53e4e899d5e4fae8466a71a45158067",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.29750516815091826,
+          "cosine": 0.9547431949798151,
+          "norm_ratio": 0.9481373091987612,
+          "zero_fraction": 0.395780086517334,
+          "reference_zero_fraction": 0.4185657501220703,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.0002382312538674492,
+          "cosine": 1.0,
+          "norm_ratio": 1.000043281288003,
+          "zero_fraction": 0.395780086517334,
+          "reference_zero_fraction": 0.395780086517334,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.29715820487575634,
+          "cosine": 0.9548449878363499,
+          "norm_ratio": 0.9491995495118521,
+          "zero_fraction": 0.3959183692932129,
+          "reference_zero_fraction": 0.4185657501220703,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.29707951511876346,
+          "cosine": 0.9548684181836146,
+          "norm_ratio": 0.9493993919800047,
+          "zero_fraction": 0.3959083557128906,
+          "reference_zero_fraction": 0.4185657501220703,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006364472204283369,
+          "cosine": 0.9999797565167449,
+          "norm_ratio": 0.9998112017082675,
+          "zero_fraction": 0.4185643196105957,
+          "reference_zero_fraction": 0.4185657501220703,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.2974329525663096,
+          "cosine": 0.9547644195484678,
+          "norm_ratio": 0.9483391510436794,
+          "zero_fraction": 0.3911709785461426,
+          "reference_zero_fraction": 0.4185657501220703,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013713243243320438,
+          "cosine": 0.9999067263996292,
+          "norm_ratio": 0.9986875519659443,
+          "zero_fraction": 0.41828060150146484,
+          "reference_zero_fraction": 0.4185657501220703,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 5.989427400563527,
+          "clipping_input_error": {
+            "relative_l2": 0.2964121500042364,
+            "cosine": 0.9595561692122555,
+            "norm_ratio": 0.8667752521348108,
+            "zero_fraction": 0.45279741287231445,
+            "reference_zero_fraction": 0.45279741287231445,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0029949701291483353,
+            "cosine": 0.9999957266311329,
+            "norm_ratio": 0.9994978006865285,
+            "zero_fraction": 0.4637563228607178,
+            "reference_zero_fraction": 0.45279741287231445,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.29707951511876346,
+            "cosine": 0.9548684181836146,
+            "norm_ratio": 0.9493993919800047,
+            "zero_fraction": 0.3959083557128906,
+            "reference_zero_fraction": 0.4185657501220703,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006364472204283369,
+            "cosine": 0.9999797565167449,
+            "norm_ratio": 0.9998112017082675,
+            "zero_fraction": 0.4185643196105957,
+            "reference_zero_fraction": 0.4185657501220703,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.39697492122650146,
+          "clipping_localization": {
+            "relative_l2": 0.013713243243320438,
+            "cosine": 0.9999067263996292,
+            "norm_ratio": 0.9986875519659443,
+            "zero_fraction": 0.41828060150146484,
+            "reference_zero_fraction": 0.4185657501220703,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "81ce10577c0f4c06bf0836dec33f3dd5",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.34788078295563146,
+          "cosine": 0.937561062498622,
+          "norm_ratio": 0.9440208354833394,
+          "zero_fraction": 0.4925684928894043,
+          "reference_zero_fraction": 0.5346908569335938,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00022190774195314294,
+          "cosine": 1.0,
+          "norm_ratio": 1.00002109562817,
+          "zero_fraction": 0.4925684928894043,
+          "reference_zero_fraction": 0.4925684928894043,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3479381582448091,
+          "cosine": 0.9375458156068192,
+          "norm_ratio": 0.9448413928392453,
+          "zero_fraction": 0.49285125732421875,
+          "reference_zero_fraction": 0.5346908569335938,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3479023788994176,
+          "cosine": 0.9375597131352653,
+          "norm_ratio": 0.944934414711865,
+          "zero_fraction": 0.4928736686706543,
+          "reference_zero_fraction": 0.5346908569335938,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.004863467804740451,
+          "cosine": 0.9999881103685023,
+          "norm_ratio": 0.9999164484797783,
+          "zero_fraction": 0.5346827507019043,
+          "reference_zero_fraction": 0.5346908569335938,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.34784774735719637,
+          "cosine": 0.9375738462618969,
+          "norm_ratio": 0.9441149194515551,
+          "zero_fraction": 0.49006223678588867,
+          "reference_zero_fraction": 0.5346908569335938,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.011993685476586191,
+          "cosine": 0.9999283446247871,
+          "norm_ratio": 0.9991973212532941,
+          "zero_fraction": 0.5343613624572754,
+          "reference_zero_fraction": 0.5346908569335938,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.395558774778097,
+          "clipping_input_error": {
+            "relative_l2": 0.3538610411347092,
+            "cosine": 0.9477729010257195,
+            "norm_ratio": 0.7945044051255326,
+            "zero_fraction": 0.4765129089355469,
+            "reference_zero_fraction": 0.4765129089355469,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0026848327502350705,
+            "cosine": 0.9999963451041096,
+            "norm_ratio": 0.9997712059662088,
+            "zero_fraction": 0.4836697578430176,
+            "reference_zero_fraction": 0.4765129089355469,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3479023788994176,
+            "cosine": 0.9375597131352653,
+            "norm_ratio": 0.944934414711865,
+            "zero_fraction": 0.4928736686706543,
+            "reference_zero_fraction": 0.5346908569335938,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.004863467804740451,
+            "cosine": 0.9999881103685023,
+            "norm_ratio": 0.9999164484797783,
+            "zero_fraction": 0.5346827507019043,
+            "reference_zero_fraction": 0.5346908569335938,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.599543035030365,
+          "clipping_localization": {
+            "relative_l2": 0.011993685476586191,
+            "cosine": 0.9999283446247871,
+            "norm_ratio": 0.9991973212532941,
+            "zero_fraction": 0.5343613624572754,
+            "reference_zero_fraction": 0.5346908569335938,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a805bca13ad241a3a9b9785a1ab8896f",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3496278957202459,
+          "cosine": 0.936894209069938,
+          "norm_ratio": 0.940105619979371,
+          "zero_fraction": 0.4278993606567383,
+          "reference_zero_fraction": 0.4663267135620117,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00022756113025010295,
+          "cosine": 0.9999999547077448,
+          "norm_ratio": 1.0000284261543284,
+          "zero_fraction": 0.4278993606567383,
+          "reference_zero_fraction": 0.4278993606567383,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3497085968846332,
+          "cosine": 0.9368670646949963,
+          "norm_ratio": 0.94085927474778,
+          "zero_fraction": 0.4281320571899414,
+          "reference_zero_fraction": 0.4663267135620117,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3496557504950826,
+          "cosine": 0.9368872690327305,
+          "norm_ratio": 0.9409840108709528,
+          "zero_fraction": 0.4281778335571289,
+          "reference_zero_fraction": 0.4663267135620117,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.0054015658922343815,
+          "cosine": 0.9999854982964731,
+          "norm_ratio": 0.9998820111688991,
+          "zero_fraction": 0.46630144119262695,
+          "reference_zero_fraction": 0.4663267135620117,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3495785783420092,
+          "cosine": 0.9369129946460751,
+          "norm_ratio": 0.9402315102446088,
+          "zero_fraction": 0.4245777130126953,
+          "reference_zero_fraction": 0.4663267135620117,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.01277794515303835,
+          "cosine": 0.9999185948529923,
+          "norm_ratio": 0.9993453351086997,
+          "zero_fraction": 0.46597766876220703,
+          "reference_zero_fraction": 0.4663267135620117,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.369102220556162,
+          "clipping_input_error": {
+            "relative_l2": 0.33860427175004204,
+            "cosine": 0.9498680638636351,
+            "norm_ratio": 0.819859549095254,
+            "zero_fraction": 0.4636962413787842,
+            "reference_zero_fraction": 0.4636962413787842,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0028007770618903036,
+            "cosine": 0.9999961565644282,
+            "norm_ratio": 0.9996745201126744,
+            "zero_fraction": 0.47246503829956055,
+            "reference_zero_fraction": 0.4636962413787842,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3496557504950826,
+            "cosine": 0.9368872690327305,
+            "norm_ratio": 0.9409840108709528,
+            "zero_fraction": 0.4281778335571289,
+            "reference_zero_fraction": 0.4663267135620117,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.0054015658922343815,
+            "cosine": 0.9999854982964731,
+            "norm_ratio": 0.9998820111688991,
+            "zero_fraction": 0.46630144119262695,
+            "reference_zero_fraction": 0.4663267135620117,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.5243799686431885,
+          "clipping_localization": {
+            "relative_l2": 0.01277794515303835,
+            "cosine": 0.9999185948529923,
+            "norm_ratio": 0.9993453351086997,
+            "zero_fraction": 0.46597766876220703,
+            "reference_zero_fraction": 0.4663267135620117,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d297927bf813452cb1f8dd9f83b64f7b",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3295466626352444,
+          "cosine": 0.944325788710542,
+          "norm_ratio": 0.9630961884794803,
+          "zero_fraction": 0.45220327377319336,
+          "reference_zero_fraction": 0.4889798164367676,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.0002299876378605895,
+          "cosine": 0.9999999595042919,
+          "norm_ratio": 1.0000324845559765,
+          "zero_fraction": 0.45220327377319336,
+          "reference_zero_fraction": 0.45220327377319336,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.32947315755620504,
+          "cosine": 0.9443672808186885,
+          "norm_ratio": 0.9639201759663354,
+          "zero_fraction": 0.4523963928222656,
+          "reference_zero_fraction": 0.4889798164367676,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.32940862108031066,
+          "cosine": 0.9443924315209671,
+          "norm_ratio": 0.964066108955368,
+          "zero_fraction": 0.4523940086364746,
+          "reference_zero_fraction": 0.4889798164367676,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.00570770326847277,
+          "cosine": 0.9999837519646441,
+          "norm_ratio": 0.9998560340153124,
+          "zero_fraction": 0.4889650344848633,
+          "reference_zero_fraction": 0.4889798164367676,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3294866690027185,
+          "cosine": 0.9443493451265359,
+          "norm_ratio": 0.9632436201384902,
+          "zero_fraction": 0.4485006332397461,
+          "reference_zero_fraction": 0.4889798164367676,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012922703379585098,
+          "cosine": 0.9999168258849118,
+          "norm_ratio": 0.999091899660673,
+          "zero_fraction": 0.4886207580566406,
+          "reference_zero_fraction": 0.4889798164367676,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 7.265950095278216,
+          "clipping_input_error": {
+            "relative_l2": 0.33913523685976515,
+            "cosine": 0.9505581074723118,
+            "norm_ratio": 0.814273206217627,
+            "zero_fraction": 0.4685235023498535,
+            "reference_zero_fraction": 0.4685235023498535,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0027586360793060804,
+            "cosine": 0.99999619365878,
+            "norm_ratio": 0.9996605735288754,
+            "zero_fraction": 0.47756171226501465,
+            "reference_zero_fraction": 0.4685235023498535,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.32940862108031066,
+            "cosine": 0.9443924315209671,
+            "norm_ratio": 0.964066108955368,
+            "zero_fraction": 0.4523940086364746,
+            "reference_zero_fraction": 0.4889798164367676,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.00570770326847277,
+            "cosine": 0.9999837519646441,
+            "norm_ratio": 0.9998560340153124,
+            "zero_fraction": 0.4889650344848633,
+            "reference_zero_fraction": 0.4889798164367676,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.5382078289985657,
+          "clipping_localization": {
+            "relative_l2": 0.012922703379585098,
+            "cosine": 0.9999168258849118,
+            "norm_ratio": 0.999091899660673,
+            "zero_fraction": 0.4886207580566406,
+            "reference_zero_fraction": 0.4889798164367676,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "18ef7b1c057441e581b914297505d01c",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.30382142536695855,
+          "cosine": 0.9527396777618332,
+          "norm_ratio": 0.9572431694315238,
+          "zero_fraction": 0.4142322540283203,
+          "reference_zero_fraction": 0.44260215759277344,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023642978946914373,
+          "cosine": 0.9999999945010539,
+          "norm_ratio": 1.0000422419237214,
+          "zero_fraction": 0.4142322540283203,
+          "reference_zero_fraction": 0.4142322540283203,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3037186313331811,
+          "cosine": 0.9527769783413653,
+          "norm_ratio": 0.9581549580467488,
+          "zero_fraction": 0.41443681716918945,
+          "reference_zero_fraction": 0.44260215759277344,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3036492435552882,
+          "cosine": 0.9528000784443984,
+          "norm_ratio": 0.958353758964333,
+          "zero_fraction": 0.414456844329834,
+          "reference_zero_fraction": 0.44260215759277344,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006270734276845056,
+          "cosine": 0.9999803670208166,
+          "norm_ratio": 0.9998134255795263,
+          "zero_fraction": 0.4425811767578125,
+          "reference_zero_fraction": 0.44260215759277344,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.30375836744879026,
+          "cosine": 0.9527606479799684,
+          "norm_ratio": 0.9574438957817237,
+          "zero_fraction": 0.4098081588745117,
+          "reference_zero_fraction": 0.44260215759277344,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013608312407892117,
+          "cosine": 0.9999077482776793,
+          "norm_ratio": 0.9989963682490001,
+          "zero_fraction": 0.44225549697875977,
+          "reference_zero_fraction": 0.44260215759277344,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.8209320269023905,
+          "clipping_input_error": {
+            "relative_l2": 0.3109533485126116,
+            "cosine": 0.9562099478542243,
+            "norm_ratio": 0.851189169859157,
+            "zero_fraction": 0.4575486183166504,
+            "reference_zero_fraction": 0.4575486183166504,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002922076463061909,
+            "cosine": 0.999995865968052,
+            "norm_ratio": 0.999549171935953,
+            "zero_fraction": 0.46800661087036133,
+            "reference_zero_fraction": 0.4575486183166504,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3036492435552882,
+            "cosine": 0.9528000784443984,
+            "norm_ratio": 0.958353758964333,
+            "zero_fraction": 0.414456844329834,
+            "reference_zero_fraction": 0.44260215759277344,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006270734276845056,
+            "cosine": 0.9999803670208166,
+            "norm_ratio": 0.9998134255795263,
+            "zero_fraction": 0.4425811767578125,
+            "reference_zero_fraction": 0.44260215759277344,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.44092661142349243,
+          "clipping_localization": {
+            "relative_l2": 0.013608312407892117,
+            "cosine": 0.9999077482776793,
+            "norm_ratio": 0.9989963682490001,
+            "zero_fraction": 0.44225549697875977,
+            "reference_zero_fraction": 0.44260215759277344,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "9b3baa20092447cc9c5d644a4e95a2a0",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3142500128998038,
+          "cosine": 0.9493509987963971,
+          "norm_ratio": 0.9448381915102528,
+          "zero_fraction": 0.423583984375,
+          "reference_zero_fraction": 0.4533538818359375,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023345701649853454,
+          "cosine": 0.9999999360358385,
+          "norm_ratio": 1.000037069929349,
+          "zero_fraction": 0.423583984375,
+          "reference_zero_fraction": 0.423583984375,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3142237684714187,
+          "cosine": 0.9493557585511501,
+          "norm_ratio": 0.9457332646467557,
+          "zero_fraction": 0.42380380630493164,
+          "reference_zero_fraction": 0.4533538818359375,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3141574901692258,
+          "cosine": 0.9493772214863444,
+          "norm_ratio": 0.9459097882774636,
+          "zero_fraction": 0.4237861633300781,
+          "reference_zero_fraction": 0.4533538818359375,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005959824576598473,
+          "cosine": 0.9999821988367324,
+          "norm_ratio": 0.9998387407469075,
+          "zero_fraction": 0.45334815979003906,
+          "reference_zero_fraction": 0.4533538818359375,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3141890256242077,
+          "cosine": 0.9493703678501664,
+          "norm_ratio": 0.9450165880707297,
+          "zero_fraction": 0.4195590019226074,
+          "reference_zero_fraction": 0.4533538818359375,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.01322591597269156,
+          "cosine": 0.9999128685985502,
+          "norm_ratio": 0.9990758964520811,
+          "zero_fraction": 0.45305681228637695,
+          "reference_zero_fraction": 0.4533538818359375,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.657996918645388,
+          "clipping_input_error": {
+            "relative_l2": 0.3185369889583877,
+            "cosine": 0.9544010148761716,
+            "norm_ratio": 0.843282278293348,
+            "zero_fraction": 0.4596567153930664,
+            "reference_zero_fraction": 0.4596567153930664,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002893932587978593,
+            "cosine": 0.9999958751698059,
+            "norm_ratio": 0.9995890492730267,
+            "zero_fraction": 0.469531774520874,
+            "reference_zero_fraction": 0.4596567153930664,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3141574901692258,
+            "cosine": 0.9493772214863444,
+            "norm_ratio": 0.9459097882774636,
+            "zero_fraction": 0.4237861633300781,
+            "reference_zero_fraction": 0.4533538818359375,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005959824576598473,
+            "cosine": 0.9999821988367324,
+            "norm_ratio": 0.9998387407469075,
+            "zero_fraction": 0.45334815979003906,
+            "reference_zero_fraction": 0.4533538818359375,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.465486615896225,
+          "clipping_localization": {
+            "relative_l2": 0.01322591597269156,
+            "cosine": 0.9999128685985502,
+            "norm_ratio": 0.9990758964520811,
+            "zero_fraction": 0.45305681228637695,
+            "reference_zero_fraction": 0.4533538818359375,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "0c6013f2ffd8405794d09dff6f7f412d",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.33741460282834024,
+          "cosine": 0.9414103729731638,
+          "norm_ratio": 0.9515079491575066,
+          "zero_fraction": 0.45896005630493164,
+          "reference_zero_fraction": 0.49767446517944336,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00022690991377024729,
+          "cosine": 0.9999999821877441,
+          "norm_ratio": 1.0000283511599661,
+          "zero_fraction": 0.45896005630493164,
+          "reference_zero_fraction": 0.45896005630493164,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.33741206529409384,
+          "cosine": 0.9414209569828205,
+          "norm_ratio": 0.9523928399287734,
+          "zero_fraction": 0.45918798446655273,
+          "reference_zero_fraction": 0.49767446517944336,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3373602858790654,
+          "cosine": 0.9414408517719264,
+          "norm_ratio": 0.9525283579739339,
+          "zero_fraction": 0.4591560363769531,
+          "reference_zero_fraction": 0.49767446517944336,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.0054251271287511955,
+          "cosine": 0.9999853371945031,
+          "norm_ratio": 0.999875912289283,
+          "zero_fraction": 0.4976787567138672,
+          "reference_zero_fraction": 0.49767446517944336,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3373666640056848,
+          "cosine": 0.9414287834358245,
+          "norm_ratio": 0.9516448388428003,
+          "zero_fraction": 0.45565319061279297,
+          "reference_zero_fraction": 0.49767446517944336,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012662007273716185,
+          "cosine": 0.9999202034844262,
+          "norm_ratio": 0.9990988324324858,
+          "zero_fraction": 0.4973001480102539,
+          "reference_zero_fraction": 0.49767446517944336,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.618074581038981,
+          "clipping_input_error": {
+            "relative_l2": 0.34340579958060463,
+            "cosine": 0.9490742204315396,
+            "norm_ratio": 0.8124385621489013,
+            "zero_fraction": 0.4684762954711914,
+            "reference_zero_fraction": 0.4684762954711914,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0027635254200028244,
+            "cosine": 0.999996341016429,
+            "norm_ratio": 0.9996938322117713,
+            "zero_fraction": 0.47695493698120117,
+            "reference_zero_fraction": 0.4684762954711914,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3373602858790654,
+            "cosine": 0.9414408517719264,
+            "norm_ratio": 0.9525283579739339,
+            "zero_fraction": 0.4591560363769531,
+            "reference_zero_fraction": 0.49767446517944336,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.0054251271287511955,
+            "cosine": 0.9999853371945031,
+            "norm_ratio": 0.999875912289283,
+            "zero_fraction": 0.4976787567138672,
+            "reference_zero_fraction": 0.49767446517944336,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.5455536842346191,
+          "clipping_localization": {
+            "relative_l2": 0.012662007273716185,
+            "cosine": 0.9999202034844262,
+            "norm_ratio": 0.9990988324324858,
+            "zero_fraction": 0.4973001480102539,
+            "reference_zero_fraction": 0.49767446517944336,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "252b65dd79ce4712af1b898b64ea3b98",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.30290697541057715,
+          "cosine": 0.9530212453053079,
+          "norm_ratio": 0.9515589956717768,
+          "zero_fraction": 0.4265880584716797,
+          "reference_zero_fraction": 0.4543776512145996,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023524717785213884,
+          "cosine": 0.9999999740686466,
+          "norm_ratio": 1.0000415842013783,
+          "zero_fraction": 0.4265880584716797,
+          "reference_zero_fraction": 0.4265880584716797,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3028228452500126,
+          "cosine": 0.9530471014814687,
+          "norm_ratio": 0.9524254813697929,
+          "zero_fraction": 0.42674684524536133,
+          "reference_zero_fraction": 0.4543776512145996,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.30274970624930586,
+          "cosine": 0.9530701903399748,
+          "norm_ratio": 0.9526138602922273,
+          "zero_fraction": 0.42678070068359375,
+          "reference_zero_fraction": 0.4543776512145996,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.0061846289567219735,
+          "cosine": 0.9999809549210293,
+          "norm_ratio": 0.9998243325928796,
+          "zero_fraction": 0.45435047149658203,
+          "reference_zero_fraction": 0.4543776512145996,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.30283978597248923,
+          "cosine": 0.9530422851715732,
+          "norm_ratio": 0.9517492861002734,
+          "zero_fraction": 0.42219972610473633,
+          "reference_zero_fraction": 0.4543776512145996,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.01338543768327759,
+          "cosine": 0.9999108152663365,
+          "norm_ratio": 0.9990583921137377,
+          "zero_fraction": 0.45401430130004883,
+          "reference_zero_fraction": 0.4543776512145996,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.845076401924033,
+          "clipping_input_error": {
+            "relative_l2": 0.3200522326079227,
+            "cosine": 0.9540401995664504,
+            "norm_ratio": 0.8416738990985823,
+            "zero_fraction": 0.4625113010406494,
+            "reference_zero_fraction": 0.4625113010406494,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0028741152904601533,
+            "cosine": 0.9999959882276374,
+            "norm_ratio": 0.9995589061980481,
+            "zero_fraction": 0.472919225692749,
+            "reference_zero_fraction": 0.4625113010406494,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.30274970624930586,
+            "cosine": 0.9530701903399748,
+            "norm_ratio": 0.9526138602922273,
+            "zero_fraction": 0.42678070068359375,
+            "reference_zero_fraction": 0.4543776512145996,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.0061846289567219735,
+            "cosine": 0.9999809549210293,
+            "norm_ratio": 0.9998243325928796,
+            "zero_fraction": 0.45435047149658203,
+            "reference_zero_fraction": 0.4543776512145996,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.4627613425254822,
+          "clipping_localization": {
+            "relative_l2": 0.01338543768327759,
+            "cosine": 0.9999108152663365,
+            "norm_ratio": 0.9990583921137377,
+            "zero_fraction": 0.45401430130004883,
+            "reference_zero_fraction": 0.4543776512145996,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "2ab26ebc278742cdb0bb9bb910ceabfc",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.30861119296629885,
+          "cosine": 0.9512316808931742,
+          "norm_ratio": 0.9421459465855333,
+          "zero_fraction": 0.40650367736816406,
+          "reference_zero_fraction": 0.4315333366394043,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023777501303009859,
+          "cosine": 0.9999999323753321,
+          "norm_ratio": 1.0000429982628702,
+          "zero_fraction": 0.40650367736816406,
+          "reference_zero_fraction": 0.40650367736816406,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.30850704741764257,
+          "cosine": 0.951258019145962,
+          "norm_ratio": 0.9429832560712474,
+          "zero_fraction": 0.4066147804260254,
+          "reference_zero_fraction": 0.4315333366394043,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3084340842992036,
+          "cosine": 0.9512802416363866,
+          "norm_ratio": 0.9431772277444118,
+          "zero_fraction": 0.40663671493530273,
+          "reference_zero_fraction": 0.4315333366394043,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006244584142961739,
+          "cosine": 0.9999804955341127,
+          "norm_ratio": 0.9998211956116241,
+          "zero_fraction": 0.43152475357055664,
+          "reference_zero_fraction": 0.4315333366394043,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.30854451814760914,
+          "cosine": 0.9512516154861329,
+          "norm_ratio": 0.9423418966001919,
+          "zero_fraction": 0.40189123153686523,
+          "reference_zero_fraction": 0.4315333366394043,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013505778217367351,
+          "cosine": 0.999909134756748,
+          "norm_ratio": 0.9991007966875404,
+          "zero_fraction": 0.4312453269958496,
+          "reference_zero_fraction": 0.4315333366394043,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.315591718532297,
+          "clipping_input_error": {
+            "relative_l2": 0.31865692978415777,
+            "cosine": 0.9537860182342446,
+            "norm_ratio": 0.8477196723497498,
+            "zero_fraction": 0.45695066452026367,
+            "reference_zero_fraction": 0.45695066452026367,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002906033829110957,
+            "cosine": 0.9999959035687435,
+            "norm_ratio": 0.9995318283906485,
+            "zero_fraction": 0.46773815155029297,
+            "reference_zero_fraction": 0.45695066452026367,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3084340842992036,
+            "cosine": 0.9512802416363866,
+            "norm_ratio": 0.9431772277444118,
+            "zero_fraction": 0.40663671493530273,
+            "reference_zero_fraction": 0.4315333366394043,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006244584142961739,
+            "cosine": 0.9999804955341127,
+            "norm_ratio": 0.9998211956116241,
+            "zero_fraction": 0.43152475357055664,
+            "reference_zero_fraction": 0.4315333366394043,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.4383763372898102,
+          "clipping_localization": {
+            "relative_l2": 0.013505778217367351,
+            "cosine": 0.999909134756748,
+            "norm_ratio": 0.9991007966875404,
+            "zero_fraction": 0.4312453269958496,
+            "reference_zero_fraction": 0.4315333366394043,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "97336364d5194aab8db02b2ecf793d72",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.27369505854462545,
+          "cosine": 0.9618183042175077,
+          "norm_ratio": 0.959960815142988,
+          "zero_fraction": 0.38573169708251953,
+          "reference_zero_fraction": 0.4072093963623047,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00024139695288815722,
+          "cosine": 1.0,
+          "norm_ratio": 1.000048781354011,
+          "zero_fraction": 0.38573169708251953,
+          "reference_zero_fraction": 0.38573169708251953,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.27355999324061214,
+          "cosine": 0.9618554893327033,
+          "norm_ratio": 0.960889202367745,
+          "zero_fraction": 0.38587331771850586,
+          "reference_zero_fraction": 0.4072093963623047,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.2734647005664661,
+          "cosine": 0.9618823788897527,
+          "norm_ratio": 0.9611155928791318,
+          "zero_fraction": 0.38588380813598633,
+          "reference_zero_fraction": 0.4072093963623047,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.00669076611905829,
+          "cosine": 0.9999776432277896,
+          "norm_ratio": 0.9997862466049995,
+          "zero_fraction": 0.4072093963623047,
+          "reference_zero_fraction": 0.4072093963623047,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.2736078722377737,
+          "cosine": 0.9618427200073806,
+          "norm_ratio": 0.960189458783653,
+          "zero_fraction": 0.38073015213012695,
+          "reference_zero_fraction": 0.4072093963623047,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.014095472679582974,
+          "cosine": 0.9999010509975412,
+          "norm_ratio": 0.9989534704313519,
+          "zero_fraction": 0.4069075584411621,
+          "reference_zero_fraction": 0.4072093963623047,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.208704221066008,
+          "clipping_input_error": {
+            "relative_l2": 0.2786000881541473,
+            "cosine": 0.9639120360672487,
+            "norm_ratio": 0.8817867938772337,
+            "zero_fraction": 0.4514501094818115,
+            "reference_zero_fraction": 0.4514501094818115,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.003044738845480515,
+            "cosine": 0.9999954579798165,
+            "norm_ratio": 0.9994423512814875,
+            "zero_fraction": 0.46294212341308594,
+            "reference_zero_fraction": 0.4514501094818115,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.2734647005664661,
+            "cosine": 0.9618823788897527,
+            "norm_ratio": 0.9611155928791318,
+            "zero_fraction": 0.38588380813598633,
+            "reference_zero_fraction": 0.4072093963623047,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.00669076611905829,
+            "cosine": 0.9999776432277896,
+            "norm_ratio": 0.9997862466049995,
+            "zero_fraction": 0.4072093963623047,
+            "reference_zero_fraction": 0.4072093963623047,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.3594331443309784,
+          "clipping_localization": {
+            "relative_l2": 0.014095472679582974,
+            "cosine": 0.9999010509975412,
+            "norm_ratio": 0.9989534704313519,
+            "zero_fraction": 0.4069075584411621,
+            "reference_zero_fraction": 0.4072093963623047,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "080734324c9641c4b11d19ba854a55de",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.2628254370436552,
+          "cosine": 0.9648616610943602,
+          "norm_ratio": 0.9589316432936651,
+          "zero_fraction": 0.3989381790161133,
+          "reference_zero_fraction": 0.42199277877807617,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00024087292682953003,
+          "cosine": 0.9999999019201021,
+          "norm_ratio": 1.000048511774604,
+          "zero_fraction": 0.3989381790161133,
+          "reference_zero_fraction": 0.3989381790161133,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.26266644535446715,
+          "cosine": 0.9648999025061983,
+          "norm_ratio": 0.9598573260355189,
+          "zero_fraction": 0.3990612030029297,
+          "reference_zero_fraction": 0.42199277877807617,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.2625659969245076,
+          "cosine": 0.9649261780303262,
+          "norm_ratio": 0.96008604396145,
+          "zero_fraction": 0.39906787872314453,
+          "reference_zero_fraction": 0.42199277877807617,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006713087470820115,
+          "cosine": 0.9999775556624421,
+          "norm_ratio": 0.999785266994952,
+          "zero_fraction": 0.4219832420349121,
+          "reference_zero_fraction": 0.42199277877807617,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.26273366719935,
+          "cosine": 0.9648854181431927,
+          "norm_ratio": 0.9591626424478253,
+          "zero_fraction": 0.3939847946166992,
+          "reference_zero_fraction": 0.42199277877807617,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013973547286588124,
+          "cosine": 0.9999028811585202,
+          "norm_ratio": 0.9989357574391844,
+          "zero_fraction": 0.42167091369628906,
+          "reference_zero_fraction": 0.42199277877807617,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.774254062787343,
+          "clipping_input_error": {
+            "relative_l2": 0.29365652186243973,
+            "cosine": 0.9601311010580944,
+            "norm_ratio": 0.870209360970174,
+            "zero_fraction": 0.4561793804168701,
+            "reference_zero_fraction": 0.4561793804168701,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0030036561328057676,
+            "cosine": 0.9999956448715823,
+            "norm_ratio": 0.9994544722488663,
+            "zero_fraction": 0.46761178970336914,
+            "reference_zero_fraction": 0.4561793804168701,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.2625659969245076,
+            "cosine": 0.9649261780303262,
+            "norm_ratio": 0.96008604396145,
+            "zero_fraction": 0.39906787872314453,
+            "reference_zero_fraction": 0.42199277877807617,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006713087470820115,
+            "cosine": 0.9999775556624421,
+            "norm_ratio": 0.999785266994952,
+            "zero_fraction": 0.4219832420349121,
+            "reference_zero_fraction": 0.42199277877807617,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.3841826021671295,
+          "clipping_localization": {
+            "relative_l2": 0.013973547286588124,
+            "cosine": 0.9999028811585202,
+            "norm_ratio": 0.9989357574391844,
+            "zero_fraction": 0.42167091369628906,
+            "reference_zero_fraction": 0.42199277877807617,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "92587a3a079d4d969d110ec74835215f",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.2799379741614776,
+          "cosine": 0.9600182159831732,
+          "norm_ratio": 0.9596769738212672,
+          "zero_fraction": 0.3776087760925293,
+          "reference_zero_fraction": 0.39887380599975586,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00024268679089464325,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000508214567576,
+          "zero_fraction": 0.3776087760925293,
+          "reference_zero_fraction": 0.3776087760925293,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.2797409327848492,
+          "cosine": 0.9600757219835225,
+          "norm_ratio": 0.9605700383475098,
+          "zero_fraction": 0.37772274017333984,
+          "reference_zero_fraction": 0.39887380599975586,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.27965001703014486,
+          "cosine": 0.9601022716325431,
+          "norm_ratio": 0.9608049571999243,
+          "zero_fraction": 0.3777298927307129,
+          "reference_zero_fraction": 0.39887380599975586,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006807491924296467,
+          "cosine": 0.9999769565995018,
+          "norm_ratio": 0.9997752864778491,
+          "zero_fraction": 0.398834228515625,
+          "reference_zero_fraction": 0.39887380599975586,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.2798555710260076,
+          "cosine": 0.9600421965651978,
+          "norm_ratio": 0.9599142477498964,
+          "zero_fraction": 0.3723487854003906,
+          "reference_zero_fraction": 0.39887380599975586,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.014221219717522346,
+          "cosine": 0.99989932496638,
+          "norm_ratio": 0.9989685747461449,
+          "zero_fraction": 0.3985466957092285,
+          "reference_zero_fraction": 0.39887380599975586,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.867427628766703,
+          "clipping_input_error": {
+            "relative_l2": 0.283530194042226,
+            "cosine": 0.9623128384209346,
+            "norm_ratio": 0.8820917664362306,
+            "zero_fraction": 0.4520115852355957,
+            "reference_zero_fraction": 0.4520115852355957,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0030363503758939606,
+            "cosine": 0.9999955184051527,
+            "norm_ratio": 0.9994096420987475,
+            "zero_fraction": 0.46396422386169434,
+            "reference_zero_fraction": 0.4520115852355957,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.27965001703014486,
+            "cosine": 0.9601022716325431,
+            "norm_ratio": 0.9608049571999243,
+            "zero_fraction": 0.3777298927307129,
+            "reference_zero_fraction": 0.39887380599975586,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006807491924296467,
+            "cosine": 0.9999769565995018,
+            "norm_ratio": 0.9997752864778491,
+            "zero_fraction": 0.398834228515625,
+            "reference_zero_fraction": 0.39887380599975586,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.3507430851459503,
+          "clipping_localization": {
+            "relative_l2": 0.014221219717522346,
+            "cosine": 0.99989932496638,
+            "norm_ratio": 0.9989685747461449,
+            "zero_fraction": 0.3985466957092285,
+            "reference_zero_fraction": 0.39887380599975586,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a5d07774b59940dba26be31734e6291f",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3300863058556245,
+          "cosine": 0.9439714560881082,
+          "norm_ratio": 0.9377327969467582,
+          "zero_fraction": 0.44193077087402344,
+          "reference_zero_fraction": 0.4745607376098633,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00022999601013455427,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000333152794392,
+          "zero_fraction": 0.44193077087402344,
+          "reference_zero_fraction": 0.44193077087402344,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3300552030828374,
+          "cosine": 0.9439772739118563,
+          "norm_ratio": 0.9385531611241464,
+          "zero_fraction": 0.44214439392089844,
+          "reference_zero_fraction": 0.4745607376098633,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3300009673373387,
+          "cosine": 0.943995426979563,
+          "norm_ratio": 0.9387034226843072,
+          "zero_fraction": 0.4421501159667969,
+          "reference_zero_fraction": 0.4745607376098633,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005637720466021842,
+          "cosine": 0.9999841566716438,
+          "norm_ratio": 0.9998638968239273,
+          "zero_fraction": 0.47455835342407227,
+          "reference_zero_fraction": 0.4745607376098633,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3300367515113162,
+          "cosine": 0.9439878391178811,
+          "norm_ratio": 0.9378846113619479,
+          "zero_fraction": 0.43820714950561523,
+          "reference_zero_fraction": 0.4745607376098633,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012820272638867944,
+          "cosine": 0.9999180922038047,
+          "norm_ratio": 0.999161092906677,
+          "zero_fraction": 0.47426509857177734,
+          "reference_zero_fraction": 0.4745607376098633,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.513919131297223,
+          "clipping_input_error": {
+            "relative_l2": 0.33747908385175585,
+            "cosine": 0.9496048773772024,
+            "norm_ratio": 0.824539062565472,
+            "zero_fraction": 0.46541571617126465,
+            "reference_zero_fraction": 0.46541571617126465,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002816580438477891,
+            "cosine": 0.9999960197087875,
+            "norm_ratio": 0.9996403120870894,
+            "zero_fraction": 0.4746711254119873,
+            "reference_zero_fraction": 0.46541571617126465,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3300009673373387,
+            "cosine": 0.943995426979563,
+            "norm_ratio": 0.9387034226843072,
+            "zero_fraction": 0.4421501159667969,
+            "reference_zero_fraction": 0.4745607376098633,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005637720466021842,
+            "cosine": 0.9999841566716438,
+            "norm_ratio": 0.9998638968239273,
+            "zero_fraction": 0.47455835342407227,
+            "reference_zero_fraction": 0.4745607376098633,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.5092659592628479,
+          "clipping_localization": {
+            "relative_l2": 0.012820272638867944,
+            "cosine": 0.9999180922038047,
+            "norm_ratio": 0.999161092906677,
+            "zero_fraction": 0.47426509857177734,
+            "reference_zero_fraction": 0.4745607376098633,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "8aac5f0c242b4e1bbab68e1a1b0eb411",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.34663267369739525,
+          "cosine": 0.9383980983695868,
+          "norm_ratio": 0.9656992392830679,
+          "zero_fraction": 0.49849414825439453,
+          "reference_zero_fraction": 0.5445504188537598,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00022152112527653163,
+          "cosine": 0.9999999736810831,
+          "norm_ratio": 1.0000200789779388,
+          "zero_fraction": 0.49849414825439453,
+          "reference_zero_fraction": 0.49849414825439453,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3466660396673134,
+          "cosine": 0.9384100993577712,
+          "norm_ratio": 0.9665343625545838,
+          "zero_fraction": 0.4987607002258301,
+          "reference_zero_fraction": 0.5445504188537598,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.34661980752569566,
+          "cosine": 0.9384291834021521,
+          "norm_ratio": 0.9666220699785643,
+          "zero_fraction": 0.49877023696899414,
+          "reference_zero_fraction": 0.5445504188537598,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.004874595414963032,
+          "cosine": 0.9999879858436704,
+          "norm_ratio": 0.9999176383797539,
+          "zero_fraction": 0.5445237159729004,
+          "reference_zero_fraction": 0.5445504188537598,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3465891371093554,
+          "cosine": 0.9384162483090388,
+          "norm_ratio": 0.9657878527754779,
+          "zero_fraction": 0.49611473083496094,
+          "reference_zero_fraction": 0.5445504188537598,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012047207592237314,
+          "cosine": 0.9999277234933165,
+          "norm_ratio": 0.9991470271804219,
+          "zero_fraction": 0.5442194938659668,
+          "reference_zero_fraction": 0.5445504188537598,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 5.761302383004191,
+          "clipping_input_error": {
+            "relative_l2": 0.3459163118957567,
+            "cosine": 0.9504763374779779,
+            "norm_ratio": 0.7986097555181942,
+            "zero_fraction": 0.47753167152404785,
+            "reference_zero_fraction": 0.47753167152404785,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002707398911735285,
+            "cosine": 0.9999962385374649,
+            "norm_ratio": 0.999780407144158,
+            "zero_fraction": 0.48436856269836426,
+            "reference_zero_fraction": 0.47753167152404785,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.34661980752569566,
+            "cosine": 0.9384291834021521,
+            "norm_ratio": 0.9666220699785643,
+            "zero_fraction": 0.49877023696899414,
+            "reference_zero_fraction": 0.5445504188537598,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.004874595414963032,
+            "cosine": 0.9999879858436704,
+            "norm_ratio": 0.9999176383797539,
+            "zero_fraction": 0.5445237159729004,
+            "reference_zero_fraction": 0.5445504188537598,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.6007603406906128,
+          "clipping_localization": {
+            "relative_l2": 0.012047207592237314,
+            "cosine": 0.9999277234933165,
+            "norm_ratio": 0.9991470271804219,
+            "zero_fraction": 0.5442194938659668,
+            "reference_zero_fraction": 0.5445504188537598,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "0b4c4cff050d46fa8baa515aa9b05a92",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.32693491601125513,
+          "cosine": 0.9450543360708371,
+          "norm_ratio": 0.9488072676635637,
+          "zero_fraction": 0.4423823356628418,
+          "reference_zero_fraction": 0.4774165153503418,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023037683264979017,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000321494400068,
+          "zero_fraction": 0.4423823356628418,
+          "reference_zero_fraction": 0.4423823356628418,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3269089236687201,
+          "cosine": 0.9450670278331864,
+          "norm_ratio": 0.949662643572819,
+          "zero_fraction": 0.4425773620605469,
+          "reference_zero_fraction": 0.4774165153503418,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.32684694192882896,
+          "cosine": 0.9450890965262585,
+          "norm_ratio": 0.9498108789717485,
+          "zero_fraction": 0.4425983428955078,
+          "reference_zero_fraction": 0.4774165153503418,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005697733848432745,
+          "cosine": 0.9999837620958105,
+          "norm_ratio": 0.9998601342283627,
+          "zero_fraction": 0.47737741470336914,
+          "reference_zero_fraction": 0.4774165153503418,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.326877351574657,
+          "cosine": 0.9450747154434062,
+          "norm_ratio": 0.948956990996234,
+          "zero_fraction": 0.43878173828125,
+          "reference_zero_fraction": 0.4774165153503418,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013006288926322822,
+          "cosine": 0.9999157094669848,
+          "norm_ratio": 0.9991244439893847,
+          "zero_fraction": 0.4770369529724121,
+          "reference_zero_fraction": 0.4774165153503418,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.162682664309705,
+          "clipping_input_error": {
+            "relative_l2": 0.33301424455154605,
+            "cosine": 0.9513233958575721,
+            "norm_ratio": 0.825169334192367,
+            "zero_fraction": 0.4652290344238281,
+            "reference_zero_fraction": 0.4652290344238281,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002817582139868972,
+            "cosine": 0.9999960117221679,
+            "norm_ratio": 0.9996480802470733,
+            "zero_fraction": 0.47432541847229004,
+            "reference_zero_fraction": 0.4652290344238281,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.32684694192882896,
+            "cosine": 0.9450890965262585,
+            "norm_ratio": 0.9498108789717485,
+            "zero_fraction": 0.4425983428955078,
+            "reference_zero_fraction": 0.4774165153503418,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005697733848432745,
+            "cosine": 0.9999837620958105,
+            "norm_ratio": 0.9998601342283627,
+            "zero_fraction": 0.47737741470336914,
+            "reference_zero_fraction": 0.4774165153503418,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.51349276304245,
+          "clipping_localization": {
+            "relative_l2": 0.013006288926322822,
+            "cosine": 0.9999157094669848,
+            "norm_ratio": 0.9991244439893847,
+            "zero_fraction": 0.4770369529724121,
+            "reference_zero_fraction": 0.4774165153503418,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "a71e6ec8cb3c4734bf46ea9c13b408a2",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.343530675411909,
+          "cosine": 0.9396536914380661,
+          "norm_ratio": 0.9706737219593669,
+          "zero_fraction": 0.49706220626831055,
+          "reference_zero_fraction": 0.5423879623413086,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00022355260193144313,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000243403270253,
+          "zero_fraction": 0.49706220626831055,
+          "reference_zero_fraction": 0.49706220626831055,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3435650488394521,
+          "cosine": 0.9396684884637384,
+          "norm_ratio": 0.9715085978504471,
+          "zero_fraction": 0.49730825424194336,
+          "reference_zero_fraction": 0.5423879623413086,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.34352412037148133,
+          "cosine": 0.9396866861196467,
+          "norm_ratio": 0.9716200567004049,
+          "zero_fraction": 0.49733781814575195,
+          "reference_zero_fraction": 0.5423879623413086,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005135220914938182,
+          "cosine": 0.9999867810209824,
+          "norm_ratio": 0.9998942854964241,
+          "zero_fraction": 0.5423736572265625,
+          "reference_zero_fraction": 0.5423879623413086,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.34349338348580094,
+          "cosine": 0.9396704438825728,
+          "norm_ratio": 0.9707863852690499,
+          "zero_fraction": 0.4942445755004883,
+          "reference_zero_fraction": 0.5423879623413086,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012162215929331938,
+          "cosine": 0.99992632274524,
+          "norm_ratio": 0.9991175016243993,
+          "zero_fraction": 0.5420641899108887,
+          "reference_zero_fraction": 0.5423879623413086,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.544255599612372,
+          "clipping_input_error": {
+            "relative_l2": 0.3488443475536026,
+            "cosine": 0.94982308944114,
+            "norm_ratio": 0.7953685182481315,
+            "zero_fraction": 0.47862911224365234,
+            "reference_zero_fraction": 0.47862911224365234,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002670366011838819,
+            "cosine": 0.9999964536412007,
+            "norm_ratio": 0.9997563362815802,
+            "zero_fraction": 0.4860994815826416,
+            "reference_zero_fraction": 0.47862911224365234,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.34352412037148133,
+            "cosine": 0.9396866861196467,
+            "norm_ratio": 0.9716200567004049,
+            "zero_fraction": 0.49733781814575195,
+            "reference_zero_fraction": 0.5423879623413086,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005135220914938182,
+            "cosine": 0.9999867810209824,
+            "norm_ratio": 0.9998942854964241,
+            "zero_fraction": 0.5423736572265625,
+            "reference_zero_fraction": 0.5423879623413086,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.6021791696548462,
+          "clipping_localization": {
+            "relative_l2": 0.012162215929331938,
+            "cosine": 0.99992632274524,
+            "norm_ratio": 0.9991175016243993,
+            "zero_fraction": 0.5420641899108887,
+            "reference_zero_fraction": 0.5423879623413086,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "b4c6d87f8b1e4397b635da6b8d207e0f",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3068704538327921,
+          "cosine": 0.9517511657600488,
+          "norm_ratio": 0.9517611438843466,
+          "zero_fraction": 0.4216480255126953,
+          "reference_zero_fraction": 0.4510946273803711,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023533559758151943,
+          "cosine": 0.9999999729179275,
+          "norm_ratio": 1.0000400337364297,
+          "zero_fraction": 0.4216480255126953,
+          "reference_zero_fraction": 0.4216480255126953,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3067331710610489,
+          "cosine": 0.9517957857116756,
+          "norm_ratio": 0.9526290853352567,
+          "zero_fraction": 0.42186403274536133,
+          "reference_zero_fraction": 0.4510946273803711,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.30665523064267675,
+          "cosine": 0.9518211577258298,
+          "norm_ratio": 0.9528086364365479,
+          "zero_fraction": 0.4218754768371582,
+          "reference_zero_fraction": 0.4510946273803711,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.00615471379030565,
+          "cosine": 0.9999809615981672,
+          "norm_ratio": 0.9998288311251882,
+          "zero_fraction": 0.4510955810546875,
+          "reference_zero_fraction": 0.4510946273803711,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3067988238974229,
+          "cosine": 0.9517743295106855,
+          "norm_ratio": 0.951942695289684,
+          "zero_fraction": 0.41737937927246094,
+          "reference_zero_fraction": 0.4510946273803711,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013411379303463651,
+          "cosine": 0.9999104147490555,
+          "norm_ratio": 0.9990262329397878,
+          "zero_fraction": 0.45073938369750977,
+          "reference_zero_fraction": 0.4510946273803711,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.945164254407366,
+          "clipping_input_error": {
+            "relative_l2": 0.32470386643983346,
+            "cosine": 0.9524288355976928,
+            "norm_ratio": 0.8403876538046632,
+            "zero_fraction": 0.46111083030700684,
+            "reference_zero_fraction": 0.46111083030700684,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002880697729109552,
+            "cosine": 0.9999958888317168,
+            "norm_ratio": 0.9995667912650917,
+            "zero_fraction": 0.4714083671569824,
+            "reference_zero_fraction": 0.46111083030700684,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.30665523064267675,
+            "cosine": 0.9518211577258298,
+            "norm_ratio": 0.9528086364365479,
+            "zero_fraction": 0.4218754768371582,
+            "reference_zero_fraction": 0.4510946273803711,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.00615471379030565,
+            "cosine": 0.9999809615981672,
+            "norm_ratio": 0.9998288311251882,
+            "zero_fraction": 0.4510955810546875,
+            "reference_zero_fraction": 0.4510946273803711,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.46163392066955566,
+          "clipping_localization": {
+            "relative_l2": 0.013411379303463651,
+            "cosine": 0.9999104147490555,
+            "norm_ratio": 0.9990262329397878,
+            "zero_fraction": 0.45073938369750977,
+            "reference_zero_fraction": 0.4510946273803711,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "d94945a8d34346188b61fce5e38b7d72",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.31139475062630445,
+          "cosine": 0.9502848055811869,
+          "norm_ratio": 0.9530712825903358,
+          "zero_fraction": 0.4321422576904297,
+          "reference_zero_fraction": 0.4624752998352051,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023232850055342777,
+          "cosine": 1.0,
+          "norm_ratio": 1.000036130200282,
+          "zero_fraction": 0.4321422576904297,
+          "reference_zero_fraction": 0.4321422576904297,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.31133336932622985,
+          "cosine": 0.9503076992361924,
+          "norm_ratio": 0.9539384805920001,
+          "zero_fraction": 0.432344913482666,
+          "reference_zero_fraction": 0.4624752998352051,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3112649235625033,
+          "cosine": 0.9503306777406084,
+          "norm_ratio": 0.9541016650239059,
+          "zero_fraction": 0.4323458671569824,
+          "reference_zero_fraction": 0.4624752998352051,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005897332237468156,
+          "cosine": 0.9999826173047854,
+          "norm_ratio": 0.9998445817996585,
+          "zero_fraction": 0.4624648094177246,
+          "reference_zero_fraction": 0.4624752998352051,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3113316616909762,
+          "cosine": 0.950305821653617,
+          "norm_ratio": 0.9532361512652314,
+          "zero_fraction": 0.4280872344970703,
+          "reference_zero_fraction": 0.4624752998352051,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013152985978022126,
+          "cosine": 0.9999138443870107,
+          "norm_ratio": 0.9990699235933811,
+          "zero_fraction": 0.4622058868408203,
+          "reference_zero_fraction": 0.4624752998352051,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.040751974176068,
+          "clipping_input_error": {
+            "relative_l2": 0.3238377531622128,
+            "cosine": 0.9533790158598165,
+            "norm_ratio": 0.8358955403306659,
+            "zero_fraction": 0.46237945556640625,
+            "reference_zero_fraction": 0.46237945556640625,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0028611547883445505,
+            "cosine": 0.9999960370052668,
+            "norm_ratio": 0.9996061848437034,
+            "zero_fraction": 0.47211265563964844,
+            "reference_zero_fraction": 0.46237945556640625,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3112649235625033,
+            "cosine": 0.9503306777406084,
+            "norm_ratio": 0.9541016650239059,
+            "zero_fraction": 0.4323458671569824,
+            "reference_zero_fraction": 0.4624752998352051,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005897332237468156,
+            "cosine": 0.9999826173047854,
+            "norm_ratio": 0.9998445817996585,
+            "zero_fraction": 0.4624648094177246,
+            "reference_zero_fraction": 0.4624752998352051,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.4824221730232239,
+          "clipping_localization": {
+            "relative_l2": 0.013152985978022126,
+            "cosine": 0.9999138443870107,
+            "norm_ratio": 0.9990699235933811,
+            "zero_fraction": 0.4622058868408203,
+            "reference_zero_fraction": 0.4624752998352051,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "2b833198861b4c2e8dd87d8b55360b3e",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.346082796923777,
+          "cosine": 0.9385009676357113,
+          "norm_ratio": 0.9621081144443626,
+          "zero_fraction": 0.5113773345947266,
+          "reference_zero_fraction": 0.5583691596984863,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.0002195610228179723,
+          "cosine": 0.9999999994165912,
+          "norm_ratio": 1.0000178983863859,
+          "zero_fraction": 0.5113773345947266,
+          "reference_zero_fraction": 0.5113773345947266,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3460854651074668,
+          "cosine": 0.9385200329074525,
+          "norm_ratio": 0.9629131435804801,
+          "zero_fraction": 0.5116524696350098,
+          "reference_zero_fraction": 0.5583691596984863,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3460516307445434,
+          "cosine": 0.9385340701750882,
+          "norm_ratio": 0.96298659710794,
+          "zero_fraction": 0.5116634368896484,
+          "reference_zero_fraction": 0.5583691596984863,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.00468998481612896,
+          "cosine": 0.9999889710643475,
+          "norm_ratio": 0.999933183299197,
+          "zero_fraction": 0.558344841003418,
+          "reference_zero_fraction": 0.5583691596984863,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.34605140652742666,
+          "cosine": 0.9385140030402578,
+          "norm_ratio": 0.9621824648402897,
+          "zero_fraction": 0.5091843605041504,
+          "reference_zero_fraction": 0.5583691596984863,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.011787089625500912,
+          "cosine": 0.9999307418655412,
+          "norm_ratio": 0.999197033661357,
+          "zero_fraction": 0.5580215454101562,
+          "reference_zero_fraction": 0.5583691596984863,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 7.258706879515622,
+          "clipping_input_error": {
+            "relative_l2": 0.35078453059339426,
+            "cosine": 0.9499201924322335,
+            "norm_ratio": 0.790552852108853,
+            "zero_fraction": 0.4789896011352539,
+            "reference_zero_fraction": 0.4789896011352539,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0026731448327557304,
+            "cosine": 0.9999965123967278,
+            "norm_ratio": 0.9998064324079736,
+            "zero_fraction": 0.4854118824005127,
+            "reference_zero_fraction": 0.4789896011352539,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3460516307445434,
+            "cosine": 0.9385340701750882,
+            "norm_ratio": 0.96298659710794,
+            "zero_fraction": 0.5116634368896484,
+            "reference_zero_fraction": 0.5583691596984863,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.00468998481612896,
+            "cosine": 0.9999889710643475,
+            "norm_ratio": 0.999933183299197,
+            "zero_fraction": 0.558344841003418,
+            "reference_zero_fraction": 0.5583691596984863,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.6191965341567993,
+          "clipping_localization": {
+            "relative_l2": 0.011787089625500912,
+            "cosine": 0.9999307418655412,
+            "norm_ratio": 0.999197033661357,
+            "zero_fraction": 0.5580215454101562,
+            "reference_zero_fraction": 0.5583691596984863,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "7f8df762ead4454f961f126977c153c3",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3107118304926006,
+          "cosine": 0.9505172436485174,
+          "norm_ratio": 0.9555062049516714,
+          "zero_fraction": 0.40768861770629883,
+          "reference_zero_fraction": 0.4367794990539551,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023512196726776114,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000393192358394,
+          "zero_fraction": 0.40768861770629883,
+          "reference_zero_fraction": 0.40768861770629883,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.31067581967557417,
+          "cosine": 0.9505338687793374,
+          "norm_ratio": 0.9563847178587883,
+          "zero_fraction": 0.4078655242919922,
+          "reference_zero_fraction": 0.4367794990539551,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3106115618415224,
+          "cosine": 0.9505560380097231,
+          "norm_ratio": 0.9565732200910342,
+          "zero_fraction": 0.40790796279907227,
+          "reference_zero_fraction": 0.4367794990539551,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006155549258054459,
+          "cosine": 0.9999810176941998,
+          "norm_ratio": 0.9998265062078778,
+          "zero_fraction": 0.43676185607910156,
+          "reference_zero_fraction": 0.4367794990539551,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.3106533778099174,
+          "cosine": 0.9505372303653814,
+          "norm_ratio": 0.955696689430726,
+          "zero_fraction": 0.4033780097961426,
+          "reference_zero_fraction": 0.4367794990539551,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.0135324862878077,
+          "cosine": 0.9999087892444691,
+          "norm_ratio": 0.9990679664290456,
+          "zero_fraction": 0.4364604949951172,
+          "reference_zero_fraction": 0.4367794990539551,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.051552463126727,
+          "clipping_input_error": {
+            "relative_l2": 0.3074851299587393,
+            "cosine": 0.9570520716812936,
+            "norm_ratio": 0.8546037352672485,
+            "zero_fraction": 0.4581644535064697,
+            "reference_zero_fraction": 0.4581644535064697,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002933374511625786,
+            "cosine": 0.9999958817858594,
+            "norm_ratio": 0.9995454506069206,
+            "zero_fraction": 0.46854400634765625,
+            "reference_zero_fraction": 0.4581644535064697,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3106115618415224,
+            "cosine": 0.9505560380097231,
+            "norm_ratio": 0.9565732200910342,
+            "zero_fraction": 0.40790796279907227,
+            "reference_zero_fraction": 0.4367794990539551,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006155549258054459,
+            "cosine": 0.9999810176941998,
+            "norm_ratio": 0.9998265062078778,
+            "zero_fraction": 0.43676185607910156,
+            "reference_zero_fraction": 0.4367794990539551,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.4339846074581146,
+          "clipping_localization": {
+            "relative_l2": 0.0135324862878077,
+            "cosine": 0.9999087892444691,
+            "norm_ratio": 0.9990679664290456,
+            "zero_fraction": 0.4364604949951172,
+            "reference_zero_fraction": 0.4367794990539551,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "8ab3c683bed54a5286a34d7491578ee7",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.2528193978847738,
+          "cosine": 0.9675158116224672,
+          "norm_ratio": 0.9696055916890627,
+          "zero_fraction": 0.37188196182250977,
+          "reference_zero_fraction": 0.39048290252685547,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00024541682560681407,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000558209795198,
+          "zero_fraction": 0.37188196182250977,
+          "reference_zero_fraction": 0.37188196182250977,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.2525989064471283,
+          "cosine": 0.9675756365414626,
+          "norm_ratio": 0.9705448030740099,
+          "zero_fraction": 0.3719606399536133,
+          "reference_zero_fraction": 0.39048290252685547,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.2524904622524504,
+          "cosine": 0.9676047002329988,
+          "norm_ratio": 0.9708056335348151,
+          "zero_fraction": 0.37195539474487305,
+          "reference_zero_fraction": 0.39048290252685547,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.007085988933199384,
+          "cosine": 0.9999750074641728,
+          "norm_ratio": 0.9997536825169212,
+          "zero_fraction": 0.39049196243286133,
+          "reference_zero_fraction": 0.39048290252685547,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.2527211329314179,
+          "cosine": 0.9675419540099197,
+          "norm_ratio": 0.969869042548624,
+          "zero_fraction": 0.36638736724853516,
+          "reference_zero_fraction": 0.39048290252685547,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.014565999857490622,
+          "cosine": 0.999894426532749,
+          "norm_ratio": 0.9988916721107131,
+          "zero_fraction": 0.39019298553466797,
+          "reference_zero_fraction": 0.39048290252685547,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.426104693635867,
+          "clipping_input_error": {
+            "relative_l2": 0.2554646345432926,
+            "cosine": 0.9691272366995524,
+            "norm_ratio": 0.9022704964522406,
+            "zero_fraction": 0.4502067565917969,
+            "reference_zero_fraction": 0.4502067565917969,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.003118157216070903,
+            "cosine": 0.9999953445785984,
+            "norm_ratio": 0.9993502654453513,
+            "zero_fraction": 0.4625251293182373,
+            "reference_zero_fraction": 0.4502067565917969,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.2524904622524504,
+            "cosine": 0.9676047002329988,
+            "norm_ratio": 0.9708056335348151,
+            "zero_fraction": 0.37195539474487305,
+            "reference_zero_fraction": 0.39048290252685547,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.007085988933199384,
+            "cosine": 0.9999750074641728,
+            "norm_ratio": 0.9997536825169212,
+            "zero_fraction": 0.39049196243286133,
+            "reference_zero_fraction": 0.39048290252685547,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.30242156982421875,
+          "clipping_localization": {
+            "relative_l2": 0.014565999857490622,
+            "cosine": 0.999894426532749,
+            "norm_ratio": 0.9988916721107131,
+            "zero_fraction": 0.39019298553466797,
+            "reference_zero_fraction": 0.39048290252685547,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "9e56af8bc8b3480d99f28d5e29de0184",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3478449146559897,
+          "cosine": 0.937640640849146,
+          "norm_ratio": 0.9505338902950624,
+          "zero_fraction": 0.48918771743774414,
+          "reference_zero_fraction": 0.5316739082336426,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00022329283656342044,
+          "cosine": 1.0,
+          "norm_ratio": 1.000022137380059,
+          "zero_fraction": 0.48918771743774414,
+          "reference_zero_fraction": 0.48918771743774414,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3478804619754711,
+          "cosine": 0.9376395590752328,
+          "norm_ratio": 0.951376639340299,
+          "zero_fraction": 0.4894285202026367,
+          "reference_zero_fraction": 0.5316739082336426,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.34783443849382517,
+          "cosine": 0.9376576395110632,
+          "norm_ratio": 0.9514726260568835,
+          "zero_fraction": 0.4894418716430664,
+          "reference_zero_fraction": 0.5316739082336426,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.004983892145179551,
+          "cosine": 0.9999875821599764,
+          "norm_ratio": 0.9999094752141167,
+          "zero_fraction": 0.5316357612609863,
+          "reference_zero_fraction": 0.5316739082336426,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.34780206983893214,
+          "cosine": 0.9376577125293464,
+          "norm_ratio": 0.9506307724101226,
+          "zero_fraction": 0.4864931106567383,
+          "reference_zero_fraction": 0.5316739082336426,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.012051347162822482,
+          "cosine": 0.9999277301171343,
+          "norm_ratio": 0.9991823221120802,
+          "zero_fraction": 0.531315803527832,
+          "reference_zero_fraction": 0.5316739082336426,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.629170138883403,
+          "clipping_input_error": {
+            "relative_l2": 0.3524379297459367,
+            "cosine": 0.9480413473240678,
+            "norm_ratio": 0.7964005410322886,
+            "zero_fraction": 0.4744119644165039,
+            "reference_zero_fraction": 0.4744119644165039,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.00269430980121766,
+            "cosine": 0.9999963676813968,
+            "norm_ratio": 0.9997550635316486,
+            "zero_fraction": 0.48178696632385254,
+            "reference_zero_fraction": 0.4744119644165039,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.34783443849382517,
+            "cosine": 0.9376576395110632,
+            "norm_ratio": 0.9514726260568835,
+            "zero_fraction": 0.4894418716430664,
+            "reference_zero_fraction": 0.5316739082336426,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.004983892145179551,
+            "cosine": 0.9999875821599764,
+            "norm_ratio": 0.9999094752141167,
+            "zero_fraction": 0.5316357612609863,
+            "reference_zero_fraction": 0.5316739082336426,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.5914106369018555,
+          "clipping_localization": {
+            "relative_l2": 0.012051347162822482,
+            "cosine": 0.9999277301171343,
+            "norm_ratio": 0.9991823221120802,
+            "zero_fraction": 0.531315803527832,
+            "reference_zero_fraction": 0.5316739082336426,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "69daf180f46040a7aacb5b495be16f7a",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3273819899510787,
+          "cosine": 0.9449046892797808,
+          "norm_ratio": 0.9497856965924132,
+          "zero_fraction": 0.42504405975341797,
+          "reference_zero_fraction": 0.4559140205383301,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023361785715409543,
+          "cosine": 0.9999999724965556,
+          "norm_ratio": 1.0000363946006023,
+          "zero_fraction": 0.42504405975341797,
+          "reference_zero_fraction": 0.42504405975341797,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.327297614152671,
+          "cosine": 0.9449381223595669,
+          "norm_ratio": 0.9505553187843695,
+          "zero_fraction": 0.42525148391723633,
+          "reference_zero_fraction": 0.4559140205383301,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.32723735565413764,
+          "cosine": 0.9449596790933534,
+          "norm_ratio": 0.9507274991615705,
+          "zero_fraction": 0.42527103424072266,
+          "reference_zero_fraction": 0.4559140205383301,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.0059055616346905095,
+          "cosine": 0.9999825810834301,
+          "norm_ratio": 0.999841349404861,
+          "zero_fraction": 0.4559340476989746,
+          "reference_zero_fraction": 0.4559140205383301,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.32732655027903323,
+          "cosine": 0.9449247024991364,
+          "norm_ratio": 0.9499594523551969,
+          "zero_fraction": 0.42087602615356445,
+          "reference_zero_fraction": 0.4559140205383301,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013192163031279095,
+          "cosine": 0.9999133289661453,
+          "norm_ratio": 0.9991629142372136,
+          "zero_fraction": 0.45562219619750977,
+          "reference_zero_fraction": 0.4559140205383301,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.7644679336239255,
+          "clipping_input_error": {
+            "relative_l2": 0.33674547896829654,
+            "cosine": 0.9495421773071652,
+            "norm_ratio": 0.8269547364824732,
+            "zero_fraction": 0.4607522487640381,
+            "reference_zero_fraction": 0.4607522487640381,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002819319408361703,
+            "cosine": 0.9999961082571709,
+            "norm_ratio": 0.9996062714625825,
+            "zero_fraction": 0.47063136100769043,
+            "reference_zero_fraction": 0.4607522487640381,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.32723735565413764,
+            "cosine": 0.9449596790933534,
+            "norm_ratio": 0.9507274991615705,
+            "zero_fraction": 0.42527103424072266,
+            "reference_zero_fraction": 0.4559140205383301,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.0059055616346905095,
+            "cosine": 0.9999825810834301,
+            "norm_ratio": 0.999841349404861,
+            "zero_fraction": 0.4559340476989746,
+            "reference_zero_fraction": 0.4559140205383301,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.49436280131340027,
+          "clipping_localization": {
+            "relative_l2": 0.013192163031279095,
+            "cosine": 0.9999133289661453,
+            "norm_ratio": 0.9991629142372136,
+            "zero_fraction": 0.45562219619750977,
+            "reference_zero_fraction": 0.4559140205383301,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "2b0f4027e0534aa6bd2eae92fa769a6a",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.294797395544876,
+          "cosine": 0.9555654459761955,
+          "norm_ratio": 0.9588852736101707,
+          "zero_fraction": 0.43199968338012695,
+          "reference_zero_fraction": 0.4607734680175781,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023381967495546445,
+          "cosine": 0.999999935949946,
+          "norm_ratio": 1.0000381212871663,
+          "zero_fraction": 0.43199968338012695,
+          "reference_zero_fraction": 0.43199968338012695,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.29469441209150615,
+          "cosine": 0.9556006624369324,
+          "norm_ratio": 0.9597789929639217,
+          "zero_fraction": 0.4321880340576172,
+          "reference_zero_fraction": 0.4607734680175781,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.2946245842865383,
+          "cosine": 0.9556228892318819,
+          "norm_ratio": 0.9599563972125142,
+          "zero_fraction": 0.43222856521606445,
+          "reference_zero_fraction": 0.4607734680175781,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006077063974397715,
+          "cosine": 0.9999815973279488,
+          "norm_ratio": 0.9998318774192141,
+          "zero_fraction": 0.4607577323913574,
+          "reference_zero_fraction": 0.4607734680175781,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.29473359603961763,
+          "cosine": 0.9555857588707929,
+          "norm_ratio": 0.9590643045428119,
+          "zero_fraction": 0.42794132232666016,
+          "reference_zero_fraction": 0.4607734680175781,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013286173709474994,
+          "cosine": 0.9999122090039609,
+          "norm_ratio": 0.9990114545349463,
+          "zero_fraction": 0.46041393280029297,
+          "reference_zero_fraction": 0.4607734680175781,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 7.011596839099984,
+          "clipping_input_error": {
+            "relative_l2": 0.31295598336829056,
+            "cosine": 0.956358272966812,
+            "norm_ratio": 0.844274843682161,
+            "zero_fraction": 0.4602811336517334,
+            "reference_zero_fraction": 0.4602811336517334,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.002892975327042799,
+            "cosine": 0.9999959189806258,
+            "norm_ratio": 0.999588729626783,
+            "zero_fraction": 0.47017335891723633,
+            "reference_zero_fraction": 0.4602811336517334,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.2946245842865383,
+            "cosine": 0.9556228892318819,
+            "norm_ratio": 0.9599563972125142,
+            "zero_fraction": 0.43222856521606445,
+            "reference_zero_fraction": 0.4607734680175781,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006077063974397715,
+            "cosine": 0.9999815973279488,
+            "norm_ratio": 0.9998318774192141,
+            "zero_fraction": 0.4607577323913574,
+            "reference_zero_fraction": 0.4607734680175781,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.4678491950035095,
+          "clipping_localization": {
+            "relative_l2": 0.013286173709474994,
+            "cosine": 0.9999122090039609,
+            "norm_ratio": 0.9990114545349463,
+            "zero_fraction": 0.46041393280029297,
+            "reference_zero_fraction": 0.4607734680175781,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "ce5726a49261461fb4493ff2485de7d2",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.27286459921186884,
+          "cosine": 0.962122217720227,
+          "norm_ratio": 0.9505376210802121,
+          "zero_fraction": 0.38655710220336914,
+          "reference_zero_fraction": 0.4052901268005371,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00024450856410916297,
+          "cosine": 0.9999999448848659,
+          "norm_ratio": 1.000055062551369,
+          "zero_fraction": 0.38655710220336914,
+          "reference_zero_fraction": 0.38655710220336914,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.2727366117599514,
+          "cosine": 0.9621480578375712,
+          "norm_ratio": 0.951465308760136,
+          "zero_fraction": 0.38666534423828125,
+          "reference_zero_fraction": 0.4052901268005371,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.2726413098044979,
+          "cosine": 0.9621725768450735,
+          "norm_ratio": 0.9517141022004889,
+          "zero_fraction": 0.38666486740112305,
+          "reference_zero_fraction": 0.4052901268005371,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006870543926503526,
+          "cosine": 0.9999764462273177,
+          "norm_ratio": 0.9997658646152472,
+          "zero_fraction": 0.40529346466064453,
+          "reference_zero_fraction": 0.4052901268005371,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.2727781265214496,
+          "cosine": 0.9621439370844415,
+          "norm_ratio": 0.9507888739258671,
+          "zero_fraction": 0.38101816177368164,
+          "reference_zero_fraction": 0.4052901268005371,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.014138085056859975,
+          "cosine": 0.9999004413525013,
+          "norm_ratio": 0.9989482599166419,
+          "zero_fraction": 0.4050130844116211,
+          "reference_zero_fraction": 0.4052901268005371,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.7484635903141115,
+          "clipping_input_error": {
+            "relative_l2": 0.29163048958355375,
+            "cosine": 0.9604111054293116,
+            "norm_ratio": 0.8741686263093368,
+            "zero_fraction": 0.45224785804748535,
+            "reference_zero_fraction": 0.45224785804748535,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.00299229009927174,
+            "cosine": 0.9999956660354019,
+            "norm_ratio": 0.9994055406023612,
+            "zero_fraction": 0.4645249843597412,
+            "reference_zero_fraction": 0.45224785804748535,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.2726413098044979,
+            "cosine": 0.9621725768450735,
+            "norm_ratio": 0.9517141022004889,
+            "zero_fraction": 0.38666486740112305,
+            "reference_zero_fraction": 0.4052901268005371,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006870543926503526,
+            "cosine": 0.9999764462273177,
+            "norm_ratio": 0.9997658646152472,
+            "zero_fraction": 0.40529346466064453,
+            "reference_zero_fraction": 0.4052901268005371,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.3669810891151428,
+          "clipping_localization": {
+            "relative_l2": 0.014138085056859975,
+            "cosine": 0.9999004413525013,
+            "norm_ratio": 0.9989482599166419,
+            "zero_fraction": 0.4050130844116211,
+            "reference_zero_fraction": 0.4052901268005371,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "5daab10452974b96bafb0513356159e2",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.3147215213472539,
+          "cosine": 0.9492409108793501,
+          "norm_ratio": 0.9596277871599196,
+          "zero_fraction": 0.4354567527770996,
+          "reference_zero_fraction": 0.4661273956298828,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.000234245945406471,
+          "cosine": 0.9999998136479856,
+          "norm_ratio": 1.0000387174472363,
+          "zero_fraction": 0.4354567527770996,
+          "reference_zero_fraction": 0.4354567527770996,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3146722388375593,
+          "cosine": 0.9492664488131121,
+          "norm_ratio": 0.9604704607704537,
+          "zero_fraction": 0.4356541633605957,
+          "reference_zero_fraction": 0.4661273956298828,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.3146043798779895,
+          "cosine": 0.9492907785020805,
+          "norm_ratio": 0.9606469609214531,
+          "zero_fraction": 0.4356703758239746,
+          "reference_zero_fraction": 0.4661273956298828,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.006068973406283863,
+          "cosine": 0.9999815998774231,
+          "norm_ratio": 0.999833241740452,
+          "zero_fraction": 0.4661135673522949,
+          "reference_zero_fraction": 0.4661273956298828,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.31465932128051244,
+          "cosine": 0.949263247449234,
+          "norm_ratio": 0.9598060064682339,
+          "zero_fraction": 0.43120908737182617,
+          "reference_zero_fraction": 0.4661273956298828,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013368568716055,
+          "cosine": 0.9999109637671799,
+          "norm_ratio": 0.9990927624814164,
+          "zero_fraction": 0.4658064842224121,
+          "reference_zero_fraction": 0.4661273956298828,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 7.054653679053232,
+          "clipping_input_error": {
+            "relative_l2": 0.33261613580844723,
+            "cosine": 0.9511943202161246,
+            "norm_ratio": 0.8270816866587831,
+            "zero_fraction": 0.4629642963409424,
+            "reference_zero_fraction": 0.4629642963409424,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0028034177406397916,
+            "cosine": 0.9999961066404705,
+            "norm_ratio": 0.9996027278162933,
+            "zero_fraction": 0.47292208671569824,
+            "reference_zero_fraction": 0.4629642963409424,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.3146043798779895,
+            "cosine": 0.9492907785020805,
+            "norm_ratio": 0.9606469609214531,
+            "zero_fraction": 0.4356703758239746,
+            "reference_zero_fraction": 0.4661273956298828,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.006068973406283863,
+            "cosine": 0.9999815998774231,
+            "norm_ratio": 0.999833241740452,
+            "zero_fraction": 0.4661135673522949,
+            "reference_zero_fraction": 0.4661273956298828,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.49984025955200195,
+          "clipping_localization": {
+            "relative_l2": 0.013368568716055,
+            "cosine": 0.9999109637671799,
+            "norm_ratio": 0.9990927624814164,
+            "zero_fraction": 0.4658064842224121,
+            "reference_zero_fraction": 0.4661273956298828,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": "bfc56e1de22e4edaa4adc99fc3974850",
+      "metrics": {
+        "full_with_weights": {
+          "relative_l2": 0.33255025631924456,
+          "cosine": 0.9431105774064849,
+          "norm_ratio": 0.9499829921597553,
+          "zero_fraction": 0.41613197326660156,
+          "reference_zero_fraction": 0.4505147933959961,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "emulated_vs_native": {
+          "relative_l2": 0.00023317212294468075,
+          "cosine": 1.0,
+          "norm_ratio": 1.0000365863638145,
+          "zero_fraction": 0.41613197326660156,
+          "reference_zero_fraction": 0.41613197326660156,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "full_activations_only": {
+          "relative_l2": 0.3325109950141147,
+          "cosine": 0.9431307753825019,
+          "norm_ratio": 0.9508235861770628,
+          "zero_fraction": 0.4163341522216797,
+          "reference_zero_fraction": 0.4505147933959961,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_activations_only": {
+          "relative_l2": 0.33245433302460403,
+          "cosine": 0.9431519191214109,
+          "norm_ratio": 0.9509959754273682,
+          "zero_fraction": 0.41637134552001953,
+          "reference_zero_fraction": 0.4505147933959961,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_activations_only": {
+          "relative_l2": 0.005910041783595568,
+          "cosine": 0.9999826311119843,
+          "norm_ratio": 0.9998375011785324,
+          "zero_fraction": 0.45052576065063477,
+          "reference_zero_fraction": 0.4505147933959961,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "clipping_with_weights": {
+          "relative_l2": 0.33249874752046027,
+          "cosine": 0.9431298657103011,
+          "norm_ratio": 0.9501570452205196,
+          "zero_fraction": 0.4119706153869629,
+          "reference_zero_fraction": 0.4505147933959961,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        },
+        "rounding_with_weights": {
+          "relative_l2": 0.013293948108986979,
+          "cosine": 0.9999120082829958,
+          "norm_ratio": 0.9990896183773411,
+          "zero_fraction": 0.4501776695251465,
+          "reference_zero_fraction": 0.4505147933959961,
+          "shape": [
+            1,
+            128,
+            128,
+            128
+          ],
+          "finite": true
+        }
+      },
+      "layers": [
+        {
+          "index": 0,
+          "input_scale": 0.0038809922989457846,
+          "positive_endpoint": 0.49288602196611464,
+          "absmax_to_positive_endpoint": 6.049482627394917,
+          "clipping_input_error": {
+            "relative_l2": 0.333447075214392,
+            "cosine": 0.9506598779346531,
+            "norm_ratio": 0.8284257902639797,
+            "zero_fraction": 0.46157002449035645,
+            "reference_zero_fraction": 0.46157002449035645,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "rounding_input_error": {
+            "relative_l2": 0.0028196854934906678,
+            "cosine": 0.9999960504137312,
+            "norm_ratio": 0.999602498114479,
+            "zero_fraction": 0.4715149402618408,
+            "reference_zero_fraction": 0.46157002449035645,
+            "shape": [
+              1,
+              64,
+              256,
+              256
+            ],
+            "finite": true
+          },
+          "clipping_local_output_error": {
+            "relative_l2": 0.33245433302460403,
+            "cosine": 0.9431519191214109,
+            "norm_ratio": 0.9509959754273682,
+            "zero_fraction": 0.41637134552001953,
+            "reference_zero_fraction": 0.4505147933959961,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "rounding_local_output_error": {
+            "relative_l2": 0.005910041783595568,
+            "cosine": 0.9999826311119843,
+            "norm_ratio": 0.9998375011785324,
+            "zero_fraction": 0.45052576065063477,
+            "reference_zero_fraction": 0.4505147933959961,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          },
+          "clipped_input_energy_fraction": 0.49285396933555603,
+          "clipping_localization": {
+            "relative_l2": 0.013293948108986979,
+            "cosine": 0.9999120082829958,
+            "norm_ratio": 0.9990896183773411,
+            "zero_fraction": 0.4501776695251465,
+            "reference_zero_fraction": 0.4505147933959961,
+            "shape": [
+              1,
+              128,
+              128,
+              128
+            ],
+            "finite": true
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Clipping/rounding/unbounded arithmetic are floating-point diagnostic controls; never native production paths",
+  "summary": {
+    "full_with_weights": {
+      "mean": 0.31417267712739966,
+      "std": 0.025419311843719664
+    },
+    "emulated_vs_native": {
+      "mean": 0.00023308658870823767,
+      "std": 6.4457042095776395e-06
+    },
+    "full_activations_only": {
+      "mean": 0.3141023417839001,
+      "std": 0.02548638943465863
+    },
+    "clipping_activations_only": {
+      "mean": 0.31403618854692916,
+      "std": 0.025503490952185
+    },
+    "rounding_activations_only": {
+      "mean": 0.005932064892672188,
+      "std": 0.0005867820419438811
+    },
+    "clipping_with_weights": {
+      "mean": 0.3141120470430191,
+      "std": 0.02543462391427192
+    },
+    "rounding_with_weights": {
+      "mean": 0.013194099126890015,
+      "std": 0.0006676837535359379
+    }
+  },
+  "layer_summary": [
+    {
+      "clipping_input_error": 0.3218691933407153,
+      "rounding_input_error": 0.0028606490769604136,
+      "clipping_local_output_error": 0.31403618854692916,
+      "rounding_local_output_error": 0.005932064892672188,
+      "clipping_localization": 0.013194099126890015,
+      "absmax_to_positive_endpoint": 6.587201456173305,
+      "clipped_input_energy_fraction": 0.4776518475264311,
+      "positive_endpoint": 0.49288602196611464
+    }
+  ],
+  "elapsed_seconds": 9.378134778999993
+}

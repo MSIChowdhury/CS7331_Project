@@ -1,0 +1,938 @@
+{
+  "status": "training_only_activation_clipping_localized",
+  "timestamp_utc": "2026-10-07T13:05:36.378663+00:00",
+  "study_results": false,
+  "phase_b_ready": false,
+  "registered_execution_cells": 12,
+  "reviewed_measurement_contract_cells": 0,
+  "held_out_feedback_used": false,
+  "recipe_selected": false,
+  "production_changed": false,
+  "tests": {
+    "path": "experiments/phase_a_setup/2026-10-07-pp-int8-quantization-review/full-tests.txt",
+    "sha256": "34136d453107a88b4bb6612903695306c59e40b57b79c6969ced1138920874e2",
+    "passed": 187,
+    "warnings": 26
+  },
+  "evidence_sha256": {
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-block0-quantization/diagnosis.json": "2727c9fbcaf7ebfbaf1b74eecc546db8830f9cbffdee765ae2fae95abd75afd2",
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-block0-clipping/diagnosis.json": "12d263ca893c9535f18144b84cce054ba5ceed6148c448de993fbec32ed0db73",
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-block0-calibration-clipping/diagnosis.json": "3733c3e2f499d6f9886de543b7f72207215fb0441e18d53f180fba16150d23fc",
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-block_1-quantization/diagnosis.json": "9a21a6145ac898b34a817a602a2a6601d2a9a75a7f27ad0309590fd66f213a91",
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-block_1-clipping/diagnosis.json": "3cfc19dbb0e97abcb23924eafb8330f56741cd3f441adc76dbaa220f4e28a74f",
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-block_2-quantization/diagnosis.json": "2db1529d8b7f77ed4203f6ab24ab8f6f09bdede5bb41417d09a8acb9f941759d",
+    "experiments/phase_a_setup/2026-10-07-pp-kitti-block_2-clipping/diagnosis.json": "fd349c5d749c97cb624260142a68474593ca6233a60a074e8a949e6a1848bd8e",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-block0-quantization/diagnosis.json": "c3a836389baee340c799bbbc12089de818219700d456a1cd7d1405ff51f3babb",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-block0-clipping/diagnosis.json": "92950809028bb6c3803bb4b46141cc9fa7654c2fd2ad86760bf7b8761831d3b9",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-block0-calibration-clipping/diagnosis.json": "355e7eaba95dc3c9c71845145ce09255461de171dab524b33a504968c1e632c2",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-block_1-quantization/diagnosis.json": "edb359ecde97037046595574403a425a04fcbece26a96cc98fc8ba5ab8e4a372",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-block_1-clipping/diagnosis.json": "cce44c444ef225955c9b02e95a09333c137922e014d7cb17cd23adc48a9bd70c",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-block_2-quantization/diagnosis.json": "c16ca0615e85c8b1db5a4b85aa90dc7de723337b0994771c41a272254e386d91",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-block_2-clipping/diagnosis.json": "2a3bdb43715e20f493e79fde61eddb50c0b46680a7cfc9ff342ea7359bc10350",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-downsample-quantization/diagnosis.json": "358c1caf96eeaa16ad0f6b911bab9fdeb99fcbb54c7f20bc2486ad36dc0fe2de",
+    "experiments/phase_a_setup/2026-10-07-pp-nuscenes-downsample-clipping/diagnosis.json": "9ac06f26264e7d8e43a1429ea4ef501c8eda803650fbead95b4318fdc67a3963"
+  },
+  "components": [
+    {
+      "dataset": "kitti",
+      "component": "block_0",
+      "diagnostic_frames": 32,
+      "native_vs_conditional_fp32": {
+        "mean": 0.3192398279359363,
+        "std": 0.028562589424572737,
+        "count": 32
+      },
+      "weight_only": {
+        "mean": 0.032452855436506174,
+        "std": 0.002972412135123285,
+        "count": 32
+      },
+      "emulated_vs_native": {
+        "mean": 0.0007138346416589172,
+        "std": 2.909800775900149e-05,
+        "count": 32
+      },
+      "clipping_controls": {
+        "full_with_weights": {
+          "mean": 0.31925798540080297,
+          "std": 0.028560602518840926
+        },
+        "emulated_vs_native": {
+          "mean": 0.0007138346416589172,
+          "std": 2.909800775900149e-05
+        },
+        "full_activations_only": {
+          "mean": 0.3075848350625377,
+          "std": 0.027854349839038218
+        },
+        "clipping_activations_only": {
+          "mean": 0.2540980228816966,
+          "std": 0.029929203689136607
+        },
+        "rounding_activations_only": {
+          "mean": 0.1707217304960116,
+          "std": 0.022406762467178012
+        },
+        "clipping_with_weights": {
+          "mean": 0.2568427191571822,
+          "std": 0.029603321602860812
+        },
+        "rounding_with_weights": {
+          "mean": 0.18972134452748873,
+          "std": 0.02536588941706816
+        }
+      },
+      "layer_summary": [
+        {
+          "clipping_input_error": 0.03577174282428018,
+          "rounding_input_error": 0.012080982186454117,
+          "clipping_local_output_error": 0.021507088596164962,
+          "rounding_local_output_error": 0.007839487647092013,
+          "clipping_localization": 0.3192075968575999,
+          "absmax_to_positive_endpoint": 1.7149324221303481,
+          "clipped_input_energy_fraction": 0.0531561013776809,
+          "positive_endpoint": 5.416581604629755
+        },
+        {
+          "clipping_input_error": 0.2543161237869916,
+          "rounding_input_error": 0.0157899166219572,
+          "clipping_local_output_error": 0.18981012301413283,
+          "rounding_local_output_error": 0.04686551036712685,
+          "clipping_localization": 0.2838838347777788,
+          "absmax_to_positive_endpoint": 6.411161897619029,
+          "clipped_input_energy_fraction": 0.2318073392380029,
+          "positive_endpoint": 2.4434758964926004
+        },
+        {
+          "clipping_input_error": 0.1966109952668108,
+          "rounding_input_error": 0.010168924073986577,
+          "clipping_local_output_error": 0.16666714093274604,
+          "rounding_local_output_error": 0.01998722651426879,
+          "clipping_localization": 0.29101271817497204,
+          "absmax_to_positive_endpoint": 6.0138360751522155,
+          "clipped_input_energy_fraction": 0.18428690428845584,
+          "positive_endpoint": 1.3528509670868516
+        },
+        {
+          "clipping_input_error": 0.1294283870954932,
+          "rounding_input_error": 0.01252829196955411,
+          "clipping_local_output_error": 0.12828983231918883,
+          "rounding_local_output_error": 0.01236372369122305,
+          "clipping_localization": 0.30967613453674375,
+          "absmax_to_positive_endpoint": 4.942711699959626,
+          "clipped_input_energy_fraction": 0.13933488028123975,
+          "positive_endpoint": 1.8910786407068372
+        }
+      ],
+      "calibration_layer_summary": [
+        {
+          "positive_endpoint": {
+            "mean": 5.416581604629755,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 1.6975356688817557e-05,
+            "std": 6.079394061066982e-06
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.05220276607200503,
+            "std": 0.013628288900085191
+          },
+          "clipping_relative_l2": {
+            "mean": 0.03546208023418556,
+            "std": 0.00937453921279388
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 1.6833804680671698,
+            "std": 0.21532159534120293
+          }
+        },
+        {
+          "positive_endpoint": {
+            "mean": 2.4434758964926004,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 0.001206051732879132,
+            "std": 0.00027547598991566334
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.22710123986005784,
+            "std": 0.03647000832159371
+          },
+          "clipping_relative_l2": {
+            "mean": 0.2528065380008308,
+            "std": 0.02808989369665635
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 6.524275416903069,
+            "std": 0.8785579316435597
+          }
+        },
+        {
+          "positive_endpoint": {
+            "mean": 1.3528509670868516,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 0.0024448917992413045,
+            "std": 0.0005479025647268159
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.18663324363529682,
+            "std": 0.0307474747129934
+          },
+          "clipping_relative_l2": {
+            "mean": 0.20234261593092967,
+            "std": 0.02425737163429346
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 6.569447833142774,
+            "std": 1.090183371320583
+          }
+        },
+        {
+          "positive_endpoint": {
+            "mean": 1.8910786407068372,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 0.0018467764608794824,
+            "std": 0.000448024592112517
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.1451168216764927,
+            "std": 0.02502662729681821
+          },
+          "clipping_relative_l2": {
+            "mean": 0.1364062236960943,
+            "std": 0.022668776225742503
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 5.557243142170429,
+            "std": 1.4408276129426665
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "kitti",
+      "component": "block_1",
+      "diagnostic_frames": 32,
+      "native_vs_conditional_fp32": {
+        "mean": 0.24201619033433458,
+        "std": 0.018940587132252037,
+        "count": 32
+      },
+      "weight_only": {
+        "mean": 0.014165573224043312,
+        "std": 0.0006927913060785556,
+        "count": 32
+      },
+      "emulated_vs_native": {
+        "mean": 0.0006506335907258318,
+        "std": 0.00011573102805046655,
+        "count": 32
+      },
+      "clipping_controls": {
+        "full_with_weights": {
+          "mean": 0.24201588052947517,
+          "std": 0.018940650808576768
+        },
+        "emulated_vs_native": {
+          "mean": 0.0006506335907258318,
+          "std": 0.00011573102805046655
+        },
+        "full_activations_only": {
+          "mean": 0.24210907192498624,
+          "std": 0.01926947499882735
+        },
+        "clipping_activations_only": {
+          "mean": 0.2410450817664934,
+          "std": 0.01964735093582921
+        },
+        "rounding_activations_only": {
+          "mean": 0.024810917705975377,
+          "std": 0.00276731245521291
+        },
+        "clipping_with_weights": {
+          "mean": 0.2410165844439681,
+          "std": 0.019524055615845207
+        },
+        "rounding_with_weights": {
+          "mean": 0.034634801499784734,
+          "std": 0.003652177723895468
+        }
+      },
+      "layer_summary": [
+        {
+          "clipping_input_error": 0.2901966773360356,
+          "rounding_input_error": 0.0049747949992150365,
+          "clipping_local_output_error": 0.2707617773607151,
+          "rounding_local_output_error": 0.0075059722328989775,
+          "clipping_localization": 0.20695522789828763,
+          "absmax_to_positive_endpoint": 6.015654446800244,
+          "clipped_input_energy_fraction": 0.44928853306919336,
+          "positive_endpoint": 1.0929305218160152
+        },
+        {
+          "clipping_input_error": 0.2571513296667863,
+          "rounding_input_error": 0.006452059298755344,
+          "clipping_local_output_error": 0.26158089246179,
+          "rounding_local_output_error": 0.008383924545638147,
+          "clipping_localization": 0.22352923893483764,
+          "absmax_to_positive_endpoint": 6.448362419319197,
+          "clipped_input_energy_fraction": 0.3479858795180917,
+          "positive_endpoint": 0.8778861565515399
+        },
+        {
+          "clipping_input_error": 0.18056066041599064,
+          "rounding_input_error": 0.008973308193199463,
+          "clipping_local_output_error": 0.14827132432273968,
+          "rounding_local_output_error": 0.00960126426431424,
+          "clipping_localization": 0.23863900636955798,
+          "absmax_to_positive_endpoint": 5.3175544400873225,
+          "clipped_input_energy_fraction": 0.24130370607599616,
+          "positive_endpoint": 0.9645854439586401
+        },
+        {
+          "clipping_input_error": 0.17239937517570347,
+          "rounding_input_error": 0.006279392280066736,
+          "clipping_local_output_error": 0.1659462436819975,
+          "rounding_local_output_error": 0.006262972271948912,
+          "clipping_localization": 0.23318085868117447,
+          "absmax_to_positive_endpoint": 5.637677868501715,
+          "clipped_input_energy_fraction": 0.2258632741868496,
+          "positive_endpoint": 0.912878988776356
+        },
+        {
+          "clipping_input_error": 0.25994676158357516,
+          "rounding_input_error": 0.004847486587674765,
+          "clipping_local_output_error": 0.18554712992492484,
+          "rounding_local_output_error": 0.004773031049656154,
+          "clipping_localization": 0.2238994603986292,
+          "absmax_to_positive_endpoint": 7.63933102477579,
+          "clipped_input_energy_fraction": 0.3677525194361806,
+          "positive_endpoint": 0.7116442266851664
+        },
+        {
+          "clipping_input_error": 0.14622392298499048,
+          "rounding_input_error": 0.007796322983544757,
+          "clipping_local_output_error": 0.08542159240563277,
+          "rounding_local_output_error": 0.004651947274338566,
+          "clipping_localization": 0.23671879371922042,
+          "absmax_to_positive_endpoint": 4.049172705261603,
+          "clipped_input_energy_fraction": 0.16198648768477142,
+          "positive_endpoint": 1.3138509364798665
+        }
+      ]
+    },
+    {
+      "dataset": "kitti",
+      "component": "block_2",
+      "diagnostic_frames": 32,
+      "native_vs_conditional_fp32": {
+        "mean": 0.15951580024233206,
+        "std": 0.016641976213825713,
+        "count": 32
+      },
+      "weight_only": {
+        "mean": 0.006715030209587494,
+        "std": 0.00018368681109968215,
+        "count": 32
+      },
+      "emulated_vs_native": {
+        "mean": 0.0012397469946720605,
+        "std": 0.00029090407107223456,
+        "count": 32
+      },
+      "clipping_controls": {
+        "full_with_weights": {
+          "mean": 0.159523725441431,
+          "std": 0.01664221499459518
+        },
+        "emulated_vs_native": {
+          "mean": 0.0012397469946720605,
+          "std": 0.00029090407107223456
+        },
+        "full_activations_only": {
+          "mean": 0.16106774666204227,
+          "std": 0.01665263675696477
+        },
+        "clipping_activations_only": {
+          "mean": 0.1599473164862694,
+          "std": 0.016425499415806066
+        },
+        "rounding_activations_only": {
+          "mean": 0.01059723300822441,
+          "std": 0.0010103091125397122
+        },
+        "clipping_with_weights": {
+          "mean": 0.15850246004896326,
+          "std": 0.016428358154532197
+        },
+        "rounding_with_weights": {
+          "mean": 0.012042654722297982,
+          "std": 0.0007061567304857854
+        }
+      },
+      "layer_summary": [
+        {
+          "clipping_input_error": 0.18155489227245344,
+          "rounding_input_error": 0.005836672139328661,
+          "clipping_local_output_error": 0.17350295384039108,
+          "rounding_local_output_error": 0.004241779443365577,
+          "clipping_localization": 0.05423229885186429,
+          "absmax_to_positive_endpoint": 2.3561140428209786,
+          "clipped_input_energy_fraction": 0.28015267523005605,
+          "positive_endpoint": 1.1967461686581373
+        },
+        {
+          "clipping_input_error": 0.11798461795191238,
+          "rounding_input_error": 0.006224912895664543,
+          "clipping_local_output_error": 0.07293677607412259,
+          "rounding_local_output_error": 0.0031885121795515396,
+          "clipping_localization": 0.1503550785113863,
+          "absmax_to_positive_endpoint": 2.841940051069622,
+          "clipped_input_energy_fraction": 0.17103845393285155,
+          "positive_endpoint": 0.9838189198635519
+        },
+        {
+          "clipping_input_error": 0.004094580539620089,
+          "rounding_input_error": 0.01402250725872727,
+          "clipping_local_output_error": 0.002724141273617631,
+          "rounding_local_output_error": 0.009282007354425692,
+          "clipping_localization": 0.15951955382563401,
+          "absmax_to_positive_endpoint": 1.2394958687658684,
+          "clipped_input_energy_fraction": 0.0018377174178567657,
+          "positive_endpoint": 1.9211613405495882
+        },
+        {
+          "clipping_input_error": 0.03938395063042641,
+          "rounding_input_error": 0.009971960892290079,
+          "clipping_local_output_error": 0.02063826949412038,
+          "rounding_local_output_error": 0.0056430169469227145,
+          "clipping_localization": 0.15899695942424222,
+          "absmax_to_positive_endpoint": 1.9459358681114198,
+          "clipped_input_energy_fraction": 0.038694919290719554,
+          "positive_endpoint": 1.4116904707625508
+        },
+        {
+          "clipping_input_error": 0.03093878629342161,
+          "rounding_input_error": 0.011604771428159135,
+          "clipping_local_output_error": 0.01501169568153979,
+          "rounding_local_output_error": 0.0064317455717576195,
+          "clipping_localization": 0.15908782199421886,
+          "absmax_to_positive_endpoint": 1.8315319041275622,
+          "clipped_input_energy_fraction": 0.024473784083966166,
+          "positive_endpoint": 1.7605076897889376
+        },
+        {
+          "clipping_input_error": 0.017947777274416307,
+          "rounding_input_error": 0.013242579363686032,
+          "clipping_local_output_error": 0.006302043518582471,
+          "rounding_local_output_error": 0.004931520925032147,
+          "clipping_localization": 0.1593895636201027,
+          "absmax_to_positive_endpoint": 1.678558972642967,
+          "clipped_input_energy_fraction": 0.008522158630512422,
+          "positive_endpoint": 2.1838813070207834
+        }
+      ]
+    },
+    {
+      "dataset": "nuscenes",
+      "component": "block_0",
+      "diagnostic_frames": 32,
+      "native_vs_conditional_fp32": {
+        "mean": 0.30886368733278985,
+        "std": 0.026760728336537157,
+        "count": 32
+      },
+      "weight_only": {
+        "mean": 0.04232864296468504,
+        "std": 0.003253301131941819,
+        "count": 32
+      },
+      "emulated_vs_native": {
+        "mean": 0.0001869342963782649,
+        "std": 4.822206144696073e-05,
+        "count": 32
+      },
+      "clipping_controls": {
+        "full_with_weights": {
+          "mean": 0.3088637780165017,
+          "std": 0.026760843398793747
+        },
+        "emulated_vs_native": {
+          "mean": 0.0001869342963782649,
+          "std": 4.822206144696073e-05
+        },
+        "full_activations_only": {
+          "mean": 0.3117159842573013,
+          "std": 0.026345280788444107
+        },
+        "clipping_activations_only": {
+          "mean": 0.30442494910872525,
+          "std": 0.02777038964338394
+        },
+        "rounding_activations_only": {
+          "mean": 0.06945013872101005,
+          "std": 0.007164320609002172
+        },
+        "clipping_with_weights": {
+          "mean": 0.3065132701153031,
+          "std": 0.02725550861225862
+        },
+        "rounding_with_weights": {
+          "mean": 0.060241825424645144,
+          "std": 0.004257610392117578
+        }
+      },
+      "layer_summary": [
+        {
+          "clipping_input_error": 0.15363368048091197,
+          "rounding_input_error": 0.016666105371713473,
+          "clipping_local_output_error": 0.06288071887632135,
+          "rounding_local_output_error": 0.011721948183934173,
+          "clipping_localization": 0.30435292388744517,
+          "absmax_to_positive_endpoint": 3.219680935045404,
+          "clipped_input_energy_fraction": 0.17566150426864624,
+          "positive_endpoint": 4.515286464244127
+        },
+        {
+          "clipping_input_error": 0.10899873699930286,
+          "rounding_input_error": 0.010036067488746511,
+          "clipping_local_output_error": 0.12310051433576724,
+          "rounding_local_output_error": 0.022851772541917746,
+          "clipping_localization": 0.29717852940863043,
+          "absmax_to_positive_endpoint": 5.865542799890241,
+          "clipped_input_energy_fraction": 0.11097095580771565,
+          "positive_endpoint": 1.8944617453962564
+        },
+        {
+          "clipping_input_error": 0.11081109429209343,
+          "rounding_input_error": 0.011148792294120151,
+          "clipping_local_output_error": 0.10426530495412038,
+          "rounding_local_output_error": 0.015136026294556267,
+          "clipping_localization": 0.30472087864670405,
+          "absmax_to_positive_endpoint": 4.7314484620092445,
+          "clipped_input_energy_fraction": 0.10822853038553149,
+          "positive_endpoint": 2.023444341495633
+        },
+        {
+          "clipping_input_error": 0.30403787199314963,
+          "rounding_input_error": 0.005637171521987098,
+          "clipping_local_output_error": 0.2790830449358943,
+          "rounding_local_output_error": 0.00905260908294469,
+          "clipping_localization": 0.17937864479746582,
+          "absmax_to_positive_endpoint": 8.561954198183459,
+          "clipped_input_energy_fraction": 0.39542677719146013,
+          "positive_endpoint": 0.9195767743512988
+        }
+      ],
+      "calibration_layer_summary": [
+        {
+          "positive_endpoint": {
+            "mean": 4.515286464244127,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 7.671833038330077e-05,
+            "std": 4.645380618713782e-05
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.1885867639258504,
+            "std": 0.06393915267372305
+          },
+          "clipping_relative_l2": {
+            "mean": 0.15925385624436708,
+            "std": 0.04358811029941243
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 3.323749559908389,
+            "std": 0.47609298217150436
+          }
+        },
+        {
+          "positive_endpoint": {
+            "mean": 1.8944617453962564,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 0.002302689552307129,
+            "std": 0.0007682551958810329
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.12160350564867257,
+            "std": 0.03305552921823743
+          },
+          "clipping_relative_l2": {
+            "mean": 0.11490381555266467,
+            "std": 0.017504403278522915
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 5.9995271653993125,
+            "std": 1.6089711019202992
+          }
+        },
+        {
+          "positive_endpoint": {
+            "mean": 2.023444341495633,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 0.001307237148284912,
+            "std": 0.00024614461438587926
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.11406775236129761,
+            "std": 0.018131837743327467
+          },
+          "clipping_relative_l2": {
+            "mean": 0.11300773819659546,
+            "std": 0.014198620193698483
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 4.763430292652873,
+            "std": 1.1083560515659912
+          }
+        },
+        {
+          "positive_endpoint": {
+            "mean": 0.9195767743512988,
+            "std": 0.0
+          },
+          "clipped_fraction": {
+            "mean": 0.012214739322662354,
+            "std": 0.0024735262673541655
+          },
+          "clipped_input_energy_fraction": {
+            "mean": 0.4011693686246872,
+            "std": 0.03804667658287273
+          },
+          "clipping_relative_l2": {
+            "mean": 0.30663480309652097,
+            "std": 0.020877491463277838
+          },
+          "absmax_to_positive_endpoint": {
+            "mean": 8.645249108085462,
+            "std": 1.329877794951423
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "nuscenes",
+      "component": "block_1",
+      "diagnostic_frames": 32,
+      "native_vs_conditional_fp32": {
+        "mean": 0.4685242387988121,
+        "std": 0.0318874189305937,
+        "count": 32
+      },
+      "weight_only": {
+        "mean": 0.0272488958136179,
+        "std": 0.003208618132593626,
+        "count": 32
+      },
+      "emulated_vs_native": {
+        "mean": 0.001584627238059323,
+        "std": 0.0003259416080675321,
+        "count": 32
+      },
+      "clipping_controls": {
+        "full_with_weights": {
+          "mean": 0.46852605065802044,
+          "std": 0.031889273036090945
+        },
+        "emulated_vs_native": {
+          "mean": 0.001584627238059323,
+          "std": 0.0003259416080675321
+        },
+        "full_activations_only": {
+          "mean": 0.4704324848340328,
+          "std": 0.032219970625821985
+        },
+        "clipping_activations_only": {
+          "mean": 0.47012196867815825,
+          "std": 0.0324945490108392
+        },
+        "rounding_activations_only": {
+          "mean": 0.029277101326022455,
+          "std": 0.005355132087989231
+        },
+        "clipping_with_weights": {
+          "mean": 0.46790590970147977,
+          "std": 0.03219381130431182
+        },
+        "rounding_with_weights": {
+          "mean": 0.04109099119343043,
+          "std": 0.006048516135598393
+        }
+      },
+      "layer_summary": [
+        {
+          "clipping_input_error": 0.3218691933407153,
+          "rounding_input_error": 0.0028606490769604136,
+          "clipping_local_output_error": 0.3216778134096895,
+          "rounding_local_output_error": 0.0034808207654013347,
+          "clipping_localization": 0.35547051036976995,
+          "absmax_to_positive_endpoint": 6.587201456173305,
+          "clipped_input_energy_fraction": 0.4776518475264311,
+          "positive_endpoint": 0.49288602196611464
+        },
+        {
+          "clipping_input_error": 0.31989562100505464,
+          "rounding_input_error": 0.0034135504925525283,
+          "clipping_local_output_error": 0.30635897518713684,
+          "rounding_local_output_error": 0.0034649600271458147,
+          "clipping_localization": 0.38021575003962954,
+          "absmax_to_positive_endpoint": 6.8124678947837785,
+          "clipped_input_energy_fraction": 0.48511731158941984,
+          "positive_endpoint": 0.5686037028208375
+        },
+        {
+          "clipping_input_error": 0.09845901411099107,
+          "rounding_input_error": 0.008613781589820218,
+          "clipping_local_output_error": 0.08933601199885356,
+          "rounding_local_output_error": 0.009307502623402427,
+          "clipping_localization": 0.4697253501320414,
+          "absmax_to_positive_endpoint": 3.2585920335847653,
+          "clipped_input_energy_fraction": 0.1289536056574434,
+          "positive_endpoint": 1.187914589419961
+        },
+        {
+          "clipping_input_error": 0.06712035892367191,
+          "rounding_input_error": 0.010121942749787324,
+          "clipping_local_output_error": 0.05509825070460821,
+          "rounding_local_output_error": 0.00960211119790666,
+          "clipping_localization": 0.4683887118980293,
+          "absmax_to_positive_endpoint": 2.8628608737399213,
+          "clipped_input_energy_fraction": 0.07778695691376925,
+          "positive_endpoint": 1.460768493823707
+        },
+        {
+          "clipping_input_error": 0.13007576116328728,
+          "rounding_input_error": 0.007502780786556766,
+          "clipping_local_output_error": 0.12797400113712662,
+          "rounding_local_output_error": 0.006213979112985824,
+          "clipping_localization": 0.46506612025814353,
+          "absmax_to_positive_endpoint": 4.2195224540409,
+          "clipped_input_energy_fraction": 0.15234188688918948,
+          "positive_endpoint": 0.9769610450603068
+        },
+        {
+          "clipping_input_error": 0.10923083584198787,
+          "rounding_input_error": 0.008993806042361302,
+          "clipping_local_output_error": 0.09842269980279592,
+          "rounding_local_output_error": 0.007488328702426295,
+          "clipping_localization": 0.4675719201561943,
+          "absmax_to_positive_endpoint": 3.637105590088701,
+          "clipped_input_energy_fraction": 0.12928003468550742,
+          "positive_endpoint": 1.2766017746180296
+        }
+      ]
+    },
+    {
+      "dataset": "nuscenes",
+      "component": "block_2",
+      "diagnostic_frames": 32,
+      "native_vs_conditional_fp32": {
+        "mean": 0.08332318597503124,
+        "std": 0.014165348423176306,
+        "count": 32
+      },
+      "weight_only": {
+        "mean": 0.01976956741108683,
+        "std": 0.0004469451351276289,
+        "count": 32
+      },
+      "emulated_vs_native": {
+        "mean": 0.004973747307090663,
+        "std": 0.0008618791460184224,
+        "count": 32
+      },
+      "clipping_controls": {
+        "full_with_weights": {
+          "mean": 0.08332325564423815,
+          "std": 0.014170887235122248
+        },
+        "emulated_vs_native": {
+          "mean": 0.004973747307090663,
+          "std": 0.0008618791460184224
+        },
+        "full_activations_only": {
+          "mean": 0.07998762922570203,
+          "std": 0.014547864965091544
+        },
+        "clipping_activations_only": {
+          "mean": 0.07642238677677093,
+          "std": 0.015271245202858337
+        },
+        "rounding_activations_only": {
+          "mean": 0.024692251005411055,
+          "std": 0.003672009578706086
+        },
+        "clipping_with_weights": {
+          "mean": 0.0793441301266329,
+          "std": 0.014807773221769367
+        },
+        "rounding_with_weights": {
+          "mean": 0.031844789393366095,
+          "std": 0.0031962485293553773
+        }
+      },
+      "layer_summary": [
+        {
+          "clipping_input_error": 0.05231627649583538,
+          "rounding_input_error": 0.0077543405040838625,
+          "clipping_local_output_error": 0.05883439582075258,
+          "rounding_local_output_error": 0.006494403679348343,
+          "clipping_localization": 0.05382666794971106,
+          "absmax_to_positive_endpoint": 2.3885762521628733,
+          "clipped_input_energy_fraction": 0.044763170182704926,
+          "positive_endpoint": 0.8548052166588604
+        },
+        {
+          "clipping_input_error": 0.03510908511869096,
+          "rounding_input_error": 0.009283499921479048,
+          "clipping_local_output_error": 0.03361825877921193,
+          "rounding_local_output_error": 0.008142108078052959,
+          "clipping_localization": 0.07921126080150603,
+          "absmax_to_positive_endpoint": 2.2004261854153393,
+          "clipped_input_energy_fraction": 0.030260761210229248,
+          "positive_endpoint": 0.9123252704739571
+        },
+        {
+          "clipping_input_error": 0.032642861138765404,
+          "rounding_input_error": 0.009729101893172816,
+          "clipping_local_output_error": 0.029237576026498825,
+          "rounding_local_output_error": 0.00875101706602053,
+          "clipping_localization": 0.08030736187078422,
+          "absmax_to_positive_endpoint": 2.2704404204555546,
+          "clipped_input_energy_fraction": 0.018900603201473132,
+          "positive_endpoint": 0.7104636351577938
+        },
+        {
+          "clipping_input_error": 0.02674520716683265,
+          "rounding_input_error": 0.010937801839192858,
+          "clipping_local_output_error": 0.02783394409903768,
+          "rounding_local_output_error": 0.009667975867364035,
+          "clipping_localization": 0.08171830681255136,
+          "absmax_to_positive_endpoint": 2.1539825512234696,
+          "clipped_input_energy_fraction": 0.012334906547039282,
+          "positive_endpoint": 0.8195848767645657
+        },
+        {
+          "clipping_input_error": 0.020993342873403237,
+          "rounding_input_error": 0.013746059013810256,
+          "clipping_local_output_error": 0.015790315574562588,
+          "rounding_local_output_error": 0.009794015116848121,
+          "clipping_localization": 0.08209324711473957,
+          "absmax_to_positive_endpoint": 1.8543074963655235,
+          "clipped_input_energy_fraction": 0.008039207407819049,
+          "positive_endpoint": 1.0054159443825483
+        },
+        {
+          "clipping_input_error": 0.014041398159873496,
+          "rounding_input_error": 0.013239912284515296,
+          "clipping_local_output_error": 0.01105898943039723,
+          "rounding_local_output_error": 0.010507564328372071,
+          "clipping_localization": 0.08274640072391605,
+          "absmax_to_positive_endpoint": 1.6894532356059544,
+          "clipped_input_energy_fraction": 0.003999552262030193,
+          "positive_endpoint": 1.147940894588828
+        }
+      ]
+    },
+    {
+      "dataset": "nuscenes",
+      "component": "downsample",
+      "diagnostic_frames": 32,
+      "native_vs_conditional_fp32": {
+        "mean": 0.3141729250291394,
+        "std": 0.02541919369506669,
+        "count": 32
+      },
+      "weight_only": {
+        "mean": 0.01192725541099804,
+        "std": 0.0004875499697253091,
+        "count": 32
+      },
+      "emulated_vs_native": {
+        "mean": 0.00023308658870823767,
+        "std": 6.4457042095776395e-06,
+        "count": 32
+      },
+      "clipping_controls": {
+        "full_with_weights": {
+          "mean": 0.31417267712739966,
+          "std": 0.025419311843719664
+        },
+        "emulated_vs_native": {
+          "mean": 0.00023308658870823767,
+          "std": 6.4457042095776395e-06
+        },
+        "full_activations_only": {
+          "mean": 0.3141023417839001,
+          "std": 0.02548638943465863
+        },
+        "clipping_activations_only": {
+          "mean": 0.31403618854692916,
+          "std": 0.025503490952185
+        },
+        "rounding_activations_only": {
+          "mean": 0.005932064892672188,
+          "std": 0.0005867820419438811
+        },
+        "clipping_with_weights": {
+          "mean": 0.3141120470430191,
+          "std": 0.02543462391427192
+        },
+        "rounding_with_weights": {
+          "mean": 0.013194099126890015,
+          "std": 0.0006676837535359379
+        }
+      },
+      "layer_summary": [
+        {
+          "clipping_input_error": 0.3218691933407153,
+          "rounding_input_error": 0.0028606490769604136,
+          "clipping_local_output_error": 0.31403618854692916,
+          "rounding_local_output_error": 0.005932064892672188,
+          "clipping_localization": 0.013194099126890015,
+          "absmax_to_positive_endpoint": 6.587201456173305,
+          "clipped_input_energy_fraction": 0.4776518475264311,
+          "positive_endpoint": 0.49288602196611464
+        }
+      ]
+    }
+  ],
+  "source": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
+  "findings": [
+    "Frozen entropy reconstruction matches original native engines exactly on all 224 component/frame pairs.",
+    "Numerical folded-QDQ emulation reproduces native block/branch outputs with mean relative error 0.000187 to 0.004974 depending on component.",
+    "Activation quantization dominates weight quantization; clipping dominates most block/branch errors. KITTI first-block rounding is also material.",
+    "First-block calibration tails are already heavily clipped; diagnosis does not support unseen-frame distribution shift as the sole explanation.",
+    "nuScenes downsample input scale clips a substantial tail and alone accounts for nearly all local branch error."
+  ],
+  "limits": [
+    "Relative feature L2 is not AP/NDS or GPU energy.",
+    "Clipping/rounding-only controls use floating-point and sometimes unbounded diagnostic arithmetic; they are never native production alternatives.",
+    "Conditional later-block references use actual deployed upstream INT8 outputs; component errors are neither additive nor full-pipeline AP attribution.",
+    "No calibration recipe is chosen, no detector is retrained, and no new validation AP or performance claim is generated.",
+    "Poor accuracy remains valid native evidence; it does not alone invalidate execution. BF16/FP8 gaps, unavailable cells, registry integration and A5 remain."
+  ],
+  "csv": {
+    "path": "results/csvs/phase_a_pointpillars_internal_quantization.csv",
+    "sha256": "463bb07500e7003390ccc428e36a7777b42b619aee7f3191160238723a7fe679",
+    "rows": 9248,
+    "type": "Training-only feature diagnostic; not detection/performance ResultRows"
+  },
+  "implementation_sha256": {
+    "scripts/diagnose_pointpillars_block_quantization.py": "d9201617461ba4e245e5534d7ea38028fb3e816f0e374170032c4b9299f72943",
+    "scripts/diagnose_pointpillars_activation_clipping.py": "7b7b36a03759212b0c1e2cc9fd215e93cadaca5c5c8b517be42d4cdd5d922f63",
+    "scripts/audit_pointpillars_calibration_clipping.py": "1409a0c68f271230f57a9e7b4fe7d05da1e8e2bc234356357021e14085f6af53",
+    "tests/test_activation_clipping_diagnosis.py": "e27b159ccf563c1b53e68e5b96e8a075f2e8caf1580adadf588e34fb937ca6ce"
+  }
+}
