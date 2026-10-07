@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Six-tier backend engineering; exact PointPillars operator identities resolved in matched floating candidates; native INT4 scope decision pending
+**Current phase:** Five-native-tier backend engineering; 20 active cells, eight missing backend paths; integration and A5 remain pending
 **Last updated:** 2026-10-07
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -10,7 +10,37 @@ Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-07T19:39:48.251205+00:00, native INT4 feasibility and exact PointPillars identities):**
+**Current session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
+Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
+
+Implemented versioned scope validation, active inventory, 20-cell contract gate and planner/worker entry point, plus active profiling, audit, synthesis and five-point rendering. Frozen six-tier source files remain byte-for-byte unchanged. The real plan contains 20 jobs; the CLI rejects INT4. Measurement preflight is correctly blocked by missing active cells/A5. No measurement, profiling, replay or Observation E1–E4 result was produced.
+
+Updated methodology, precision contract, figure axes/endpoints, root navigation, working proposal and resource statement. Original proposal source/PDF/budget are preserved in proposal/archive/six-tier-before-2026-10-07/; the working revision compiles to two pages and has not been resubmitted.
+
+Resource planning: explicit study work is 27.104722 hours; the existing 2.5× contingency gives 67.761805 hours, rounded to 70 study reservation hours. The separately approved 27.921133-hour DSVT training allowance is unchanged. The combined 97.921133-hour estimate rounds to a 100-hour planning envelope. This is not measured use, a remaining-hours balance or a refund of prior work; the historical 115-hour reservation authorization remains recorded.
+
+Session checklist:
+- [x] Record the explicit user approval and apply exactly five native tiers.
+- [x] Preserve all four configurations, INT4 negative evidence and historical frozen sources.
+- [x] Generate the real 20-job plan and pending 20-cell contract audit.
+- [x] Verify rejected INT4 selection and blocked measurement preflight.
+- [x] Pass all 263 Docker/GPU regressions (26 retained warnings); preserve original 24-cell tests.
+- [x] Recompute itemized study work and preserve fixed training allowance.
+- [x] Update the working proposal and compile its two-page PDF; preserve pre-revision artifacts.
+- [ ] Integrate matched PointPillars families into the active dispatcher.
+- [ ] Complete the eight missing active native paths.
+- [ ] Review all 20 active measurement contracts and obtain explicit A5 acceptance before Phase B.
+
+| Configuration | Missing active native paths |
+|---|---|
+| PointPillars/KITTI | FP4 |
+| SECOND/KITTI | BF16, FP8, FP4 |
+| PointPillars/nuScenes | FP4 |
+| DSVT/KITTI | FP8, INT8, FP4 |
+
+Execution registration is 12/20 (includes historical PointPillars weighted fallbacks); reviewed measurement contracts remain 0/20. New matched native PointPillars families await integration and comparison/tactic policy acceptance. Active commands and evidence: experiments/phase_a_setup/2026-10-07-five-native-scope/README.md, approval.json, inventory.json, compute_estimate.json, plan/run.json, contract-audit/contract.json and review.json.
+
+**Previous session (2026-10-07T19:39:48.251205+00:00, native INT4 feasibility and exact PointPillars identities):**
 Completed the bounded native-INT4 target matrix and rebuilt matched PointPillars FP16/BF16/FP8 families with TensorRT builder level 1. All six candidates pass complete, unique logical-operator audits: 114 weighted operator/tier pairs, each backed by executed instruction counters after ten real production warmups. Dense operators use individual TensorRT names or exact Myelin operator NVTX names matched to SHA256-pinned inspectors inside fused runtime groups. No operators are assigned by launch order. Missing, ambiguous and unknown identities fail closed; a singleton nuScenes downsampling group requires exactly one static-weight convolution in its pinned graph and no other weighted/control-flow nodes.
 
 All three tiers now use identical GEMM geometry/padding, the same builder setting, original checkpoint, frozen training-only FP8 graphs/scales and FP32 encoder/head and explicit deblock normalization. The new FP16 baseline is independently evaluated for each dataset. Actual detector/stage/ablation and isolated NMS checks pass on two training frames per tier, with diagnostic hooks removed.
@@ -29,7 +59,7 @@ Session checklist:
 - [x] Compile sixteen INT4 routes and capture ten actual SM120 executions with positive/negative numerical checks.
 - [x] Resolve exact individual operator identities in six matched floating candidates, preserving historical source hashes and rejected opaque proofs.
 - [x] Finish all six full native accuracy evaluations and save 60 ResultRows.
-- [x] Pass 246 Docker/GPU regression tests (26 retained warnings), including ambiguous/unknown mapping rejection, direct FP16 weight rounding and actual six-tier detector checks.
+- [x] Pass 246 Docker/GPU regression tests (26 retained warnings), including ambiguous/unknown mapping rejection, direct FP16 weight rounding and actual six-candidate detector checks.
 - [x] Prepare and freeze the concrete INT4 scope decision, without applying a scope change.
 - [ ] Receive an explicit INT4 scope decision; the current 24-cell requirement remains active.
 - [ ] Integrate matched PointPillars families into the study dispatcher and complete the twelve currently missing registered native paths (eight if five native tiers are explicitly approved).
@@ -1173,14 +1203,7 @@ edits/new setup files were preserved; remote state was not fetched.
       smoke checks; document outstanding accuracy/measurement prerequisites.
 - [ ] A5: Review Phase A readiness with Sameer before Phase B.
 
-**Next action:** Review the unavailable-native-FP4 scope decision and comparison
-policy using experiments/phase_b_setup/2026-10-05-concerns-review-final/README.md.
-Keep all six tiers and budget complete backend integration, or explicitly narrow
-unsupported precision claims with instructor acknowledgment. The 13 missing cells
-and every remaining recommendation are listed in the review. SECOND INT8 still
-needs three ineligible sparse layers and its dense backbone; partial/projection
-proofs never clear the full-backbone gate. Preserve all four controls, the six-tier
-requirement and the full measurement gate until an explicit scope decision.
+**Next action:** Use the approved five-native-tier inventory and active entry points in experiments/phase_a_setup/2026-10-07-five-native-scope/README.md. Integrate matched PointPillars families, complete the eight missing active backends, then review all 20 contracts and explicit A5. Partial/projection proofs do not clear the complete-backbone gate. The prior six-tier scope decision is superseded by Sameer's explicit 2026-10-07 approval.
 
 **Historical Phase 0 session result:** Downloaded/verified 100 official KITTI frames and the
 published checkpoint; built Docker environment; passed real CUDA NMS and
@@ -1478,8 +1501,8 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       how BatchNorm is often handled — verify and report as its own
       finding, don't assume the conv-based approach transfers directly
 - [x] nuscenes-devkit pinned to 1.1.11
-- [ ] FP4/INT4 native kernel support on sm_120 for conv/sparse
-      backbones — TBD (not needed for Phase 0)
+- [ ] Complete native FP4 kernel integration on sm_120 for conv/sparse backbones.
+      INT4 is excluded from the approved active scope; tested-route negative evidence is retained.
 - [ ] CPU NMS reference implementation choice — TBD
 - [x] perf/ncu counter access verified inside the opt-in profiling container
 - [ ] Memory buffer cap size and KD-tree rebuild frequency — start at
@@ -1496,6 +1519,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       differ meaningfully across configs — check after Phase B
 
 ## Decisions Log
+
+- **2026-10-07 — Explicitly approve five native tiers and preserve history.**
+  Sameer selected Option A: “Okay go with 5 native tiers.” The active grid is
+  four configurations × FP16/BF16/FP8/INT8/FP4 = 20 cells. INT4 negative evidence
+  and frozen six-tier source hashes remain historical; no emulated tier is added.
+  Versioned active gate/planner, profiling, audit, synthesis and renderers use
+  exactly that scope and still require every active contract plus explicit A5.
+  Resource components are recomputed with five tiers; the fixed approved DSVT
+  training allowance is unchanged. The original proposal PDF/source/budget are
+  preserved; the new two-page working revision is not resubmitted.
+
 
 - **2026-10-07 — Bind every floating operator to its exact runtime identity.**
   Falsifiable prerequisite: do TensorRT level-1 engines expose identities that

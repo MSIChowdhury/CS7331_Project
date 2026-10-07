@@ -14,24 +14,20 @@ in LiDAR 3D Object Detection Pipelines on Blackwell GPUs}\par
 \end{center}
 
 \section*{Problem and Goals}
-LiDAR detectors support autonomous vehicles and mobile robots. Their latency
-includes preprocessing, transfers, feature extraction, decoding, and non-maximum
-suppression (NMS), and a 10\,Hz LiDAR leaves about 100\,ms per frame for all of
-it. Lower backbone precision can accelerate GPU arithmetic while
-leaving the rest of the pipeline unchanged. We ask \emph{which stage limits
-performance after quantization, why, and can a controller recover the time that
-quantization leaves on the table?} The project has two connected parts:
+A 10\,Hz LiDAR leaves about 100\,ms per frame for preprocessing, transfers,
+feature extraction, decoding, and non-maximum suppression (NMS). We ask
+\emph{whether backbone quantization accelerates the entire pipeline, where
+its bottleneck migrates, and whether downstream control recovers additional time.}
 
-\textbf{Part I (Characterization)} measures when quantization changes
-the dominant stage or departs from the Amdahl-predicted speedup, across detectors and
-datasets, and attributes the cause with hardware profiling. \textbf{Part II
-(Control)} designs and evaluates a bottleneck-aware Q-learning controller with
-kernel-weighted (similarity-based) value estimates that adjusts downstream processing, never backbone
-precision. The falsifiable hypothesis: a controller that shares experience between similar
-workload states gets closer to the hindsight reference than discrete-table
-Q-learning or fixed rules, under the same accuracy limits, and works on
-detectors it was not trained on. Part I identifies opportunities; Part II tests
-whether they are recoverable. We contribute a characterization study that supports a control formulation.
+\textbf{Part I (Characterization)} measures dominant-stage changes and
+departures from Amdahl-predicted speedup across detectors and datasets, using
+hardware profiling to explain them. \textbf{Part II (Control)} tests
+kernel-weighted Q-learning for downstream settings while precision stays
+externally fixed. Its falsifiable hypothesis is that sharing experience among
+similar workloads improves the gap to a hindsight reference over discrete-table
+Q-learning and fixed rules, under the same quality limit and across unseen
+detectors. The contribution is a characterization study supporting this
+nonparametric control formulation.
 
 \begin{center}
 \small
@@ -72,12 +68,11 @@ features against FP32 on one frame (relative L2 error 0.090 for FP16, 0.816 for
 INT8), which does not measure AP. Unlocked GPU clocks and only 50 frames also
 limit generalization.
 
-\textbf{Planned study:} PointPillars/KITTI is the deep dive; CenterPoint/KITTI
+\textbf{Planned study:} PointPillars/KITTI is the deep dive; SECOND/KITTI
 tests a sparse-CNN pipeline, PointPillars/nuScenes changes the dataset, and
 DSVT/KITTI tests a transformer backbone. Each configuration changes the whole pipeline, not just the backbone.
-\textbf{Measurements.} We sweep FP16, BF16, FP8, INT8, FP4, and INT4 on fixed
-200--500-frame sets, reporting native coverage and unsupported tiers as
-measured. Only backbone precision varies within a sweep.
+\textbf{Measurements.} We sweep five native tiers: FP16, BF16, FP8, INT8, and FP4 on fixed
+200--500-frame sets across four configurations (20 cells), reporting native coverage. Unsupported active cells block the study. Tested INT4 paths execute INT8 arithmetic and are excluded. Only backbone precision varies within a sweep.
 \textbf{Timing and profiling.} Synchronized wall timing includes preprocessing and transfers, excludes disk
 loading, and is cross-checked with CUDA events; ten warmups and 100 repeats
 yield median and p95. Cached-output stage bypasses must preserve predictions,
@@ -135,7 +130,7 @@ cannot remove preprocessing cost, so Part I bounds Part II's benefit.
 Runs use an RTX 5080 (16\,GB, sm\_120) and a Ryzen 7 9800X3D in Docker with
 pinned software, recording batch size, CPU/GPU settings, data and checkpoint
 hashes, precision coverage, and raw timings. No ACCESS/NRP allocation is
- for this project. Using the measured pilot mean of 0.0065644\,s per frame, the budget
+requested for this project. Using the measured pilot mean of 0.0065644\,s per frame, the budget
 includes comparisons and ablations:
 \begin{center}
 \small
@@ -143,20 +138,20 @@ includes comparisons and ablations:
 \toprule
 Work package & Estimated hours \\
 \midrule
-Characterization: 4 configs, 6 tiers, 500 frames, 110 runs, 5 conditions & 12.03 \\
-Calibration/reference profiling: up to 30 transitions, 100 frames/config/tier, 110 runs & 14.44 \\
-Learning development: 42 settings/variants, 5 seeds, 6 tiers, $\sim$1,250 frames, primary config & 2.87 \\
-Held-out comparison: 10 methods/variants, 5 seeds, 4 configs, 6 tiers & 1.09 \\
-Paced replay: 5 modes, 5 seeds, 6 tiers, 500 frames at 10\,Hz & 2.08 \\
+Characterization: 4 configs, 5 tiers, 500 frames, 110 runs, 5 conditions & 10.03 \\
+Calibration/reference profiling: up to 30 transitions, 100 frames/config/tier, 110 runs & 12.03 \\
+Learning development: 42 settings/variants, 5 seeds, 5 tiers, $\sim$1,250 frames, primary config & 2.39 \\
+Held-out comparison: 10 methods/variants, 5 seeds, 4 configs, 5 tiers & 0.91 \\
+Paced replay: 5 modes, 5 seeds, 5 tiers, 500 frames at 10\,Hz & 1.74 \\
 \bottomrule
 \end{tabularx}
 \end{center}
 \[
- H_{\mathrm{plan}}=2.5(12.03+14.44+2.87+1.09+2.08)
- \approx81.3\ \text{GPU-hours};\quad\text{We reserve approximately 85 GPU-hours}.
+ H_{\mathrm{plan}}=2.5(10.03+12.03+2.39+0.91+1.74)
+ \approx67.8\ \text{GPU-hours};\quad\text{We reserve approximately 70 GPU-hours}.
 \]
 Replay hours are paced wall-clock time. The 2.5$\times$ allowance covers full-split
-accuracy, profiling overhead, reruns, and unexpectedly heavier detectors and will be revisited after setup.
+accuracy, profiling overhead, reruns, and heavier detectors. The separately approved DSVT checkpoint-training allowance remains 27.92 hours; combined planning reserves approximately 100 hours.
 
 \begingroup\small
 \begin{thebibliography}{5}

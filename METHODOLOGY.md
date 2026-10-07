@@ -1,5 +1,7 @@
 # BMQ — Study Methodology
 
+**2026-10-07 approved scope:** five native tiers (FP16, BF16, FP8 E4M3, signed INT8, FP4 E2M1), four configurations, 20 required cells. Native INT4 is excluded from the active sweep after the tested routes widened to S8/S8; its negative evidence is retained. Active commands and gates are documented in experiments/phase_a_setup/2026-10-07-five-native-scope/README.md. Historical six-tier modules/artifacts remain unchanged. All 20 contracts and explicit A5 review are still required.
+
 Formal title: Bottleneck Migration Under Backbone Quantization in
 LiDAR 3D Object Detection Pipelines on Blackwell GPUs
 
@@ -91,10 +93,7 @@ t = 0.006564384465004878 seconds
 H_sweep = t * 500 * 4 * 6 * 110 * 5 / 3600 = 12.0347 hours
 H_original = H_sweep * 2.5 = 30.0868 hours
 ~~~
-Those saved artifacts remain unchanged. The current proposal explicitly adds
-calibration/reference profiling, learning/baseline/ablation evaluation, and
-paced replay: 32.5257 hours before contingency, 81.3142 with 2.5x allowance,
-rounded to **85 local GPU-reservation hours**. This is an extrapolation, not
+Those saved artifacts remain unchanged. The historical six-tier proposal added calibration/reference profiling, learning/baseline/ablation evaluation and paced replay (32.5257 hours before contingency; 85-hour rounded study reservation). The approved five-tier working revision recomputes those packages: 27.1047 hours before contingency, 67.7618 with the same 2.5x allowance, rounded to **70 study reservation hours**. The separately approved 27.9211-hour DSVT training allowance is unchanged; the combined rounded planning envelope is **100 hours**. Full-split accuracy and other uncertain overhead remain in contingency rather than being automatically scaled as measured costs. This is an extrapolation, not
 measured usage or an upper bound. Exact assumptions and exclusions:
 proposal/EVALUATION_BUDGET.md.
 
@@ -119,7 +118,7 @@ compute-hour estimate, and the gap table.
 
 ## Plan (Phase A Onward)
 
-Quantize each pipeline's precision-adjustable backbone across six
+Quantize each pipeline's precision-adjustable backbone across five native
 precision tiers, across four committed pipeline×dataset
 configurations, on one GPU. At each tier/config, measure every
 stage's real latency and energy independently (stage ablation). Test
@@ -171,8 +170,8 @@ transformer for the DSVT control.
 
 | Config | Pipeline | Dataset | Role | Depth |
 |---|---|---|---|---|
-| 1 (deep-dive) | **PointPillars** (dense 2D CNN backbone) | **KITTI** | Primary — full development happens here | Full 6-tier sweep, full stage ablation, Observations E1–E4, full rule-based + Q-learning autotuner development and robustness validation |
-| 2 (pipeline control) | **SECOND** (sparse CNN backbone, via OpenPCDet) | **KITTI** | Tests whether findings depend on dense-vs-sparse *CNN* backbone architecture | Full 6-tier sweep, stage ablation, Observations E1–E4, autotuner cross-config transfer eval (no retraining) |
+| 1 (deep-dive) | **PointPillars** (dense 2D CNN backbone) | **KITTI** | Primary — full development happens here | Full 5-tier sweep, full stage ablation, Observations E1–E4, full rule-based + Q-learning autotuner development and robustness validation |
+| 2 (pipeline control) | **SECOND** (sparse CNN backbone, via OpenPCDet) | **KITTI** | Tests whether findings depend on dense-vs-sparse *CNN* backbone architecture | Full 5-tier sweep, stage ablation, Observations E1–E4, autotuner cross-config transfer eval (no retraining) |
 | 2 (dataset control) | **PointPillars** | **nuScenes** (32-beam, denser/different point distribution) | Tests whether findings depend on sensor/dataset characteristics | Same as above |
 | 2 (architecture-class control) | **DSVT** (Dynamic Sparse Voxel Transformer, via OpenPCDet) | **KITTI** | Tests whether findings depend on the backbone being a CNN *at all* — the strongest generalization test, CNN vs. transformer | Same as above |
 | stretch | CenterPoint | nuScenes | Joint pipeline+dataset cell — only if Configs 1–2 are fully complete | Same, if attempted |
@@ -220,7 +219,7 @@ reported accuracy metrics only.
 ## Quantization Spectrum
 
 Six committed points, backbone only, across all four configurations:
-`FP16 → BF16 → FP8 → INT8 → FP4 → INT4`. The authoritative precision,
+`FP16 → BF16 → FP8 → INT8 → FP4`. The authoritative precision,
 coverage, fallback and comparison rules are in [PRECISION_CONTRACT.md](PRECISION_CONTRACT.md).
 Native weighted arithmetic must be established for the selected implementation;
 fake quantization is an accuracy diagnostic and cannot substitute for native
@@ -303,7 +302,7 @@ running the comparison, same reasoning as the Observation thresholds.
 ### Internal Baselines (All Runnable, All Committed)
 
 **2026-09-23 approved proposal revision:** explicit matched ablations and the
-itemized 85 GPU-reservation-hour planning envelope are specified in
+original 85 GPU-reservation-hour planning envelope were specified in
 `proposal/EVALUATION_BUDGET.md`. In addition to the discrete-table and gamma=0
 comparisons, use uniform-neighbor weighting and bottleneck-feature removal to
 test the existing kernel/bottleneck claims. These are controls, not new learning
@@ -381,9 +380,9 @@ def route(backbone_precision: str, current_bottleneck: str,
     Same decision table structure applied per config — thresholds
     may need per-config calibration if E1-E3 magnitudes differ."""
     config = {"nms_variant": "cpu", "confidence_threshold": 0.5}
-    if backbone_precision in ("fp4", "int4") and current_bottleneck == "head_nms":
+    if backbone_precision == "fp4" and current_bottleneck == "head_nms":
         config["nms_variant"] = "gpu"
-    if backbone_precision in ("fp4", "int4") and nms_share_pct > 35.0:
+    if backbone_precision == "fp4" and nms_share_pct > 35.0:
         config["confidence_threshold"] = 0.7
     return config
 ```
@@ -702,7 +701,7 @@ class ResultRow:
                                   # is the closed-loop-relevance validation
     pipeline: str                # pointpillars, second, dsvt (centerpoint: stretch only)
     dataset: str                  # kitti, nuscenes
-    backbone_precision: str       # fp16, bf16, fp8, int8, fp4, int4
+    backbone_precision: str       # fp16, bf16, fp8, int8, fp4
     stage: str | None             # pillarize, pfn, backbone, head_nms, None=full
     autotuner_mode: str         # none, uniform_only, rule_based,
                                   # ema_tabular, kernel_tabular, oracle,
@@ -757,7 +756,7 @@ class ResultRow:
 
 Local only — RTX 5080 (Blackwell, GB203, 16GB GDDR7, sm_120) + AMD Ryzen 7
 9800X3D. No ACCESS or NRP allocation requested. Current proposal budget:
-approximately 85 GPU-reservation hours, based on the pilot and explicit planned
+approximately 70 study reservation hours plus the unchanged 27.92-hour DSVT training allowance (100-hour rounded combined envelope), based on the pilot and explicit planned
 workloads. See proposal/EVALUATION_BUDGET.md for formulas, contingency, replay
 wall-time accounting, and exclusions. This is not actual GPU usage.
 

@@ -20,11 +20,13 @@ sensitivity evaluation; no new figure/table is added.
 
 **Note on the Phase 0 pilot:** `pilot_stage_share.pdf` (PointPillars/
 KITTI, FP16 vs. INT8 only, ~50-100 frames) is proposal-only and
-informal. It is **not** F1 — F1 is the full 4-config, 6-tier version.
+informal. It is **not** F1 — F1 is the full 4-config, 5-native-tier version.
 Don't conflate the two.
 
 **2026-09-29:** Config 2a is now SECOND/KITTI, replacing CenterPoint/KITTI.
 The figure/table catalog and four-config panel count are unchanged.
+
+**2026-10-07 approved scope:** F1/F2/T3/T5/T6 use five native tiers: FP16, BF16, FP8, INT8, FP4. FP4 remains the four-bit endpoint, and E1/E2 thresholds are unchanged. The four panels and existing figure/table catalog remain intact; no new item is added.
 
 ## Figures (5 committed)
 
@@ -51,7 +53,7 @@ The figure/table catalog and four-config panel count are unchanged.
 
 Per-stage raw latency numbers (in T1/CSV), FPPI/LAMR curves (summary
 number in T2/T3, full curve in CSV), memory/energy raw sweep
-(summarized at FP16/INT4 endpoints only), per-seed individual
+(summarized at FP16/FP4 endpoints only), per-seed individual
 Q-learning runs (aggregated into F4/T4, not shown individually),
 per-precision-tier trend across all internal/external baselines
 (no-autotuner/rule-based/plain-EMA/kernel-TQL/oracle/OpenPCDet/

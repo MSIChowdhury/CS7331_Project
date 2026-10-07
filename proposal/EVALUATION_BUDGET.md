@@ -1,8 +1,6 @@
 # Evaluation and computing-resource plan
 
-Updated 2026-09-23 after Sameer approved explicit baselines, rigorous ablations,
-and revised compute accounting. This is a future planning envelope, not a new
-experiment or measured whole-study cost. Phase A remains gated on submission.
+Updated 2026-10-07 after Sameer explicitly approved five native tiers. Existing baseline/ablation settings and the separately approved DSVT training allowance are unchanged. This is a planning envelope, not measured whole-study usage or a remaining-hours balance. Proposal submission was confirmed on 2026-09-29; all 20 active contracts and explicit A5 remain required before Phase B. The pre-revision source/PDF/budget are preserved in archive/six-tier-before-2026-10-07/.
 
 ## Baselines and matched ablations
 
@@ -58,7 +56,7 @@ switching, and fallback costs. Do not infer native accuracy from a proxy reward.
 
 ## Development envelope
 
-PointPillars/KITTI only; six precision tiers if natively supported, five seeds:
+PointPillars/KITTI only; five committed native precision tiers, five seeds:
 
 - Kernel search: 27 sigma/k/epsilon combinations, plus two non-default alpha
   settings and one gamma=0 setting = 30 configurations. Default alpha=0.1,
@@ -73,7 +71,7 @@ PointPillars/KITTI only; six precision tiers if natively supported, five seeds:
   are frozen; final held-out data is not used to select settings.
 
 Final comparison: ten methods/variants x five seeds x four configurations x
-six tiers x 500 held-out frames. Controller evaluations process one decision per
+five tiers x 500 held-out frames. Controller evaluations process one decision per
 frame, not 100 artificial learning updates from timing repeats. Five-seed
 repetition budgets deterministic baselines conservatively as well.
 
@@ -95,24 +93,29 @@ Only t is measured; every workload multiplier below is a planning assumption.
 
 | Work | Formula (hours) | Hours |
 |---|---|---:|
-| Characterization | t x 500 x 4 x 6 x 110 x 5 / 3600 | 12.034705 |
-| Calibration/reference profiling | t x 30 x 100 x 4 x 6 x 110 / 3600 | 14.441646 |
-| Learning development | t x 42 x 5 x 6 x (4 x 250 + 250) / 3600 | 2.871918 |
-| Final held-out comparison | t x 10 x 5 x 4 x 6 x 500 / 3600 | 1.094064 |
-| Paced replay reservation | 5 x 5 x 6 x 500 x 0.1 / 3600 | 2.083333 |
-| Explicit subtotal | Sum of the above | 32.525666 |
-| With contingency | Subtotal x 2.5 | 81.314166 |
-| Rounded reservation request | Local workstation only | **85** |
+| Characterization | t x 500 x 4 x 5 x 110 x 5 / 3600 | 10.028921 |
+| Calibration/reference profiling | t x 30 x 100 x 4 x 5 x 110 / 3600 | 12.034705 |
+| Learning development | t x 42 x 5 x 5 x (4 x 250 + 250) / 3600 | 2.393265 |
+| Final held-out comparison | t x 10 x 5 x 4 x 5 x 500 / 3600 | 0.911720 |
+| Paced replay reservation | 5 x 5 x 5 x 500 x 0.1 / 3600 | 1.736111 |
+| Explicit subtotal | Sum of the above | 27.104722 |
+| With contingency | Subtotal x 2.5 | 67.761805 |
+| Rounded study reservation | Local workstation only | **70** |
+| Unchanged DSVT training allowance | Separate approved component | 27.921133 |
+| Combined reservation | 70 + training allowance | 97.921133 |
+| Rounded combined planning envelope | Round up to 5 hours | **100** |
+
+Machine-readable recomputation: ../experiments/phase_a_setup/2026-10-07-five-native-scope/compute_estimate.json. Every explicit study component is recomputed with five tiers. Training is held fixed; unknown full-validation, profiling and reset costs remain in the existing contingency. The historical 115-hour reservation authorization is preserved; the lower projection does not refund past use.
 
 Replay modes are no tuning, rules, discrete Q, kernel Q, and hindsight reference
 schedule; primary configuration only. The 10 Hz rate is configured, not a claim
 about the native rate of every dataset. This counts reserved wall time while
-the GPU may be idle; it is not 2.08 hours of continuous GPU execution.
+the GPU may be idle; it is not 1.74 hours of continuous GPU execution.
 
 The 2.5x contingency is applied to the explicit subtotal once. It allows for
 full-validation native accuracy runs, profiler overhead, controller computations,
 transition resets, reruns, and heavier pipelines. It does not separately charge
-these tasks again. Their actual costs are unknown; 85 hours is not an upper bound.
+these tasks again. Their actual costs are unknown; 70 study hours is not an upper bound.
 Other configurations/tiers can be materially slower than this pilot. Re-estimate
 after setup, report actual hours, and seek review for any experiment >4 hours.
 Downloads, environment builds, and checkpoint training are excluded.
@@ -124,7 +127,7 @@ as a historical artifact and superseded only for current proposal planning.
 
 ## DSVT training feasibility — 2026-10-03 (separate approved allowance)
 
-The submitted 85-hour study plan remains unchanged. A user-authorized bounded
+The historical six-tier proposal and 85-hour study plan are preserved in archive/six-tier-before-2026-10-07/. The current working scope uses a 70-hour study reservation; this separately approved training component is unchanged. A user-authorized bounded
 DSVT/KITTI probe completed 10 warmup and 100 measured optimizer steps, using
 50 verified training scenes, native FP32 and the pinned augmentation recipe
 with a subset GT database. Physical batch 4 ran out of memory; physical batch
@@ -138,9 +141,7 @@ and may change on the full-data distribution. It is not a convergence or
 accuracy result and is not a guaranteed upper bound.
 
 Applying the existing 2.5x contingency to this new training component gives
-**27.921 additional reservation hours**. Added to the existing rounded
-85-hour study reservation, this suggests **112.921 hours**, or a proposed
-**115-hour total reservation**. Sameer subsequently approved the full
+**27.921 additional reservation hours**. The original addition to the 85-hour study reservation gave **112.921 hours**, rounded to **115 hours**. Under the approved five-tier revision, 70 + 27.921 = **97.921 hours**, rounded to a **100-hour combined planning envelope**. Sameer subsequently approved the full
 80-epoch run and the additional training allowance (instruction: "Approved do it and show me").
 This satisfies the AGENTS.md review for an experiment exceeding four hours.
 Downloads/preparation remain outside the measured training loop. This internal

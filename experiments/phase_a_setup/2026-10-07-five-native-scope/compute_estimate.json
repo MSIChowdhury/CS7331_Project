@@ -1,0 +1,64 @@
+{
+  "seconds_per_frame": 0.006564384465004878,
+  "precisions": [
+    "fp16",
+    "bf16",
+    "fp8",
+    "int8",
+    "fp4"
+  ],
+  "study_components_hours": {
+    "characterization": 10.028920710424119,
+    "calibration_reference": 12.034704852508943,
+    "learning_development": 2.393265169533029,
+    "heldout_comparison": 0.9117200645840108,
+    "paced_replay": 1.7361111111111112
+  },
+  "historical_six_tier_components_hours": {
+    "characterization": 12.034704852508943,
+    "calibration_reference": 14.441645823010731,
+    "learning_development": 2.8719182034396344,
+    "heldout_comparison": 1.094064077500813,
+    "paced_replay": 2.0833333333333335
+  },
+  "explicit_study_subtotal_hours": 27.104721908161213,
+  "contingency_multiplier": 2.5,
+  "study_with_contingency_hours": 67.76180477040303,
+  "rounded_study_reservation_hours": 70,
+  "fixed_training_reservation_hours": 27.921133372745373,
+  "training_scope_scaled": false,
+  "combined_reservation_hours": 97.92113337274537,
+  "rounded_combined_reservation_hours": 100,
+  "historical_approved_combined_reservation_hours": 115,
+  "limitations": [
+    "Planning extrapolation, not measured whole-study cost or remaining-hours balance",
+    "Every explicit work package is recomputed; full-validation/profiling/reruns remain in the existing 2.5x contingency",
+    "Checkpoint training allowance remains unchanged; downloads/builds excluded",
+    "Heavier detectors and kernels can change costs; these reservations are not upper bounds",
+    "Replay reserves paced wall time, not continuous GPU execution"
+  ],
+  "timestamp_utc": "2026-10-07T20:29:32.172982+00:00",
+  "kind": "five_native_tier_resource_plan",
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "status": "recomputed_planning_estimate",
+  "pilot": {
+    "path": "experiments/phase_0_pilot/run/compute_estimate.json",
+    "sha256": "d3840a1e4e7ccc56f9bebb81814c808825e1d16fc178acaed23dfb93c87acae9"
+  },
+  "training_budget": {
+    "path": "experiments/phase_a_setup/2026-10-03-dsvt-training-ready-probe/budget_review.json",
+    "sha256": "1ba36ee40dfd5c7542299e2db1fc24bce1f5d50a22497e05851394e803991285"
+  },
+  "training_approval": {
+    "path": "experiments/phase_a_setup/2026-10-03-dsvt-full-training/approval.json",
+    "sha256": "ba547cdde19be95983ed937ae3038341ca028eae0f9c274e598aefc1c0680c08"
+  },
+  "implementation_sha256": {
+    "scripts/apply_native_scope.py": "cccbf861a4af5e6fa3a99b19f00645c27bbf98a8c01eb166d8f1fa7c1bf9e615"
+  },
+  "phase_b_ready": false,
+  "submission_action": "none"
+}

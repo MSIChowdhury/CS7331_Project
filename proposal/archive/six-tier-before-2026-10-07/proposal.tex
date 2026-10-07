@@ -1,0 +1,179 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.7in]{geometry}
+\usepackage{booktabs,tabularx,graphicx,microtype,amsmath,titlesec}
+\titlespacing*{\section}{0pt}{1.1ex plus .2ex}{.6ex}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\setlength{\topsep}{3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{center}
+{\Large\bfseries Bottleneck Migration Under Backbone Quantization\\
+in LiDAR 3D Object Detection Pipelines on Blackwell GPUs}\par
+\small MD Sameer Iqbal Chowdhury \quad CS7331 (High-Performance Computing) \quad Instructor: Dr. Apan Qasem
+\end{center}
+
+\section*{Problem and Goals}
+LiDAR detectors support autonomous vehicles and mobile robots. Their latency
+includes preprocessing, transfers, feature extraction, decoding, and non-maximum
+suppression (NMS), and a 10\,Hz LiDAR leaves about 100\,ms per frame for all of
+it. Lower backbone precision can accelerate GPU arithmetic while
+leaving the rest of the pipeline unchanged. We ask \emph{which stage limits
+performance after quantization, why, and can a controller recover the time that
+quantization leaves on the table?} The project has two connected parts:
+
+\textbf{Part I (Characterization)} measures when quantization changes
+the dominant stage or departs from the Amdahl-predicted speedup, across detectors and
+datasets, and attributes the cause with hardware profiling. \textbf{Part II
+(Control)} designs and evaluates a bottleneck-aware Q-learning controller with
+kernel-weighted (similarity-based) value estimates that adjusts downstream processing, never backbone
+precision. The falsifiable hypothesis: a controller that shares experience between similar
+workload states gets closer to the hindsight reference than discrete-table
+Q-learning or fixed rules, under the same accuracy limits, and works on
+detectors it was not trained on. Part I identifies opportunities; Part II tests
+whether they are recoverable. We contribute a characterization study that supports a control formulation.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Prior work & Optimization focus & This project's different focus \\
+\midrule
+HAQ~\cite{haq} & Select mixed precision & React to externally fixed precision. \\
+Kernel RL~\cite{kernel} & Generalize values across states & Apply kernel values to bottleneck-aware control. \\
+IPA~\cite{ipa} & Adapt inference-pipeline configurations & Tune downstream settings on one GPU. \\
+ReSPEC~\cite{respec} & RL reconfigures robot sensors & Reconfigure software, not physical sensing. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Part I: Characterizing Bottleneck Migration}
+\textbf{Pilot results:} OpenPCDet PointPillars was measured on 50 fixed KITTI
+validation frames; INT8 was calibrated on 50 separate training frames. Both
+backbone precisions used TensorRT, while pillar feature extraction and the head stayed FP32.
+Ten warmups and 100 repetitions per frame and condition gave the results in
+Figure~1. The estimated backbone time fell 27.0\%, but the total median
+latency fell only 3.76\%; p95 fell from 8.868 to 8.564 \, ms. Preprocessing and
+transfer dominated in FP16 and remained dominant in INT8.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=1.8in,keepaspectratio]{../results/figures/pilot_stage_share.pdf}
+\par\small Figure 1: PointPillars/KITTI pilot, 50 frames. The axes span 0--100\%, so
+the shift is shown on the true scale. The hatched residuals left of zero
+are $-1.58\%$ / $-1.30\%$: the marginal ablation costs are not exactly additive.
+\end{center}
+
+The backbone was only about 14\% of baseline time, so a 27\% reduction predicts
+roughly $0.14\times0.27\approx3.8\%$ overall savings. The pilot is therefore
+consistent with Amdahl's law; it does \emph{not} yet show an Amdahl gap or a
+change in which stage is the bottleneck. Native INT8 covered 16/19 convolution layers.
+Detection accuracy has not been tested. So far we have only compared backbone output
+features against FP32 on one frame (relative L2 error 0.090 for FP16, 0.816 for
+INT8), which does not measure AP. Unlocked GPU clocks and only 50 frames also
+limit generalization.
+
+\textbf{Planned study:} PointPillars/KITTI is the deep dive; CenterPoint/KITTI
+tests a sparse-CNN pipeline, PointPillars/nuScenes changes the dataset, and
+DSVT/KITTI tests a transformer backbone. Each configuration changes the whole pipeline, not just the backbone.
+\textbf{Measurements.} We sweep FP16, BF16, FP8, INT8, FP4, and INT4 on fixed
+200--500-frame sets, reporting native coverage and unsupported tiers as
+measured. Only backbone precision varies within a sweep.
+\textbf{Timing and profiling.} Synchronized wall timing includes preprocessing and transfers, excludes disk
+loading, and is cross-checked with CUDA events; ten warmups and 100 repeats
+yield median and p95. Cached-output stage bypasses must preserve predictions,
+and their signed residuals are reported. Baseline shares and backbone speedup
+give the Amdahl prediction. CPU \texttt{perf} with pinned affinity and Nsight
+Compute attribute memory, compute, and runtime causes; idle-subtracted NVML and
+AMD RAPL, where available, give energy.
+
+\textbf{Predeclared tests:} an Amdahl gap greater than 15\% in FP4; a change of dominant
+stage; NMS time varying less than 10\% while its share grows (changed predictions
+can alter NMS workload without accelerating its kernels); and cross-configuration
+consistency. Accuracy is verified for each tier using KITTI 3D AP and nuScenes
+mAP/NDS on full splits. Negative results are valid without revised thresholds.
+
+\section*{Part II: Bottleneck-Aware Learning Controller}
+After each frame, the controller checks which stage was slowest and decides
+whether to move NMS between CPU and GPU or change the score threshold. The state combines completed-frame stage timings, bottleneck identity, current
+workload density, precision, and current settings. Five actions set NMS placement
+to CPU or GPU, or the score threshold to 0.3/0.5/0.7; each changes one knob and
+keeps the other. Because workloads persist across frames and switching settings has a measured
+cost, each decision affects later frames. A bounded kernel memory estimates values from nearby same-action
+experiences with a bootstrapped Q-learning target~\cite{qlearning}:
+\[
+ y_t=r_t+\gamma(1-d_t)\max_{b\in A_{\mathrm{eligible}}(s_{t+1})}
+ \widehat Q(s_{t+1},b),\qquad q_{\mathrm{new}}=\widehat Q(s_t,a_t)
+ +\alpha[y_t-\widehat Q(s_t,a_t)],
+\]
+where $d_t$ marks the end of the episode. Memory stores updated values and transitions,
+not just rewards, as a nonparametric Q-value approximation. The discrete-table baseline uses the same TD target, reward, data,
+masks, and exploration. Reward penalizes measured latency, deadline misses, and
+estimated accuracy loss; a training-only quality lookup excludes actions whose
+estimated loss exceeds 1\,pp. Held-out AP is used only for evaluation. Unknown states are reverted to a validated fixed configuration, and
+accuracy violations are measured.
+
+\textbf{Baselines and ablations:} We compare against conventional discrete-table
+Q-learning, rule-based control, fixed/no-tuning configurations, and
+OpenPCDet/TensorRT defaults. A hindsight sequence reference obeys the same
+one-knob transitions. Matched ablations replace kernel weights with uniform
+neighbor weights, remove stage timings and bottleneck identity from the state,
+and set $\gamma=0$ instead of provisional $\gamma=0.9$. Together with the discrete
+table, these test state generalizations, distance weighting, bottleneck information,
+and future credit. Other settings and data budgets are kept fixed; hyperparameter
+sensitivity is evaluated separately.
+
+\textbf{Evaluation protocol:} Separate training, validation, and final test data
+prevent test-set tuning. We run five paired seeds with the same workload order and initial
+conditions, and report mean and standard deviation, native accuracy, violations,
+reference gaps, and estimate stability. Total latency includes decisions, updates,
+and switching. For zero-shot transfer, the trained controller runs on the other three
+configurations with no further learning. All ablation outcomes
+are reported. These actions
+cannot remove preprocessing cost, so Part I bounds Part II's benefit.
+
+\section*{Experimental Setup}
+Runs use an RTX 5080 (16\,GB, sm\_120) and a Ryzen 7 9800X3D in Docker with
+pinned software, recording batch size, CPU/GPU settings, data and checkpoint
+hashes, precision coverage, and raw timings. No ACCESS/NRP allocation is
+ for this project. Using the measured pilot mean of 0.0065644\,s per frame, the budget
+includes comparisons and ablations:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Work package & Estimated hours \\
+\midrule
+Characterization: 4 configs, 6 tiers, 500 frames, 110 runs, 5 conditions & 12.03 \\
+Calibration/reference profiling: up to 30 transitions, 100 frames/config/tier, 110 runs & 14.44 \\
+Learning development: 42 settings/variants, 5 seeds, 6 tiers, $\sim$1,250 frames, primary config & 2.87 \\
+Held-out comparison: 10 methods/variants, 5 seeds, 4 configs, 6 tiers & 1.09 \\
+Paced replay: 5 modes, 5 seeds, 6 tiers, 500 frames at 10\,Hz & 2.08 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\[
+ H_{\mathrm{plan}}=2.5(12.03+14.44+2.87+1.09+2.08)
+ \approx81.3\ \text{GPU-hours};\quad\text{We reserve approximately 85 GPU-hours}.
+\]
+Replay hours are paced wall-clock time. The 2.5$\times$ allowance covers full-split
+accuracy, profiling overhead, reruns, and unexpectedly heavier detectors and will be revisited after setup.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{0pt}
+\bibitem{haq} K. Wang, Z. Liu, Y. Lin, J. Lin, and S. Han, ``HAQ: Hardware-aware
+automated quantization with mixed precision,'' in \emph{Proc. IEEE/CVF Conf.
+Comput. Vis. Pattern Recognit. (CVPR)}, 2019.
+\bibitem{qlearning} C. J. C. H. Watkins and P. Dayan, ``Q-learning,''
+\emph{Mach. Learn.}, vol.~8, no.~3--4, pp.~279--292, 1992.
+\bibitem{kernel} D. Ormoneit and \c{S}. Sen, ``Kernel-based reinforcement
+learning,'' \emph{Mach. Learn.}, vol.~49, no.~2--3, pp.~161--178, 2002.
+\bibitem{ipa} S. Ghafouri \emph{et al.}, ``IPA: Inference pipeline adaptation to
+achieve high accuracy and cost-efficiency,'' \emph{J. Syst. Res.}, vol.~4,
+no.~1, 2024, doi: 10.5070/SR34163500.
+\bibitem{respec} Y. Liu, Y. Fan, M. Zhao, and X. Jiang, ``ReSPEC: A framework
+for online multispectral sensor reconfiguration in dynamic environments,''
+2026, arXiv:2602.10547.
+\end{thebibliography}
+\endgroup
+\end{document}

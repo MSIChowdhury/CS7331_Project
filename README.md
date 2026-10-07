@@ -9,29 +9,21 @@ Chowdhury**, instructed by **Dr. Apan Qasem**.
 Does a faster quantized backbone make the complete LiDAR perception pipeline
 faster—and can a controller recover time left in downstream processing?
 
-[Current proposal (PDF)](proposal/proposal.pdf) ·
+[Working proposal revision (PDF)](proposal/proposal.pdf) ·
 [LaTeX source](proposal/proposal.tex) · [Project status](STATUS.md) ·
 [Pilot results](experiments/phase_0_pilot/run/REVIEW.md)
 
 ## Current state
 
-**Proposal submitted; Phase A setup started.** Sameer confirmed submission on
-September 29, 2026 and requested gradual, phase-by-phase progress. The existing
-container, CUDA NMS, profiling counters, NVML and RAPL access checks pass.
-The official nuScenes PointPillar checkpoint strictly loads. Pretrained SECOND/KITTI now passes real-frame GPU inference and replaces
-CenterPoint/KITTI as the sparse-CNN control. DSVT weights, nuScenes data, and
-remaining precision checks are unresolved.
-See [Phase A evidence and reproduction](experiments/phase_a_setup/README.md).
-Phase B awaits completed setup and a Phase A review.
+**Five native tiers approved on 2026-10-07:** FP16, BF16, FP8 E4M3, signed INT8 and FP4 E2M1 across the same four configurations (20 cells). Tested native INT4 routes widened to physical INT8; their evidence is retained outside the active sweep. Emulated INT4 is not part of the approved scope.
 
-- Completed: official KITTI pilot subset/checkpoint setup, Docker environment,
-  PointPillars wrapper, TensorRT FP16/INT8 backbone execution, timing and stage
-  ablations, saved measurements, and proposal figure.
-- Planned, not implemented/evaluated: the BMQ Q-learning/rule-based controllers,
-  their baselines and ablations, the full precision/configuration sweep,
-  detection accuracy, energy/profiling studies, and replay validation.
-- Current planning budget: **approximately 85 local GPU-reservation hours**,
-  not hours already consumed. See the [itemized evaluation budget](proposal/EVALUATION_BUDGET.md).
+Sameer confirmed proposal submission on 2026-09-29. Phase A setup continues: the active inventory has 12/20 execution registrations and 0/20 reviewed measurement contracts, with eight missing backend paths. The new PointPillars FP16/BF16/FP8 families have full native accuracy and exact 114-operator/tier proofs; dispatcher integration and formal policy acceptance remain pending. Phase B requires every active contract and explicit A5 review.
+
+- [Active scope, inventory and commands](experiments/phase_a_setup/2026-10-07-five-native-scope/README.md).
+- [Matched PointPillars accuracy and operator evidence](experiments/phase_a_setup/2026-10-07-visible-family-review/README.md).
+- [Current status](STATUS.md) and [measurement contract](PRECISION_CONTRACT.md).
+- Planning envelope: **70 study reservation hours**, plus the unchanged **27.92-hour DSVT training allowance**, rounded to **100 combined hours**. This is an estimate, not measured use or a remaining balance.
+- Pre-revision proposal source/PDF/budget are [archived](proposal/archive/six-tier-before-2026-10-07/). The working revision has not been resubmitted.
 
 ## Latest measured results
 
@@ -60,7 +52,7 @@ floating-point fallbacks. Wall timing includes preprocessing/transfers but
 excludes disk reads. Stage contributions are paired full-minus-ablated
 per-frame median differences; they are not an exact additive decomposition.
 
-**Detection accuracy is untested.** Single-calibration-frame relative feature
+**Detection accuracy was untested in this pilot.** Single-calibration-frame relative feature
 L2 differences versus native FP32 were approximately 0.090 (FP16) and 0.816
 (INT8). These are not AP losses and do not establish quality preservation.
 This is one pilot run with unlocked GPU clocks; repetitions do not turn
@@ -83,12 +75,12 @@ Amdahl prediction, and use CPU/GPU profiling to investigate the causes.
 
 | Configuration | Role | Measured so far |
 |---|---|---|
-| PointPillars + KITTI | Deep dive | FP16/INT8 latency pilot only |
-| SECOND + KITTI | Sparse-CNN pipeline control (authorized substitution) | FP32 setup smoke passed |
-| PointPillars + nuScenes | Dataset control | Not yet |
-| DSVT + KITTI | Transformer control | Not yet |
+| PointPillars + KITTI | Deep dive | Pilot plus matched floating-family accuracy/operator checks |
+| SECOND + KITTI | Sparse-CNN pipeline control (authorized substitution) | Matched FP16/INT8 family validated; other native tiers pending |
+| PointPillars + nuScenes | Dataset control | Matched floating-family accuracy/operator checks |
+| DSVT + KITTI | Transformer control | Phase A setup evidence; remaining native backends pending |
 
-Planned backbone tiers: FP16, BF16, FP8, INT8, FP4, INT4, with native coverage,
+Approved backbone tiers: FP16, BF16, FP8, INT8, FP4, with native coverage,
 fallbacks, and unsupported tiers disclosed. Use fixed 200–500-frame sweep sets;
 full validation splits provide KITTI 3D AP or nuScenes mAP/NDS. Hardware metrics
 are the cross-configuration comparison axis; native accuracy protocols differ.
@@ -127,20 +119,22 @@ task; frame-drop results require synthetic drop-accounting checks first.
 Local RTX 5080 (**16 GB, compute capability 12.0 / sm_120**) and AMD Ryzen 7
 9800X3D, running in Docker. No ACCESS/NRP allocation is requested.
 
-| Planned work | Estimated hours |
+| Planned work | Estimated reservation hours |
 |---|---:|
-| Characterization | 12.03 |
-| Calibration/reference profiling | 14.44 |
-| Learning development and ablations | 2.87 |
-| Held-out comparisons | 1.09 |
-| Paced replay reservation | 2.08 |
-| Subtotal | 32.53 |
-| With 2.5× contingency | 81.31 |
-| Rounded reservation budget | **85** |
+| Characterization | 10.03 |
+| Calibration/reference profiling | 12.03 |
+| Learning development and ablations | 2.39 |
+| Held-out comparisons | 0.91 |
+| Paced replay reservation | 1.74 |
+| Explicit study subtotal | 27.10 |
+| Study with 2.5× contingency | 67.76 |
+| Rounded study reservation | **70** |
+| Unchanged DSVT training allowance | 27.92 |
+| Rounded combined planning envelope | **100** |
 
 This extrapolates from the measured pilot; heavier pipelines and precision
 implementations may cost more. Replay includes paced wall time, not continuous
-GPU activity. Downloads, builds, and checkpoint training are excluded.
+GPU activity. Downloads and builds are excluded; checkpoint training is the separately itemized allowance.
 [Assumptions and formulas](proposal/EVALUATION_BUDGET.md) are explicit.
 The saved pilot's **30.09-hour** estimate is historical and has not been
 overwritten; it is superseded for current proposal planning.
@@ -179,12 +173,6 @@ Figures directory is required. Build output is proposal/proposal.pdf.
 Specification documents live at the root; legacy docs/ references in AGENTS.md
 refer to these files. Its old sm_100 label is superseded by measured sm_120.
 
-The repository contains only the implemented BMQ pilot and its supporting
-proposal, specifications, tests, and measured evidence. Superseded project code,
-configurations, tests, and paper scaffolding have been deleted, not archived.
-The non-neural learning controller, comparison baselines, full-study metrics,
-profiling wrappers, and replay harness remain planned work; no placeholder
-implementations are included. The retained test suite contains nine pilot tests.
+The repository contains the measured pilot, Phase A setup and backend evidence, guarded batch measurement/profiling/synthesis tooling, proposal/specifications and regressions. Controllers and replay remain planned work. Use the active five-tier commands above; historical six-tier source hashes and evidence are retained for reproducibility.
 
-**Next:** review and submit the current proposal, confirm submission, then begin
-Phase A with baseline/quantized accuracy and environment/configuration validation.
+**Next:** integrate the matched PointPillars families, complete the eight missing active native paths, review all 20 measurement contracts and obtain explicit A5 acceptance before Phase B.
