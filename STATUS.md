@@ -2,15 +2,54 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells, eight missing backend paths; integration and A5 remain pending
-**Last updated:** 2026-10-07
+**Current phase:** Five-native-tier backend engineering; 20 active cells, eight missing backend paths; PointPillars integration done; A5 pending
+**Last updated:** 2026-10-29
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
 
-**Current session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
+**Current session (2026-10-29, remaining-prerequisite plan and W1 PointPillars integration):**
+Sameer asked to plan and start all remaining Phase A steps. Plan:
+experiments/phase_a_setup/2026-10-29-remaining-prerequisites/PLAN.md (W1 integration,
+W2 shared native FP4 primitives, W3 PointPillars FP4, W4 SECOND BF16/FP8/FP4,
+W5 DSVT FP8/INT8/FP4, W6 20 contracts, W7 A5 package then stop).
+Decision D1 (Sameer, 2026-10-29): per-family matched FP16 baselines. Tiers needing a
+new backend family get their own matched FP16 run; the 5-point curve spanning
+families is disclosed. Option of rebuilding all tiers on one lowering was declined.
+
+W1 done. New src/pipeline/active_backends.py dispatches registered PointPillars
+families and delegates every other cell to the frozen study_backends.py (left
+unchanged because the SECOND family record pins its hash). run_active_study now
+binds this dispatcher. Registered four families: per dataset, the level-1 floating
+family (FP16/BF16/FP8) and the GEMM INT8 family with its own FP16 baseline
+(each non-FP16 cell carries `matched_fp16`). Historical fallback engines leave the
+active inventory. New inventory:
+experiments/phase_a_setup/2026-10-29-pointpillars-family-registration/inventory.json.
+Real-frame dispatch smoke passed for 10 cells (8 PointPillars + SECOND FP16/INT8
+controls) on two frozen training frames each: forward, all stage ablations and
+isolated NMS equivalent, diagnostics removed (2026-10-29-active-dispatch-smoke/).
+Regressions: 281 passed, 26 warnings (18 new tamper/routing tests).
+
+Findings for the A5 package (not blockers):
+- SECOND INT8 needs the bmq:sparse-int8 image (NVRTC preload); bmq:latest fails
+  with "invalid value for --gpu-architecture". Phase B must pin the image per cell.
+- PointPillars INT8 proofs label 14/19 (KITTI) and 13/19 (nuScenes) operators
+  "SIMT signed dp4a", while the 2026-10-05 README says 18/19 Tensor Core. Kernels
+  execute both IMMA.16832.S8.S8 and IDP.4A.S8.S8; all are native S8/S8 with INT32
+  accumulation. The per-kernel label is a coarse classification; the Tensor
+  Core/SIMT split must be stated precisely before INT8 latency is interpreted.
+- PointPillars INT8 accuracy stays poor (KITTI −32.05 pp, nuScenes mAP −41.64 pp
+  versus matched FP16); reported, not tuned, per PRECISION_CONTRACT.md.
+- Phase B planner must add the extra matched FP16 baseline jobs (W6).
+
+- [x] W1 matched PointPillars families registered and dispatched
+- [ ] W2 shared native FP4 primitives
+- [ ] W3 PointPillars FP4 · [ ] W4 SECOND BF16/FP8/FP4 · [ ] W5 DSVT FP8/INT8/FP4
+- [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
+
+**Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
 
 Implemented versioned scope validation, active inventory, 20-cell contract gate and planner/worker entry point, plus active profiling, audit, synthesis and five-point rendering. Frozen six-tier source files remain byte-for-byte unchanged. The real plan contains 20 jobs; the CLI rejects INT4. Measurement preflight is correctly blocked by missing active cells/A5. No measurement, profiling, replay or Observation E1–E4 result was produced.
