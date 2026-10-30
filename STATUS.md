@@ -45,7 +45,14 @@ Findings for the A5 package (not blockers):
 - Phase B planner must add the extra matched FP16 baseline jobs (W6).
 
 - [x] W1 matched PointPillars families registered and dispatched
-- [ ] W2 shared native FP4 primitives
+- [x] W2 shared native lowering primitives: src/pipeline/matrix_lowering.py
+  (one GEMM geometry for FP16/BF16/FP8/INT8/FP4; new two-level NVFP4 extension
+  src/pipeline/native/nvfp4_packed.{cu,cpp} reusing the unchanged CUTLASS 79a GEMM,
+  weights packed once, frozen FP32 global scales; the frozen nvfp4.cu is untouched)
+  and src/pipeline/sparse_lowering.py (gather-im2col sparse conv from spconv Native
+  pairs, mirroring its submanifold centre/mirrored-count convention). Every tier
+  matches its restored-operand reference within 3e-3 relative L2; the FP32 path
+  matches spconv over all 12 real SECOND sparse layers at 4.4e-7. 20 GPU tests.
 - [ ] W3 PointPillars FP4 · [ ] W4 SECOND BF16/FP8/FP4 · [ ] W5 DSVT FP8/INT8/FP4
 - [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
 
