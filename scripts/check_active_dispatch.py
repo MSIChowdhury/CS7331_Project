@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import torch
 from src.data.kitti_manifest import sha256
-from src.pipeline.lowered_kitti_backends import lowered_kitti_harness_from_spec
+from src.pipeline.order_free_harness import study_harness_from_spec
 from src.pipeline.active_scope import validate_active_inventory
 from src.pipeline.configurations import CONFIGURATIONS
 from src.pipeline.precision_contract import checked_json
@@ -18,7 +18,7 @@ from src.pipeline.precision_contract import checked_json
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path, required=True)
-    parser.add_argument("--configs", nargs="+", default=["pointpillars_kitti", "pointpillars_nuscenes", "second_kitti"])
+    parser.add_argument("--configs", nargs="+", default=["pointpillars_kitti", "pointpillars_nuscenes", "second_kitti", "dsvt_kitti"])
     parser.add_argument("--root", type=Path, default=Path("data/kitti"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -36,7 +36,7 @@ def main():
             for tier, evidence in entry["precision"].items():
                 if evidence["status"] != "passed":
                     continue
-                harness = lowered_kitti_harness_from_spec(spec, tier, args.root.resolve(), evidence)
+                harness = study_harness_from_spec(spec, tier, args.root.resolve(), evidence)
                 harness.remove_diagnostics()
                 for frame in frames:
                     # nuScenes study loaders index validation only; calibration tokens use the training reader.
@@ -59,6 +59,7 @@ def main():
               "implementation_sha256": {str(p): sha256(p) for p in (
                   Path("scripts/check_active_dispatch.py"), Path("src/pipeline/active_backends.py"),
                   Path("src/pipeline/lowered_backends.py"), Path("src/pipeline/lowered_kitti_backends.py"),
+                  Path("src/pipeline/order_free_harness.py"),
                   Path("src/pipeline/stage_harness.py"))}}
     (args.output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
 

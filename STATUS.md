@@ -79,11 +79,15 @@ Findings for the A5 package (not blockers):
   Lowered FP16 matches spconv FP16 within 0.01 pp. Registered → **17/20**; new dispatcher layer
   src/pipeline/lowered_kitti_backends.py (lowered_backends.py pinned by W3); 15-cell smoke passed;
   345 passed / 26 warnings. Evidence: experiments/phase_a_setup/2026-10-30-second-lowered-w4/README.md.
-- [ ] **Blocker for W5 — needs Sameer:** frozen stage_harness.py compares DSVT detections in output
-  order; two near-tied detections (scores 0.96484/0.96481) swap order between identical runs, so the
-  registered DSVT FP16 cell fails "repeat jitter exceeds the setup stability ceiling" (order-free
-  box difference 0.35 mm vs 5 mm ceiling). Reproduce: scripts/diagnose_dsvt_detection_order.py.
-  No ceiling changed.
+- [x] DSVT detection-order blocker (Sameer chose option 1, 2026-10-30): frozen stage_harness.py
+  compared detections in output order; near-tied DSVT detections (0.96484/0.96481) swap between
+  identical runs (order-free 0.35 mm). New src/pipeline/order_free_harness.py pairs per label by
+  minimum-cost assignment with unchanged tolerances/ceilings and is the top-level dispatcher. DSVT
+  FP16 now passes; 15 PP/SECOND cells pass; 351 passed / 26 warnings. Evidence:
+  experiments/phase_a_setup/2026-10-30-order-free-dispatch-smoke/README.md.
+- [ ] **Needs Sameer — DSVT BF16 repeat jitter:** with order-free pairing the registered DSVT BF16
+  cell shows real score jitter 0.00355 on frame 000095 (ceiling 0.002; boxes 2.7 mm vs 5 mm), FP16
+  0.00054. Reproduce: scripts/diagnose_dsvt_repeat_jitter.py. No ceiling changed.
 - [ ] W5 DSVT FP8/INT8/FP4
 - [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
 
