@@ -23,7 +23,7 @@ Sameer confirmed proposal submission on 2026-09-29. Phase A setup continues: the
 - [Matched PointPillars accuracy and operator evidence](experiments/phase_a_setup/2026-10-07-visible-family-review/README.md).
 - [Current status](STATUS.md) and [measurement contract](PRECISION_CONTRACT.md).
 - Planning envelope: **70 study reservation hours**, plus the unchanged **27.92-hour DSVT training allowance**, rounded to **100 combined hours**. This is an estimate, not measured use or a remaining balance.
-- Pre-revision proposal source/PDF/budget are [archived](proposal/archive/six-tier-before-2026-10-07/). The working revision has not been resubmitted.
+- Pre-revision proposal source/PDF/budget are [archived](proposal/archive/six-tier-before-2026-10-07/). The five-tier revision has been submitted (confirmed 2026-10-30).
 
 ## Latest measured results
 

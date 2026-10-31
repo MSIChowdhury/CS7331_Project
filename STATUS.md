@@ -3,12 +3,14 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Five-native-tier backend engineering; 20 active cells, eight missing backend paths; PointPillars integration done; A5 pending
-**Last updated:** 2026-10-29
+**Last updated:** 2026-10-30
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
 Sameer’s confirmation. Work is limited to Phase A setup, with review before
 Phase B characterization.
+**Proposal (2026-10-30):** Sameer confirmed the five-native-tier proposal
+revision has been submitted. Receipt was not independently checked.
 
 **Current session (2026-10-29, remaining-prerequisite plan and W1 PointPillars integration):**
 Sameer asked to plan and start all remaining Phase A steps. Plan:
@@ -61,7 +63,7 @@ Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active p
 
 Implemented versioned scope validation, active inventory, 20-cell contract gate and planner/worker entry point, plus active profiling, audit, synthesis and five-point rendering. Frozen six-tier source files remain byte-for-byte unchanged. The real plan contains 20 jobs; the CLI rejects INT4. Measurement preflight is correctly blocked by missing active cells/A5. No measurement, profiling, replay or Observation E1–E4 result was produced.
 
-Updated methodology, precision contract, figure axes/endpoints, root navigation, working proposal and resource statement. Original proposal source/PDF/budget are preserved in proposal/archive/six-tier-before-2026-10-07/; the working revision compiles to two pages and has not been resubmitted.
+Updated methodology, precision contract, figure axes/endpoints, root navigation, working proposal and resource statement. Original proposal source/PDF/budget are preserved in proposal/archive/six-tier-before-2026-10-07/; the working revision compiles to two pages and has not been resubmitted (superseded 2026-10-30: Sameer confirmed it was submitted).
 
 Resource planning: explicit study work is 27.104722 hours; the existing 2.5× contingency gives 67.761805 hours, rounded to 70 study reservation hours. The separately approved 27.921133-hour DSVT training allowance is unchanged. The combined 97.921133-hour estimate rounds to a 100-hour planning envelope. This is not measured use, a remaining-hours balance or a refund of prior work; the historical 115-hour reservation authorization remains recorded.
 
@@ -1332,6 +1334,7 @@ compiles cleanly; existing measurements and figure remain unchanged.
 ```
 0  Proposal pilot: measured; proposal submitted (user confirmed 2026-09-29)
    → PROPOSAL SUBMITTED? [x] Yes — Sameer authorized Phase A
+   → FIVE-TIER REVISION SUBMITTED? [x] Yes — Sameer confirmed 2026-10-30
 A  Setup: in progress — see incremental checkpoints above
 B  Characterization — Config 1 (PP+KITTI)        0/9
 B  Characterization — Config 2a (SECOND+KITTI)       0/6
