@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; next W6 (20 measurement contracts), then W7 A5 package; A5 pending
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 (20 measurement contracts) started, blocked on two decisions for Sameer; A5 pending
 **Last updated:** 2026-10-31 (W5)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -128,7 +128,17 @@ Findings for the A5 package (not blockers):
   experiments/phase_a_setup/2026-10-31-dsvt-w5/README.md; ResultRows
   results/csvs/phase_a_dsvt_lowered_family_accuracy.csv, phase_a_dsvt_native_fixed_order_accuracy.csv.
   No figure: accuracy tables are Phase A evidence, not FIGURES.md items.
-- [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
+- [ ] **W6 20 contracts — started 2026-10-31, blocked on two decisions (needs Sameer).**
+  (1) The contract gate rejects typed-module evidence, and the native DSVT FP16/BF16 cells have no
+  per-operator instruction proofs (the fused nn.MultiheadAttention path hides in_proj/out_proj).
+  (2) Diagnostic forward medians on one frozen training frame (not a study result;
+  experiments/phase_a_setup/2026-10-31-w6-latency-diagnostic/, scripts/diagnose_cell_latency.py): every
+  lowered cell is slower than its own lowered matched FP16, and lowered FP16 is 2.5–4× slower than the
+  production FP16 (PP KITTI 7.2 TRT vs 17.8 lowered FP16 vs 33.3 FP4 ms; SECOND 9.3 / 32.2 / FP8 40.9 /
+  FP4 51.5; PP nuScenes 26.7 / 40.6 / FP4 55.5; DSVT native 24.7 / lowered FP16 100 / FP8 128 / INT8 148 /
+  FP4 160). torch.profiler: the lowering's casts, copies, padding and FP32 im2col dominate, not the GEMMs.
+  E1–E4 latency on the 10 lowered cells would mostly measure this glue. Nothing changed yet.
+- [ ] W7 A5 package (stop for Sameer)
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.

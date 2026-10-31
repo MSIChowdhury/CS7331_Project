@@ -1,0 +1,31 @@
+Diagnostic only (2026-10-31): forward median ms, 10 warmups + 50 runs, cudaEvent, one frozen training frame
+(KITTI 000095; nuScenes first calibration token), bmq:sparse-int8, through the active dispatcher. Not a study result.
+configuration tier backend median_ms
+pointpillars_kitti fp16 TRT-level1-blocks/matched-float-GEMM-deblocks 7.2
+pointpillars_kitti bf16 TRT-level1-blocks/matched-float-GEMM-deblocks 7.3
+pointpillars_kitti fp8 TRT-level1-blocks/matched-float-GEMM-deblocks 7.0
+pointpillars_kitti int8 TRT-blocks/GEMM-deblocks 6.9
+pointpillars_kitti fp4 lowered-GEMM/matched-FP16-FP4 33.3
+pointpillars_kitti fp16(lowered-matched) lowered 17.8
+second_kitti fp16 spconv/TRT-blocks/GEMM-deblocks 9.3
+second_kitti bf16 lowered-GEMM/matched-FP16-BF16-FP8-FP4 32.1
+second_kitti fp8 lowered-GEMM/matched-FP16-BF16-FP8-FP4 40.9
+second_kitti int8 spconv/TRT-blocks/GEMM-deblocks 9.9
+second_kitti fp4 lowered-GEMM/matched-FP16-BF16-FP8-FP4 51.5
+second_kitti fp16(lowered-matched) lowered 32.2
+pointpillars_nuscenes fp16 TRT-level1-blocks/matched-float-GEMM-deblocks 26.7
+pointpillars_nuscenes bf16 TRT-level1-blocks/matched-float-GEMM-deblocks 26.6
+pointpillars_nuscenes fp8 TRT-level1-blocks/matched-float-GEMM-deblocks 25.9
+pointpillars_nuscenes int8 TRT-blocks/GEMM-deblocks 22.7
+pointpillars_nuscenes fp4 lowered-GEMM/matched-FP16-FP4 55.5
+pointpillars_nuscenes fp16(lowered-matched) lowered 40.6
+dsvt_kitti fp16 pytorch 24.7
+dsvt_kitti bf16 pytorch 24.7
+dsvt_kitti fp8 lowered-GEMM/matched-FP16-FP8-INT8-FP4 127.7
+dsvt_kitti int8 lowered-GEMM/matched-FP16-FP8-INT8-FP4 147.5
+dsvt_kitti fp4 lowered-GEMM/matched-FP16-FP8-INT8-FP4 160.0
+dsvt_kitti fp16(lowered-matched) lowered 100.0
+
+torch.profiler, DSVT lowered FP16, one forward: GPU time dominated by aten::copy_ / elementwise casts /
+device-to-device memcpy / FP32 im2col (dense 2D convolutions); lowered FP8 adds clamp/div quantization kernels.
+Native FP16: cuDNN implicit-GEMM convolutions dominate.
