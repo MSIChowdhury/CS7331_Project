@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells, eight missing backend paths; PointPillars integration done; A5 pending
-**Last updated:** 2026-10-30
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W3 done (PointPillars FP4 built, not yet registered); six missing backend paths; A5 pending
+**Last updated:** 2026-10-30 (W3)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -55,7 +55,17 @@ Findings for the A5 package (not blockers):
   pairs, mirroring its submanifold centre/mirrored-count convention). Every tier
   matches its restored-operand reference within 3e-3 relative L2; the FP32 path
   matches spconv over all 12 real SECOND sparse layers at 4.4e-7. 20 GPU tests.
-- [ ] W3 PointPillars FP4 · [ ] W4 SECOND BF16/FP8/FP4 · [ ] W5 DSVT FP8/INT8/FP4
+- [x] W3 PointPillars FP4 (2026-10-30): lowered {FP16, FP4} family per dataset with its own
+  matched FP16 (D1); 19/19 operators lowered, per-operator reference ≤7.3e-5, stage checks
+  equivalent, Nsight 19/19 executed HMMA.16816.F32 (FP16) / OMMA E2M1 (FP4) on both datasets.
+  Full validation, matched FP16 → FP4: KITTI Car/Ped/Cyc moderate R11 77.23→76.38 /
+  52.28→49.63 / 62.73→61.95; nuScenes mAP 44.70→39.24, NDS 58.28→54.75. Reported, not tuned.
+  Disclosed: reference check now models the GEMM output dtype (79a NVFP4 writes BF16) after the
+  first KITTI build stopped at blocks.0.7; threshold unchanged, unmodeled error recorded. Lowered
+  FP16 matches the TRT FP16 family within 0.04 pp. Not yet in the active dispatcher/inventory
+  (W6). Evidence: experiments/phase_a_setup/2026-10-30-pp-lowered-fp4-w3/README.md; ResultRows
+  results/csvs/phase_a_pointpillars_lowered_family_accuracy.csv. Regressions: 311 passed, 26 warnings.
+- [ ] W4 SECOND BF16/FP8/FP4 · [ ] W5 DSVT FP8/INT8/FP4
 - [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
@@ -81,9 +91,9 @@ Session checklist:
 
 | Configuration | Missing active native paths |
 |---|---|
-| PointPillars/KITTI | FP4 |
+| PointPillars/KITTI | — (FP4 built 2026-10-30, registration pending) |
 | SECOND/KITTI | BF16, FP8, FP4 |
-| PointPillars/nuScenes | FP4 |
+| PointPillars/nuScenes | — (FP4 built 2026-10-30, registration pending) |
 | DSVT/KITTI | FP8, INT8, FP4 |
 
 Execution registration is 12/20 (includes historical PointPillars weighted fallbacks); reviewed measurement contracts remain 0/20. New matched native PointPillars families await integration and comparison/tactic policy acceptance. Active commands and evidence: experiments/phase_a_setup/2026-10-07-five-native-scope/README.md, approval.json, inventory.json, compute_estimate.json, plan/run.json, contract-audit/contract.json and review.json.

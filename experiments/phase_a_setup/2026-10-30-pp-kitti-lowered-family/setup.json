@@ -1,0 +1,1573 @@
+{
+  "timestamp_utc": "2026-10-31T01:44:00.892495+00:00",
+  "status": "passed",
+  "kind": "lowered_matched_family",
+  "configuration": "pointpillars_kitti",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "precisions": [
+    "fp16",
+    "fp4"
+  ],
+  "weighted_operators_per_tier": 19,
+  "weighted_fallbacks": [],
+  "study_results": false,
+  "phase_b_ready": false,
+  "accuracy": "not evaluated",
+  "latency": "not benchmarked",
+  "normalization": "VFE/head FP32; inference BatchNorm folded into lowered block convolutions; deblock BatchNorm FP32",
+  "recipe": {
+    "fp16": "FP16 operands, cuBLAS FP32 matrix accumulation",
+    "fp4": "NVFP4 E2M1 operands, 16-element E4M3 block scales, frozen FP32 global scales (weight absmax; activation absmax over the 100 frozen training tensors with the FP32 upstream path), FP32 accumulation"
+  },
+  "geometry": "K padded to 32, N to 16, M to 32; identical across tiers",
+  "activation_amax": {
+    "fp4": {
+      "backbone_2d.blocks.0.1": 13.082021713256836,
+      "backbone_2d.blocks.0.4": 21.853710174560547,
+      "backbone_2d.blocks.0.7": 14.724538803100586,
+      "backbone_2d.blocks.0.10": 20.359193801879883,
+      "backbone_2d.blocks.1.1": 21.583736419677734,
+      "backbone_2d.blocks.1.4": 15.096900939941406,
+      "backbone_2d.blocks.1.7": 10.329127311706543,
+      "backbone_2d.blocks.1.10": 11.001973152160645,
+      "backbone_2d.blocks.1.13": 9.34451961517334,
+      "backbone_2d.blocks.1.16": 10.16418743133545,
+      "backbone_2d.blocks.2.1": 6.547647476196289,
+      "backbone_2d.blocks.2.4": 8.739983558654785,
+      "backbone_2d.blocks.2.7": 9.089879035949707,
+      "backbone_2d.blocks.2.10": 8.880803108215332,
+      "backbone_2d.blocks.2.13": 9.062332153320312,
+      "backbone_2d.blocks.2.16": 9.819414138793945,
+      "backbone_2d.deblocks.0.0": 21.583736419677734,
+      "backbone_2d.deblocks.1.0": 6.547647476196289,
+      "backbone_2d.deblocks.2.0": 8.149073600769043
+    }
+  },
+  "reference_checks": {
+    "fp16": {
+      "status": "passed",
+      "threshold_rel_l2": 0.003,
+      "gemm_output_dtype": "torch.float16",
+      "reference": "FP32 product of restored quantized operands, rounded to the GEMM output dtype, plus FP32 bias",
+      "operators": [
+        {
+          "name": "backbone_2d.blocks.0.1",
+          "precision": "fp16",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.0.4",
+          "precision": "fp16",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.0.7",
+          "precision": "fp16",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.0.10",
+          "precision": "fp16",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.1.1",
+          "precision": "fp16",
+          "n": 128,
+          "k": 576,
+          "padded_n": 128,
+          "padded_k": 576,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.1.4",
+          "precision": "fp16",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.1.7",
+          "precision": "fp16",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.1.10",
+          "precision": "fp16",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.1.13",
+          "precision": "fp16",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.1.16",
+          "precision": "fp16",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.2.1",
+          "precision": "fp16",
+          "n": 256,
+          "k": 1152,
+          "padded_n": 256,
+          "padded_k": 1152,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.2.4",
+          "precision": "fp16",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.2.7",
+          "precision": "fp16",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.2.10",
+          "precision": "fp16",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.2.13",
+          "precision": "fp16",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.blocks.2.16",
+          "precision": "fp16",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.deblocks.0.0",
+          "precision": "fp16",
+          "n": 128,
+          "k": 64,
+          "padded_n": 128,
+          "padded_k": 64,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.deblocks.1.0",
+          "precision": "fp16",
+          "n": 512,
+          "k": 128,
+          "padded_n": 512,
+          "padded_k": 128,
+          "row_multiple": 32
+        },
+        {
+          "name": "backbone_2d.deblocks.2.0",
+          "precision": "fp16",
+          "n": 2048,
+          "k": 256,
+          "padded_n": 2048,
+          "padded_k": 256,
+          "row_multiple": 32
+        }
+      ],
+      "max_rel_l2": 7.315906987059861e-05,
+      "max_rel_l2_vs_fp32_output_reference": 0.00044206282473169267,
+      "checks": [
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.1",
+          "rel_l2_vs_restored_operands": 2.1903246306465007e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0001870140986284241,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.4",
+          "rel_l2_vs_restored_operands": 2.3561784473713487e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003236253105569631,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.7",
+          "rel_l2_vs_restored_operands": 2.912098898377735e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00040124289807863533,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.10",
+          "rel_l2_vs_restored_operands": 2.471886546118185e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00035766445216722786,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.1",
+          "rel_l2_vs_restored_operands": 2.155108450097032e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002497483801562339,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.4",
+          "rel_l2_vs_restored_operands": 4.668031760957092e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00026429336867295206,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.7",
+          "rel_l2_vs_restored_operands": 3.5243625461589545e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00029795983573421836,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.10",
+          "rel_l2_vs_restored_operands": 3.5188058973290026e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00027894749655388296,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.13",
+          "rel_l2_vs_restored_operands": 4.306024857214652e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003175647871103138,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.16",
+          "rel_l2_vs_restored_operands": 2.708355532377027e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002724483492784202,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.1",
+          "rel_l2_vs_restored_operands": 3.0501507353619672e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002568050695117563,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.4",
+          "rel_l2_vs_restored_operands": 4.208027894492261e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00021524698240682483,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.7",
+          "rel_l2_vs_restored_operands": 4.8368940042564645e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00023646261251997203,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.10",
+          "rel_l2_vs_restored_operands": 4.338722283137031e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002514633524697274,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.13",
+          "rel_l2_vs_restored_operands": 4.417827585712075e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002498334215488285,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.16",
+          "rel_l2_vs_restored_operands": 6.423469312721863e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003096892323810607,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.deblocks.0.0",
+          "rel_l2_vs_restored_operands": 8.1141188275069e-06,
+          "rel_l2_vs_fp32_output_reference": 0.00020512410264927894,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.deblocks.1.0",
+          "rel_l2_vs_restored_operands": 1.0725860192906111e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00020493465126492083,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.deblocks.2.0",
+          "rel_l2_vs_restored_operands": 1.8893531887442805e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00020742122433148324,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.1",
+          "rel_l2_vs_restored_operands": 1.7030961316777393e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00017702006152831018,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.4",
+          "rel_l2_vs_restored_operands": 2.416487768641673e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00034116971073672175,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.7",
+          "rel_l2_vs_restored_operands": 2.80419899354456e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003931657993234694,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.10",
+          "rel_l2_vs_restored_operands": 2.5965393433580175e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003407397016417235,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.1",
+          "rel_l2_vs_restored_operands": 2.2096581233199686e-05,
+          "rel_l2_vs_fp32_output_reference": 0.000246963812969625,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.4",
+          "rel_l2_vs_restored_operands": 4.5009433961240575e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00026395678287371993,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.7",
+          "rel_l2_vs_restored_operands": 3.952574115828611e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00029913446633145213,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.10",
+          "rel_l2_vs_restored_operands": 3.748313611140475e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00028019087039865553,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.13",
+          "rel_l2_vs_restored_operands": 4.4402608182281256e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00031849558581598103,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.16",
+          "rel_l2_vs_restored_operands": 3.226349508622661e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002649978850968182,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.1",
+          "rel_l2_vs_restored_operands": 3.269714943598956e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002460857795085758,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.4",
+          "rel_l2_vs_restored_operands": 3.982730777352117e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002138635900337249,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.7",
+          "rel_l2_vs_restored_operands": 4.835062281927094e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00024076580302789807,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.10",
+          "rel_l2_vs_restored_operands": 4.98419685754925e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002577400009613484,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.13",
+          "rel_l2_vs_restored_operands": 4.916687976219691e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002509625628590584,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.16",
+          "rel_l2_vs_restored_operands": 7.315906987059861e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003253610630054027,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.deblocks.0.0",
+          "rel_l2_vs_restored_operands": 6.815143024141435e-06,
+          "rel_l2_vs_fp32_output_reference": 0.0002056072698906064,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.deblocks.1.0",
+          "rel_l2_vs_restored_operands": 1.0760776604001876e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002053634962067008,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.deblocks.2.0",
+          "rel_l2_vs_restored_operands": 1.9798668290604837e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002077085810014978,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.1",
+          "rel_l2_vs_restored_operands": 1.5231594261422288e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00017136872338596731,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.4",
+          "rel_l2_vs_restored_operands": 2.789208883768879e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00036472422652877867,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.7",
+          "rel_l2_vs_restored_operands": 2.9227652703411877e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00044206282473169267,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.10",
+          "rel_l2_vs_restored_operands": 2.1596328224404715e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00038242843584157526,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.1",
+          "rel_l2_vs_restored_operands": 1.8678825654205866e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002549856435507536,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.4",
+          "rel_l2_vs_restored_operands": 5.506816887645982e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00027177733136340976,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.7",
+          "rel_l2_vs_restored_operands": 3.663210736704059e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003068095538765192,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.10",
+          "rel_l2_vs_restored_operands": 3.5714376281248406e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002877844381146133,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.13",
+          "rel_l2_vs_restored_operands": 4.331728632678278e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0003351633786223829,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.16",
+          "rel_l2_vs_restored_operands": 2.4966684577520937e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00028885353822261095,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.1",
+          "rel_l2_vs_restored_operands": 2.8187892894493416e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00026300569879822433,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.4",
+          "rel_l2_vs_restored_operands": 4.007980169262737e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00021547455980908126,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.7",
+          "rel_l2_vs_restored_operands": 4.8744612286100164e-05,
+          "rel_l2_vs_fp32_output_reference": 0.000241748450207524,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.10",
+          "rel_l2_vs_restored_operands": 4.7025998355820775e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002646468346938491,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.13",
+          "rel_l2_vs_restored_operands": 4.897062899544835e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00026030009030364454,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.16",
+          "rel_l2_vs_restored_operands": 5.832096212543547e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0002874128404073417,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.deblocks.0.0",
+          "rel_l2_vs_restored_operands": 5.8355144574306905e-06,
+          "rel_l2_vs_fp32_output_reference": 0.00020450037845876068,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.deblocks.1.0",
+          "rel_l2_vs_restored_operands": 9.20035017770715e-06,
+          "rel_l2_vs_fp32_output_reference": 0.0002027276495937258,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.deblocks.2.0",
+          "rel_l2_vs_restored_operands": 2.362158011237625e-05,
+          "rel_l2_vs_fp32_output_reference": 0.00020732734992634505,
+          "rows": 3348
+        }
+      ]
+    },
+    "fp4": {
+      "status": "passed",
+      "threshold_rel_l2": 0.003,
+      "gemm_output_dtype": "torch.bfloat16",
+      "reference": "FP32 product of restored quantized operands, rounded to the GEMM output dtype, plus FP32 bias",
+      "operators": [
+        {
+          "name": "backbone_2d.blocks.0.1",
+          "precision": "fp4",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32,
+          "activation_amax": 13.082021713256836
+        },
+        {
+          "name": "backbone_2d.blocks.0.4",
+          "precision": "fp4",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32,
+          "activation_amax": 21.853710174560547
+        },
+        {
+          "name": "backbone_2d.blocks.0.7",
+          "precision": "fp4",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32,
+          "activation_amax": 14.724538803100586
+        },
+        {
+          "name": "backbone_2d.blocks.0.10",
+          "precision": "fp4",
+          "n": 64,
+          "k": 576,
+          "padded_n": 64,
+          "padded_k": 576,
+          "row_multiple": 32,
+          "activation_amax": 20.359193801879883
+        },
+        {
+          "name": "backbone_2d.blocks.1.1",
+          "precision": "fp4",
+          "n": 128,
+          "k": 576,
+          "padded_n": 128,
+          "padded_k": 576,
+          "row_multiple": 32,
+          "activation_amax": 21.583736419677734
+        },
+        {
+          "name": "backbone_2d.blocks.1.4",
+          "precision": "fp4",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32,
+          "activation_amax": 15.096900939941406
+        },
+        {
+          "name": "backbone_2d.blocks.1.7",
+          "precision": "fp4",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32,
+          "activation_amax": 10.329127311706543
+        },
+        {
+          "name": "backbone_2d.blocks.1.10",
+          "precision": "fp4",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32,
+          "activation_amax": 11.001973152160645
+        },
+        {
+          "name": "backbone_2d.blocks.1.13",
+          "precision": "fp4",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32,
+          "activation_amax": 9.34451961517334
+        },
+        {
+          "name": "backbone_2d.blocks.1.16",
+          "precision": "fp4",
+          "n": 128,
+          "k": 1152,
+          "padded_n": 128,
+          "padded_k": 1152,
+          "row_multiple": 32,
+          "activation_amax": 10.16418743133545
+        },
+        {
+          "name": "backbone_2d.blocks.2.1",
+          "precision": "fp4",
+          "n": 256,
+          "k": 1152,
+          "padded_n": 256,
+          "padded_k": 1152,
+          "row_multiple": 32,
+          "activation_amax": 6.547647476196289
+        },
+        {
+          "name": "backbone_2d.blocks.2.4",
+          "precision": "fp4",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32,
+          "activation_amax": 8.739983558654785
+        },
+        {
+          "name": "backbone_2d.blocks.2.7",
+          "precision": "fp4",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32,
+          "activation_amax": 9.089879035949707
+        },
+        {
+          "name": "backbone_2d.blocks.2.10",
+          "precision": "fp4",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32,
+          "activation_amax": 8.880803108215332
+        },
+        {
+          "name": "backbone_2d.blocks.2.13",
+          "precision": "fp4",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32,
+          "activation_amax": 9.062332153320312
+        },
+        {
+          "name": "backbone_2d.blocks.2.16",
+          "precision": "fp4",
+          "n": 256,
+          "k": 2304,
+          "padded_n": 256,
+          "padded_k": 2304,
+          "row_multiple": 32,
+          "activation_amax": 9.819414138793945
+        },
+        {
+          "name": "backbone_2d.deblocks.0.0",
+          "precision": "fp4",
+          "n": 128,
+          "k": 64,
+          "padded_n": 128,
+          "padded_k": 64,
+          "row_multiple": 32,
+          "activation_amax": 21.583736419677734
+        },
+        {
+          "name": "backbone_2d.deblocks.1.0",
+          "precision": "fp4",
+          "n": 512,
+          "k": 128,
+          "padded_n": 512,
+          "padded_k": 128,
+          "row_multiple": 32,
+          "activation_amax": 6.547647476196289
+        },
+        {
+          "name": "backbone_2d.deblocks.2.0",
+          "precision": "fp4",
+          "n": 2048,
+          "k": 256,
+          "padded_n": 2048,
+          "padded_k": 256,
+          "row_multiple": 32,
+          "activation_amax": 8.149073600769043
+        }
+      ],
+      "max_rel_l2": 4.266307587386109e-05,
+      "max_rel_l2_vs_fp32_output_reference": 0.0031833790708333254,
+      "checks": [
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.1",
+          "rel_l2_vs_restored_operands": 4.338696726335911e-06,
+          "rel_l2_vs_fp32_output_reference": 0.0014871926978230476,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.4",
+          "rel_l2_vs_restored_operands": 3.6426015867618844e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0023930782917886972,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.7",
+          "rel_l2_vs_restored_operands": 2.1817313609062694e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002973246620967984,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.0.10",
+          "rel_l2_vs_restored_operands": 2.1541085516219027e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002608942100778222,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.1",
+          "rel_l2_vs_restored_operands": 2.9879878638894297e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002010362921282649,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.4",
+          "rel_l2_vs_restored_operands": 2.456431138853077e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0019946012180298567,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.7",
+          "rel_l2_vs_restored_operands": 3.345264485687949e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002495366847142577,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.10",
+          "rel_l2_vs_restored_operands": 3.842535807052627e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0021440470591187477,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.13",
+          "rel_l2_vs_restored_operands": 2.7626352675724775e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0024134046398103237,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.1.16",
+          "rel_l2_vs_restored_operands": 2.2842195903649554e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0017745608929544687,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.1",
+          "rel_l2_vs_restored_operands": 2.619760562083684e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0021233370061963797,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.4",
+          "rel_l2_vs_restored_operands": 1.6518904885742813e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016971438890323043,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.7",
+          "rel_l2_vs_restored_operands": 3.5056455089943483e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0018611984560266137,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.10",
+          "rel_l2_vs_restored_operands": 3.0661889468319714e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0018926033517345786,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.13",
+          "rel_l2_vs_restored_operands": 3.385514719411731e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0020220838487148285,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.blocks.2.16",
+          "rel_l2_vs_restored_operands": 1.2524015801318455e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0023098045494407415,
+          "rows": 3348
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.deblocks.0.0",
+          "rel_l2_vs_restored_operands": 1.633043029869441e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016411537071689963,
+          "rows": 53568
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.deblocks.1.0",
+          "rel_l2_vs_restored_operands": 1.0621410183375701e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016781779704615474,
+          "rows": 13392
+        },
+        {
+          "frame": "000095",
+          "operator": "backbone_2d.deblocks.2.0",
+          "rel_l2_vs_restored_operands": 2.5703850042191334e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016556609189137816,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.1",
+          "rel_l2_vs_restored_operands": 5.920882358623203e-06,
+          "rel_l2_vs_fp32_output_reference": 0.0014145468594506383,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.4",
+          "rel_l2_vs_restored_operands": 1.786593747965526e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0025132910814136267,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.7",
+          "rel_l2_vs_restored_operands": 4.22563316533342e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002932521980255842,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.0.10",
+          "rel_l2_vs_restored_operands": 1.6983745808829553e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0025597969070076942,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.1",
+          "rel_l2_vs_restored_operands": 4.266307587386109e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0019826171919703484,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.4",
+          "rel_l2_vs_restored_operands": 1.6472547940793447e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0020270727109164,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.7",
+          "rel_l2_vs_restored_operands": 2.0828683773288503e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002462663920596242,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.10",
+          "rel_l2_vs_restored_operands": 3.7971527490299195e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002183702774345875,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.13",
+          "rel_l2_vs_restored_operands": 4.075341348652728e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002471312414854765,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.1.16",
+          "rel_l2_vs_restored_operands": 2.1846923118573613e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0018317947397008538,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.1",
+          "rel_l2_vs_restored_operands": 4.1036611946765333e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0020709659438580275,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.4",
+          "rel_l2_vs_restored_operands": 1.8440263374941424e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016848138766363263,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.7",
+          "rel_l2_vs_restored_operands": 1.60514609888196e-05,
+          "rel_l2_vs_fp32_output_reference": 0.001893828739412129,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.10",
+          "rel_l2_vs_restored_operands": 3.241598096792586e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0019648277666419744,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.13",
+          "rel_l2_vs_restored_operands": 1.7036585632013157e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0020112800411880016,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.blocks.2.16",
+          "rel_l2_vs_restored_operands": 2.4197490347432904e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0024788707960397005,
+          "rows": 3348
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.deblocks.0.0",
+          "rel_l2_vs_restored_operands": 9.787262570171151e-06,
+          "rel_l2_vs_fp32_output_reference": 0.0016443057684227824,
+          "rows": 53568
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.deblocks.1.0",
+          "rel_l2_vs_restored_operands": 1.6852744010975584e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016613552579656243,
+          "rows": 13392
+        },
+        {
+          "frame": "000131",
+          "operator": "backbone_2d.deblocks.2.0",
+          "rel_l2_vs_restored_operands": 2.2587460989598185e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016601999523118138,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.1",
+          "rel_l2_vs_restored_operands": 9.30739042814821e-06,
+          "rel_l2_vs_fp32_output_reference": 0.0013712926302105188,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.4",
+          "rel_l2_vs_restored_operands": 2.3499933377024718e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0026296088472008705,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.7",
+          "rel_l2_vs_restored_operands": 3.033756547665689e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0031833790708333254,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.0.10",
+          "rel_l2_vs_restored_operands": 2.5269695470342413e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0027218160685151815,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.1",
+          "rel_l2_vs_restored_operands": 3.437921986915171e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0020444903057068586,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.4",
+          "rel_l2_vs_restored_operands": 2.6039775548269972e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0019965770188719034,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.7",
+          "rel_l2_vs_restored_operands": 3.311906039016321e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0026091295294463634,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.10",
+          "rel_l2_vs_restored_operands": 3.986622687079944e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0021743890829384327,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.13",
+          "rel_l2_vs_restored_operands": 2.728038452914916e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0025070898700505495,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.1.16",
+          "rel_l2_vs_restored_operands": 1.965105730050709e-05,
+          "rel_l2_vs_fp32_output_reference": 0.001758991158567369,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.1",
+          "rel_l2_vs_restored_operands": 2.0665847841883078e-05,
+          "rel_l2_vs_fp32_output_reference": 0.002137914299964905,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.4",
+          "rel_l2_vs_restored_operands": 1.9529572455212474e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016921855276450515,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.7",
+          "rel_l2_vs_restored_operands": 2.0789399059140123e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0018739972729235888,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.10",
+          "rel_l2_vs_restored_operands": 4.23153760493733e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0019201647955924273,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.13",
+          "rel_l2_vs_restored_operands": 2.0904477423755452e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0021007403265684843,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.blocks.2.16",
+          "rel_l2_vs_restored_operands": 2.402652899036184e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0022783561144024134,
+          "rows": 3348
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.deblocks.0.0",
+          "rel_l2_vs_restored_operands": 1.1882665603479836e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016354284016415477,
+          "rows": 53568
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.deblocks.1.0",
+          "rel_l2_vs_restored_operands": 2.036621117440518e-05,
+          "rel_l2_vs_fp32_output_reference": 0.001688894466497004,
+          "rows": 13392
+        },
+        {
+          "frame": "000142",
+          "operator": "backbone_2d.deblocks.2.0",
+          "rel_l2_vs_restored_operands": 2.3111126211006194e-05,
+          "rel_l2_vs_fp32_output_reference": 0.0016533310990780592,
+          "rows": 3348
+        }
+      ]
+    }
+  },
+  "pipeline_checks": {
+    "fp16": [
+      {
+        "frame": "000095",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 23,
+        "numerical_check": {
+          "native_repeat_max_abs_change": {
+            "pred_boxes": 0.0,
+            "pred_scores": 0.0
+          },
+          "equivalence_atol": {
+            "pred_boxes": 1e-06,
+            "pred_scores": 1e-06
+          },
+          "equivalence_rtol": 1e-05,
+          "label_and_detection_count": "exact",
+          "method": "Independent wrapper inference compared with staged and ablated execution"
+        }
+      },
+      {
+        "frame": "000131",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 26,
+        "numerical_check": {
+          "native_repeat_max_abs_change": {
+            "pred_boxes": 0.0,
+            "pred_scores": 0.0
+          },
+          "equivalence_atol": {
+            "pred_boxes": 1e-06,
+            "pred_scores": 1e-06
+          },
+          "equivalence_rtol": 1e-05,
+          "label_and_detection_count": "exact",
+          "method": "Independent wrapper inference compared with staged and ablated execution"
+        }
+      }
+    ],
+    "fp4": [
+      {
+        "frame": "000095",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 25,
+        "numerical_check": {
+          "native_repeat_max_abs_change": {
+            "pred_boxes": 0.0,
+            "pred_scores": 0.0
+          },
+          "equivalence_atol": {
+            "pred_boxes": 1e-06,
+            "pred_scores": 1e-06
+          },
+          "equivalence_rtol": 1e-05,
+          "label_and_detection_count": "exact",
+          "method": "Independent wrapper inference compared with staged and ablated execution"
+        }
+      },
+      {
+        "frame": "000131",
+        "status": "passed",
+        "actual_openpcdet_forward_equivalent": true,
+        "all_stage_ablations_equivalent": true,
+        "isolated_nms_equivalent": true,
+        "diagnostic_hooks_removed": true,
+        "detections": 29,
+        "numerical_check": {
+          "native_repeat_max_abs_change": {
+            "pred_boxes": 0.0,
+            "pred_scores": 0.0
+          },
+          "equivalence_atol": {
+            "pred_boxes": 1e-06,
+            "pred_scores": 1e-06
+          },
+          "equivalence_rtol": 1e-05,
+          "label_and_detection_count": "exact",
+          "method": "Independent wrapper inference compared with staged and ablated execution"
+        }
+      }
+    ]
+  },
+  "manifest_path": "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "calibration_ids": [
+    "000095",
+    "000131",
+    "000142",
+    "000198",
+    "000221",
+    "000294",
+    "000339",
+    "000344",
+    "000539",
+    "000573",
+    "000786",
+    "000906",
+    "000910",
+    "000927",
+    "001160",
+    "001220",
+    "001361",
+    "001362",
+    "001373",
+    "001393",
+    "001406",
+    "001447",
+    "001493",
+    "001668",
+    "001677",
+    "001716",
+    "001806",
+    "001916",
+    "001922",
+    "002020",
+    "002065",
+    "002106",
+    "002141",
+    "002175",
+    "002301",
+    "002360",
+    "002426",
+    "002443",
+    "002459",
+    "002536",
+    "002762",
+    "002946",
+    "003064",
+    "003097",
+    "003472",
+    "003510",
+    "003513",
+    "003537",
+    "003687",
+    "003817",
+    "003846",
+    "003919",
+    "003974",
+    "004043",
+    "004052",
+    "004114",
+    "004194",
+    "004200",
+    "004351",
+    "004358",
+    "004522",
+    "004876",
+    "004883",
+    "004950",
+    "005003",
+    "005130",
+    "005171",
+    "005344",
+    "005387",
+    "005403",
+    "005491",
+    "005493",
+    "005569",
+    "005627",
+    "005674",
+    "005690",
+    "005701",
+    "005795",
+    "005846",
+    "006094",
+    "006160",
+    "006207",
+    "006259",
+    "006485",
+    "006600",
+    "006631",
+    "006639",
+    "006684",
+    "006691",
+    "006699",
+    "006716",
+    "006835",
+    "007018",
+    "007108",
+    "007137",
+    "007151",
+    "007191",
+    "007226",
+    "007236",
+    "007268"
+  ],
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 400,
+    "error_count": 0,
+    "errors": []
+  },
+  "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+  "config_sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8",
+  "dataset_config_sha256": "a6c44a7b0f15b94e135946cecbd8b5541906a69d37811705e9884a411e7b1797",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "extension_cache": "experiments/phase_a_setup/2026-10-30-pp-kitti-lowered-family/cache/nvfp4",
+  "linked_evidence_sha256": {
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/setup.json": "de1579ec44f5098d30cab50f1ea37e5f8c8441f306943e565a50f45e4a492ee3",
+    "experiments/phase_a_setup/2026-10-05-int8-frozen-kitti-minmax/diagnosis.json": "cc0d4a849f3c87e5708890c353656cbe54d4fa8646bb9d0a99b8ba9cabc7c854",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000095.npy": "ed08411d2fd09e5ce25847cfc3d17011ee7e510fd6d777c3c33efa3866616a24",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000131.npy": "77da45a0641d524d36d7f3cf0f94b7155c50904bb8abccbc670ee39832397697",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000142.npy": "d374fe772bea701b88f14426f17e259e48b12f23f0e503871229f00b1d0089f3",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000198.npy": "0b3ecaa95b6827d1e64b0a2e9b53a5707c3a07e149a47bc8f54a4b908dd25a1e",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000221.npy": "e1f75716bb61b3a6eb8218325b9dcb59899705507565d1f0f491ee9ba04ef7e1",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000294.npy": "e88e91bd59c4ff1493da587ff96bed2bdcc1b2d97d0affe9d0c0332fa2a25e93",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000339.npy": "1bfc11762513cee62519eaa5d185e769e6ce9df062c507fba528e6cffbbe3482",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000344.npy": "16c8d81ef1a7486c35ec020fae8ec378ca2f561274c5ecde42c56d4696b39950",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000539.npy": "fa18af7b61a97533395bc87bd54431f8189019810826af11d96aced5c1624537",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000573.npy": "889a988b6057aae9177150af6c24767ee4e41ff8b0a0aca2989e166b9ff44769",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000786.npy": "46e8130f9cbf1fad7f6f71f7a5e248c3882c089806727e60643c53b38fac888f",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000906.npy": "83745deb7eae27b46336623c5d719dc2bc40c83f2e10aaa5bdad2a3790a21e45",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000910.npy": "022c8a566505ddf14b85d0bee0f316ac4b3984a7f094b7a08ce42a9b12a40090",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000927.npy": "b4efeebe917eb6fd09b5501703cd95137db9403bcd3da0cbefec9e80231b4c0e",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001160.npy": "7b2ed5cef844c2206de622fb858b3b89ed8f506aebc6fc92961dd9ec9d95b9ef",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001220.npy": "23666cd14bd50430fbffc2cb4ab39d3ebb223acf1635a50f68db75df7506aa3d",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001361.npy": "68bdb6c00de58e3e05a5ba7202ed14d88d55015e3bc50a3a0103937a758aa4cf",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001362.npy": "a92043e6571f0096d33d90c5e1129c6b65e605417d938a2374f6d93d55d5101b",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001373.npy": "7a49ef50d8aa51a01287d9877fc81a5a7c8bd7e23e4ab4eaf48eefadfb9c7c03",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001393.npy": "cd008af725c2bef9a78ef1530b6c0f371902156347eb6428174cf5ff48859b2c",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001406.npy": "997afb8d9f0890ab76b29d5561585721c90c4b5ede46f658bbf3436f6d10d70c",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001447.npy": "e3734ee02045a7ce36626163a1e650697ff906e49cdfe909453fb35455c66f1b",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001493.npy": "c85a2cbf28693e6b1f20a52dc8eff7a5ed76b6105d93b76013ec2a1d03fbb520",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001668.npy": "b78e18cd07820efc94df6247febae5067446eda42135656255807868e4a1dde5",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001677.npy": "9bfd5ff863ed76d9c36a4941f4d9aebb61933a1c59d8e1a7dee082eccd33dbdd",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001716.npy": "93607bf0b875e1cc516f9c4206e4c8e6c717fc73aa60bd4751577e4217082c7c",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001806.npy": "86badc6e07af505de0fa95d1e300eef2f77b1d0fc2400eed14d1c1add9d1feaa",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001916.npy": "9a266af374b1e51ff5334f4c7b5bfe1431497e7dd77434575c8f81ec8b31d253",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_001922.npy": "d2ddd1dfe1c4eec80f427b2247a4f6e8b7db44e9848de6ffcb0de57822f0ecaa",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002020.npy": "84c9a323e754f3eb041f11380fdb9ec9214a7bdeff89bdf9cce391fffed406d5",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002065.npy": "e12881a701b475e0aba97103fb6996eb973697dae5ba2311f239d4f8c793a976",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002106.npy": "7dacaa3b702560fcfa0a7a16bd04e6f23f75254b4eb34c3f3833301aebd8f1cc",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002141.npy": "d78f7a946d1e7c7e27a5568748b545c8fb0d8b501fb5150474de04905bbc9830",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002175.npy": "36be59a272a8a3b64795a749473ec0589f42c00cbcf16308b27b50958a716f46",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002301.npy": "2e4d5b9b7173741e04f9952dc7935ae379d9d413fcd3dceb372ca63cc1e67ee3",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002360.npy": "246e5af96e92f508605f8ae2bef21b5136b6dfbb71496e401365b46a3bed0a57",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002426.npy": "e643b2fc9bf3fa8d0ef0e50d699e1ab166921a985c8672ff452aa238c1fbde6b",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002443.npy": "22f10db80b14b6268e74f6c64904f69af03c1f3eb8aa3645edb5b986ddd84dd0",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002459.npy": "f5bcea268187339b721088ab95ab4499b7ba8597ede4f9fb77da7bf254b34db1",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002536.npy": "abc42e4fa4d07ae9262bc04855ddf37cfd3836d0e1fdbdcd98b0f718ffd59eef",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002762.npy": "389cee1e6aa32c337155ccbb8453ad4bfe58fb0896e9eaf91889b4d2e4c17e71",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_002946.npy": "dc1b980668a0928a8cd17c1686b4038743c8fa0de506b2e35f3bd869e4b7bf86",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003064.npy": "8449bfbe36191a5213f9c922371d7ebd12f27e4136b0f4b2400b438487c07873",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003097.npy": "04c744d9ee61507dc21a5547c14578287cb5cb239e3cae9c4086fd393cc3c677",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003472.npy": "513818e5c89423516b3080a310883c309708be9bc1041356fce88edd40f79e72",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003510.npy": "2871a8333e0e362c0ce485895649f0321b14605fa899e67f321c10d9fcfdb622",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003513.npy": "2f7cbb463a836d6954b74a80a0fb21aff85b549ae9c82f941223538c9fc4aeb7",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003537.npy": "f37b435b9378265d8000b4532b6474048bd482d46e90a3c2346cc47b3090fda3",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003687.npy": "42ce0337f688d0bf62a17b85e4dd350238f6795f337db3e304c702ad8129122a",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003817.npy": "396c4177dc201f14249e886ee0b7131eba4d63ddbcb46a7cf842430bcf8ec102",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003846.npy": "9a32d65f76b3ef92c246911b4f0eddda451e0072c974f35d32379550a1e76b5a",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003919.npy": "94229afd7f9439469327e61d32ddf9a3ef2e486d68186b9a3644173d1f68d745",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_003974.npy": "54aa0f092612a3eaae9cc1b651db64add6ba5aa8c92e9c8742f05b5a75cc43b2",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004043.npy": "32bb831373971183de4470f60837241bf3b23679512c887838bfeab8a95f4e16",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004052.npy": "b11f93f18b6311c221ef9c632c7214fa8dc54065754280b3e81e8bd93e7a55ef",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004114.npy": "e6f23631ac29faf4cc39e3c8417abd0426627b4a306f12efd158b6cc7dcd0c50",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004194.npy": "6fcc005fb383efc8cacf6e61b3dcf0107ae9c21f062e51e6416f086e6b005ba5",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004200.npy": "c27d16e18444f2719eb67fb5dd90aaa844cb343f1af3d7fa699646465553a86e",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004351.npy": "64d2df24a7fe386362ab5c3161effc6c1b4304f8990f8f86c9a5c1db3ebd9233",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004358.npy": "fff4e520a0d16c46263704c7dd71fb500e3e86d70a42f1fd748841b648d2538a",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004522.npy": "015ef4b4964839b5683b07996edd50af7159394cec704999d1c53b11f32465b1",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004876.npy": "26b4f6c769691dc8e7f8191b3752508446de2140ee2db116d70d0d19d21e86e2",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004883.npy": "789ad19d44f180adec47683f7bd3b45ec7b6625068982eb171dea0a50eaee3e4",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_004950.npy": "1c614e4a71319d7b727e4222edbf7f42b66728e8163099552f5d1ed39c1c11b0",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005003.npy": "ae9640dece107e4080e5266c29fcbd0c32cbeef125506b809d73c8363b8b2efe",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005130.npy": "cba1dc13590d60c7df4d6139074fa6776f64f50292e294875ecd9ae2dbd2c726",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005171.npy": "25f234aef08f3d134ef81dd4a5e485d6b18e223955fecec3ab7089d6bb461c62",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005344.npy": "c565cb0e2c539098f31ee0e5225f0e429ad8f9342a2ea3fe7ec705dde8234a81",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005387.npy": "695a8276b1e0a1d7b2699be310dafb25ad0bd1538b25ce8242975683228c120d",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005403.npy": "67838120f6036bb89d66005f56ba63ccde3499ac583075600d5c3ac9ab3ddef8",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005491.npy": "b92762df1a57d72f3fee4696ac56036e9ee9417126ea19acd5b1321ba292c956",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005493.npy": "896b21d183f4189be43cf16254759e319fc6bdbdc7fa4b7912d507ba29ac327b",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005569.npy": "d35b093e22df1d07c2e083c4b0a797403b08e516e3cec96962521c8fe7ef0534",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005627.npy": "0c84d102dfdff22f6ab4a144de4e788eeef8734d2018e24889acac82fbea5ca6",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005674.npy": "16a9057e511bcaae5f59ff424bebc1361656f520099a34979c9d0eb2f0081173",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005690.npy": "125cfaedf7cc2858f99e0951a46454e9a38efd72f09606d215bb317afc4e9ae8",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005701.npy": "42737b923b5a6fef675ea5a0c06cf4585b3822bdbacaab37c6c9a97b73266e02",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005795.npy": "4f070b043e0797a740406d79b48a8b12d8ed99e0b2020f1087e98510324a2793",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_005846.npy": "84a11710cfe3d32cb7908cccbe57d1c20b3609951e629fbf51376855b1c53b9f",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006094.npy": "5695c3146b5c7f33a02ec7d97b9a224efd6c6f3d8a06ab0fe696a573b9e712e5",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006160.npy": "e5904dc1bad1c5dfa7e350b6eea4d989ff1f43c0c71ae0e71a3b1bbd08663556",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006207.npy": "7c1b191cdbbbcec335dca9b428397eb95d16c8cd35254e842085092bd5582d49",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006259.npy": "c5f9f37900cdee7fddea630044db01c47a9edfe4da2178114524cd3672c0d088",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006485.npy": "7ab135f234fa435e46b8a36bab74edf33fce4719e56927c3873028099c9e5c06",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006600.npy": "47c1021c7e1d49b2b23fe5e789a86fb510399ee37311f6f65c707b79f9ee7a63",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006631.npy": "38f1758b10d8a34f78aa2ef746598fd2655fa090f54e56ecc86bd236291bcb2e",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006639.npy": "9f20776f8e13b87c5a7242f5dffb4ca6c7b3c4c67e0e4e335cce05e7555a706e",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006684.npy": "b897dff782998bd117efee14b9cbe6b83e48447212f7862734a95cc227c489cf",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006691.npy": "72eaeceb03cd2cf7c0643922f3f5e05995e1d14d043cc8fb7508fdc9b8fe9089",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006699.npy": "88dacdbcb2913ab30112dc936fc7154c9d51282f2d48e22f639e124219d0d6e9",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006716.npy": "00ce4aa5a12ce07f2f6d3be9a80e7425903677acfb1d41f15a01514f572fa7f8",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_006835.npy": "aa8e733a92de2bf2dacaa6717bb62e584cd1a0861c5a3fada6ad4d3a45603feb",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007018.npy": "a7d3156bfffd129a5114445aeb247dea6a7e1ba82400f231c10e962234fc62bc",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007108.npy": "c9497ae7833fa37e497a7240baca5e8d93b3718e09d73f248e769207764d19af",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007137.npy": "d6175cbcd19531091d7d97c9ca051fcb24ad11cc9310a977039b7fdb2471242b",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007151.npy": "101e4aa6fd7f7295a1a0fad486fee3a2fe7f8a06c41b2f0443777dc64c89e949",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007191.npy": "55aed8f16b6281b8da8529a46f35644f62100292ef98aa8162cec1049e5e1355",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007226.npy": "3dee97cdc84e002255bafb376970b93bbd47a7791023cc8d2ede5ad11a220b34",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007236.npy": "0520bf9b520cef2372ecbbb41b519c989e114513731bd31156895afed9dc51ce",
+    "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_007268.npy": "ffceb7f19ef2ea7bb0d4159d0e1bc9db27cae35989d0803ebfc22b2c23228fff"
+  },
+  "implementation_sha256": {
+    "/workspace/src/pipeline/matrix_lowering.py": "bd42c2ae953808e5d30b38c65b86b7e8a26330fae220d09ad7ed9b6484856ae4",
+    "/workspace/src/pipeline/native/nvfp4_packed.cpp": "8438abba5687cdb40dbfea77093cb7079403c8474f5f99f8647944ecb43ec72c",
+    "/workspace/src/pipeline/native/nvfp4_packed.cu": "e03971b5c0785d905658c2a1a8bebbce386dd75e925efe8940435db17e6a95dd",
+    "/workspace/scripts/prepare_lowered_pointpillars.py": "e220d28997d3c7c8846547e3caf2e7c5798610c9c537c17921c5c8555b3e54d7",
+    "src/pipeline/lowered_family.py": "3134420ab94394e0b2a61cd66cf36c4be70a7f22d082989f2e0d19480f2da14b",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/stage_harness.py": "3685e4c03cc5cc432e2dcbb1d0619874cc2809285539db96024d6467cb7a630d"
+  },
+  "producer_checks": [
+    {
+      "frame": "000095",
+      "exact": true
+    },
+    {
+      "frame": "000131",
+      "exact": true
+    },
+    {
+      "frame": "000142",
+      "exact": true
+    }
+  ],
+  "elapsed_seconds": 40.875740585999665,
+  "finished_utc": "2026-10-31T01:44:41.768232+00:00"
+}
