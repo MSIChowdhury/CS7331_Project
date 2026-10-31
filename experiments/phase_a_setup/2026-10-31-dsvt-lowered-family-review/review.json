@@ -1,0 +1,108 @@
+{
+  "timestamp_utc": "2026-10-31T14:55:36.562613+00:00",
+  "status": "passed",
+  "kind": "lowered_kitti_family_review",
+  "configurations": {
+    "dsvt_kitti": {
+      "setup": {
+        "path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-family/setup.json",
+        "sha256": "a6963e0b3b643189ae6fa4514d4b0ca4ddcd87edc85b50969f5c6caa351a363a"
+      },
+      "accuracy": {
+        "path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-accuracy/accuracy.json",
+        "sha256": "8b5070b16eb9bce5ad77345f66f719938a8311fef608895c6211bc13c596532c"
+      },
+      "validation_frames": 3769,
+      "tiers": {
+        "fp16": {
+          "operators": 78,
+          "max_rel_l2_vs_restored_operands": 0.00015482597518712282,
+          "max_rel_l2_vs_fp32_output_reference": 0.0003591885033529252,
+          "gemm_output_dtype": "torch.float16",
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "HMMA.16816.F32"
+          ],
+          "native_instruction_execution_sum": 136542720,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-instructions/kitti-fp16/proof.json",
+            "sha256": "1b7e9e5719697f4f58f1f85c2e2e8d2d3cf95f9592402cb1eded9b285d399212"
+          },
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 77.2565
+          }
+        },
+        "fp8": {
+          "operators": 78,
+          "max_rel_l2_vs_restored_operands": 6.231318548088893e-05,
+          "max_rel_l2_vs_fp32_output_reference": 0.002869928255677223,
+          "gemm_output_dtype": "torch.bfloat16",
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "QMMA.16832.F32.E4M3.E4M3"
+          ],
+          "native_instruction_execution_sum": 68324352,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-instructions/kitti-fp8/proof.json",
+            "sha256": "a613e2c7b9f4e567f176d9943386f186a938a2c833296711562ddc4ff43cce29"
+          },
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 76.7526
+          }
+        },
+        "int8": {
+          "operators": 78,
+          "max_rel_l2_vs_restored_operands": 4.739871428682818e-07,
+          "max_rel_l2_vs_fp32_output_reference": 4.739871428682818e-07,
+          "gemm_output_dtype": "int32 then FP32 scale",
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "IMMA.16832.S8.S8.SAT"
+          ],
+          "native_instruction_execution_sum": 71339008,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-instructions/kitti-int8/proof.json",
+            "sha256": "18edacd6edb24da1f40d9016f0d99a4d65d21e7deb442c0f71aafff06861ec9a"
+          },
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 71.4488
+          }
+        },
+        "fp4": {
+          "operators": 78,
+          "max_rel_l2_vs_restored_operands": 6.916331767570227e-05,
+          "max_rel_l2_vs_fp32_output_reference": 0.0029622509609907866,
+          "gemm_output_dtype": "torch.bfloat16",
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+          ],
+          "native_instruction_execution_sum": 35696128,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-instructions/kitti-fp4/proof.json",
+            "sha256": "130c453d45153500410cc5269a09b2f9bc04de39bc504f724578d174e091efa6"
+          },
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 75.6743
+          }
+        }
+      }
+    }
+  },
+  "regression_tests": {
+    "passed": 359,
+    "warnings": 26,
+    "log": {
+      "path": "experiments/phase_a_setup/2026-10-31-dsvt-w5/full-tests.txt",
+      "sha256": "f8e3d2b674dbbeb127dca115f533cb0ff7c125451f2d11d7da6613299f537179"
+    }
+  },
+  "comparison_policy": "Each tier compares only against this family's lowered FP16 (decision D1)",
+  "implementation_sha256": {
+    "/workspace/scripts/review_lowered_kitti.py": "b135d787f86dcfce48a73e27d2bd0f6e81786eb05a8915ea3c3b60d88560f0fa"
+  },
+  "reviewed_measurement_contract_cells": 0,
+  "phase_b_ready": false,
+  "study_results": false,
+  "latency": "not benchmarked"
+}

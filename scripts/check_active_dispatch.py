@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import torch
 from src.data.kitti_manifest import sha256
-from src.pipeline.order_free_harness import study_harness_from_spec
+from src.pipeline.fixed_order_dsvt import study_harness_from_spec
 from src.pipeline.active_scope import validate_active_inventory
 from src.pipeline.configurations import CONFIGURATIONS
 from src.pipeline.precision_contract import checked_json
@@ -59,7 +59,7 @@ def main():
               "implementation_sha256": {str(p): sha256(p) for p in (
                   Path("scripts/check_active_dispatch.py"), Path("src/pipeline/active_backends.py"),
                   Path("src/pipeline/lowered_backends.py"), Path("src/pipeline/lowered_kitti_backends.py"),
-                  Path("src/pipeline/order_free_harness.py"),
+                  Path("src/pipeline/order_free_harness.py"), Path("src/pipeline/fixed_order_dsvt.py"),
                   Path("src/pipeline/stage_harness.py"))}}
     (args.output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
 

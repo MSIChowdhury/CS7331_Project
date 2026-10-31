@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W4 done, 17/20 registered; W5 (DSVT FP8/INT8/FP4) blocked on a repeatability decision (deterministic-encoder fix shown feasible); A5 pending
-**Last updated:** 2026-10-30 (W4)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; next W6 (20 measurement contracts), then W7 A5 package; A5 pending
+**Last updated:** 2026-10-31 (W5)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -85,10 +85,10 @@ Findings for the A5 package (not blockers):
   minimum-cost assignment with unchanged tolerances/ceilings and is the top-level dispatcher. DSVT
   FP16 now passes; 15 PP/SECOND cells pass; 351 passed / 26 warnings. Evidence:
   experiments/phase_a_setup/2026-10-30-order-free-dispatch-smoke/README.md.
-- [ ] **Needs Sameer — DSVT BF16 repeat jitter:** with order-free pairing the registered DSVT BF16
+- [x] **Resolved 2026-10-31 by the fixed-order encoder (below) — DSVT BF16 repeat jitter:** with order-free pairing the registered DSVT BF16
   cell shows real score jitter 0.00355 on frame 000095 (ceiling 0.002; boxes 2.7 mm vs 5 mm), FP16
   0.00054. Reproduce: scripts/diagnose_dsvt_repeat_jitter.py. No ceiling changed.
-- [ ] **W5 DSVT FP8/INT8/FP4 — blocked, needs Sameer (2026-10-30).** Lowered DSVT family builds
+- [x] **Superseded 2026-10-31 — W5 first attempt blocked (2026-10-30).** Lowered DSVT family builds
   with 78/78 operators per tier (64 3D attention/FFN/position-embedding + 14 dense); calibration
   and per-operator reference checks pass for FP16/FP8/INT8/FP4 (INT8 5e-7; others ≤1.6e-4); FP16
   stage checks pass. The FP8 stage check fails the fixed native stability ceiling (5 mm / 0.002).
@@ -108,7 +108,26 @@ Findings for the A5 package (not blockers):
   backbone's duplicate-index set-to-voxel scatter_ was repeatable here, but that is only an observation,
   not a guarantee, so the gate keeps checking it. Evidence: scripts/diagnose_dsvt_determinism.py,
   experiments/phase_a_setup/2026-10-30-dsvt-lowered-family/dsvt-determinism.txt. Nothing changed in
-  the production path; awaiting Sameer's go-ahead.
+  the production path at that point (Sameer approved it 2026-10-31: "Yes go ahead").
+- [x] **W5 DSVT FP8/INT8/FP4 (2026-10-31) → 20/20.** src/pipeline/fixed_order_dsvt.py installs the
+  fixed-order voxel mean for every DSVT tier at run time (pinned modules unchanged), stamps every DSVT
+  record and is the top-level dispatcher (refuses unstamped DSVT evidence). Lowered {FP16, FP8, INT8,
+  FP4} family, 78/78 operators per tier; reference ≤1.5e-4; stage checks pass with zero native repeat
+  change under the unchanged 5 mm / 0.002 limits; Nsight 78/78 HMMA F32 / QMMA E4M3 / IMMA S8.S8.SAT /
+  OMMA E2M1 (INT8 .SAT suffix admitted by the new scripts/summarize_lowered_dsvt_instructions.py over
+  the pinned summarizer; disclosed). Full KITTI, Car/Ped/Cyc moderate R11: FP16 77.26/57.68/67.73,
+  FP8 76.75/57.19/67.67, INT8 71.45/55.67/66.31, FP4 75.67/56.82/68.31 (INT8 −5.81 Car vs matched
+  FP16, worse than FP4; reported, not tuned). LayerNorm open issue resolved by measurement: all 28
+  LayerNorms FP32 in every tier; output drift vs FP32 median 4e-4 / 0.036 / 0.019 / 0.123
+  (FP16/FP8/INT8/FP4), 10 frozen training frames. Native DSVT FP16/BF16 re-run on the fixed encoder
+  (Car 77.22 / 77.27; within 0.13 pp of the old runs on every class) and their cells moved to that
+  evidence. Disclosed: dense 2D uses lowered GEMMs, not the TensorRT engines PLAN.md named (as W4).
+  Inventory: experiments/phase_a_setup/2026-10-31-dsvt-fixed-order-registration/inventory.json
+  (20/20 execution cells, 0 measurement contracts, phase_b_ready false). Dispatch smoke 20 cells ×
+  2 frames passed (DSVT BF16 included). 364 passed / 26 warnings. Evidence:
+  experiments/phase_a_setup/2026-10-31-dsvt-w5/README.md; ResultRows
+  results/csvs/phase_a_dsvt_lowered_family_accuracy.csv, phase_a_dsvt_native_fixed_order_accuracy.csv.
+  No figure: accuracy tables are Phase A evidence, not FIGURES.md items.
 - [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
@@ -137,7 +156,7 @@ Session checklist:
 | PointPillars/KITTI | — (FP4 registered 2026-10-30) |
 | SECOND/KITTI | — (BF16/FP8/FP4 registered 2026-10-30) |
 | PointPillars/nuScenes | — (FP4 registered 2026-10-30) |
-| DSVT/KITTI | FP8, INT8, FP4 |
+| DSVT/KITTI | — (FP8/INT8/FP4 registered 2026-10-31; FP16/BF16 evidence moved to the fixed-order encoder) |
 
 Execution registration is 12/20 (includes historical PointPillars weighted fallbacks); reviewed measurement contracts remain 0/20. New matched native PointPillars families await integration and comparison/tactic policy acceptance. Active commands and evidence: experiments/phase_a_setup/2026-10-07-five-native-scope/README.md, approval.json, inventory.json, compute_estimate.json, plan/run.json, contract-audit/contract.json and review.json.
 

@@ -1,0 +1,235 @@
+{
+  "timestamp_utc": "2026-10-31T14:14:34.583593+00:00",
+  "status": "measured",
+  "kind": "dsvt_layernorm_drift",
+  "setup_path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-family/setup.json",
+  "setup_sha256": "a6963e0b3b643189ae6fa4514d4b0ca4ddcd87edc85b50969f5c6caa351a363a",
+  "frames": [
+    "000095",
+    "000131",
+    "000142",
+    "000198",
+    "000221",
+    "000294",
+    "000339",
+    "000344",
+    "000539",
+    "000573"
+  ],
+  "frame_role": "frozen training calibration identities",
+  "reference": "Unlowered FP32 DSVT model, same frame, same fixed-order encoder",
+  "metric": "relative L2 vs FP32 at each 3D-backbone LayerNorm input/output and the 3D-backbone output",
+  "threshold": null,
+  "dsvt_encoder_mean": "fixed-order per-voxel sum (stable sort by voxel, torch.segment_reduce), then divide by count",
+  "tiers": {
+    "fp16": {
+      "layernorms": 28,
+      "frames": 10,
+      "layernorm_dtypes_input_weight_output": [
+        [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      ],
+      "layernorm_fp32": true,
+      "input_rel_l2": {
+        "median": 0.00044304548646323383,
+        "max": 0.0012967899674549699
+      },
+      "output_rel_l2": {
+        "median": 0.0004011423443444073,
+        "max": 0.0008018127991817892
+      },
+      "backbone_3d_output_rel_l2_max": 0.0007161841494962573,
+      "per_layernorm_output_rel_l2_max": {
+        "stage_0.0.encoder_list.0.win_attn.norm1": 0.0003118658496532589,
+        "stage_0.0.encoder_list.0.win_attn.norm2": 0.0002610509982332587,
+        "stage_0.0.encoder_list.0.norm": 0.0002227167715318501,
+        "stage_0.0.encoder_list.1.win_attn.norm1": 0.0006416217656806111,
+        "stage_0.0.encoder_list.1.win_attn.norm2": 0.00030327937565743923,
+        "stage_0.0.encoder_list.1.norm": 0.0003300539101473987,
+        "residual_norm_stage_0.0": 0.00017834370373748243,
+        "stage_0.1.encoder_list.0.win_attn.norm1": 0.00033719203202053905,
+        "stage_0.1.encoder_list.0.win_attn.norm2": 0.0003645488468464464,
+        "stage_0.1.encoder_list.0.norm": 0.00028827119967900217,
+        "stage_0.1.encoder_list.1.win_attn.norm1": 0.0008018127991817892,
+        "stage_0.1.encoder_list.1.win_attn.norm2": 0.0006659334758296609,
+        "stage_0.1.encoder_list.1.norm": 0.000625000218860805,
+        "residual_norm_stage_0.1": 0.00036944259773008525,
+        "stage_0.2.encoder_list.0.win_attn.norm1": 0.00047072613961063325,
+        "stage_0.2.encoder_list.0.win_attn.norm2": 0.0005722310161218047,
+        "stage_0.2.encoder_list.0.norm": 0.0005231688846834004,
+        "stage_0.2.encoder_list.1.win_attn.norm1": 0.000718285096809268,
+        "stage_0.2.encoder_list.1.win_attn.norm2": 0.000701539043802768,
+        "stage_0.2.encoder_list.1.norm": 0.0006090208189561963,
+        "residual_norm_stage_0.2": 0.00044102658284828067,
+        "stage_0.3.encoder_list.0.win_attn.norm1": 0.0005575275281444192,
+        "stage_0.3.encoder_list.0.win_attn.norm2": 0.000653630297165364,
+        "stage_0.3.encoder_list.0.norm": 0.0006171661079861224,
+        "stage_0.3.encoder_list.1.win_attn.norm1": 0.0004948262358084321,
+        "stage_0.3.encoder_list.1.win_attn.norm2": 0.0006423158920370042,
+        "stage_0.3.encoder_list.1.norm": 0.00026420719223096967,
+        "residual_norm_stage_0.3": 0.0007161841494962573
+      }
+    },
+    "fp8": {
+      "layernorms": 28,
+      "frames": 10,
+      "layernorm_dtypes_input_weight_output": [
+        [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      ],
+      "layernorm_fp32": true,
+      "input_rel_l2": {
+        "median": 0.038865722715854645,
+        "max": 0.10099532455205917
+      },
+      "output_rel_l2": {
+        "median": 0.03620758280158043,
+        "max": 0.06365324556827545
+      },
+      "backbone_3d_output_rel_l2_max": 0.03456491231918335,
+      "per_layernorm_output_rel_l2_max": {
+        "stage_0.0.encoder_list.0.win_attn.norm1": 0.028803274035453796,
+        "stage_0.0.encoder_list.0.win_attn.norm2": 0.023868875578045845,
+        "stage_0.0.encoder_list.0.norm": 0.022350918501615524,
+        "stage_0.0.encoder_list.1.win_attn.norm1": 0.045006707310676575,
+        "stage_0.0.encoder_list.1.win_attn.norm2": 0.01999259553849697,
+        "stage_0.0.encoder_list.1.norm": 0.022626468911767006,
+        "residual_norm_stage_0.0": 0.0140475919470191,
+        "stage_0.1.encoder_list.0.win_attn.norm1": 0.03024441935122013,
+        "stage_0.1.encoder_list.0.win_attn.norm2": 0.033271268010139465,
+        "stage_0.1.encoder_list.0.norm": 0.025503121316432953,
+        "stage_0.1.encoder_list.1.win_attn.norm1": 0.06365324556827545,
+        "stage_0.1.encoder_list.1.win_attn.norm2": 0.05705048516392708,
+        "stage_0.1.encoder_list.1.norm": 0.05315113440155983,
+        "residual_norm_stage_0.1": 0.0317537896335125,
+        "stage_0.2.encoder_list.0.win_attn.norm1": 0.042338017374277115,
+        "stage_0.2.encoder_list.0.win_attn.norm2": 0.05014561489224434,
+        "stage_0.2.encoder_list.0.norm": 0.046457741409540176,
+        "stage_0.2.encoder_list.1.win_attn.norm1": 0.06006719544529915,
+        "stage_0.2.encoder_list.1.win_attn.norm2": 0.057640187442302704,
+        "stage_0.2.encoder_list.1.norm": 0.047684140503406525,
+        "residual_norm_stage_0.2": 0.035301774740219116,
+        "stage_0.3.encoder_list.0.win_attn.norm1": 0.04827747493982315,
+        "stage_0.3.encoder_list.0.win_attn.norm2": 0.05162084102630615,
+        "stage_0.3.encoder_list.0.norm": 0.04572246968746185,
+        "stage_0.3.encoder_list.1.win_attn.norm1": 0.0439060814678669,
+        "stage_0.3.encoder_list.1.win_attn.norm2": 0.042685143649578094,
+        "stage_0.3.encoder_list.1.norm": 0.01772320084273815,
+        "residual_norm_stage_0.3": 0.03456491231918335
+      }
+    },
+    "int8": {
+      "layernorms": 28,
+      "frames": 10,
+      "layernorm_dtypes_input_weight_output": [
+        [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      ],
+      "layernorm_fp32": true,
+      "input_rel_l2": {
+        "median": 0.021005055867135525,
+        "max": 0.047231525182724
+      },
+      "output_rel_l2": {
+        "median": 0.0185962887480855,
+        "max": 0.03160674497485161
+      },
+      "backbone_3d_output_rel_l2_max": 0.021550210192799568,
+      "per_layernorm_output_rel_l2_max": {
+        "stage_0.0.encoder_list.0.win_attn.norm1": 0.023856839165091515,
+        "stage_0.0.encoder_list.0.win_attn.norm2": 0.01958078145980835,
+        "stage_0.0.encoder_list.0.norm": 0.016977673396468163,
+        "stage_0.0.encoder_list.1.win_attn.norm1": 0.017315836623311043,
+        "stage_0.0.encoder_list.1.win_attn.norm2": 0.006899666041135788,
+        "stage_0.0.encoder_list.1.norm": 0.009996662847697735,
+        "residual_norm_stage_0.0": 0.007317732088267803,
+        "stage_0.1.encoder_list.0.win_attn.norm1": 0.012424954213202,
+        "stage_0.1.encoder_list.0.win_attn.norm2": 0.02149653434753418,
+        "stage_0.1.encoder_list.0.norm": 0.015167133882641792,
+        "stage_0.1.encoder_list.1.win_attn.norm1": 0.02662520855665207,
+        "stage_0.1.encoder_list.1.win_attn.norm2": 0.03160674497485161,
+        "stage_0.1.encoder_list.1.norm": 0.0283872801810503,
+        "residual_norm_stage_0.1": 0.01647687330842018,
+        "stage_0.2.encoder_list.0.win_attn.norm1": 0.01852273754775524,
+        "stage_0.2.encoder_list.0.win_attn.norm2": 0.03143158555030823,
+        "stage_0.2.encoder_list.0.norm": 0.025828829035162926,
+        "stage_0.2.encoder_list.1.win_attn.norm1": 0.028035815805196762,
+        "stage_0.2.encoder_list.1.win_attn.norm2": 0.02972499281167984,
+        "stage_0.2.encoder_list.1.norm": 0.027150003239512444,
+        "residual_norm_stage_0.2": 0.01885133609175682,
+        "stage_0.3.encoder_list.0.win_attn.norm1": 0.0191347673535347,
+        "stage_0.3.encoder_list.0.win_attn.norm2": 0.03094584494829178,
+        "stage_0.3.encoder_list.0.norm": 0.02548091672360897,
+        "stage_0.3.encoder_list.1.win_attn.norm1": 0.019322263076901436,
+        "stage_0.3.encoder_list.1.win_attn.norm2": 0.028619995340704918,
+        "stage_0.3.encoder_list.1.norm": 0.01213656272739172,
+        "residual_norm_stage_0.3": 0.021550210192799568
+      }
+    },
+    "fp4": {
+      "layernorms": 28,
+      "frames": 10,
+      "layernorm_dtypes_input_weight_output": [
+        [
+          "torch.float32",
+          "torch.float32",
+          "torch.float32"
+        ]
+      ],
+      "layernorm_fp32": true,
+      "input_rel_l2": {
+        "median": 0.13566096127033234,
+        "max": 0.3258071541786194
+      },
+      "output_rel_l2": {
+        "median": 0.12322087213397026,
+        "max": 0.20905135571956635
+      },
+      "backbone_3d_output_rel_l2_max": 0.11872246116399765,
+      "per_layernorm_output_rel_l2_max": {
+        "stage_0.0.encoder_list.0.win_attn.norm1": 0.09764184802770615,
+        "stage_0.0.encoder_list.0.win_attn.norm2": 0.0726199522614479,
+        "stage_0.0.encoder_list.0.norm": 0.06312781572341919,
+        "stage_0.0.encoder_list.1.win_attn.norm1": 0.18249818682670593,
+        "stage_0.0.encoder_list.1.win_attn.norm2": 0.08053199201822281,
+        "stage_0.0.encoder_list.1.norm": 0.08902385085821152,
+        "residual_norm_stage_0.0": 0.05232864245772362,
+        "stage_0.1.encoder_list.0.win_attn.norm1": 0.1153426319360733,
+        "stage_0.1.encoder_list.0.win_attn.norm2": 0.11524040251970291,
+        "stage_0.1.encoder_list.0.norm": 0.08559932559728622,
+        "stage_0.1.encoder_list.1.win_attn.norm1": 0.20905135571956635,
+        "stage_0.1.encoder_list.1.win_attn.norm2": 0.18986542522907257,
+        "stage_0.1.encoder_list.1.norm": 0.1733502745628357,
+        "residual_norm_stage_0.1": 0.10396469384431839,
+        "stage_0.2.encoder_list.0.win_attn.norm1": 0.15328295528888702,
+        "stage_0.2.encoder_list.0.win_attn.norm2": 0.17874038219451904,
+        "stage_0.2.encoder_list.0.norm": 0.15790458023548126,
+        "stage_0.2.encoder_list.1.win_attn.norm1": 0.20650625228881836,
+        "stage_0.2.encoder_list.1.win_attn.norm2": 0.1827753633260727,
+        "stage_0.2.encoder_list.1.norm": 0.15373565256595612,
+        "residual_norm_stage_0.2": 0.11125975847244263,
+        "stage_0.3.encoder_list.0.win_attn.norm1": 0.15219999849796295,
+        "stage_0.3.encoder_list.0.win_attn.norm2": 0.1537833958864212,
+        "stage_0.3.encoder_list.0.norm": 0.13637104630470276,
+        "stage_0.3.encoder_list.1.win_attn.norm1": 0.133323073387146,
+        "stage_0.3.encoder_list.1.win_attn.norm2": 0.13220709562301636,
+        "stage_0.3.encoder_list.1.norm": 0.05406014621257782,
+        "residual_norm_stage_0.3": 0.11872246116399765
+      }
+    }
+  },
+  "implementation_sha256": {
+    "scripts/measure_dsvt_layernorm_drift.py": "41b5f5bea2957c80f19399ef8c2093915960a0b97613a334402023a8a6e7e799",
+    "src/pipeline/fixed_order_dsvt.py": "dab9e9cea2385aaf8cf9391f4da656dc1f22838ef20631c058136c942585b7ea",
+    "src/pipeline/lowered_family.py": "3134420ab94394e0b2a61cd66cf36c4be70a7f22d082989f2e0d19480f2da14b"
+  }
+}

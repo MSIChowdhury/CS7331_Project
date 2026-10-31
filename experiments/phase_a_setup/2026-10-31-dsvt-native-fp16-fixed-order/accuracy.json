@@ -1,0 +1,124 @@
+{
+  "timestamp_utc": "2026-10-31T14:14:38.807464+00:00",
+  "kind": "phase_a_baseline_accuracy",
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "backbone_precision": "fp16",
+  "status": "passed",
+  "latency": "not benchmarked",
+  "energy": "not measured",
+  "phase_b_ready": false,
+  "scope": "Pinned checkpoint, full official KITTI validation, native strict IoU AP",
+  "precision_scope": "Transformer 3D and dense 2D backbones; VFE/head FP32; FP32 geometric position construction",
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "numba": "0.61.2",
+    "llvmlite": "0.44.0",
+    "cuda-python": "12.8.0",
+    "nuscenes-devkit": "1.1.11"
+  },
+  "frames": 3769,
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+  "config_sha256": "cba17b6041a6bd73f52eb9f37862425be3c3ba08785ebcb839dde7b31901b080",
+  "dataset_config_sha256": "614f737cc14fbcd0f78bde62a0b1c828b5581d0fac3c8199f56a187816406985",
+  "openpcdet_commit": "233f849829b6ac19afb8af8837a0246890908755",
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 15076,
+    "error_count": 0,
+    "errors": []
+  },
+  "official_validation_split_sha256": "657ac4bcc1e156e5b106a4ca18e1f88e012787ea1d2b5d0adeea97fee903fa86",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "tf32": false,
+  "completed_inference_frames": 3769,
+  "checkpoint_selection": "Fixed epoch 80, no validation-based selection or hyperparameter tuning",
+  "resolved_config_sha256": "e94b53130ac6d6bf5a75767407b6a5f1849f1e33235e1a06da0edf53825aee88",
+  "training_completion_sha256": "9afac004948ffc2749cb9f2a789caa2c4ba9c5e06180321a18db20adc8838dd3",
+  "training_limitation": "Microbatch 2 with accumulation 2 changes source batch-4 BatchNorm statistics",
+  "backbone_execution": {
+    "vfe": {
+      "dtype": "torch.float32",
+      "cuda": true
+    },
+    "backbone_3d": {
+      "dtype": "torch.float16",
+      "cuda": true
+    },
+    "backbone_2d": {
+      "dtype": "torch.float16",
+      "cuda": true
+    },
+    "head_input": {
+      "dtype": "torch.float32",
+      "cuda": true
+    }
+  },
+  "prediction_sha256": "c4ce33cbd2588ad350b75b12f5abab8689f318bc91f4a34c330e0729b673f469",
+  "ground_truth_sha256": "5e3ea7475013ffa136f203388a3fccd5ebd210c375fa3083c158c1c38db3a2bd",
+  "evaluator": "Pinned OpenPCDet native KITTI, unchanged IoU/AP code",
+  "ap_r40": {
+    "Car_aos/easy_R40": 95.61342371048033,
+    "Car_aos/moderate_R40": 93.95848427224992,
+    "Car_aos/hard_R40": 91.40099301951071,
+    "Car_3d/easy_R40": 87.51196033157747,
+    "Car_3d/moderate_R40": 79.58114653315305,
+    "Car_3d/hard_R40": 77.57464133399004,
+    "Car_bev/easy_R40": 91.97795210778527,
+    "Car_bev/moderate_R40": 89.31355621489561,
+    "Car_bev/hard_R40": 87.45159567208282,
+    "Car_image/easy_R40": 95.62755666729663,
+    "Car_image/moderate_R40": 94.1470680809388,
+    "Car_image/hard_R40": 91.67135569971363,
+    "Pedestrian_aos/easy_R40": 70.40198635429581,
+    "Pedestrian_aos/moderate_R40": 65.73292670759842,
+    "Pedestrian_aos/hard_R40": 62.26857388188846,
+    "Pedestrian_3d/easy_R40": 62.40656930125634,
+    "Pedestrian_3d/moderate_R40": 56.955239345258754,
+    "Pedestrian_3d/hard_R40": 52.002546329952025,
+    "Pedestrian_bev/easy_R40": 67.46524518094236,
+    "Pedestrian_bev/moderate_R40": 62.10935989742193,
+    "Pedestrian_bev/hard_R40": 57.4339547443395,
+    "Pedestrian_image/easy_R40": 76.6510523455154,
+    "Pedestrian_image/moderate_R40": 72.83387127106863,
+    "Pedestrian_image/hard_R40": 69.63411796605986,
+    "Cyclist_aos/easy_R40": 94.15488440938141,
+    "Cyclist_aos/moderate_R40": 75.8859583111742,
+    "Cyclist_aos/hard_R40": 72.37191313940838,
+    "Cyclist_3d/easy_R40": 87.87031771111067,
+    "Cyclist_3d/moderate_R40": 68.20183497741563,
+    "Cyclist_3d/hard_R40": 63.92422401467064,
+    "Cyclist_bev/easy_R40": 91.87113598518411,
+    "Cyclist_bev/moderate_R40": 71.69029101419054,
+    "Cyclist_bev/hard_R40": 67.39847429410729,
+    "Cyclist_image/easy_R40": 94.82965959458775,
+    "Cyclist_image/moderate_R40": 77.51732718919591,
+    "Cyclist_image/hard_R40": 73.9434702398752
+  },
+  "ap_r11_3d_strict": {
+    "Car": {
+      "easy": 87.0475,
+      "moderate": 77.2202,
+      "hard": 76.3715
+    },
+    "Pedestrian": {
+      "easy": 62.0912,
+      "moderate": 57.6585,
+      "hard": 52.996
+    },
+    "Cyclist": {
+      "easy": 83.8344,
+      "moderate": 67.701,
+      "hard": 63.1023
+    }
+  },
+  "results_sha256": "d2a83a38bdccf86e814d5a7ccbec8b7a840ab441d1c88a26436ddb37ae5a53db",
+  "elapsed_seconds": 133.02964675299881,
+  "finished_utc": "2026-10-31T14:16:51.837112+00:00",
+  "dsvt_encoder_mean": "fixed-order per-voxel sum (stable sort by voxel, torch.segment_reduce), then divide by count",
+  "implementation_sha256": {
+    "src/pipeline/fixed_order_dsvt.py": "dab9e9cea2385aaf8cf9391f4da656dc1f22838ef20631c058136c942585b7ea",
+    "scripts/run_fixed_order_dsvt.py": "d15a94d7ee318effdbe8f0a73b75cd785fa9412963049da0df5d06bd5b801b6b"
+  }
+}

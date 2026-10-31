@@ -9,7 +9,7 @@ from src.data.kitti_manifest import sha256
 from src.pipeline.active_scope import (
     ACTIVE_PRECISIONS, approved_scope, validate_active_inventory, require_active_study_gate)
 from src.pipeline.active_precision_contract import require_active_precision_contract
-from src.pipeline.order_free_harness import study_harness_from_spec
+from src.pipeline.fixed_order_dsvt import study_harness_from_spec
 
 _HISTORICAL_PLAN = historical.job_plan
 
@@ -56,6 +56,7 @@ def main():
                         "scripts/run_active_study.py", "src/pipeline/active_scope.py",
                         "src/pipeline/active_backends.py", "src/pipeline/lowered_backends.py",
                         "src/pipeline/lowered_kitti_backends.py", "src/pipeline/order_free_harness.py",
+                        "src/pipeline/fixed_order_dsvt.py",
                         "src/pipeline/active_precision_contract.py")})
                 output.write_text(json.dumps(record, indent=2) + "\n")
         return result
