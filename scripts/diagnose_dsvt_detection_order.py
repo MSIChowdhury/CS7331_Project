@@ -4,6 +4,7 @@ Runs the registered DSVT FP16 cell ten times on one frozen training frame and, f
 repeat whose order-sensitive box difference exceeds the 5 mm stability ceiling, reports the
 swapped rows, their scores and the order-free (nearest-centre) box difference.
 """
+import json
 from pathlib import Path
 import torch
 from src.pipeline.configurations import CONFIGURATIONS
