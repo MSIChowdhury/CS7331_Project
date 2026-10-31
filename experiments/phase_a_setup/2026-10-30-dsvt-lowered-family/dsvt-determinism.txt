@@ -1,0 +1,31 @@
+candidate bitwise repeat True | max|Δ| vs FP64 8.14596811693491e-06 | upstream max|Δ| vs FP64 7.295608519086727e-06
+upstream fp16 000095 bitwise-equal repeats vfe/b3d/dets 0/0/0 of 20 | order-free box 0.00035 score 0.00031 membership changes 0 | dets 23
+upstream fp16 000131 bitwise-equal repeats vfe/b3d/dets 0/0/0 of 20 | order-free box 0.00022 score 0.00027 membership changes 0 | dets 16
+fixed_vfe fp16 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 23
+fixed_vfe fp16 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 16
+fixed_vfe+deterministic_flag fp16 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 23
+fixed_vfe+deterministic_flag fp16 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 16
+upstream fp8 000095 bitwise-equal repeats vfe/b3d/dets 0/0/0 of 20 | order-free box 0.12344 score 0.03225 membership changes 0 | dets 24
+upstream fp8 000131 bitwise-equal repeats vfe/b3d/dets 0/0/2 of 20 | order-free box 0.00581 score 0.01362 membership changes 0 | dets 19
+fixed_vfe fp8 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 23
+fixed_vfe fp8 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 19
+fixed_vfe+deterministic_flag fp8 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 23
+fixed_vfe+deterministic_flag fp8 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 19
+upstream int8 000095 bitwise-equal repeats vfe/b3d/dets 0/0/0 of 20 | order-free box 0.22352 score 0.03287 membership changes 1 | dets 24
+upstream int8 000131 bitwise-equal repeats vfe/b3d/dets 0/0/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 20
+fixed_vfe int8 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 23
+fixed_vfe int8 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 20
+fixed_vfe+deterministic_flag int8 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 23
+fixed_vfe+deterministic_flag int8 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 20
+upstream fp4 000095 bitwise-equal repeats vfe/b3d/dets 0/0/1 of 20 | order-free box 0.04744 score 0.03019 membership changes 0 | dets 21
+upstream fp4 000131 bitwise-equal repeats vfe/b3d/dets 0/0/13 of 20 | order-free box 0.00677 score 0.00455 membership changes 0 | dets 14
+fixed_vfe fp4 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 22
+fixed_vfe fp4 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 14
+fixed_vfe+deterministic_flag fp4 000095 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 22
+fixed_vfe+deterministic_flag fp4 000131 bitwise-equal repeats vfe/b3d/dets 20/20/20 of 20 | order-free box 0.0 score 0.0 membership changes 0 | dets 14
+latency upstream 000095 vfe median/p95 ms [0.9789, 1.3698] | full forward median/p95 ms [96.646, 99.688]
+latency upstream 000131 vfe median/p95 ms [0.9809, 1.577] | full forward median/p95 ms [97.189, 100.29]
+latency fixed_vfe 000095 vfe median/p95 ms [1.1132, 1.4856] | full forward median/p95 ms [97.311, 100.291]
+latency fixed_vfe 000131 vfe median/p95 ms [1.1205, 1.7739] | full forward median/p95 ms [98.415, 100.618]
+latency fixed_vfe+deterministic_flag 000095 vfe median/p95 ms [1.2532, 1.5608] | full forward median/p95 ms [284.124, 316.98]
+latency fixed_vfe+deterministic_flag 000131 vfe median/p95 ms [28.8322, 45.9252] | full forward median/p95 ms [300.316, 322.952]

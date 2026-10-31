@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W4 done, 17/20 registered; W5 (DSVT FP8/INT8/FP4) blocked on a repeatability decision; A5 pending
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W4 done, 17/20 registered; W5 (DSVT FP8/INT8/FP4) blocked on a repeatability decision (deterministic-encoder fix shown feasible); A5 pending
 **Last updated:** 2026-10-30 (W4)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -98,6 +98,17 @@ Findings for the A5 package (not blockers):
   instruction proofs yet. Evidence: experiments/phase_a_setup/2026-10-30-dsvt-lowered-family/
   (blocked setup.json, dsvt-tier-jitter.txt); scripts/diagnose_dsvt_tier_jitter.py. No ceiling changed.
   LayerNorm-drift measurement (open issue) not yet done.
+- [x] **Option 1 feasibility — deterministic DSVT path (2026-10-31, diagnostic only).** The only
+  float atomic in the DSVT encoder is DynamicVoxelVFE's torch_scatter.scatter_mean. Replacing it with
+  the same mean summed in a fixed order (stable sort by voxel + torch.segment_reduce) makes encoder,
+  3D backbone and detections bitwise identical in 20/20 repeats × 2 frames for FP16/FP8/INT8/FP4
+  (upstream: 0/20 encoder-equal in every tier). Global torch.use_deterministic_algorithms adds nothing
+  and triples forward latency (≈97 → ≈290 ms), so it is rejected. Cost: VFE median 0.98 → 1.12 ms
+  (+0.14 ms, ~0.15% of the lowered forward); rounding error vs FP64 8.1e-6 (upstream 7.3e-6). The
+  backbone's duplicate-index set-to-voxel scatter_ was repeatable here, but that is only an observation,
+  not a guarantee, so the gate keeps checking it. Evidence: scripts/diagnose_dsvt_determinism.py,
+  experiments/phase_a_setup/2026-10-30-dsvt-lowered-family/dsvt-determinism.txt. Nothing changed in
+  the production path; awaiting Sameer's go-ahead.
 - [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
