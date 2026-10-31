@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W3 done (PointPillars FP4 built, not yet registered); six missing backend paths; A5 pending
-**Last updated:** 2026-10-30 (W3)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W3 done, 14/20 registered; six missing backend paths; A5 pending
+**Last updated:** 2026-10-30 (W3 + FP4 registration)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -62,9 +62,15 @@ Findings for the A5 package (not blockers):
   52.28→49.63 / 62.73→61.95; nuScenes mAP 44.70→39.24, NDS 58.28→54.75. Reported, not tuned.
   Disclosed: reference check now models the GEMM output dtype (79a NVFP4 writes BF16) after the
   first KITTI build stopped at blocks.0.7; threshold unchanged, unmodeled error recorded. Lowered
-  FP16 matches the TRT FP16 family within 0.04 pp. Not yet in the active dispatcher/inventory
-  (W6). Evidence: experiments/phase_a_setup/2026-10-30-pp-lowered-fp4-w3/README.md; ResultRows
+  FP16 matches the TRT FP16 family within 0.04 pp. Evidence: experiments/phase_a_setup/2026-10-30-pp-lowered-fp4-w3/README.md; ResultRows
   results/csvs/phase_a_pointpillars_lowered_family_accuracy.csv. Regressions: 311 passed, 26 warnings.
+- [x] W3 registration (2026-10-30): both PointPillars FP4 cells registered → **14/20** execution
+  cells. New src/pipeline/lowered_backends.py verifies lowered families and delegates all other
+  cells to the unchanged active_backends.py (pinned by W1 family records; a first attempt that
+  edited it was rejected by the smoke check and discarded). Review gate, real-frame dispatch smoke
+  on 12 cells (all equivalent) and 328 passed / 26 warnings. Evidence:
+  experiments/phase_a_setup/2026-10-30-pp-fp4-registration/README.md. Planner must add the lowered
+  FP16 matched-baseline jobs (W6).
 - [ ] W4 SECOND BF16/FP8/FP4 · [ ] W5 DSVT FP8/INT8/FP4
 - [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
 
@@ -91,9 +97,9 @@ Session checklist:
 
 | Configuration | Missing active native paths |
 |---|---|
-| PointPillars/KITTI | — (FP4 built 2026-10-30, registration pending) |
+| PointPillars/KITTI | — (FP4 registered 2026-10-30) |
 | SECOND/KITTI | BF16, FP8, FP4 |
-| PointPillars/nuScenes | — (FP4 built 2026-10-30, registration pending) |
+| PointPillars/nuScenes | — (FP4 registered 2026-10-30) |
 | DSVT/KITTI | FP8, INT8, FP4 |
 
 Execution registration is 12/20 (includes historical PointPillars weighted fallbacks); reviewed measurement contracts remain 0/20. New matched native PointPillars families await integration and comparison/tactic policy acceptance. Active commands and evidence: experiments/phase_a_setup/2026-10-07-five-native-scope/README.md, approval.json, inventory.json, compute_estimate.json, plan/run.json, contract-audit/contract.json and review.json.

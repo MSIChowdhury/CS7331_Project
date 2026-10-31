@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import torch
 from src.data.kitti_manifest import sha256
-from src.pipeline.active_backends import active_harness_from_spec
+from src.pipeline.lowered_backends import lowered_harness_from_spec
 from src.pipeline.active_scope import validate_active_inventory
 from src.pipeline.configurations import CONFIGURATIONS
 from src.pipeline.precision_contract import checked_json
@@ -36,7 +36,7 @@ def main():
             for tier, evidence in entry["precision"].items():
                 if evidence["status"] != "passed":
                     continue
-                harness = active_harness_from_spec(spec, tier, args.root.resolve(), evidence)
+                harness = lowered_harness_from_spec(spec, tier, args.root.resolve(), evidence)
                 harness.remove_diagnostics()
                 for frame in frames:
                     # nuScenes study loaders index validation only; calibration tokens use the training reader.
@@ -58,6 +58,7 @@ def main():
               "study_results": False, "phase_b_ready": False, "latency": "not benchmarked",
               "implementation_sha256": {str(p): sha256(p) for p in (
                   Path("scripts/check_active_dispatch.py"), Path("src/pipeline/active_backends.py"),
+                  Path("src/pipeline/lowered_backends.py"),
                   Path("src/pipeline/stage_harness.py"))}}
     (args.output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
 

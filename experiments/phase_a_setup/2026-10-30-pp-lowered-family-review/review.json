@@ -1,0 +1,115 @@
+{
+  "timestamp_utc": "2026-10-31T02:39:56.278005+00:00",
+  "status": "passed",
+  "kind": "lowered_pointpillars_family_review",
+  "configurations": {
+    "pointpillars_kitti": {
+      "setup": {
+        "path": "experiments/phase_a_setup/2026-10-30-pp-kitti-lowered-family/setup.json",
+        "sha256": "ca057f4b3709829d062d7ec1acf524f9cb58f6c0b594ffbc65b686ac237ed546"
+      },
+      "accuracy": {
+        "path": "experiments/phase_a_setup/2026-10-30-pp-kitti-lowered-accuracy/accuracy.json",
+        "sha256": "b5c9d9e721baec8caa0d8b41a496bff8f819762995e93b7b2c7b2cc1b6ea3118"
+      },
+      "validation_frames": 3769,
+      "tiers": {
+        "fp16": {
+          "operators": 19,
+          "max_rel_l2_vs_restored_operands": 7.315906987059861e-05,
+          "max_rel_l2_vs_fp32_output_reference": 0.00044206282473169267,
+          "gemm_output_dtype": "torch.float16",
+          "stage_check_frames": 2,
+          "executed_opcode": "HMMA.16816.F32",
+          "native_instruction_execution_sum": 16341248,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-30-pp-kitti-lowered-instructions/kitti-fp16/proof.json",
+            "sha256": "4c687b7bc2c51e7295d6dd4541dc7a740ba320ae707609239189de0f121fbbe1"
+          },
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 77.2286
+          }
+        },
+        "fp4": {
+          "operators": 19,
+          "max_rel_l2_vs_restored_operands": 4.266307587386109e-05,
+          "max_rel_l2_vs_fp32_output_reference": 0.0031833790708333254,
+          "gemm_output_dtype": "torch.bfloat16",
+          "stage_check_frames": 2,
+          "executed_opcode": "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X",
+          "native_instruction_execution_sum": 5293824,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-30-pp-kitti-lowered-instructions/kitti-fp4/proof.json",
+            "sha256": "87156d853499b77433546b4f8314f8303da35b834ee63977f5bb109f5790496f"
+          },
+          "full_accuracy": {
+            "Car_moderate_3d_AP_R11_percent": 76.3793
+          }
+        }
+      }
+    },
+    "pointpillars_nuscenes": {
+      "setup": {
+        "path": "experiments/phase_a_setup/2026-10-30-pp-nuscenes-lowered-family/setup.json",
+        "sha256": "e94c30c884fffae1e146ed31f227dbc01bbfb1546f97c29d58f527119c71deab"
+      },
+      "accuracy": {
+        "path": "experiments/phase_a_setup/2026-10-30-pp-nuscenes-lowered-accuracy/accuracy.json",
+        "sha256": "b7929d63685cbfd9140e3c0a488d0b625abaf2901783ed933290de7c198d701b"
+      },
+      "validation_frames": 6019,
+      "tiers": {
+        "fp16": {
+          "operators": 19,
+          "max_rel_l2_vs_restored_operands": 5.2691764722112566e-05,
+          "max_rel_l2_vs_fp32_output_reference": 0.0003289465676061809,
+          "gemm_output_dtype": "torch.float16",
+          "stage_check_frames": 2,
+          "executed_opcode": "HMMA.16816.F32",
+          "native_instruction_execution_sum": 18350080,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-30-pp-nuscenes-lowered-instructions/nuscenes-fp16/proof.json",
+            "sha256": "4194ebe811f7d9b043eb05e29329eebf8b8eaf4379fe667deef92a951c93dedd"
+          },
+          "full_accuracy": {
+            "mAP_percent": 44.698509358075,
+            "NDS_percent": 58.28132224719062
+          }
+        },
+        "fp4": {
+          "operators": 19,
+          "max_rel_l2_vs_restored_operands": 4.550772791844793e-05,
+          "max_rel_l2_vs_fp32_output_reference": 0.002685274463146925,
+          "gemm_output_dtype": "torch.bfloat16",
+          "stage_check_frames": 2,
+          "executed_opcode": "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X",
+          "native_instruction_execution_sum": 6045696,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-30-pp-nuscenes-lowered-instructions/nuscenes-fp4/proof.json",
+            "sha256": "8470f26dedcd694b039a7bc4f5282b7c9718f0fca4b5da9ed2badd4d4c33c900"
+          },
+          "full_accuracy": {
+            "mAP_percent": 39.2415791058397,
+            "NDS_percent": 54.75306182530571
+          }
+        }
+      }
+    }
+  },
+  "regression_tests": {
+    "passed": 311,
+    "warnings": 26,
+    "log": {
+      "path": "experiments/phase_a_setup/2026-10-30-pp-lowered-fp4-w3/full-tests.txt",
+      "sha256": "a297f68cd6933609d2a604b7f3c3eb4dcf3d7be0f5fd3c89f8ab00e7062e7227"
+    }
+  },
+  "comparison_policy": "FP4 compares only against this family's lowered FP16 (decision D1)",
+  "implementation_sha256": {
+    "/workspace/scripts/review_lowered_pointpillars.py": "1d46f9647d97f304ded60fb38a137df9d0201807d94c5ce7b41e5f8e8927c0bf"
+  },
+  "reviewed_measurement_contract_cells": 0,
+  "phase_b_ready": false,
+  "study_results": false,
+  "latency": "not benchmarked"
+}

@@ -9,7 +9,7 @@ from src.data.kitti_manifest import sha256
 from src.pipeline.active_scope import (
     ACTIVE_PRECISIONS, approved_scope, validate_active_inventory, require_active_study_gate)
 from src.pipeline.active_precision_contract import require_active_precision_contract
-from src.pipeline.active_backends import active_harness_from_spec
+from src.pipeline.lowered_backends import lowered_harness_from_spec
 
 _HISTORICAL_PLAN = historical.job_plan
 
@@ -36,7 +36,7 @@ def main():
     replacements = {"PRECISIONS": ACTIVE_PRECISIONS, "job_plan": job_plan,
         "require_study_gate": require_active_study_gate,
         "require_precision_contract": require_active_precision_contract,
-        "study_harness_from_spec": active_harness_from_spec}
+        "study_harness_from_spec": lowered_harness_from_spec}
     originals = {name: getattr(historical, name) for name in replacements}
     try:
         for name, value in replacements.items(): setattr(historical, name, value)
@@ -54,7 +54,7 @@ def main():
                 record.setdefault("implementation_sha256", {}).update({
                     name: sha256(Path(name)) for name in (
                         "scripts/run_active_study.py", "src/pipeline/active_scope.py",
-                        "src/pipeline/active_backends.py",
+                        "src/pipeline/active_backends.py", "src/pipeline/lowered_backends.py",
                         "src/pipeline/active_precision_contract.py")})
                 output.write_text(json.dumps(record, indent=2) + "\n")
         return result
