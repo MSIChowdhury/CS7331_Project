@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W3 done, 14/20 registered; six missing backend paths; A5 pending
-**Last updated:** 2026-10-30 (W3 + FP4 registration)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W4 done, 17/20 registered; three missing (DSVT FP8/INT8/FP4); A5 pending
+**Last updated:** 2026-10-30 (W4)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -71,7 +71,20 @@ Findings for the A5 package (not blockers):
   on 12 cells (all equivalent) and 328 passed / 26 warnings. Evidence:
   experiments/phase_a_setup/2026-10-30-pp-fp4-registration/README.md. Planner must add the lowered
   FP16 matched-baseline jobs (W6).
-- [ ] W4 SECOND BF16/FP8/FP4 · [ ] W5 DSVT FP8/INT8/FP4
+- [x] W4 SECOND BF16/FP8/FP4 (2026-10-30): lowered {FP16, BF16, FP8, FP4} family, 26/26 operators
+  (12 sparse gather-GEMM + 14 dense) per tier, per-operator reference ≤1.4e-4, stage checks
+  equivalent, Nsight 26/26 executed HMMA F32 / HMMA BF16 / QMMA E4M3 / OMMA E2M1. Full KITTI
+  validation, Car/Ped/Cyc moderate R11: FP16 78.62/52.97/67.13, BF16 78.64/52.92/67.18,
+  FP8 78.54/53.02/64.98, FP4 72.85/47.81/54.32 (FP4 −5.77/−5.16/−12.80 pp vs matched FP16).
+  Lowered FP16 matches spconv FP16 within 0.01 pp. Registered → **17/20**; new dispatcher layer
+  src/pipeline/lowered_kitti_backends.py (lowered_backends.py pinned by W3); 15-cell smoke passed;
+  345 passed / 26 warnings. Evidence: experiments/phase_a_setup/2026-10-30-second-lowered-w4/README.md.
+- [ ] **Blocker for W5 — needs Sameer:** frozen stage_harness.py compares DSVT detections in output
+  order; two near-tied detections (scores 0.96484/0.96481) swap order between identical runs, so the
+  registered DSVT FP16 cell fails "repeat jitter exceeds the setup stability ceiling" (order-free
+  box difference 0.35 mm vs 5 mm ceiling). Reproduce: scripts/diagnose_dsvt_detection_order.py.
+  No ceiling changed.
+- [ ] W5 DSVT FP8/INT8/FP4
 - [ ] W6 20 contracts · [ ] W7 A5 package (stop for Sameer)
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
@@ -98,7 +111,7 @@ Session checklist:
 | Configuration | Missing active native paths |
 |---|---|
 | PointPillars/KITTI | — (FP4 registered 2026-10-30) |
-| SECOND/KITTI | BF16, FP8, FP4 |
+| SECOND/KITTI | — (BF16/FP8/FP4 registered 2026-10-30) |
 | PointPillars/nuScenes | — (FP4 registered 2026-10-30) |
 | DSVT/KITTI | FP8, INT8, FP4 |
 
