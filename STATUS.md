@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **stopped for Sameer's A5 decision**; Phase B gate refuses
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B gates open, no Phase B run started (awaits go-ahead)
 **Last updated:** 2026-11-01 (W7)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -170,6 +170,14 @@ Findings for the A5 package (not blockers):
   A5 decisions for Sameer: (1) accept the 20 contracts; (2) accept the bounded shape/tactic accumulator policy
   (recommended: as stated, no extrapolation); (3) lowered latency for E1–E4 within-family (recommended) or
   option 3; (4) housekeeping of the two untracked items.
+- [x] **A5 passed (2026-11-01).** Sameer: "Accept all four as recommended, keep both untracked". Recorded by
+  scripts/record_a5_review.py in experiments/phase_a_setup/2026-11-01-a5-review/ (review.json; reviewed
+  inventory.json = **current active inventory**; reviewed contract.json, 20/20 study-ready). Contracts accepted;
+  accumulator policy accepted as bounded (captured shape only, never extrapolated); lowered cells used for E1–E4
+  latency within-family, always with production FP16 time and lowered/production ratio (option 3 not taken);
+  2026-10-03-dsvt/ and project_description.pdf stay untracked. Both gates pass; pre-review inventory and altered
+  contracts still refused. Planner: 26 jobs, planned only. 403 passed / 26 warnings.
+- [ ] Phase B characterization: not started; awaiting Sameer's go-ahead.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
