@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 (20 measurement contracts) started, blocked on two decisions for Sameer; A5 pending
-**Last updated:** 2026-10-31 (W5)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready; shape/tactic policy + contract review await A5); next W7 A5 package; A5 pending
+**Last updated:** 2026-10-31 (W6)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -128,7 +128,7 @@ Findings for the A5 package (not blockers):
   experiments/phase_a_setup/2026-10-31-dsvt-w5/README.md; ResultRows
   results/csvs/phase_a_dsvt_lowered_family_accuracy.csv, phase_a_dsvt_native_fixed_order_accuracy.csv.
   No figure: accuracy tables are Phase A evidence, not FIGURES.md items.
-- [ ] **W6 20 contracts — started 2026-10-31, blocked on two decisions (needs Sameer).**
+- [x] **W6 blockers found 2026-10-31 (resolved below).**
   (1) The contract gate rejects typed-module evidence, and the native DSVT FP16/BF16 cells have no
   per-operator instruction proofs (the fused nn.MultiheadAttention path hides in_proj/out_proj).
   (2) Diagnostic forward medians on one frozen training frame (not a study result;
@@ -137,7 +137,28 @@ Findings for the A5 package (not blockers):
   production FP16 (PP KITTI 7.2 TRT vs 17.8 lowered FP16 vs 33.3 FP4 ms; SECOND 9.3 / 32.2 / FP8 40.9 /
   FP4 51.5; PP nuScenes 26.7 / 40.6 / FP4 55.5; DSVT native 24.7 / lowered FP16 100 / FP8 128 / INT8 148 /
   FP4 160). torch.profiler: the lowering's casts, copies, padding and FP32 im2col dominate, not the GEMMs.
-  E1–E4 latency on the 10 lowered cells would mostly measure this glue. Nothing changed yet.
+  E1–E4 latency on the 8 lowered cells (I first miscounted them as 10) would mostly measure this glue. Nothing changed yet.
+- [x] **W6 measurement contracts (2026-10-31).** Sameer chose "Time-boxed optimization" and "Prove native path".
+  (a) src/pipeline/fast_lowering.py (operand-first glue: cast/quantize before im2col/gather, one operand write;
+  FP4 packer with a once-per-device check) is bitwise identical to the W2 glue at every operator and detection
+  (4 frozen training frames × 12 tiers); stage checks, 12 proofs and full accuracy re-run — AP identical in all
+  12 tiers. Diagnostic forward medians, lowered FP16 old → new: PP KITTI 17.8 → 10.2, SECOND 32.2 → 14.9,
+  PP nuScenes 40.6 → 31.0, DSVT 100 → 47.4 ms (production FP16 7.1 / 9.3 / 26.4 / 24.4); lowered tiers now
+  0.9–1.25× their matched FP16 (e.g. SECOND FP8 13.7 vs 14.9). Remaining gap is explicit im2col; stopped inside
+  the time box. (b) src/pipeline/native_dsvt.py: explicit Q/K/V/output projections, 78/78 per-operator proofs
+  for native DSVT FP16/BF16 (FP32 accumulation), latency unchanged; accuracy re-run (Car 77.22 / 77.24,
+  within 0.13 pp of the fused module on every class). (c) scripts/audit_w6_contract.py: 20/20 cells
+  evidence-complete (coverage, native arithmetic, per-operator accumulator map, normalization, fallback,
+  accuracy, production boundary, D1 comparison, shape/tactic scope, image); accumulator policy and contract
+  review "pending" → gate still refuses Phase B. INT8 split stated: PP KITTI 13 IMMA+IDP / 5 IMMA / 1 IDP,
+  nuScenes 13 / 6 / 0; SECOND, DSVT IMMA only. (d) Planner: 26 jobs (20 cells + 6 matched FP16 baselines,
+  `--matched-baseline TIER`), image pinned per job (SECOND spconv: bmq:sparse-int8). Top-level dispatcher
+  src/pipeline/active_dispatch.py. Smoke: 20 cells + 6 baselines × 2 frames passed. 394 passed / 26 warnings.
+  Current inventory: experiments/phase_a_setup/2026-10-31-native-dsvt-registration/inventory.json.
+  Evidence: experiments/phase_a_setup/2026-10-31-w6/README.md. ResultRows:
+  results/csvs/phase_a_lowered_operand_first_accuracy.csv, phase_a_dsvt_native_explicit_accuracy.csv.
+  For A5 (Sameer): review shape/tactic accumulator policy and contracts; decide whether lowered latency
+  (1.2–1.9× production FP16) is used for E1–E4 or limited to accuracy/instruction analysis (option 3).
 - [ ] W7 A5 package (stop for Sameer)
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**

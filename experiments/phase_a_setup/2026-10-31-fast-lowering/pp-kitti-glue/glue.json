@@ -1,0 +1,203 @@
+{
+  "timestamp_utc": "2026-11-01T00:16:57.401543+00:00",
+  "status": "passed",
+  "kind": "lowering_glue_equivalence",
+  "configuration": "pointpillars_kitti",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "precisions": [
+    "fp16",
+    "fp4"
+  ],
+  "setup_path": "experiments/phase_a_setup/2026-10-30-pp-kitti-lowered-family/setup.json",
+  "setup_sha256": "ca057f4b3709829d062d7ec1acf524f9cb58f6c0b594ffbc65b686ac237ed546",
+  "frames": [
+    "000095",
+    "000131",
+    "000142",
+    "000198"
+  ],
+  "frame_role": "frozen training calibration identities",
+  "lowering_glue": "operand-first: tier-dtype cast/quantize before im2col/gather, one padded-operand write; FP4 activation packing with a once-per-device SM120 check (fast_lowering v1)",
+  "reference_glue": "W2 matrix_lowering.py / sparse_lowering.py forward (pinned)",
+  "comparison": "bitwise (torch.equal, dtype and shape) per operator call and per detection tensor",
+  "tiers": {
+    "fp16": {
+      "status": "passed",
+      "operators": 19,
+      "equivalence": [
+        {
+          "frame": "000095",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 23
+        },
+        {
+          "frame": "000131",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 26
+        },
+        {
+          "frame": "000142",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 28
+        },
+        {
+          "frame": "000198",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 16
+        }
+      ],
+      "pipeline_checks": [
+        {
+          "frame": "000095",
+          "status": "passed",
+          "actual_openpcdet_forward_equivalent": true,
+          "all_stage_ablations_equivalent": true,
+          "isolated_nms_equivalent": true,
+          "diagnostic_hooks_removed": true,
+          "detections": 23,
+          "numerical_check": {
+            "native_repeat_max_abs_change": {
+              "pred_boxes": 0.0,
+              "pred_scores": 0.0
+            },
+            "equivalence_atol": {
+              "pred_boxes": 1e-06,
+              "pred_scores": 1e-06
+            },
+            "equivalence_rtol": 1e-05,
+            "label_and_detection_count": "exact",
+            "method": "Independent wrapper inference compared with staged and ablated execution",
+            "detection_pairing": "per-label minimum-cost assignment on box centres"
+          }
+        },
+        {
+          "frame": "000131",
+          "status": "passed",
+          "actual_openpcdet_forward_equivalent": true,
+          "all_stage_ablations_equivalent": true,
+          "isolated_nms_equivalent": true,
+          "diagnostic_hooks_removed": true,
+          "detections": 26,
+          "numerical_check": {
+            "native_repeat_max_abs_change": {
+              "pred_boxes": 0.0,
+              "pred_scores": 0.0
+            },
+            "equivalence_atol": {
+              "pred_boxes": 1e-06,
+              "pred_scores": 1e-06
+            },
+            "equivalence_rtol": 1e-05,
+            "label_and_detection_count": "exact",
+            "method": "Independent wrapper inference compared with staged and ablated execution",
+            "detection_pairing": "per-label minimum-cost assignment on box centres"
+          }
+        }
+      ]
+    },
+    "fp4": {
+      "status": "passed",
+      "operators": 19,
+      "equivalence": [
+        {
+          "frame": "000095",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 25
+        },
+        {
+          "frame": "000131",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 29
+        },
+        {
+          "frame": "000142",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 22
+        },
+        {
+          "frame": "000198",
+          "operators_bitwise_equal": 19,
+          "operator_calls": 19,
+          "detections_bitwise_equal": true,
+          "detections": 13
+        }
+      ],
+      "pipeline_checks": [
+        {
+          "frame": "000095",
+          "status": "passed",
+          "actual_openpcdet_forward_equivalent": true,
+          "all_stage_ablations_equivalent": true,
+          "isolated_nms_equivalent": true,
+          "diagnostic_hooks_removed": true,
+          "detections": 25,
+          "numerical_check": {
+            "native_repeat_max_abs_change": {
+              "pred_boxes": 0.0,
+              "pred_scores": 0.0
+            },
+            "equivalence_atol": {
+              "pred_boxes": 1e-06,
+              "pred_scores": 1e-06
+            },
+            "equivalence_rtol": 1e-05,
+            "label_and_detection_count": "exact",
+            "method": "Independent wrapper inference compared with staged and ablated execution",
+            "detection_pairing": "per-label minimum-cost assignment on box centres"
+          }
+        },
+        {
+          "frame": "000131",
+          "status": "passed",
+          "actual_openpcdet_forward_equivalent": true,
+          "all_stage_ablations_equivalent": true,
+          "isolated_nms_equivalent": true,
+          "diagnostic_hooks_removed": true,
+          "detections": 29,
+          "numerical_check": {
+            "native_repeat_max_abs_change": {
+              "pred_boxes": 0.0,
+              "pred_scores": 0.0
+            },
+            "equivalence_atol": {
+              "pred_boxes": 1e-06,
+              "pred_scores": 1e-06
+            },
+            "equivalence_rtol": 1e-05,
+            "label_and_detection_count": "exact",
+            "method": "Independent wrapper inference compared with staged and ablated execution",
+            "detection_pairing": "per-label minimum-cost assignment on box centres"
+          }
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 7.139427215006435,
+  "implementation_sha256": {
+    "scripts/check_fast_lowering.py": "d177b57f93076f53dae538baea68d10073165fc2cdcda7f8d67ba691b0abaea9",
+    "src/pipeline/fast_lowering.py": "4912c58c0d7d8003572484f0bc4c0a8db5de1dec8373356af48b65078aeeef18",
+    "scripts/run_fast_lowering.py": "ffe9330dca5becf8a12b0be8282168468e6ebaa92c3c13644dfbc4f60ff310a7",
+    "src/pipeline/native/nvfp4_packed_cached.cpp": "e653b286bfcee640e1b52792c593ea0dd85526ba38289a3b1443d32a8fbb42d0",
+    "src/pipeline/native/nvfp4_packed.cu": "e03971b5c0785d905658c2a1a8bebbce386dd75e925efe8940435db17e6a95dd",
+    "src/pipeline/matrix_lowering.py": "bd42c2ae953808e5d30b38c65b86b7e8a26330fae220d09ad7ed9b6484856ae4",
+    "src/pipeline/sparse_lowering.py": "8db4d77aa0ad2bf8c8c9cd5898a242203b7048584f69e10c0bdfb705bb72c08c",
+    "src/pipeline/lowered_family.py": "3134420ab94394e0b2a61cd66cf36c4be70a7f22d082989f2e0d19480f2da14b",
+    "src/pipeline/order_free_harness.py": "d56b66952195a605f9b8292da95dc0595871c5fb99b7449a785b6924cd0ff54a",
+    "src/pipeline/stage_harness.py": "3685e4c03cc5cc432e2dcbb1d0619874cc2809285539db96024d6467cb7a630d"
+  }
+}

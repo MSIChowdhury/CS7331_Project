@@ -1,0 +1,318 @@
+{
+  "timestamp_utc": "2026-11-01T01:35:20.242643+00:00",
+  "status": "passed",
+  "kind": "fast_lowering_family_review",
+  "lowering_glue": "operand-first: tier-dtype cast/quantize before im2col/gather, one padded-operand write; FP4 activation packing with a once-per-device SM120 check (fast_lowering v1)",
+  "configurations": {
+    "pointpillars_kitti": {
+      "setup": {
+        "path": "experiments/phase_a_setup/2026-10-30-pp-kitti-lowered-family/setup.json",
+        "sha256": "ca057f4b3709829d062d7ec1acf524f9cb58f6c0b594ffbc65b686ac237ed546"
+      },
+      "glue": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-glue/glue.json",
+        "sha256": "4c07336117b14c35e2157da8fb67f7f24436342ae9fee33d62da81563d9b9523"
+      },
+      "accuracy": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-accuracy/accuracy.json",
+        "sha256": "f160ea5297e45a2184a66066b9b85835c54415a27c165d86008d74fb18f47d2f"
+      },
+      "validation_frames": 3769,
+      "tiers": {
+        "fp16": {
+          "operators": 19,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "HMMA.16816.F32"
+          ],
+          "native_instruction_execution_sum": 16341248,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-instructions/kitti-fp16/proof.json",
+            "sha256": "2727d952e7bb92942730bc2a554e81003b80d15a809dab64d065a6bdde15d8ff"
+          },
+          "full_accuracy": {
+            "Car": 77.2286,
+            "Pedestrian": 52.2796,
+            "Cyclist": 62.7272
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "fp4": {
+          "operators": 19,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+          ],
+          "native_instruction_execution_sum": 5293824,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-instructions/kitti-fp4/proof.json",
+            "sha256": "177e67abca5041b329f0efb33e906effb00680abc1c745ae7fb31bb0f85872aa"
+          },
+          "full_accuracy": {
+            "Car": 76.3793,
+            "Pedestrian": 49.6254,
+            "Cyclist": 61.953
+          },
+          "identical_to_w2_glue_accuracy": true
+        }
+      }
+    },
+    "pointpillars_nuscenes": {
+      "setup": {
+        "path": "experiments/phase_a_setup/2026-10-30-pp-nuscenes-lowered-family/setup.json",
+        "sha256": "e94c30c884fffae1e146ed31f227dbc01bbfb1546f97c29d58f527119c71deab"
+      },
+      "glue": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-nuscenes-glue/glue.json",
+        "sha256": "67ba8e21cd6a79b0ebc05fed3528d1ad161bae74a0d892369fad289badfc38ab"
+      },
+      "accuracy": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-nuscenes-accuracy/accuracy.json",
+        "sha256": "6d88afda8a4ff87da2c02597429be9ffd2c7792ad2ea115b2c4273e4dca4f883"
+      },
+      "validation_frames": 6019,
+      "tiers": {
+        "fp16": {
+          "operators": 19,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "HMMA.16816.F32"
+          ],
+          "native_instruction_execution_sum": 18350080,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-nuscenes-instructions/nuscenes-fp16/proof.json",
+            "sha256": "7f992ef75d3f2f23ec3b5c17ea9861780ca2c00b94003d1e0ac4134567554720"
+          },
+          "full_accuracy": {
+            "mAP": 44.698509358075,
+            "NDS": 58.28132224719062
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "fp4": {
+          "operators": 19,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+          ],
+          "native_instruction_execution_sum": 6045696,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-nuscenes-instructions/nuscenes-fp4/proof.json",
+            "sha256": "fc6d6e92d1ad22e51ac44d19121b841d08cfe919d595f52a62c223012dcb9150"
+          },
+          "full_accuracy": {
+            "mAP": 39.2415791058397,
+            "NDS": 54.75306182530571
+          },
+          "identical_to_w2_glue_accuracy": true
+        }
+      }
+    },
+    "second_kitti": {
+      "setup": {
+        "path": "experiments/phase_a_setup/2026-10-30-second-lowered-family/setup.json",
+        "sha256": "aca06a761628ae9c485276688fca68dd6c9f6eed4f892dd9caa3e175bd61d1b9"
+      },
+      "glue": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-glue/glue.json",
+        "sha256": "84210a4e1f04b508275d4fe89d6addab9eb6eb3620f4c8708aea91057dc067d0"
+      },
+      "accuracy": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-accuracy/accuracy.json",
+        "sha256": "2ec9022ead2e0feb73e97b1f52711da06c74b90a1f8b6afb0e59b2887e8ce3df"
+      },
+      "validation_frames": 3769,
+      "tiers": {
+        "fp16": {
+          "operators": 26,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "HMMA.16816.F32"
+          ],
+          "native_instruction_execution_sum": 40393952,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-instructions/kitti-fp16/proof.json",
+            "sha256": "2b6888115dbe19fc5684a7de209f4ac359ee9ce8395950650db1d2311f76a010"
+          },
+          "full_accuracy": {
+            "Car": 78.6193,
+            "Pedestrian": 52.9746,
+            "Cyclist": 67.1265
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "bf16": {
+          "operators": 26,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "HMMA.16816.F32.BF16"
+          ],
+          "native_instruction_execution_sum": 40393952,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-instructions/kitti-bf16/proof.json",
+            "sha256": "eac29d39942da1bc551fc5e4461891548684cd0332c7e91daea64eeafc43a70e"
+          },
+          "full_accuracy": {
+            "Car": 78.6385,
+            "Pedestrian": 52.9195,
+            "Cyclist": 67.1798
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "fp8": {
+          "operators": 26,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "QMMA.16832.F32.E4M3.E4M3"
+          ],
+          "native_instruction_execution_sum": 19693760,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-instructions/kitti-fp8/proof.json",
+            "sha256": "7c1cd83f30a4e450d4b86c1cc5d193b8b0ddc65e52af0d3ec343382edbab25fd"
+          },
+          "full_accuracy": {
+            "Car": 78.5444,
+            "Pedestrian": 53.0245,
+            "Cyclist": 64.9826
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "fp4": {
+          "operators": 26,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+          ],
+          "native_instruction_execution_sum": 11326720,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-instructions/kitti-fp4/proof.json",
+            "sha256": "2c459bd26b05a16d3283dbda53c60770a97ab22eaf99cfc684eec5452c3ad877"
+          },
+          "full_accuracy": {
+            "Car": 72.8509,
+            "Pedestrian": 47.8139,
+            "Cyclist": 54.3235
+          },
+          "identical_to_w2_glue_accuracy": true
+        }
+      }
+    },
+    "dsvt_kitti": {
+      "setup": {
+        "path": "experiments/phase_a_setup/2026-10-31-dsvt-lowered-family/setup.json",
+        "sha256": "a6963e0b3b643189ae6fa4514d4b0ca4ddcd87edc85b50969f5c6caa351a363a"
+      },
+      "glue": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-glue/glue.json",
+        "sha256": "733639b603b827674c6832d231c9618716ad4288569738b8bfb9fa615f049d42"
+      },
+      "accuracy": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-accuracy/accuracy.json",
+        "sha256": "287dd303b14f1c93000e3affcc8c71e005fe27a37bae5038cd8e91f6315eff33"
+      },
+      "validation_frames": 3769,
+      "tiers": {
+        "fp16": {
+          "operators": 78,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "HMMA.16816.F32"
+          ],
+          "native_instruction_execution_sum": 136542720,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-instructions/kitti-fp16/proof.json",
+            "sha256": "3a8b1a6efa6fcd730d80b1dba4f670a524c150888deb5ea7c73d2818d6091683"
+          },
+          "full_accuracy": {
+            "Car": 77.2565,
+            "Pedestrian": 57.6833,
+            "Cyclist": 67.7262
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "fp8": {
+          "operators": 78,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "QMMA.16832.F32.E4M3.E4M3"
+          ],
+          "native_instruction_execution_sum": 68324352,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-instructions/kitti-fp8/proof.json",
+            "sha256": "bff753d0c107e57ad8636454efe18c056a3498e6a82a00b5c4ff3ca0708b8554"
+          },
+          "full_accuracy": {
+            "Car": 76.7526,
+            "Pedestrian": 57.192,
+            "Cyclist": 67.6738
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "int8": {
+          "operators": 78,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "IMMA.16832.S8.S8.SAT"
+          ],
+          "native_instruction_execution_sum": 71339008,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-instructions/kitti-int8/proof.json",
+            "sha256": "e5cecdcc9aca63b8f3122aaf48526310fb1c7f30fea1005a3d2ae71f569fc00f"
+          },
+          "full_accuracy": {
+            "Car": 71.4488,
+            "Pedestrian": 55.6683,
+            "Cyclist": 66.3127
+          },
+          "identical_to_w2_glue_accuracy": true
+        },
+        "fp4": {
+          "operators": 78,
+          "equivalence_frames": 4,
+          "stage_check_frames": 2,
+          "executed_opcodes": [
+            "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+          ],
+          "native_instruction_execution_sum": 35696128,
+          "proof": {
+            "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-instructions/kitti-fp4/proof.json",
+            "sha256": "6ce02aaf32370bfd8ac9cc6d81a35f8e4a11d699af2780c166794ca0a0956eb4"
+          },
+          "full_accuracy": {
+            "Car": 75.6743,
+            "Pedestrian": 56.8233,
+            "Cyclist": 68.3085
+          },
+          "identical_to_w2_glue_accuracy": true
+        }
+      }
+    }
+  },
+  "regression_tests": {
+    "passed": 393,
+    "warnings": 26,
+    "log": {
+      "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/full-tests.txt",
+      "sha256": "3d36eddd8d28d8fd8e2974f507e83ccaee75ad40d6f98a5439ec858f8b1c567f"
+    }
+  },
+  "comparison_policy": "Each tier compares only against its own family's lowered FP16 (decision D1)",
+  "implementation_sha256": {
+    "/workspace/scripts/review_fast_lowering.py": "59d5c932011c7a26f9201f2c3d616ede2aad64b65578812a9f302269de3af2e5"
+  },
+  "reviewed_measurement_contract_cells": 0,
+  "phase_b_ready": false,
+  "study_results": false,
+  "latency": "not benchmarked"
+}

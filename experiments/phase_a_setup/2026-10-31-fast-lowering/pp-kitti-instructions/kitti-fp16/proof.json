@@ -1,0 +1,455 @@
+{
+  "timestamp_utc": "2026-11-01T00:18:00.612359+00:00",
+  "status": "passed",
+  "configuration": "pointpillars_kitti",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "precision": "fp16",
+  "setup_sha256": "ca057f4b3709829d062d7ec1acf524f9cb58f6c0b594ffbc65b686ac237ed546",
+  "frame": "000095",
+  "warmup_calls": 10,
+  "native_weighted_kernel_count": 19,
+  "weighted_fallbacks": [],
+  "kernels": [
+    {
+      "logical_operator": "backbone_2d.blocks.0.1",
+      "kernels": [
+        {
+          "kernel_id": 0,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 964224,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.0.10",
+      "kernels": [
+        {
+          "kernel_id": 3,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 964224,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.0.4",
+      "kernels": [
+        {
+          "kernel_id": 1,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 964224,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.0.7",
+      "kernels": [
+        {
+          "kernel_id": 2,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 964224,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.1.1",
+      "kernels": [
+        {
+          "kernel_id": 5,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 16,
+      "executed_native_instruction_sites": 16,
+      "native_instruction_execution_sum": 483840,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.1.10",
+      "kernels": [
+        {
+          "kernel_id": 8,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x128_32x5_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 967680,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.1.13",
+      "kernels": [
+        {
+          "kernel_id": 9,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x128_32x5_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 967680,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.1.16",
+      "kernels": [
+        {
+          "kernel_id": 10,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x128_32x5_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 967680,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.1.4",
+      "kernels": [
+        {
+          "kernel_id": 6,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x128_32x5_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 967680,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.1.7",
+      "kernels": [
+        {
+          "kernel_id": 7,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x128_32x5_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 967680,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.2.1",
+      "kernels": [
+        {
+          "kernel_id": 12,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x128_64x3_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 128,
+      "executed_native_instruction_sites": 128,
+      "native_instruction_execution_sum": 497664,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.2.10",
+      "kernels": [
+        {
+          "kernel_id": 15,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x256_32x4_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 1032192,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.2.13",
+      "kernels": [
+        {
+          "kernel_id": 16,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x256_32x4_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 1032192,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.2.16",
+      "kernels": [
+        {
+          "kernel_id": 17,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x256_32x4_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 1032192,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.2.4",
+      "kernels": [
+        {
+          "kernel_id": 13,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x256_32x4_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 1032192,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.blocks.2.7",
+      "kernels": [
+        {
+          "kernel_id": 14,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x256_32x4_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 64,
+      "executed_native_instruction_sites": 64,
+      "native_instruction_execution_sum": 1032192,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.deblocks.0.0",
+      "kernels": [
+        {
+          "kernel_id": 4,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_64x1_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 8,
+      "executed_native_instruction_sites": 8,
+      "native_instruction_execution_sum": 214272,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.deblocks.1.0",
+      "kernels": [
+        {
+          "kernel_id": 11,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_64x1_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 8,
+      "executed_native_instruction_sites": 8,
+      "native_instruction_execution_sum": 429056,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    },
+    {
+      "logical_operator": "backbone_2d.deblocks.2.0",
+      "kernels": [
+        {
+          "kernel_id": 18,
+          "kernel_name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_32x32_64x1_tn_align8>(T1::Params)"
+        }
+      ],
+      "native_instruction_variants": [
+        "HMMA.16816.F32"
+      ],
+      "static_native_instruction_sites": 8,
+      "executed_native_instruction_sites": 8,
+      "native_instruction_execution_sum": 860160,
+      "weighted_operand_instruction_precision": "FP16/FP16",
+      "matrix_accumulator_precisions": [
+        "FP32"
+      ],
+      "accumulator_precision": "FP32",
+      "compute_capability": "12.0"
+    }
+  ],
+  "matrix_accumulator_operator_counts": {
+    "FP32": 19
+  },
+  "artifacts": {
+    "report": {
+      "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-instructions/kitti-fp16/cache/native_fp16.ncu-rep",
+      "sha256": "f9e3f242e0c152b041dd568e8999c7e6b96626d1b0d0ed2f0e1eb0b41bb9e867"
+    },
+    "capture": {
+      "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-instructions/kitti-fp16/capture/capture.json",
+      "sha256": "2bafe7e5bf383c79d7d9e1b0fe719a87dadef9e7552f8834f2a911b422c6570b"
+    },
+    "filtered_instructions": {
+      "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-instructions/kitti-fp16/native_instructions.txt",
+      "sha256": "3e47a449080044529aed55a04096793b44bb63b36737b1499e80793322f27d6c"
+    }
+  },
+  "implementation_sha256": {
+    "/workspace/src/pipeline/matrix_lowering.py": "bd42c2ae953808e5d30b38c65b86b7e8a26330fae220d09ad7ed9b6484856ae4",
+    "/workspace/src/pipeline/native/nvfp4_packed.cpp": "8438abba5687cdb40dbfea77093cb7079403c8474f5f99f8647944ecb43ec72c",
+    "/workspace/src/pipeline/native/nvfp4_packed.cu": "e03971b5c0785d905658c2a1a8bebbce386dd75e925efe8940435db17e6a95dd",
+    "/workspace/scripts/prepare_lowered_pointpillars.py": "e220d28997d3c7c8846547e3caf2e7c5798610c9c537c17921c5c8555b3e54d7",
+    "src/pipeline/lowered_family.py": "3134420ab94394e0b2a61cd66cf36c4be70a7f22d082989f2e0d19480f2da14b",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/stage_harness.py": "3685e4c03cc5cc432e2dcbb1d0619874cc2809285539db96024d6467cb7a630d",
+    "/workspace/scripts/capture_lowered_family.py": "66018e8a820b027d5130a2ea06f43d1934fb142a71d0da8412674bd15cf8b9ee",
+    "src/pipeline/fast_lowering.py": "4912c58c0d7d8003572484f0bc4c0a8db5de1dec8373356af48b65078aeeef18",
+    "scripts/run_fast_lowering.py": "ffe9330dca5becf8a12b0be8282168468e6ebaa92c3c13644dfbc4f60ff310a7",
+    "src/pipeline/native/nvfp4_packed_cached.cpp": "e653b286bfcee640e1b52792c593ea0dd85526ba38289a3b1443d32a8fbb42d0",
+    "src/pipeline/native/nvfp4_packed.cu": "e03971b5c0785d905658c2a1a8bebbce386dd75e925efe8940435db17e6a95dd",
+    "/workspace/scripts/summarize_lowered_instructions.py": "a4a758cddbc9296fe4b73c1a387a482531f00e8ad782b8805d65024e132543d1"
+  },
+  "study_results": false,
+  "phase_b_ready": false,
+  "latency": "not benchmarked",
+  "scope": "Executed weighted arithmetic on one frozen training frame; shape/tactic generalization not established",
+  "accumulator_basis": "Executed MMA instruction types with PC-correlated counters inside each operator's NVTX range",
+  "counter_reader": "Nsight Compute Python Report Interface; inst_executed PC-correlated with sass_by_pc",
+  "lowering_glue": "operand-first: tier-dtype cast/quantize before im2col/gather, one padded-operand write; FP4 activation packing with a once-per-device SM120 check (fast_lowering v1)"
+}

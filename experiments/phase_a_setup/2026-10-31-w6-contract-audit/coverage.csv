@@ -1,0 +1,21 @@
+configuration,precision,backend_kind,backend,weighted_operator_count,fallback_operator_count,accumulator_precision,arithmetic_units,executed_opcodes,docker_image
+pointpillars_kitti,fp16,tensorrt,TRT-level1-blocks/matched-float-GEMM-deblocks,19,0,per_operator,"{""tensor_core"": 19}","[""HMMA.16816.F16"", ""HMMA.16816.F32""]",bmq:latest
+pointpillars_kitti,bf16,tensorrt,TRT-level1-blocks/matched-float-GEMM-deblocks,19,0,FP32,"{""tensor_core"": 19}","[""HMMA.16816.F32.BF16""]",bmq:latest
+pointpillars_kitti,fp8,tensorrt,TRT-level1-blocks/matched-float-GEMM-deblocks,19,0,FP32,"{""tensor_core"": 19}","[""QMMA.16832.F32.E4M3.E4M3""]",bmq:latest
+pointpillars_kitti,int8,tensorrt,TRT-blocks/GEMM-deblocks,19,0,INT32,"{""tensor_core+simt"": 13, ""tensor_core"": 5, ""simt"": 1}","[""IDP.4A.S8.S8"", ""IMMA.16816.S8.S8.SAT"", ""IMMA.16832.S8.S8""]",bmq:latest
+pointpillars_kitti,fp4,lowered,lowered-GEMM/matched-FP16-FP4,19,0,FP32,"{""tensor_core"": 19}","[""OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X""]",bmq:latest
+second_kitti,fp16,spconv,spconv/TRT-blocks/GEMM-deblocks,26,0,per_operator,"{""tensor_core"": 26}","[""HMMA.16816.F16"", ""HMMA.16816.F32"", ""HMMA.1688.F16"", ""HMMA.1688.F32""]",bmq:sparse-int8
+second_kitti,bf16,lowered,lowered-GEMM/matched-FP16-BF16-FP8-FP4,26,0,FP32,"{""tensor_core"": 26}","[""HMMA.16816.F32.BF16""]",bmq:latest
+second_kitti,fp8,lowered,lowered-GEMM/matched-FP16-BF16-FP8-FP4,26,0,FP32,"{""tensor_core"": 26}","[""QMMA.16832.F32.E4M3.E4M3""]",bmq:latest
+second_kitti,int8,spconv,spconv/TRT-blocks/GEMM-deblocks,26,0,INT32,"{""tensor_core"": 26}","[""IMMA.16816.S8.S8"", ""IMMA.16816.S8.S8.SAT"", ""IMMA.16832.S8.S8""]",bmq:sparse-int8
+second_kitti,fp4,lowered,lowered-GEMM/matched-FP16-BF16-FP8-FP4,26,0,FP32,"{""tensor_core"": 26}","[""OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X""]",bmq:latest
+pointpillars_nuscenes,fp16,tensorrt,TRT-level1-blocks/matched-float-GEMM-deblocks,19,0,per_operator,"{""tensor_core"": 19}","[""HMMA.16816.F16"", ""HMMA.16816.F32""]",bmq:latest
+pointpillars_nuscenes,bf16,tensorrt,TRT-level1-blocks/matched-float-GEMM-deblocks,19,0,FP32,"{""tensor_core"": 19}","[""HMMA.16816.F32.BF16""]",bmq:latest
+pointpillars_nuscenes,fp8,tensorrt,TRT-level1-blocks/matched-float-GEMM-deblocks,19,0,FP32,"{""tensor_core"": 19}","[""QMMA.16832.F32.E4M3.E4M3""]",bmq:latest
+pointpillars_nuscenes,int8,tensorrt,TRT-blocks/GEMM-deblocks,19,0,INT32,"{""tensor_core+simt"": 13, ""tensor_core"": 6}","[""IDP.4A.S8.S8"", ""IMMA.16816.S8.S8.SAT"", ""IMMA.16832.S8.S8""]",bmq:latest
+pointpillars_nuscenes,fp4,lowered,lowered-GEMM/matched-FP16-FP4,19,0,FP32,"{""tensor_core"": 19}","[""OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X""]",bmq:latest
+dsvt_kitti,fp16,native,pytorch,78,0,FP32,"{""tensor_core"": 78}","[""HMMA.16816.F32""]",bmq:latest
+dsvt_kitti,bf16,native,pytorch,78,0,FP32,"{""tensor_core"": 78}","[""HMMA.16816.F32.BF16""]",bmq:latest
+dsvt_kitti,fp8,lowered,lowered-GEMM/matched-FP16-FP8-INT8-FP4,78,0,FP32,"{""tensor_core"": 78}","[""QMMA.16832.F32.E4M3.E4M3""]",bmq:latest
+dsvt_kitti,int8,lowered,lowered-GEMM/matched-FP16-FP8-INT8-FP4,78,0,INT32,"{""tensor_core"": 78}","[""IMMA.16832.S8.S8.SAT""]",bmq:latest
+dsvt_kitti,fp4,lowered,lowered-GEMM/matched-FP16-FP8-INT8-FP4,78,0,FP32,"{""tensor_core"": 78}","[""OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X""]",bmq:latest
