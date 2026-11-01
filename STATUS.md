@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B gates open, no Phase B run started (awaits go-ahead)
-**Last updated:** 2026-11-01 (W7)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 awaiting Sameer's review**; other three configs not started
+**Last updated:** 2026-11-01 (Phase B, PP KITTI)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -177,7 +177,22 @@ Findings for the A5 package (not blockers):
   latency within-family, always with production FP16 time and lowered/production ratio (option 3 not taken);
   2026-10-03-dsvt/ and project_description.pdf stay untracked. Both gates pass; pre-review inventory and altered
   contracts still refused. Planner: 26 jobs, planned only. 403 passed / 26 warnings.
-- [ ] Phase B characterization: not started; awaiting Sameer's go-ahead.
+- [x] **Phase B go-ahead (2026-11-01).** Sameer: "Go ahead and do all these" (run order, estimate, stop at the first
+  Observation result). Estimate ~41 h for all four configs (PP KITTI 8.4, SECOND 8.1, PP nuScenes 11.9, DSVT 12.7),
+  over the 10 h characterization line but inside the 70 h reservation.
+- [x] **PP KITTI sweep (2026-11-01 09:42–17:25 UTC, 7.7 h).** scripts/phase_b_schedule.py (seed 7331, 25-frame blocks,
+  7 jobs = 5 tiers + matched FP16 for INT8 and FP4, order shuffled per block) driven by scripts/run_phase_b_schedule.sh
+  (one bounded bmq:sparse-int8 process per shard, each <4 h). 56/56 shards passed, 200 frames, raw-sample checks
+  passed on all 56. experiments/phase_b/2026-11-01-probe is a 2-frame timing probe, excluded.
+  Summarized by scripts/summarize_matched_study.py + scripts/matched_characterization.py (D1 matched FP16, production
+  view also reported) into experiments/phase_b/2026-11-01-pointpillars_kitti/summary/. 411 passed / 26 warnings.
+  Full-frame medians (ms): FP16 7.20, BF16 7.41, FP8 7.05, INT8 6.91 (matched FP16 7.13), FP4 12.16 (matched FP16
+  10.32; matched/production 1.43). E1 gap at FP4 vs matched FP16 0.37% (production view −0.01%): not confirmed
+  (>15% threshold). E2: bottleneck backbone→backbone under matched FP16 (production FP16: preprocess): not confirmed.
+  E3: isolated NMS range/mean 22% (INT8 0.69 ms vs 0.84–0.87 ms others), so "<10% variation" fails; share change
+  FP4−FP16 −1.0 pp (production view −4.6 pp); confirmed = null by design.
+  Raw shard evidence (613 MB, no file >7 MB) is not committed yet; decision pending with Sameer.
+- [ ] **Review PP KITTI E1–E3 with Sameer** (AGENTS.md stop). SECOND KITTI, PP nuScenes, DSVT KITTI wait for it.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
