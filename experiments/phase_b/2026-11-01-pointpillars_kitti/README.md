@@ -5,20 +5,17 @@ frames, 56 shards (7 jobs x 8 blocks of 25 frames, order shuffled per block, see
 Schedule: `schedule.json` / `schedule.txt`; driver: `scripts/run_phase_b_schedule.sh` (bmq:sparse-int8, one bounded
 process per shard); per-shard logs `logs-*.txt`, `driver.log`.
 
-- `shards/<shard>/` — `run.json`, `results.csv`, `samples.csv` committed (latency evidence, raw samples).
+- `shards/<shard>/` — `run.json`, `results.csv`, `samples.csv`, `energy.json`, `energy_windows.json`, all committed.
 - `summary/` — `scripts/summarize_matched_study.py` output (`summary.json`, merged `results.csv`), test record.
 - `diagnostics/nms_candidates.json` — `scripts/diagnose_nms_candidates.py`, not a study measurement (see below).
 
-## Energy evidence (not in git)
+## Energy evidence
 
-`energy.json` and `energy_windows.json` (112 files, ~550 MB) are archived outside the repository:
-
-    /home/vsj23/bmq-evidence-archive/2026-11-01-pointpillars_kitti-energy.tar.gz
-    sha256 3b14b175d6d07102e99f25f9e590ceead356d6e06ac91e640091cbcb46e68bae (57.7 MB)
-
-Every archived file was checked against the `energy_sha256` / `energy_windows_sha256` in its shard's `run.json`
-(0 mismatches). To re-run the summarizer from a clone, extract the archive here first
-(`tar -xzf <archive> -C experiments/phase_b/2026-11-01-pointpillars_kitti`); it refuses shards with missing energy.
+`energy.json` and `energy_windows.json` (112 files, ~550 MB uncompressed, largest 7 MB) are committed at Sameer's
+request (2026-11-01), so the summarizer re-runs from a clone. A redundant local copy remains at
+`/home/vsj23/bmq-evidence-archive/2026-11-01-pointpillars_kitti-energy.tar.gz`
+(sha256 3b14b175d6d07102e99f25f9e590ceead356d6e06ac91e640091cbcb46e68bae, 57.7 MB; all 112 files verified against
+the hashes in each shard's `run.json`).
 
 ## Results (review with Sameer before other configurations)
 

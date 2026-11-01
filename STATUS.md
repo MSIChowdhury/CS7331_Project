@@ -197,9 +197,10 @@ Findings for the A5 package (not blockers):
   (2) scripts/diagnose_nms_candidates.py, 25 frames: boxes entering NMS / detections / NMS ms — FP16 208/16.6/0.84,
   INT8 82/5.8/0.68, others 203–239/15.7–18.5/0.84–0.87. INT8's lower NMS time is fewer candidates from its degraded
   scores (known INT8 accuracy loss), not a cheaper NMS; without INT8 the NMS range/mean is 4.2%. E3 rule unchanged.
-  (3) shards' run.json/results.csv/samples.csv committed (64 MB); energy files archived at
-  /home/vsj23/bmq-evidence-archive/2026-11-01-pointpillars_kitti-energy.tar.gz (sha256 3b14b175…, 57.7 MB, all 112
-  hashes verified); see the sweep README.
+  (3) shards' run.json/results.csv/samples.csv committed (64 MB); energy files first archived outside git
+  (/home/vsj23/bmq-evidence-archive/2026-11-01-pointpillars_kitti-energy.tar.gz, sha256 3b14b175…, 57.7 MB, all 112
+  hashes verified), then committed too at Sameer's request ("Commit the energy files to git too"); the archive stays
+  as a local copy. Later configurations: commit all shard files.
 - [ ] SECOND KITTI sweep (next; stop at its E1–E3). PP nuScenes and DSVT KITTI after review.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
