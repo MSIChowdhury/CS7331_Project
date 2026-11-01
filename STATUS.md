@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 awaiting Sameer's review**; other three configs not started
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; SECOND KITTI next
 **Last updated:** 2026-11-01 (Phase B, PP KITTI)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -191,8 +191,16 @@ Findings for the A5 package (not blockers):
   (>15% threshold). E2: bottleneck backbone→backbone under matched FP16 (production FP16: preprocess): not confirmed.
   E3: isolated NMS range/mean 22% (INT8 0.69 ms vs 0.84–0.87 ms others), so "<10% variation" fails; share change
   FP4−FP16 −1.0 pp (production view −4.6 pp); confirmed = null by design.
-  Raw shard evidence (613 MB, no file >7 MB) is not committed yet; decision pending with Sameer.
-- [ ] **Review PP KITTI E1–E3 with Sameer** (AGENTS.md stop). SECOND KITTI, PP nuScenes, DSVT KITTI wait for it.
+- [x] **PP KITTI reviewed (2026-11-01).** Sameer: "Go with all three as suggested": (1) accept E1–E3 as they stand,
+  FP4 reported with the matched-family caveat; (2) diagnose the INT8 NMS anomaly before SECOND; (3) commit latency
+  evidence, archive energy outside git.
+  (2) scripts/diagnose_nms_candidates.py, 25 frames: boxes entering NMS / detections / NMS ms — FP16 208/16.6/0.84,
+  INT8 82/5.8/0.68, others 203–239/15.7–18.5/0.84–0.87. INT8's lower NMS time is fewer candidates from its degraded
+  scores (known INT8 accuracy loss), not a cheaper NMS; without INT8 the NMS range/mean is 4.2%. E3 rule unchanged.
+  (3) shards' run.json/results.csv/samples.csv committed (64 MB); energy files archived at
+  /home/vsj23/bmq-evidence-archive/2026-11-01-pointpillars_kitti-energy.tar.gz (sha256 3b14b175…, 57.7 MB, all 112
+  hashes verified); see the sweep README.
+- [ ] SECOND KITTI sweep (next; stop at its E1–E3). PP nuScenes and DSVT KITTI after review.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.

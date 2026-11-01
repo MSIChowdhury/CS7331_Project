@@ -1,0 +1,2873 @@
+{
+  "timestamp_utc": "2026-11-01T10:56:53.826375+00:00",
+  "kind": "phase_b_measurement_shard",
+  "status": "passed",
+  "phase_b_ready": true,
+  "inventory_sha256": "fae1875911eee4c699bdb2e6e90e13dfbad81a141ee650bff288a18762e243e0",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "jobs": [
+    {
+      "configuration": "pointpillars_kitti",
+      "pipeline": "pointpillars",
+      "dataset": "kitti",
+      "backbone_precision": "fp16",
+      "setup_smoke_ready": true,
+      "blockers": [],
+      "study_run_ready": true,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false,
+      "scope": {
+        "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+        "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+      },
+      "docker_image": "bmq:latest",
+      "matched_baseline_for": [
+        "int8"
+      ],
+      "family": {
+        "path": "experiments/phase_a_setup/2026-10-29-pointpillars-family-registration/pointpillars_kitti-pointpillars_gemm/family.json",
+        "sha256": "76a3dcfb1daf1c68e4a242380e14a76fc50622b9c93b1aaf5bdaa00300b2d9e0"
+      }
+    }
+  ],
+  "observations": "not evaluated",
+  "study_results": true,
+  "phase_a_blockers": [],
+  "precision_contract": {
+    "path": "experiments/phase_a_setup/2026-11-01-a5-review/contract.json",
+    "sha256": "181a865a93edd46e9c41af294cafe82d5dfaef9d9a7808d6c5a6b758d9504235"
+  },
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "cpu_affinity": [
+    2
+  ],
+  "torch": "2.7.1+cu128",
+  "tf32": false,
+  "smoke": false,
+  "implementation_sha256": {
+    "/workspace/scripts/run_phase_b.py": "ad92e2b657f9394cb59d0ac48434b98dbf6595bbd40e1e3730f189f3346b1dc0",
+    "scripts/run_phase0.py": "df56093654d8ae6c4cc06ff268f4831493319237260a83a8ac9a0789e6f4082c",
+    "src/metrics/energy.py": "c8091c14a1b8b836797db944471fa984bfad90bb2e133d6713ca03fdc2325a66",
+    "src/metrics/active_characterization.py": "02974760c2458b858ec8610ae6a7d3fbe4a6ed0c59e66a573e4f26d41b7f5e7e",
+    "src/metrics/characterization.py": "6464651f99f9dacaa580b3c19d527e24f9366a4433fa289e9731686b239c9c3f",
+    "src/metrics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/metrics/measurement_validation.py": "2654b0eaa01172ac6b7ff98a1fc8d70d378be5c4b05b118891cea4559bc3a4bb",
+    "src/data/kitti_manifest.py": "9ad4a76c9ce636179c63c636f7500ceeb45181339d65cf6f38d169bdb35661af",
+    "src/data/__init__.py": "3c095afb3b0d67575b15d756713576146ff6b2269c70c5b3346c2870cebd1339",
+    "src/data/nuscenes_manifest.py": "c0c76dde879678806e0705acaf24390dcd5e566c3c18666ac5cc24663d8eae85",
+    "src/profiling/hardware.py": "d0f5bf78ae0bf13ca235d5d7354d8c0160d671ef1325042e75568c0f539f9453",
+    "src/profiling/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pipeline/second.py": "7611f468c44433f6c96bcf3846ae6248e5e8f6c1c30d2695ead47cb5645e8144",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/output_calibration.py": "d675235f1b8ace3026298f3c8e62b3c0c5e5c83dddadc26f635cd4010f43f4d6",
+    "src/pipeline/pointpillars_gemm_backend.py": "88d62441697684d061e1329f570df50cf6200647f0c38dc86d05309796905f9f",
+    "src/pipeline/lowered_kitti_backends.py": "d5d486a98f905dd889cf96f81735c8ed15877e07463ebc469629fd722e9b2ef6",
+    "src/pipeline/order_free_harness.py": "d56b66952195a605f9b8292da95dc0595871c5fb99b7449a785b6924cd0ff54a",
+    "src/pipeline/visible_pointpillars_backend.py": "968bf02e3d98c17b3dbf881a9b2dc9b039702ba5f444c5695691518a39fd4648",
+    "src/pipeline/precision_contract.py": "ead2d4cab8d53fe920d28c04efbd12f4d508ebf88bb314b7fe06ae2f7d0f725b",
+    "src/pipeline/study_engines.py": "fdaf350b8a58db9a2c78a3c42923793ad64ddaa083c113cf53e2d693ec93da7a",
+    "src/pipeline/active_dispatch.py": "5598d489628f726ce620cbb988023902029dd462166a8c88f46d12ff04280417",
+    "src/pipeline/active_precision_contract.py": "3fbb79bc9765415216a61b7fe14d6eb097d2ac2160161dd53f5a02c1fbefc2ab",
+    "src/pipeline/second_matched_backend.py": "3aa5ab604223922f98a1c93193c8d0ce8cab05ec08728dfc14cc7f04c8a0449b",
+    "src/pipeline/native_fp4.py": "b7958bdcb75b70f79d65f09a209b10301e6948c15d00e101ac38d7b5ca55a3aa",
+    "src/pipeline/fast_lowering.py": "4912c58c0d7d8003572484f0bc4c0a8db5de1dec8373356af48b65078aeeef18",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/active_scope.py": "9d8ea5c6bc6a75c7cdacb05badb98365ff14602a71c73431305ced1e42312f47",
+    "src/pipeline/quantization_diagnostics.py": "676d23123244086ab47e4ab856ab93e511bef26156e514f43fd1bb281883c098",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/__init__.py": "5342c56509f6a1d60921c47e68426278d93b62c730c6385f715cd0f5e931186d",
+    "src/pipeline/pointpillars_float_backend.py": "710470d5f183818f47622c7550fb911a603b286e7d7b1cdb484ccfb22321fe08",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "src/pipeline/padded_sparse_int8.py": "cd226550b9421e8b18f1ad50b0888d048c44ac2d9d4ffd56d8dd2968980d686a",
+    "src/pipeline/int8_calibration.py": "04557aaa9365f0d5fcadb58a1f3716b33675c48579b071c8e027eb1963fe6449",
+    "src/pipeline/stage_harness.py": "3685e4c03cc5cc432e2dcbb1d0619874cc2809285539db96024d6467cb7a630d",
+    "src/pipeline/lowered_family.py": "3134420ab94394e0b2a61cd66cf36c4be70a7f22d082989f2e0d19480f2da14b",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/matrix_lowering.py": "bd42c2ae953808e5d30b38c65b86b7e8a26330fae220d09ad7ed9b6484856ae4",
+    "src/pipeline/native_float_deconv.py": "266ca4791d012c10f313209eaf2f55a918f22ee1ab7d9233746f70db875c9cdb",
+    "src/pipeline/sparse_int8.py": "f0c84489fb2e904ffd790fc959360f5b3c3b2ace896b7d851e89a769ec63c94a",
+    "src/pipeline/mse_calibration.py": "15dd839f4cf673d1926f164ab2833f08548a008f3ec7151b227589c5da4be316",
+    "src/pipeline/lowered_backends.py": "ebbf47a67312417fe9128dc1dac1eb693724862a8d4e550172dce467f46538d9",
+    "src/pipeline/active_backends.py": "9656368a25ba1e8fb90f0c295e75e6a531b30ca89e5d597a76863ef76596217e",
+    "src/pipeline/pilot_results.py": "44bde87f894b48d37c2138bdf65fb61b74ed14385a38ae7d5bb77ef75496a1a4",
+    "src/pipeline/blackwell_runtime.py": "2ee23c7cba18a01030975f17ef5ff96150958777646467e0ba8eb3a4e1c6fc78",
+    "src/pipeline/nms_workload.py": "0852c8cf04ba6f7d4aad72997692f4d2c6039e820ea0671f043198ca5a5e0077",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/sparse_lowering.py": "8db4d77aa0ad2bf8c8c9cd5898a242203b7048584f69e10c0bdfb705bb72c08c",
+    "src/pipeline/dsvt.py": "b124ea0956e53d8e731de7f3d1a4903262030b55d7911dbe6c59b6c71dd7f39f",
+    "src/pipeline/fixed_order_dsvt.py": "dab9e9cea2385aaf8cf9391f4da656dc1f22838ef20631c058136c942585b7ea",
+    "src/pipeline/visible_trt.py": "29296b3ba412d3346754a9b3afc83902508bc407ee76871a66f6a5547d02e04b",
+    "src/pipeline/study_backends.py": "fc3cbe9856a5ba0642fcc314dd67d598acb6d2d5e2be52ce5ab157e03cf202da",
+    "src/pipeline/native_dsvt.py": "eb04c08d8345a5010c140dab17f9d17476645339d6f85c1e042452c887197b0f",
+    "scripts/run_active_study.py": "522b19f513fab90e0577e59c326cdd080c256980d8bc1b0760e21bd0fb63b081"
+  },
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 800,
+    "error_count": 0,
+    "errors": []
+  },
+  "condition_order_seed": 7331,
+  "checks": [
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "000859",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 15,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              211
+            ],
+            "topk_inputs_per_nms_call": [
+              211
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 211,
+        "topk_box_class_entries": 211,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "000876",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 13,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              164
+            ],
+            "topk_inputs_per_nms_call": [
+              164
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 164,
+        "topk_box_class_entries": 164,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "000911",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 16,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              174
+            ],
+            "topk_inputs_per_nms_call": [
+              174
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 174,
+        "topk_box_class_entries": 174,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001066",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 7,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              52
+            ],
+            "topk_inputs_per_nms_call": [
+              52
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 52,
+        "topk_box_class_entries": 52,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001096",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 17,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              227
+            ],
+            "topk_inputs_per_nms_call": [
+              227
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 227,
+        "topk_box_class_entries": 227,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001104",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 11,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              223
+            ],
+            "topk_inputs_per_nms_call": [
+              223
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 223,
+        "topk_box_class_entries": 223,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001259",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 5,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              42
+            ],
+            "topk_inputs_per_nms_call": [
+              42
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 42,
+        "topk_box_class_entries": 42,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001442",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 13,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              159
+            ],
+            "topk_inputs_per_nms_call": [
+              159
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 159,
+        "topk_box_class_entries": 159,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001507",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 7,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              100
+            ],
+            "topk_inputs_per_nms_call": [
+              100
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 100,
+        "topk_box_class_entries": 100,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001511",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 13,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              105
+            ],
+            "topk_inputs_per_nms_call": [
+              105
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 105,
+        "topk_box_class_entries": 105,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001513",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 27,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              594
+            ],
+            "topk_inputs_per_nms_call": [
+              594
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 594,
+        "topk_box_class_entries": 594,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001590",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 18,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              188
+            ],
+            "topk_inputs_per_nms_call": [
+              188
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 188,
+        "topk_box_class_entries": 188,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001594",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 17,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              229
+            ],
+            "topk_inputs_per_nms_call": [
+              229
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 229,
+        "topk_box_class_entries": 229,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001606",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 17,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              179
+            ],
+            "topk_inputs_per_nms_call": [
+              179
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 179,
+        "topk_box_class_entries": 179,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001650",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 14,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              117
+            ],
+            "topk_inputs_per_nms_call": [
+              117
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 117,
+        "topk_box_class_entries": 117,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001701",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 24,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              354
+            ],
+            "topk_inputs_per_nms_call": [
+              354
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 354,
+        "topk_box_class_entries": 354,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001751",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 14,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              191
+            ],
+            "topk_inputs_per_nms_call": [
+              191
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 191,
+        "topk_box_class_entries": 191,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001768",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 3,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              47
+            ],
+            "topk_inputs_per_nms_call": [
+              47
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 47,
+        "topk_box_class_entries": 47,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001780",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 29,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              589
+            ],
+            "topk_inputs_per_nms_call": [
+              589
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 589,
+        "topk_box_class_entries": 589,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001800",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 13,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              86
+            ],
+            "topk_inputs_per_nms_call": [
+              86
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 86,
+        "topk_box_class_entries": 86,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001848",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 18,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              200
+            ],
+            "topk_inputs_per_nms_call": [
+              200
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 200,
+        "topk_box_class_entries": 200,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001855",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 18,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              327
+            ],
+            "topk_inputs_per_nms_call": [
+              327
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 327,
+        "topk_box_class_entries": 327,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001887",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 12,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              156
+            ],
+            "topk_inputs_per_nms_call": [
+              156
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 156,
+        "topk_box_class_entries": 156,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "001972",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 25,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              209
+            ],
+            "topk_inputs_per_nms_call": [
+              209
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 209,
+        "topk_box_class_entries": 209,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "frame": "002010",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "method": "Independent wrapper inference compared with staged and ablated execution",
+        "detection_pairing": "per-label minimum-cost assignment on box centres"
+      },
+      "detections": 7,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 321408,
+        "heads": [
+          {
+            "box_count": 321408,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              23
+            ],
+            "topk_inputs_per_nms_call": [
+              23
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 23,
+        "topk_box_class_entries": 23,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    }
+  ],
+  "executed_jobs": [
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "fp16",
+      "checkpoint_sha256": "4c83fc0fa02575b9b3e9dec676f698e7a70bb5a795e89f91df8a96b916fa19e2",
+      "config_sha256": "170a9ffe76cfd8509d1044cfbcf1cbd44c5d320fda81bf0089a8d5efaf1c91c8",
+      "precision_evidence": {
+        "status": "passed",
+        "source": "experiments/phase_a_setup/2026-10-29-pointpillars-family-registration/pointpillars_kitti-visible_pointpillars/family.json",
+        "source_sha256": "571866ad2e39b6ec3c39ab021fcc4266035ce1081dd3173a81261354528cee4a",
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-29-pointpillars-family-registration/pointpillars_kitti-visible_pointpillars/family.json",
+          "sha256": "571866ad2e39b6ec3c39ab021fcc4266035ce1081dd3173a81261354528cee4a"
+        },
+        "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
+        "native_weighted_operators": 19,
+        "weighted_fallbacks": [],
+        "calibration": {
+          "ids": [
+            "000095",
+            "000131",
+            "000142",
+            "000198",
+            "000221",
+            "000294",
+            "000339",
+            "000344",
+            "000539",
+            "000573",
+            "000786",
+            "000906",
+            "000910",
+            "000927",
+            "001160",
+            "001220",
+            "001361",
+            "001362",
+            "001373",
+            "001393",
+            "001406",
+            "001447",
+            "001493",
+            "001668",
+            "001677",
+            "001716",
+            "001806",
+            "001916",
+            "001922",
+            "002020",
+            "002065",
+            "002106",
+            "002141",
+            "002175",
+            "002301",
+            "002360",
+            "002426",
+            "002443",
+            "002459",
+            "002536",
+            "002762",
+            "002946",
+            "003064",
+            "003097",
+            "003472",
+            "003510",
+            "003513",
+            "003537",
+            "003687",
+            "003817",
+            "003846",
+            "003919",
+            "003974",
+            "004043",
+            "004052",
+            "004114",
+            "004194",
+            "004200",
+            "004351",
+            "004358",
+            "004522",
+            "004876",
+            "004883",
+            "004950",
+            "005003",
+            "005130",
+            "005171",
+            "005344",
+            "005387",
+            "005403",
+            "005491",
+            "005493",
+            "005569",
+            "005627",
+            "005674",
+            "005690",
+            "005701",
+            "005795",
+            "005846",
+            "006094",
+            "006160",
+            "006207",
+            "006259",
+            "006485",
+            "006600",
+            "006631",
+            "006639",
+            "006684",
+            "006691",
+            "006699",
+            "006716",
+            "006835",
+            "007018",
+            "007108",
+            "007137",
+            "007151",
+            "007191",
+            "007226",
+            "007236",
+            "007268"
+          ],
+          "frames": 100,
+          "role": "frozen training only"
+        },
+        "accuracy": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+          "source_sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b",
+          "frames": 3769,
+          "precision": "fp16"
+        },
+        "matched_fp16": {
+          "family": {
+            "path": "experiments/phase_a_setup/2026-10-29-pointpillars-family-registration/pointpillars_kitti-visible_pointpillars/family.json",
+            "sha256": "571866ad2e39b6ec3c39ab021fcc4266035ce1081dd3173a81261354528cee4a"
+          },
+          "precision": "fp16"
+        },
+        "scope": "Complete native execution/accuracy registration; full measurement contract remains unreviewed"
+      }
+    }
+  ],
+  "gpu_state_before": "name, uuid, driver_version, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nNVIDIA GeForce RTX 5080, GPU-312cf03b-75f7-d4a1-5363-df655306b05e, 580.178.04, 48, 57.46 W, 2662 MHz, 15001 MHz",
+  "idle_energy": {
+    "samples": 200,
+    "duration_seconds": 2.2436698260135017,
+    "gpu_power_w": 49.03974672400746,
+    "gpu_polled_mean_power_w": 56.346505,
+    "cpu_package_power_w": 39.58866673258255,
+    "raw_samples": [
+      [
+        133639.289516682,
+        57.455,
+        6212271595,
+        54725305610
+      ],
+      [
+        133639.300229693,
+        57.455,
+        6212271595,
+        54725865456
+      ],
+      [
+        133639.312976964,
+        57.455,
+        6212271595,
+        54726454552
+      ],
+      [
+        133639.324078971,
+        57.455,
+        6212271595,
+        54727018290
+      ],
+      [
+        133639.334980361,
+        57.455,
+        6212271595,
+        54727553891
+      ],
+      [
+        133639.346082828,
+        57.455,
+        6212271595,
+        54728074037
+      ],
+      [
+        133639.357208035,
+        57.455,
+        6212277432,
+        54728523064
+      ],
+      [
+        133639.368088905,
+        57.455,
+        6212277432,
+        54728959886
+      ],
+      [
+        133639.381092873,
+        57.455,
+        6212277432,
+        54729496342
+      ],
+      [
+        133639.392080291,
+        57.455,
+        6212277432,
+        54729919858
+      ],
+      [
+        133639.402885792,
+        57.455,
+        6212277432,
+        54730364964
+      ],
+      [
+        133639.415085048,
+        57.455,
+        6212277432,
+        54730899193
+      ],
+      [
+        133639.427083826,
+        57.455,
+        6212277432,
+        54731484474
+      ],
+      [
+        133639.438011146,
+        57.455,
+        6212277432,
+        54732032343
+      ],
+      [
+        133639.454092673,
+        57.455,
+        6212277432,
+        54732689658
+      ],
+      [
+        133639.468090561,
+        57.455,
+        6212282371,
+        54733253533
+      ],
+      [
+        133639.479082049,
+        57.455,
+        6212282371,
+        54733745771
+      ],
+      [
+        133639.490535633,
+        57.455,
+        6212282371,
+        54734224353
+      ],
+      [
+        133639.501367453,
+        57.455,
+        6212282371,
+        54734980402
+      ],
+      [
+        133639.512815917,
+        57.455,
+        6212282371,
+        54735758316
+      ],
+      [
+        133639.523896534,
+        57.455,
+        6212282371,
+        54736229377
+      ],
+      [
+        133639.534907213,
+        57.455,
+        6212282371,
+        54736682814
+      ],
+      [
+        133639.545788972,
+        57.455,
+        6212282371,
+        54737276915
+      ],
+      [
+        133639.55685762,
+        57.455,
+        6212287416,
+        54737644083
+      ],
+      [
+        133639.56773694,
+        57.455,
+        6212287416,
+        54738038380
+      ],
+      [
+        133639.57856989,
+        57.455,
+        6212287416,
+        54738491604
+      ],
+      [
+        133639.59038794,
+        57.455,
+        6212287416,
+        54738843469
+      ],
+      [
+        133639.601155181,
+        57.455,
+        6212287416,
+        54739161628
+      ],
+      [
+        133639.61215755,
+        57.455,
+        6212287416,
+        54739614104
+      ],
+      [
+        133639.623156858,
+        57.455,
+        6212287416,
+        54740042274
+      ],
+      [
+        133639.633948908,
+        57.455,
+        6212287416,
+        54740528181
+      ],
+      [
+        133639.644913327,
+        57.455,
+        6212287416,
+        54740958853
+      ],
+      [
+        133639.655840556,
+        57.455,
+        6212287416,
+        54741332613
+      ],
+      [
+        133639.666796625,
+        57.455,
+        6212292365,
+        54741711179
+      ],
+      [
+        133639.677597456,
+        57.455,
+        6212292365,
+        54742095635
+      ],
+      [
+        133639.688572134,
+        57.455,
+        6212292365,
+        54742448522
+      ],
+      [
+        133639.699362085,
+        57.455,
+        6212292365,
+        54742789752
+      ],
+      [
+        133639.710205455,
+        57.455,
+        6212292365,
+        54743300819
+      ],
+      [
+        133639.721373202,
+        57.455,
+        6212292365,
+        54743860864
+      ],
+      [
+        133639.7323774,
+        57.455,
+        6212292365,
+        54744346816
+      ],
+      [
+        133639.743126161,
+        57.455,
+        6212292365,
+        54744826695
+      ],
+      [
+        133639.75414558,
+        57.455,
+        6212292365,
+        54745308192
+      ],
+      [
+        133639.765031289,
+        57.455,
+        6212297307,
+        54745757464
+      ],
+      [
+        133639.7758139,
+        57.455,
+        6212297307,
+        54746295720
+      ],
+      [
+        133639.786801738,
+        57.455,
+        6212297307,
+        54746763073
+      ],
+      [
+        133639.797826656,
+        57.455,
+        6212297307,
+        54747150672
+      ],
+      [
+        133639.808567807,
+        57.455,
+        6212297307,
+        54747564087
+      ],
+      [
+        133639.819578986,
+        57.455,
+        6212297307,
+        54747972406
+      ],
+      [
+        133639.830615404,
+        57.455,
+        6212297307,
+        54748350164
+      ],
+      [
+        133639.841372865,
+        57.455,
+        6212297307,
+        54748767211
+      ],
+      [
+        133639.852384463,
+        57.455,
+        6212297307,
+        54749125835
+      ],
+      [
+        133639.863321432,
+        57.455,
+        6212302250,
+        54749408825
+      ],
+      [
+        133639.874245522,
+        57.455,
+        6212302250,
+        54749786384
+      ],
+      [
+        133639.88522487,
+        57.455,
+        6212302250,
+        54750168277
+      ],
+      [
+        133639.896007981,
+        57.455,
+        6212302250,
+        54750572049
+      ],
+      [
+        133639.906796861,
+        57.455,
+        6212302250,
+        54751083207
+      ],
+      [
+        133639.917856769,
+        57.455,
+        6212302250,
+        54751541741
+      ],
+      [
+        133639.930372252,
+        57.455,
+        6212302250,
+        54751903722
+      ],
+      [
+        133639.941129043,
+        57.455,
+        6212302250,
+        54752380839
+      ],
+      [
+        133639.952852814,
+        57.455,
+        6212302250,
+        54752714455
+      ],
+      [
+        133639.963783933,
+        57.455,
+        6212307248,
+        54753068304
+      ],
+      [
+        133639.974617434,
+        57.455,
+        6212307248,
+        54753459320
+      ],
+      [
+        133639.985588563,
+        57.455,
+        6212307248,
+        54753840542
+      ],
+      [
+        133639.996395893,
+        58.389,
+        6212307248,
+        54754276646
+      ],
+      [
+        133640.007445641,
+        58.389,
+        6212307248,
+        54754739772
+      ],
+      [
+        133640.018500389,
+        58.389,
+        6212307248,
+        54755237305
+      ],
+      [
+        133640.030444698,
+        58.389,
+        6212307248,
+        54755779681
+      ],
+      [
+        133640.041227288,
+        58.389,
+        6212307248,
+        54756409851
+      ],
+      [
+        133640.052294656,
+        58.389,
+        6212307248,
+        54756845361
+      ],
+      [
+        133640.063235985,
+        58.389,
+        6212312246,
+        54757243152
+      ],
+      [
+        133640.074087355,
+        58.389,
+        6212312246,
+        54757670422
+      ],
+      [
+        133640.085083763,
+        58.389,
+        6212312246,
+        54758062110
+      ],
+      [
+        133640.095870794,
+        58.389,
+        6212312246,
+        54758398961
+      ],
+      [
+        133640.106656445,
+        58.389,
+        6212312246,
+        54758774277
+      ],
+      [
+        133640.117699703,
+        58.389,
+        6212312246,
+        54759168773
+      ],
+      [
+        133640.128692011,
+        58.389,
+        6212312246,
+        54759554922
+      ],
+      [
+        133640.139521372,
+        58.389,
+        6212312246,
+        54759931016
+      ],
+      [
+        133640.15056492,
+        58.389,
+        6212312246,
+        54760328518
+      ],
+      [
+        133640.161493878,
+        58.389,
+        6212317140,
+        54760693169
+      ],
+      [
+        133640.172640645,
+        58.389,
+        6212317140,
+        54761162764
+      ],
+      [
+        133640.183635774,
+        58.389,
+        6212317140,
+        54761631292
+      ],
+      [
+        133640.194668442,
+        58.389,
+        6212317140,
+        54762005174
+      ],
+      [
+        133640.205485913,
+        58.389,
+        6212317140,
+        54762362898
+      ],
+      [
+        133640.216815668,
+        58.389,
+        6212317140,
+        54762781104
+      ],
+      [
+        133640.228004224,
+        58.389,
+        6212317140,
+        54763235823
+      ],
+      [
+        133640.238882364,
+        58.389,
+        6212317140,
+        54763754198
+      ],
+      [
+        133640.250422957,
+        58.389,
+        6212317140,
+        54764239250
+      ],
+      [
+        133640.261364726,
+        58.389,
+        6212322071,
+        54764640093
+      ],
+      [
+        133640.272264515,
+        58.389,
+        6212322071,
+        54765067363
+      ],
+      [
+        133640.283257874,
+        58.389,
+        6212322071,
+        54765453802
+      ],
+      [
+        133640.294074314,
+        58.389,
+        6212322071,
+        54765780659
+      ],
+      [
+        133640.305174912,
+        58.389,
+        6212322071,
+        54766206830
+      ],
+      [
+        133640.31621747,
+        58.389,
+        6212322071,
+        54766677173
+      ],
+      [
+        133640.327219428,
+        58.389,
+        6212322071,
+        54767117718
+      ],
+      [
+        133640.338048038,
+        58.389,
+        6212322071,
+        54767604936
+      ],
+      [
+        133640.350505522,
+        58.389,
+        6212322071,
+        54768112356
+      ],
+      [
+        133640.361453881,
+        58.389,
+        6212327032,
+        54768526443
+      ],
+      [
+        133640.372272011,
+        58.389,
+        6212327032,
+        54769041660
+      ],
+      [
+        133640.38324106,
+        58.389,
+        6212327032,
+        54769551536
+      ],
+      [
+        133640.394267339,
+        58.389,
+        6212327032,
+        54769907643
+      ],
+      [
+        133640.405012589,
+        58.389,
+        6212327032,
+        54770272019
+      ],
+      [
+        133640.416315415,
+        58.389,
+        6212327032,
+        54770663753
+      ],
+      [
+        133640.427291413,
+        58.389,
+        6212327032,
+        54771079167
+      ],
+      [
+        133640.438251992,
+        58.389,
+        6212327032,
+        54771517240
+      ],
+      [
+        133640.45036723,
+        58.389,
+        6212327032,
+        54772016131
+      ],
+      [
+        133640.461287359,
+        58.389,
+        6212331973,
+        54772482690
+      ],
+      [
+        133640.472368566,
+        58.389,
+        6212331973,
+        54772893191
+      ],
+      [
+        133640.483374245,
+        58.389,
+        6212331973,
+        54773273466
+      ],
+      [
+        133640.494190606,
+        54.631,
+        6212331973,
+        54773582807
+      ],
+      [
+        133640.505148334,
+        54.631,
+        6212331973,
+        54773986228
+      ],
+      [
+        133640.516194762,
+        54.631,
+        6212331973,
+        54774450392
+      ],
+      [
+        133640.52725471,
+        54.631,
+        6212331973,
+        54774902929
+      ],
+      [
+        133640.53898534,
+        54.631,
+        6212331973,
+        54775504094
+      ],
+      [
+        133640.550385635,
+        54.631,
+        6212331973,
+        54775964184
+      ],
+      [
+        133640.561357134,
+        54.631,
+        6212336953,
+        54776355994
+      ],
+      [
+        133640.572312223,
+        54.631,
+        6212336953,
+        54776748598
+      ],
+      [
+        133640.583328531,
+        54.631,
+        6212336953,
+        54777163295
+      ],
+      [
+        133640.594609076,
+        54.631,
+        6212336953,
+        54777639604
+      ],
+      [
+        133640.605689904,
+        54.631,
+        6212336953,
+        54778100487
+      ],
+      [
+        133640.616778441,
+        54.631,
+        6212336953,
+        54778430243
+      ],
+      [
+        133640.627696341,
+        54.631,
+        6212336953,
+        54778875242
+      ],
+      [
+        133640.638740059,
+        54.631,
+        6212336953,
+        54779314993
+      ],
+      [
+        133640.650383031,
+        54.631,
+        6212336953,
+        54779867836
+      ],
+      [
+        133640.661456938,
+        54.631,
+        6212341898,
+        54780401790
+      ],
+      [
+        133640.672525466,
+        54.631,
+        6212341898,
+        54780833042
+      ],
+      [
+        133640.683540674,
+        54.631,
+        6212341898,
+        54781248853
+      ],
+      [
+        133640.694310235,
+        54.631,
+        6212341898,
+        54781639168
+      ],
+      [
+        133640.705807889,
+        54.631,
+        6212341898,
+        54782031711
+      ],
+      [
+        133640.716832577,
+        54.631,
+        6212341898,
+        54782400374
+      ],
+      [
+        133640.727606727,
+        54.631,
+        6212341898,
+        54782814828
+      ],
+      [
+        133640.738654466,
+        54.631,
+        6212341898,
+        54783234697
+      ],
+      [
+        133640.750447016,
+        54.631,
+        6212341898,
+        54783701653
+      ],
+      [
+        133640.761946229,
+        54.631,
+        6212346880,
+        54784203031
+      ],
+      [
+        133640.77274107,
+        54.631,
+        6212346880,
+        54784636740
+      ],
+      [
+        133640.783725998,
+        54.631,
+        6212346880,
+        54785083341
+      ],
+      [
+        133640.794503939,
+        54.631,
+        6212346880,
+        54785545475
+      ],
+      [
+        133640.807006032,
+        54.631,
+        6212346880,
+        54786132817
+      ],
+      [
+        133640.818428107,
+        54.631,
+        6212346880,
+        54786683249
+      ],
+      [
+        133640.830389895,
+        54.631,
+        6212346880,
+        54787098191
+      ],
+      [
+        133640.841381664,
+        54.631,
+        6212346880,
+        54787522241
+      ],
+      [
+        133640.852477791,
+        54.631,
+        6212346880,
+        54787906682
+      ],
+      [
+        133640.865792816,
+        54.631,
+        6212351890,
+        54788259294
+      ],
+      [
+        133640.876766125,
+        54.631,
+        6212351890,
+        54788672831
+      ],
+      [
+        133640.887904873,
+        54.631,
+        6212351890,
+        54789045584
+      ],
+      [
+        133640.898901321,
+        54.631,
+        6212351890,
+        54789384877
+      ],
+      [
+        133640.910225106,
+        54.631,
+        6212351890,
+        54789771468
+      ],
+      [
+        133640.921196435,
+        54.631,
+        6212351890,
+        54790133098
+      ],
+      [
+        133640.931976685,
+        54.631,
+        6212351890,
+        54790598361
+      ],
+      [
+        133640.944017403,
+        54.631,
+        6212351890,
+        54791182666
+      ],
+      [
+        133640.956067991,
+        54.631,
+        6212351890,
+        54791712927
+      ],
+      [
+        133640.967116169,
+        54.631,
+        6212356799,
+        54792142745
+      ],
+      [
+        133640.977896,
+        54.631,
+        6212356799,
+        54792610280
+      ],
+      [
+        133640.990352943,
+        54.547,
+        6212356799,
+        54793003830
+      ],
+      [
+        133641.001309872,
+        54.547,
+        6212356799,
+        54793404032
+      ],
+      [
+        133641.012117492,
+        54.547,
+        6212356799,
+        54793830997
+      ],
+      [
+        133641.023100651,
+        54.547,
+        6212356799,
+        54794221373
+      ],
+      [
+        133641.03601447,
+        54.547,
+        6212356799,
+        54794730273
+      ],
+      [
+        133641.047018968,
+        54.547,
+        6212356799,
+        54795268407
+      ],
+      [
+        133641.058067266,
+        54.547,
+        6212361792,
+        54795758540
+      ],
+      [
+        133641.072071144,
+        54.547,
+        6212361792,
+        54796310940
+      ],
+      [
+        133641.084071693,
+        54.547,
+        6212361792,
+        54796826539
+      ],
+      [
+        133641.09514909,
+        54.547,
+        6212361792,
+        54797189481
+      ],
+      [
+        133641.105925111,
+        54.547,
+        6212361792,
+        54797553613
+      ],
+      [
+        133641.117044048,
+        54.547,
+        6212361792,
+        54797879600
+      ],
+      [
+        133641.127821709,
+        54.547,
+        6212361792,
+        54798249897
+      ],
+      [
+        133641.141097404,
+        54.547,
+        6212361792,
+        54798780738
+      ],
+      [
+        133641.152156562,
+        54.547,
+        6212361792,
+        54799161654
+      ],
+      [
+        133641.163092871,
+        54.547,
+        6212366754,
+        54799513763
+      ],
+      [
+        133641.17501584,
+        54.547,
+        6212366754,
+        54799947074
+      ],
+      [
+        133641.186060388,
+        54.547,
+        6212366754,
+        54800357911
+      ],
+      [
+        133641.199088116,
+        54.547,
+        6212366754,
+        54800921939
+      ],
+      [
+        133641.210419281,
+        54.547,
+        6212366754,
+        54801445715
+      ],
+      [
+        133641.22142524,
+        54.547,
+        6212366754,
+        54801910474
+      ],
+      [
+        133641.232443948,
+        54.547,
+        6212366754,
+        54802358052
+      ],
+      [
+        133641.243420797,
+        54.547,
+        6212366754,
+        54802810314
+      ],
+      [
+        133641.254369126,
+        54.547,
+        6212366754,
+        54803189171
+      ],
+      [
+        133641.265304335,
+        54.547,
+        6212371741,
+        54803625351
+      ],
+      [
+        133641.278028276,
+        54.547,
+        6212371741,
+        54804291042
+      ],
+      [
+        133641.29040798,
+        54.547,
+        6212371741,
+        54804750217
+      ],
+      [
+        133641.301153841,
+        54.547,
+        6212371741,
+        54805147962
+      ],
+      [
+        133641.311916142,
+        54.547,
+        6212371741,
+        54805572806
+      ],
+      [
+        133641.322874951,
+        54.547,
+        6212371741,
+        54805970719
+      ],
+      [
+        133641.333641232,
+        54.547,
+        6212371741,
+        54806466406
+      ],
+      [
+        133641.34464066,
+        54.547,
+        6212371741,
+        54806986322
+      ],
+      [
+        133641.355746368,
+        54.547,
+        6212371741,
+        54807470199
+      ],
+      [
+        133641.366700547,
+        54.547,
+        6212376706,
+        54807904732
+      ],
+      [
+        133641.377749785,
+        54.547,
+        6212376706,
+        54808312792
+      ],
+      [
+        133641.388724383,
+        54.547,
+        6212376706,
+        54808664199
+      ],
+      [
+        133641.399524334,
+        54.547,
+        6212376706,
+        54808976713
+      ],
+      [
+        133641.410452793,
+        54.547,
+        6212376706,
+        54809366204
+      ],
+      [
+        133641.421727999,
+        54.547,
+        6212376706,
+        54809704382
+      ],
+      [
+        133641.432669548,
+        54.547,
+        6212376706,
+        54810062488
+      ],
+      [
+        133641.443815015,
+        54.547,
+        6212376706,
+        54810568351
+      ],
+      [
+        133641.454912092,
+        54.547,
+        6212376706,
+        54810963991
+      ],
+      [
+        133641.465842951,
+        54.547,
+        6212381624,
+        54811438408
+      ],
+      [
+        133641.476638612,
+        54.547,
+        6212381624,
+        54811919112
+      ],
+      [
+        133641.48768368,
+        54.547,
+        6212381624,
+        54812372823
+      ],
+      [
+        133641.49849292,
+        54.584,
+        6212381624,
+        54812883616
+      ],
+      [
+        133641.51035724,
+        54.584,
+        6212381624,
+        54813272237
+      ],
+      [
+        133641.521346468,
+        54.584,
+        6212381624,
+        54813631868
+      ]
+    ]
+  },
+  "gpu_state_by_frame": [
+    {
+      "frame": "000859",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 47, 54.58 W, 2662 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 54, 183.98 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "000876",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 178.97 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 93.18 W, 2700 MHz, 15001 MHz"
+    },
+    {
+      "frame": "000911",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 93.18 W, 2700 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 92.53 W, 2700 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001066",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 92.53 W, 2700 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 95.16 W, 2700 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001096",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 95.16 W, 2700 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 186.11 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001104",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 186.11 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 123.36 W, 2722 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001259",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 123.01 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 122.03 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001442",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 122.03 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 122.15 W, 2722 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001507",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 122.15 W, 2722 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 70.60 W, 2737 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001511",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 70.60 W, 2737 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 70.84 W, 2737 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001513",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 70.84 W, 2737 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 124.53 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001590",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 124.53 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 93.58 W, 2700 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001594",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 93.58 W, 2700 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 51, 94.73 W, 2700 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001606",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 51, 94.73 W, 2700 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 124.25 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001650",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 124.25 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 71.02 W, 2737 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001701",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 50, 71.02 W, 2737 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 124.38 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001751",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 124.38 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 122.14 W, 2722 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001768",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 122.14 W, 2722 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 191.36 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001780",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 191.36 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 121.78 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001800",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 121.78 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 190.01 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001848",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 190.01 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 125.85 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001855",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 125.85 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 121.92 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001887",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 121.92 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 119.36 W, 2685 MHz, 15001 MHz"
+    },
+    {
+      "frame": "001972",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 52, 119.36 W, 2685 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 124.51 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "002010",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 124.51 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 129.90 W, 2715 MHz, 15001 MHz"
+    }
+  ],
+  "completed_frames": 25,
+  "boundary": "Preloaded raw LiDAR -> FOV filtering/preprocessing/transfer -> encoder -> complete adjustable backbone -> head+GPU NMS; disk reads excluded",
+  "accuracy": "not evaluated in this runner",
+  "finished_utc": "2026-11-01T11:04:53.784509+00:00",
+  "result_sha256": "693232f61e9bfd0aefe6790016dbbb5a94d6a71bdad54eadaab579beb310f327",
+  "sample_sha256": "d29fe9cf7b0ffd02b90d4bec517fb52ed9dc91a6be07a6ec4f5e3f9fd520d920",
+  "energy_sha256": "709a986d7469e17cde3e5213b6dbb87ab3312db8fb0a12c847d12bfe86721a0a",
+  "energy_windows_sha256": "e2860ec2ff8ffe5b083e0ca138249fb7fc450ad4946ebca1454c0c8175488e9f",
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "active_precisions": [
+    "fp16",
+    "bf16",
+    "fp8",
+    "int8",
+    "fp4"
+  ],
+  "matched_baseline": {
+    "for": [
+      "int8"
+    ],
+    "family": {
+      "path": "experiments/phase_a_setup/2026-10-29-pointpillars-family-registration/pointpillars_kitti-pointpillars_gemm/family.json",
+      "sha256": "76a3dcfb1daf1c68e4a242380e14a76fc50622b9c93b1aaf5bdaa00300b2d9e0"
+    }
+  }
+}
