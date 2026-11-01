@@ -1,0 +1,1322 @@
+{
+  "timestamp_utc": "2026-11-01T09:22:18.202967+00:00",
+  "kind": "a5_review_package",
+  "audit": {
+    "path": "experiments/phase_a_setup/2026-10-31-w6-contract-audit/contract.json",
+    "sha256": "1af23cf4d710600cedbf9b563bcf20aebf7b72954e410c260e55fb222b5f3f8b"
+  },
+  "inventory": {
+    "path": "experiments/phase_a_setup/2026-10-31-native-dsvt-registration/inventory.json",
+    "sha256": "930ffd8cc193dfce807376dba605b64d05258c998deb518de3f5ade5fb1b17fd"
+  },
+  "latency_diagnostic": {
+    "path": "experiments/phase_a_setup/2026-10-31-w6/w6-latency-after.txt",
+    "sha256": "7dc5b3c47f8fcf5f20dd3aaf698dc9f839c5059c097bab8110298a32d9c99c6a",
+    "scope": "one frozen training frame, 10 warmups + 50 runs; diagnostic, not a study result"
+  },
+  "phase_b_ready": false,
+  "a5": "pending",
+  "study_results": false,
+  "observations": "not evaluated",
+  "cells": [
+    {
+      "configuration": "pointpillars_kitti",
+      "dataset": "kitti",
+      "precision": "fp16",
+      "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "per_operator",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "HMMA.16816.F16",
+        "HMMA.16816.F32"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 77.2678,
+        "Pedestrian": 52.2957,
+        "Cyclist": 62.7068
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+        "sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2678,
+        "Pedestrian": 52.2957,
+        "Cyclist": 62.7068
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+        "sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_forward_ms": 8.0,
+      "diagnostic_matched_fp16_ms": 8.0,
+      "diagnostic_ratio_vs_matched": 1.0,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 77.2865,
+        "Pedestrian": 52.2702,
+        "Cyclist": 62.7315
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+        "sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2678,
+        "Pedestrian": 52.2957,
+        "Cyclist": 62.7068
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+        "sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": 0.0187,
+        "Pedestrian": -0.0255,
+        "Cyclist": 0.0247
+      },
+      "diagnostic_forward_ms": 7.3,
+      "diagnostic_matched_fp16_ms": 8.0,
+      "diagnostic_ratio_vs_matched": 0.91,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "dataset": "kitti",
+      "precision": "fp8",
+      "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 77.0347,
+        "Pedestrian": 52.27,
+        "Cyclist": 62.3323
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+        "sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2678,
+        "Pedestrian": 52.2957,
+        "Cyclist": 62.7068
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-kitti-visible-accuracy/accuracy.json",
+        "sha256": "183df1a495fd129f15939a23118c6d0e537ec7aa010155da20eeb5e4dc30c32b"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -0.2331,
+        "Pedestrian": -0.0257,
+        "Cyclist": -0.3745
+      },
+      "diagnostic_forward_ms": 7.0,
+      "diagnostic_matched_fp16_ms": 8.0,
+      "diagnostic_ratio_vs_matched": 0.88,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "dataset": "kitti",
+      "precision": "int8",
+      "backend": "TRT-blocks/GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "INT32",
+      "arithmetic_units": {
+        "tensor_core+simt": 13,
+        "tensor_core": 5,
+        "simt": 1
+      },
+      "opcodes": [
+        "IDP.4A.S8.S8",
+        "IMMA.16816.S8.S8.SAT",
+        "IMMA.16832.S8.S8"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 45.2737,
+        "Pedestrian": 27.8005,
+        "Cyclist": 16.1388
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-accuracy/accuracy.json",
+        "sha256": "601bf02cad91fd647627c7381e571649898849102664eec23f779ce92d4c5ef5",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.3253,
+        "Pedestrian": 52.2295,
+        "Cyclist": 62.7181
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-accuracy/accuracy.json",
+        "sha256": "601bf02cad91fd647627c7381e571649898849102664eec23f779ce92d4c5ef5"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -32.0516,
+        "Pedestrian": -24.429,
+        "Cyclist": -46.5793
+      },
+      "diagnostic_forward_ms": 6.9,
+      "diagnostic_matched_fp16_ms": 7.1,
+      "diagnostic_ratio_vs_matched": 0.97,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0575,
+        "Pedestrian": -0.0662,
+        "Cyclist": 0.0113
+      },
+      "diagnostic_matched_vs_own_fp16": 0.89
+    },
+    {
+      "configuration": "pointpillars_kitti",
+      "dataset": "kitti",
+      "precision": "fp4",
+      "backend": "lowered-GEMM/matched-FP16-FP4",
+      "backend_kind": "lowered",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 76.3793,
+        "Pedestrian": 49.6254,
+        "Cyclist": 61.953
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-accuracy/accuracy.json",
+        "sha256": "f160ea5297e45a2184a66066b9b85835c54415a27c165d86008d74fb18f47d2f",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2286,
+        "Pedestrian": 52.2796,
+        "Cyclist": 62.7272
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-kitti-accuracy/accuracy.json",
+        "sha256": "f160ea5297e45a2184a66066b9b85835c54415a27c165d86008d74fb18f47d2f"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -0.8493,
+        "Pedestrian": -2.6542,
+        "Cyclist": -0.7742
+      },
+      "diagnostic_forward_ms": 12.0,
+      "diagnostic_matched_fp16_ms": 10.1,
+      "diagnostic_ratio_vs_matched": 1.19,
+      "family_offset_vs_own_fp16": {
+        "Car": -0.0392,
+        "Pedestrian": -0.0161,
+        "Cyclist": 0.0204
+      },
+      "diagnostic_matched_vs_own_fp16": 1.26
+    },
+    {
+      "configuration": "second_kitti",
+      "dataset": "kitti",
+      "precision": "fp16",
+      "backend": "spconv/TRT-blocks/GEMM-deblocks",
+      "backend_kind": "spconv",
+      "operators": 26,
+      "fallbacks": 0,
+      "accumulator": "per_operator",
+      "arithmetic_units": {
+        "tensor_core": 26
+      },
+      "opcodes": [
+        "HMMA.16816.F16",
+        "HMMA.16816.F32",
+        "HMMA.1688.F16",
+        "HMMA.1688.F32"
+      ],
+      "docker_image": "bmq:sparse-int8",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 78.6112,
+        "Pedestrian": 52.9745,
+        "Cyclist": 67.0623
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-second-matched-full-validation/accuracy.json",
+        "sha256": "6c14984a22212ea4758f6803fe25895b6b6b6539a9151cce0ac1f60b33d0a641",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 78.6112,
+        "Pedestrian": 52.9745,
+        "Cyclist": 67.0623
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-second-matched-full-validation/accuracy.json",
+        "sha256": "6c14984a22212ea4758f6803fe25895b6b6b6539a9151cce0ac1f60b33d0a641"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_forward_ms": 9.4,
+      "diagnostic_matched_fp16_ms": 9.4,
+      "diagnostic_ratio_vs_matched": 1.0,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "second_kitti",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "backend": "lowered-GEMM/matched-FP16-BF16-FP8-FP4",
+      "backend_kind": "lowered",
+      "operators": 26,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 26
+      },
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 78.6385,
+        "Pedestrian": 52.9195,
+        "Cyclist": 67.1798
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-accuracy/accuracy.json",
+        "sha256": "2ec9022ead2e0feb73e97b1f52711da06c74b90a1f8b6afb0e59b2887e8ce3df",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 78.6193,
+        "Pedestrian": 52.9746,
+        "Cyclist": 67.1265
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-accuracy/accuracy.json",
+        "sha256": "2ec9022ead2e0feb73e97b1f52711da06c74b90a1f8b6afb0e59b2887e8ce3df"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": 0.0192,
+        "Pedestrian": -0.0551,
+        "Cyclist": 0.0533
+      },
+      "diagnostic_forward_ms": 14.8,
+      "diagnostic_matched_fp16_ms": 15.3,
+      "diagnostic_ratio_vs_matched": 0.97,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0081,
+        "Pedestrian": 0.0001,
+        "Cyclist": 0.0642
+      },
+      "diagnostic_matched_vs_own_fp16": 1.63
+    },
+    {
+      "configuration": "second_kitti",
+      "dataset": "kitti",
+      "precision": "fp8",
+      "backend": "lowered-GEMM/matched-FP16-BF16-FP8-FP4",
+      "backend_kind": "lowered",
+      "operators": 26,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 26
+      },
+      "opcodes": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 78.5444,
+        "Pedestrian": 53.0245,
+        "Cyclist": 64.9826
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-accuracy/accuracy.json",
+        "sha256": "2ec9022ead2e0feb73e97b1f52711da06c74b90a1f8b6afb0e59b2887e8ce3df",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 78.6193,
+        "Pedestrian": 52.9746,
+        "Cyclist": 67.1265
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-accuracy/accuracy.json",
+        "sha256": "2ec9022ead2e0feb73e97b1f52711da06c74b90a1f8b6afb0e59b2887e8ce3df"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -0.0749,
+        "Pedestrian": 0.0499,
+        "Cyclist": -2.1439
+      },
+      "diagnostic_forward_ms": 14.0,
+      "diagnostic_matched_fp16_ms": 15.3,
+      "diagnostic_ratio_vs_matched": 0.92,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0081,
+        "Pedestrian": 0.0001,
+        "Cyclist": 0.0642
+      },
+      "diagnostic_matched_vs_own_fp16": 1.63
+    },
+    {
+      "configuration": "second_kitti",
+      "dataset": "kitti",
+      "precision": "int8",
+      "backend": "spconv/TRT-blocks/GEMM-deblocks",
+      "backend_kind": "spconv",
+      "operators": 26,
+      "fallbacks": 0,
+      "accumulator": "INT32",
+      "arithmetic_units": {
+        "tensor_core": 26
+      },
+      "opcodes": [
+        "IMMA.16816.S8.S8",
+        "IMMA.16816.S8.S8.SAT",
+        "IMMA.16832.S8.S8"
+      ],
+      "docker_image": "bmq:sparse-int8",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 68.3327,
+        "Pedestrian": 12.51,
+        "Cyclist": 37.1365
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-second-matched-full-validation/accuracy.json",
+        "sha256": "6c14984a22212ea4758f6803fe25895b6b6b6539a9151cce0ac1f60b33d0a641",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 78.6112,
+        "Pedestrian": 52.9745,
+        "Cyclist": 67.0623
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-second-matched-full-validation/accuracy.json",
+        "sha256": "6c14984a22212ea4758f6803fe25895b6b6b6539a9151cce0ac1f60b33d0a641"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -10.2785,
+        "Pedestrian": -40.4645,
+        "Cyclist": -29.9258
+      },
+      "diagnostic_forward_ms": 10.0,
+      "diagnostic_matched_fp16_ms": 9.4,
+      "diagnostic_ratio_vs_matched": 1.06,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "second_kitti",
+      "dataset": "kitti",
+      "precision": "fp4",
+      "backend": "lowered-GEMM/matched-FP16-BF16-FP8-FP4",
+      "backend_kind": "lowered",
+      "operators": 26,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 26
+      },
+      "opcodes": [
+        "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 72.8509,
+        "Pedestrian": 47.8139,
+        "Cyclist": 54.3235
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-accuracy/accuracy.json",
+        "sha256": "2ec9022ead2e0feb73e97b1f52711da06c74b90a1f8b6afb0e59b2887e8ce3df",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 78.6193,
+        "Pedestrian": 52.9746,
+        "Cyclist": 67.1265
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/second-accuracy/accuracy.json",
+        "sha256": "2ec9022ead2e0feb73e97b1f52711da06c74b90a1f8b6afb0e59b2887e8ce3df"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -5.7684,
+        "Pedestrian": -5.1607,
+        "Cyclist": -12.803
+      },
+      "diagnostic_forward_ms": 19.0,
+      "diagnostic_matched_fp16_ms": 15.3,
+      "diagnostic_ratio_vs_matched": 1.24,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0081,
+        "Pedestrian": 0.0001,
+        "Cyclist": 0.0642
+      },
+      "diagnostic_matched_vs_own_fp16": 1.63
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "dataset": "nuscenes",
+      "precision": "fp16",
+      "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "per_operator",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "HMMA.16816.F16",
+        "HMMA.16816.F32"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 6019,
+      "accuracy": {
+        "map_metric": 44.669870186438,
+        "nds": 58.27317367054583
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-accuracy/accuracy.json",
+        "sha256": "1debb5b3d773c8e546fc139a23d756848940756a96ecb11468258183fd247126",
+        "frames": 6019
+      },
+      "matched_fp16": {
+        "map_metric": 44.669870186438,
+        "nds": 58.27317367054583
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-accuracy/accuracy.json",
+        "sha256": "1debb5b3d773c8e546fc139a23d756848940756a96ecb11468258183fd247126"
+      },
+      "delta_vs_matched_fp16": {
+        "map_metric": 0.0,
+        "nds": 0.0
+      },
+      "diagnostic_forward_ms": 26.3,
+      "diagnostic_matched_fp16_ms": 26.3,
+      "diagnostic_ratio_vs_matched": 1.0,
+      "family_offset_vs_own_fp16": {
+        "map_metric": 0.0,
+        "nds": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "dataset": "nuscenes",
+      "precision": "bf16",
+      "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 6019,
+      "accuracy": {
+        "map_metric": 44.68657568664245,
+        "nds": 58.2705290936355
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-accuracy/accuracy.json",
+        "sha256": "1debb5b3d773c8e546fc139a23d756848940756a96ecb11468258183fd247126",
+        "frames": 6019
+      },
+      "matched_fp16": {
+        "map_metric": 44.669870186438,
+        "nds": 58.27317367054583
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-accuracy/accuracy.json",
+        "sha256": "1debb5b3d773c8e546fc139a23d756848940756a96ecb11468258183fd247126"
+      },
+      "delta_vs_matched_fp16": {
+        "map_metric": 0.0167,
+        "nds": -0.0026
+      },
+      "diagnostic_forward_ms": 26.0,
+      "diagnostic_matched_fp16_ms": 26.3,
+      "diagnostic_ratio_vs_matched": 0.99,
+      "family_offset_vs_own_fp16": {
+        "map_metric": 0.0,
+        "nds": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "dataset": "nuscenes",
+      "precision": "fp8",
+      "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 6019,
+      "accuracy": {
+        "map_metric": 43.25706874082278,
+        "nds": 57.47688658477094
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-accuracy/accuracy.json",
+        "sha256": "1debb5b3d773c8e546fc139a23d756848940756a96ecb11468258183fd247126",
+        "frames": 6019
+      },
+      "matched_fp16": {
+        "map_metric": 44.669870186438,
+        "nds": 58.27317367054583
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-07-pp-nuscenes-visible-accuracy/accuracy.json",
+        "sha256": "1debb5b3d773c8e546fc139a23d756848940756a96ecb11468258183fd247126"
+      },
+      "delta_vs_matched_fp16": {
+        "map_metric": -1.4128,
+        "nds": -0.7963
+      },
+      "diagnostic_forward_ms": 26.2,
+      "diagnostic_matched_fp16_ms": 26.3,
+      "diagnostic_ratio_vs_matched": 1.0,
+      "family_offset_vs_own_fp16": {
+        "map_metric": 0.0,
+        "nds": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "dataset": "nuscenes",
+      "precision": "int8",
+      "backend": "TRT-blocks/GEMM-deblocks",
+      "backend_kind": "tensorrt",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "INT32",
+      "arithmetic_units": {
+        "tensor_core+simt": 13,
+        "tensor_core": 6
+      },
+      "opcodes": [
+        "IDP.4A.S8.S8",
+        "IMMA.16816.S8.S8.SAT",
+        "IMMA.16832.S8.S8"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 6019,
+      "accuracy": {
+        "map_metric": 3.0318421899047396,
+        "nds": 14.365545216485042
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-pp-nuscenes-gemm-accuracy/accuracy.json",
+        "sha256": "1e3598a7c0a81c6c3564e5e36b6060677cfbccbbfda6f6753f8f0c3c2112f9fa",
+        "frames": 6019
+      },
+      "matched_fp16": {
+        "map_metric": 44.669870186438,
+        "nds": 58.27317367054583
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-05-pp-nuscenes-gemm-accuracy/accuracy.json",
+        "sha256": "1e3598a7c0a81c6c3564e5e36b6060677cfbccbbfda6f6753f8f0c3c2112f9fa"
+      },
+      "delta_vs_matched_fp16": {
+        "map_metric": -41.638,
+        "nds": -43.9076
+      },
+      "diagnostic_forward_ms": 22.5,
+      "diagnostic_matched_fp16_ms": 26.1,
+      "diagnostic_ratio_vs_matched": 0.86,
+      "family_offset_vs_own_fp16": {
+        "map_metric": 0.0,
+        "nds": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 0.99
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "dataset": "nuscenes",
+      "precision": "fp4",
+      "backend": "lowered-GEMM/matched-FP16-FP4",
+      "backend_kind": "lowered",
+      "operators": 19,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 19
+      },
+      "opcodes": [
+        "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 6019,
+      "accuracy": {
+        "map_metric": 39.2415791058397,
+        "nds": 54.75306182530571
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-nuscenes-accuracy/accuracy.json",
+        "sha256": "6d88afda8a4ff87da2c02597429be9ffd2c7792ad2ea115b2c4273e4dca4f883",
+        "frames": 6019
+      },
+      "matched_fp16": {
+        "map_metric": 44.698509358075,
+        "nds": 58.28132224719062
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/pp-nuscenes-accuracy/accuracy.json",
+        "sha256": "6d88afda8a4ff87da2c02597429be9ffd2c7792ad2ea115b2c4273e4dca4f883"
+      },
+      "delta_vs_matched_fp16": {
+        "map_metric": -5.4569,
+        "nds": -3.5283
+      },
+      "diagnostic_forward_ms": 33.3,
+      "diagnostic_matched_fp16_ms": 30.2,
+      "diagnostic_ratio_vs_matched": 1.1,
+      "family_offset_vs_own_fp16": {
+        "map_metric": 0.0286,
+        "nds": 0.0081
+      },
+      "diagnostic_matched_vs_own_fp16": 1.15
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "dataset": "kitti",
+      "precision": "fp16",
+      "backend": "pytorch",
+      "backend_kind": "native",
+      "operators": 78,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 78
+      },
+      "opcodes": [
+        "HMMA.16816.F32"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 77.2215,
+        "Pedestrian": 57.6865,
+        "Cyclist": 67.692
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-native-dsvt/accuracy-fp16/accuracy.json",
+        "sha256": "324d7751e87ea425a74c03b24147d01d31fdbb196360b22ce2cf62d927fedb97",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2215,
+        "Pedestrian": 57.6865,
+        "Cyclist": 67.692
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-native-dsvt/accuracy-fp16/accuracy.json",
+        "sha256": "324d7751e87ea425a74c03b24147d01d31fdbb196360b22ce2cf62d927fedb97"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_forward_ms": 24.4,
+      "diagnostic_matched_fp16_ms": 24.4,
+      "diagnostic_ratio_vs_matched": 1.0,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "dataset": "kitti",
+      "precision": "bf16",
+      "backend": "pytorch",
+      "backend_kind": "native",
+      "operators": 78,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 78
+      },
+      "opcodes": [
+        "HMMA.16816.F32.BF16"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 77.2369,
+        "Pedestrian": 57.5214,
+        "Cyclist": 67.8832
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-native-dsvt/accuracy-bf16/accuracy.json",
+        "sha256": "b90d12c0669190cbea63d5dea023d991fb0b79f22f6063b39e4affe3552772b9",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2215,
+        "Pedestrian": 57.6865,
+        "Cyclist": 67.692
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-native-dsvt/accuracy-fp16/accuracy.json",
+        "sha256": "324d7751e87ea425a74c03b24147d01d31fdbb196360b22ce2cf62d927fedb97"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": 0.0154,
+        "Pedestrian": -0.1651,
+        "Cyclist": 0.1912
+      },
+      "diagnostic_forward_ms": 24.6,
+      "diagnostic_matched_fp16_ms": 24.4,
+      "diagnostic_ratio_vs_matched": 1.01,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.0,
+        "Pedestrian": 0.0,
+        "Cyclist": 0.0
+      },
+      "diagnostic_matched_vs_own_fp16": 1.0
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "dataset": "kitti",
+      "precision": "fp8",
+      "backend": "lowered-GEMM/matched-FP16-FP8-INT8-FP4",
+      "backend_kind": "lowered",
+      "operators": 78,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 78
+      },
+      "opcodes": [
+        "QMMA.16832.F32.E4M3.E4M3"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 76.7526,
+        "Pedestrian": 57.192,
+        "Cyclist": 67.6738
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-accuracy/accuracy.json",
+        "sha256": "287dd303b14f1c93000e3affcc8c71e005fe27a37bae5038cd8e91f6315eff33",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2565,
+        "Pedestrian": 57.6833,
+        "Cyclist": 67.7262
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-accuracy/accuracy.json",
+        "sha256": "287dd303b14f1c93000e3affcc8c71e005fe27a37bae5038cd8e91f6315eff33"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -0.5039,
+        "Pedestrian": -0.4913,
+        "Cyclist": -0.0524
+      },
+      "diagnostic_forward_ms": 48.8,
+      "diagnostic_matched_fp16_ms": 47.4,
+      "diagnostic_ratio_vs_matched": 1.03,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.035,
+        "Pedestrian": -0.0032,
+        "Cyclist": 0.0342
+      },
+      "diagnostic_matched_vs_own_fp16": 1.94
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "dataset": "kitti",
+      "precision": "int8",
+      "backend": "lowered-GEMM/matched-FP16-FP8-INT8-FP4",
+      "backend_kind": "lowered",
+      "operators": 78,
+      "fallbacks": 0,
+      "accumulator": "INT32",
+      "arithmetic_units": {
+        "tensor_core": 78
+      },
+      "opcodes": [
+        "IMMA.16832.S8.S8.SAT"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 71.4488,
+        "Pedestrian": 55.6683,
+        "Cyclist": 66.3127
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-accuracy/accuracy.json",
+        "sha256": "287dd303b14f1c93000e3affcc8c71e005fe27a37bae5038cd8e91f6315eff33",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2565,
+        "Pedestrian": 57.6833,
+        "Cyclist": 67.7262
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-accuracy/accuracy.json",
+        "sha256": "287dd303b14f1c93000e3affcc8c71e005fe27a37bae5038cd8e91f6315eff33"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -5.8077,
+        "Pedestrian": -2.015,
+        "Cyclist": -1.4135
+      },
+      "diagnostic_forward_ms": 54.0,
+      "diagnostic_matched_fp16_ms": 47.4,
+      "diagnostic_ratio_vs_matched": 1.14,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.035,
+        "Pedestrian": -0.0032,
+        "Cyclist": 0.0342
+      },
+      "diagnostic_matched_vs_own_fp16": 1.94
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "dataset": "kitti",
+      "precision": "fp4",
+      "backend": "lowered-GEMM/matched-FP16-FP8-INT8-FP4",
+      "backend_kind": "lowered",
+      "operators": 78,
+      "fallbacks": 0,
+      "accumulator": "FP32",
+      "arithmetic_units": {
+        "tensor_core": 78
+      },
+      "opcodes": [
+        "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X"
+      ],
+      "docker_image": "bmq:latest",
+      "claim_class": "native_backbone_all_weighted",
+      "acceptance": {
+        "coverage": "passed",
+        "native_arithmetic": "passed",
+        "accumulator": "evidence_verified_policy_pending",
+        "accuracy": "passed",
+        "normalization": "passed",
+        "fallback_policy": "passed",
+        "production_boundary": "passed"
+      },
+      "blockers": [
+        "Accumulator shape/tactic policy review pending (A5)",
+        "Measurement-contract review and A5 acceptance pending (Sameer)"
+      ],
+      "frames": 3769,
+      "accuracy": {
+        "Car": 75.6743,
+        "Pedestrian": 56.8233,
+        "Cyclist": 68.3085
+      },
+      "accuracy_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-accuracy/accuracy.json",
+        "sha256": "287dd303b14f1c93000e3affcc8c71e005fe27a37bae5038cd8e91f6315eff33",
+        "frames": 3769
+      },
+      "matched_fp16": {
+        "Car": 77.2565,
+        "Pedestrian": 57.6833,
+        "Cyclist": 67.7262
+      },
+      "matched_fp16_evidence": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering/dsvt-accuracy/accuracy.json",
+        "sha256": "287dd303b14f1c93000e3affcc8c71e005fe27a37bae5038cd8e91f6315eff33"
+      },
+      "delta_vs_matched_fp16": {
+        "Car": -1.5822,
+        "Pedestrian": -0.86,
+        "Cyclist": 0.5823
+      },
+      "diagnostic_forward_ms": 57.3,
+      "diagnostic_matched_fp16_ms": 47.4,
+      "diagnostic_ratio_vs_matched": 1.21,
+      "family_offset_vs_own_fp16": {
+        "Car": 0.035,
+        "Pedestrian": -0.0032,
+        "Cyclist": 0.0342
+      },
+      "diagnostic_matched_vs_own_fp16": 1.94
+    }
+  ],
+  "evidence_complete_cells": 20,
+  "study_ready_cells": 0,
+  "implementation_sha256": {
+    "scripts/build_a5_package.py": "bd7e6c402c13face5b424f64cbcfe2ac8dcd2d5c56d5abcf85ffd94fa0eb9ed7"
+  }
+}
