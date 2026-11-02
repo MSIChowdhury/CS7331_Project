@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; PP nuScenes running
-**Last updated:** 2026-11-02 (Phase B, SECOND KITTI)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete (56/56), E1–E3 awaiting review**
+**Last updated:** 2026-11-02 (Phase B, PP nuScenes)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -211,7 +211,16 @@ Findings for the A5 package (not blockers):
   INT8 slower than FP16 (0.95×).
 - [x] **SECOND KITTI reviewed (2026-11-02).** Sameer: "Go ahead with these resuts": E1–E3 accepted as they stand,
   methodology unchanged (noted: E1 gaps <2.4% in both configs because stages are near-additive).
-- [ ] PP nuScenes sweep (running; stop at its E1–E3). DSVT KITTI after review.
+- [x] **PP nuScenes sweep (2026-11-02 07:06–19:34 UTC, 12.5 h).** 56/56 shards (7 jobs: five tiers + matched FP16
+  for INT8 and FP4), 200 frames, raw-sample checks passed on all 56; all shard files incl. energy committed (largest
+  6.9 MB). 411 passed / 26 warnings.
+  Full-frame medians (ms): FP16 32.23, BF16 32.52, FP8 32.20, INT8 29.92 (matched 32.34), FP4 38.47 (matched 35.40,
+  matched/production 1.10). Head+NMS is the bottleneck (FP16 47.1%; preprocess 44.7%; backbone 3.9%); INT8's is
+  preprocess. E1 gap at FP4 0.93% vs matched (0.67% production): not confirmed; INT8 gap −7.1%. E2 head_nms→head_nms:
+  not confirmed. E3: NMS range/mean 81% (INT8 1.15 ms vs ~3.0–3.4); share FP4−FP16 +0.1 pp (production −0.8 pp);
+  confirmed = null. Diagnostic: INT8 leaves 11 detections/frame vs 97 (INT8 mAP 3.03), same cause as PP KITTI;
+  the script's candidate count is invalid for the multi-class nuScenes head and unused.
+- [ ] **Review PP nuScenes E1–E3 with Sameer** (AGENTS.md stop). DSVT KITTI waits for it.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
