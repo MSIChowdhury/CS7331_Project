@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; SECOND KITTI next
-**Last updated:** 2026-11-01 (Phase B, PP KITTI)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete (48/48), E1–E3 awaiting review**
+**Last updated:** 2026-11-02 (Phase B, SECOND KITTI)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -201,7 +201,15 @@ Findings for the A5 package (not blockers):
   (/home/vsj23/bmq-evidence-archive/2026-11-01-pointpillars_kitti-energy.tar.gz, sha256 3b14b175…, 57.7 MB, all 112
   hashes verified), then committed too at Sameer's request ("Commit the energy files to git too"); the archive stays
   as a local copy. Later configurations: commit all shard files.
-- [ ] SECOND KITTI sweep (next; stop at its E1–E3). PP nuScenes and DSVT KITTI after review.
+- [x] **SECOND KITTI sweep (2026-11-01T17:39 – 11-02T01:14 UTC, 7.6 h).** 48/48 shards (6 jobs: five tiers + one
+  matched FP16 shared by BF16/FP8/FP4; INT8 uses own FP16), 200 frames, raw-sample checks passed on all 48; all shard
+  files incl. energy committed (largest 6.9 MB). 411 passed / 26 warnings.
+  Full-frame medians (ms): FP16 9.17, INT8 9.66, BF16 14.70, FP8 13.56, FP4 18.25; matched FP16 14.72
+  (matched/production 1.60). Backbone is the bottleneck everywhere (FP16 54.6%, matched 71.6%, FP4 77.2%).
+  E1 gap at FP4 −0.07% vs matched (−0.04% production): not confirmed. E2 backbone→backbone: not confirmed.
+  E3: NMS range/mean 9.4% (<10% holds); share FP4−FP16 −1.2 pp (production −3.6 pp); confirmed = null by design.
+  INT8 slower than FP16 (0.95×).
+- [ ] **Review SECOND KITTI E1–E3 with Sameer** (AGENTS.md stop). PP nuScenes, DSVT KITTI wait for it.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
