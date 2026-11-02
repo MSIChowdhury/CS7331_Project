@@ -1,0 +1,950 @@
+{
+  "pipeline": "second",
+  "dataset": "kitti",
+  "frames": 200,
+  "tiers": {
+    "bf16": {
+      "full_mean_frame_median_ms": 14.6982013242814,
+      "marginal_ms": {
+        "preprocess": 2.3726496415474685,
+        "encode": 0.03975471488956828,
+        "backbone": 10.526737616528408,
+        "head_nms": 1.2625956164993113
+      },
+      "marginal_share_pct": {
+        "preprocess": 16.142448924194934,
+        "encode": 0.2704733321613548,
+        "backbone": 71.61922322521367,
+        "head_nms": 8.590136906163517
+      },
+      "nonadditivity_residual_ms": 0.4964637348166434,
+      "nms_isolated_ms": 0.6249788575951243,
+      "nms_share_pct": 4.252077133837189,
+      "bottleneck": "backbone",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 14.715371239872184,
+        "marginal_ms": {
+          "preprocess": 2.2278876799100544,
+          "encode": 0.023338834434980527,
+          "backbone": 10.543384156480897,
+          "head_nms": 1.3297527621034533
+        },
+        "marginal_share_pct": {
+          "preprocess": 15.139867310132542,
+          "encode": 0.15860173728911814,
+          "backbone": 71.64878129552697,
+          "head_nms": 9.036488039801593
+        },
+        "nonadditivity_residual_ms": 0.5910078069427982,
+        "nms_isolated_ms": 0.651391575083835,
+        "nms_share_pct": 4.426606467928246,
+        "bottleneck": "backbone"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.7164878129552698,
+        "measured_speedup": 1.0011681644040635,
+        "amdahl_predicted_speedup": 1.0011325159353845,
+        "amdahl_gap_pct": -0.003560814189086291,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.5455861264802531,
+        "measured_speedup": 0.6240572951694627,
+        "amdahl_predicted_speedup": 0.6241992848716099,
+        "amdahl_gap_pct": 0.02274749516516801,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.6042888564137308
+    },
+    "fp16": {
+      "full_mean_frame_median_ms": 9.172519762287266,
+      "marginal_ms": {
+        "preprocess": 2.7112644100998295,
+        "encode": 0.05302299410686828,
+        "backbone": 5.0043995271698805,
+        "head_nms": 1.3139674324338557
+      },
+      "marginal_share_pct": {
+        "preprocess": 29.558556213170228,
+        "encode": 0.5780635581170602,
+        "backbone": 54.5586126480253,
+        "head_nms": 14.325043352168302
+      },
+      "nonadditivity_residual_ms": 0.08986539847683161,
+      "nms_isolated_ms": 0.6305082298786147,
+      "nms_share_pct": 6.8738824905119715,
+      "bottleneck": "backbone",
+      "matched_fp16": "own FP16 cell",
+      "matched_fp16_summary": null,
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.5455861264802531,
+        "measured_speedup": 1.0,
+        "amdahl_predicted_speedup": 1.0,
+        "amdahl_gap_pct": 0.0,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.5455861264802531,
+        "measured_speedup": 1.0,
+        "amdahl_predicted_speedup": 1.0,
+        "amdahl_gap_pct": 0.0,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.0
+    },
+    "fp4": {
+      "full_mean_frame_median_ms": 18.249568357277894,
+      "marginal_ms": {
+        "preprocess": 2.369867812594748,
+        "encode": 0.049349908949807286,
+        "backbone": 14.089643089901074,
+        "head_nms": 1.3281622991053155
+      },
+      "marginal_share_pct": {
+        "preprocess": 12.985884192979551,
+        "encode": 0.2704168558053957,
+        "backbone": 77.20534981465548,
+        "head_nms": 7.27777377033494
+      },
+      "nonadditivity_residual_ms": 0.4125452467269497,
+      "nms_isolated_ms": 0.5886611575260758,
+      "nms_share_pct": 3.225616880364838,
+      "bottleneck": "backbone",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 14.715371239872184,
+        "marginal_ms": {
+          "preprocess": 2.2278876799100544,
+          "encode": 0.023338834434980527,
+          "backbone": 10.543384156480897,
+          "head_nms": 1.3297527621034533
+        },
+        "marginal_share_pct": {
+          "preprocess": 15.139867310132542,
+          "encode": 0.15860173728911814,
+          "backbone": 71.64878129552697,
+          "head_nms": 9.036488039801593
+        },
+        "nonadditivity_residual_ms": 0.5910078069427982,
+        "nms_isolated_ms": 0.651391575083835,
+        "nms_share_pct": 4.426606467928246,
+        "bottleneck": "backbone"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.7164878129552698,
+        "measured_speedup": 0.8063407830686429,
+        "amdahl_predicted_speedup": 0.8058081945714473,
+        "amdahl_gap_pct": -0.06609370577062261,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.5455861264802531,
+        "measured_speedup": 0.5026157102849658,
+        "amdahl_predicted_speedup": 0.5023901120307678,
+        "amdahl_gap_pct": -0.044904994902481926,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.6042888564137308
+    },
+    "fp8": {
+      "full_mean_frame_median_ms": 13.55985104055435,
+      "marginal_ms": {
+        "preprocess": 2.381254072097363,
+        "encode": 0.014779307748540305,
+        "backbone": 9.40558254813368,
+        "head_nms": 1.2587280052684946
+      },
+      "marginal_share_pct": {
+        "preprocess": 17.56106365015064,
+        "encode": 0.10899314236077406,
+        "backbone": 69.36346512954883,
+        "head_nms": 9.282756879142203
+      },
+      "nonadditivity_residual_ms": 0.4995071073062718,
+      "nms_isolated_ms": 0.5861881282180548,
+      "nms_share_pct": 4.322968788262518,
+      "bottleneck": "backbone",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 14.715371239872184,
+        "marginal_ms": {
+          "preprocess": 2.2278876799100544,
+          "encode": 0.023338834434980527,
+          "backbone": 10.543384156480897,
+          "head_nms": 1.3297527621034533
+        },
+        "marginal_share_pct": {
+          "preprocess": 15.139867310132542,
+          "encode": 0.15860173728911814,
+          "backbone": 71.64878129552697,
+          "head_nms": 9.036488039801593
+        },
+        "nonadditivity_residual_ms": 0.5910078069427982,
+        "nms_isolated_ms": 0.651391575083835,
+        "nms_share_pct": 4.426606467928246,
+        "bottleneck": "backbone"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.7164878129552698,
+        "measured_speedup": 1.085216290050823,
+        "amdahl_predicted_speedup": 1.0838000937741776,
+        "amdahl_gap_pct": -0.13066951043653868,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.5455861264802531,
+        "measured_speedup": 0.6764469414047691,
+        "amdahl_predicted_speedup": 0.6757566383143051,
+        "amdahl_gap_pct": -0.1021526169814639,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.6042888564137308
+    },
+    "int8": {
+      "full_mean_frame_median_ms": 9.659639966994291,
+      "marginal_ms": {
+        "preprocess": 2.7492972621985245,
+        "encode": 0.014227582651074044,
+        "backbone": 5.484293869667454,
+        "head_nms": 1.290686981737963
+      },
+      "marginal_share_pct": {
+        "preprocess": 28.46169496578039,
+        "encode": 0.1472889538294161,
+        "backbone": 56.77534450980118,
+        "head_nms": 13.361646874501215
+      },
+      "nonadditivity_residual_ms": 0.12113427073927596,
+      "nms_isolated_ms": 0.6438953596079955,
+      "nms_share_pct": 6.665831871664995,
+      "bottleneck": "backbone",
+      "matched_fp16": "own FP16 cell",
+      "matched_fp16_summary": null,
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.5455861264802531,
+        "measured_speedup": 0.9495715982819805,
+        "amdahl_predicted_speedup": 0.9502824539759764,
+        "amdahl_gap_pct": 0.0748046742336203,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.5455861264802531,
+        "measured_speedup": 0.9495715982819805,
+        "amdahl_predicted_speedup": 0.9502824539759764,
+        "amdahl_gap_pct": 0.0748046742336203,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.0
+    }
+  },
+  "matched_fp16_baselines": {
+    "bf16": {
+      "full_mean_frame_median_ms": 14.715371239872184,
+      "marginal_ms": {
+        "preprocess": 2.2278876799100544,
+        "encode": 0.023338834434980527,
+        "backbone": 10.543384156480897,
+        "head_nms": 1.3297527621034533
+      },
+      "marginal_share_pct": {
+        "preprocess": 15.139867310132542,
+        "encode": 0.15860173728911814,
+        "backbone": 71.64878129552697,
+        "head_nms": 9.036488039801593
+      },
+      "nonadditivity_residual_ms": 0.5910078069427982,
+      "nms_isolated_ms": 0.651391575083835,
+      "nms_share_pct": 4.426606467928246,
+      "bottleneck": "backbone"
+    },
+    "fp8": {
+      "full_mean_frame_median_ms": 14.715371239872184,
+      "marginal_ms": {
+        "preprocess": 2.2278876799100544,
+        "encode": 0.023338834434980527,
+        "backbone": 10.543384156480897,
+        "head_nms": 1.3297527621034533
+      },
+      "marginal_share_pct": {
+        "preprocess": 15.139867310132542,
+        "encode": 0.15860173728911814,
+        "backbone": 71.64878129552697,
+        "head_nms": 9.036488039801593
+      },
+      "nonadditivity_residual_ms": 0.5910078069427982,
+      "nms_isolated_ms": 0.651391575083835,
+      "nms_share_pct": 4.426606467928246,
+      "bottleneck": "backbone"
+    },
+    "fp4": {
+      "full_mean_frame_median_ms": 14.715371239872184,
+      "marginal_ms": {
+        "preprocess": 2.2278876799100544,
+        "encode": 0.023338834434980527,
+        "backbone": 10.543384156480897,
+        "head_nms": 1.3297527621034533
+      },
+      "marginal_share_pct": {
+        "preprocess": 15.139867310132542,
+        "encode": 0.15860173728911814,
+        "backbone": 71.64878129552697,
+        "head_nms": 9.036488039801593
+      },
+      "nonadditivity_residual_ms": 0.5910078069427982,
+      "nms_isolated_ms": 0.651391575083835,
+      "nms_share_pct": 4.426606467928246,
+      "bottleneck": "backbone"
+    }
+  },
+  "observations": {
+    "E1": {
+      "gap_at_fp4_pct": -0.06609370577062261,
+      "confirmed": false,
+      "threshold": "Amdahl gap >15% at FP4",
+      "reference": "matched FP16 (D1)",
+      "production_view_gap_at_fp4_pct": -0.044904994902481926
+    },
+    "E2": {
+      "fp16": "backbone",
+      "fp4": "backbone",
+      "confirmed": false,
+      "reference": "matched FP16 (D1)",
+      "production_fp16": "backbone"
+    },
+    "E3": {
+      "nms_range_over_mean": 0.09385634591849008,
+      "absolute_latency_varies_less_than_10pct": true,
+      "fp4_minus_fp16_share_pp": -1.200989587563408,
+      "production_view_fp4_minus_fp16_share_pp": -3.6482656101471336,
+      "confirmed": null,
+      "scope": "NMS range over the five tier cells",
+      "limitation": "Existing methodology does not quantify 'share rises materially'; report the measured change without inventing a post-hoc cutoff."
+    }
+  },
+  "review_required": true,
+  "cross_config_consistency": "E4 requires all four complete measured configurations",
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "timestamp_utc": "2026-11-02T01:14:47.961993+00:00",
+  "sources": [
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0000",
+      "run_sha256": "7f739e2ec1c446333f0ac5b22b5e245c751963d2bdebf51713e8db30f20c9a9f",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0025",
+      "run_sha256": "a877f94f214127459e92aa57ec3a72b7c87fdf0f502680a06dfce18c426a73aa",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0050",
+      "run_sha256": "cf5ae67ae2366e604a0a038a5b3d5af102262b2182218cc21d47f682d09505e9",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0075",
+      "run_sha256": "3f1af1763b388f6acd2511ae312490bef600c8970abcab080910e04c72bceda2",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0100",
+      "run_sha256": "2ac0bf13eceb48be13175b253a80a3c6a78c27c01d41d6caab928f44c444bdd3",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0125",
+      "run_sha256": "7c6a4b04800e20799647a289da99a8de737457b230140e7e82829645039bbfc0",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0150",
+      "run_sha256": "15d5e65d56ea5d88eb78c3f10b3484d5769e67b0ccec6ea37e5a77e2822763ce",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/bf16-f0175",
+      "run_sha256": "c474468feeb05b83b1ebb77cd64226a27cf0106957f9397a744e2a39fdb6356d",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0000",
+      "run_sha256": "7370d0a1c72cf78175177199cfa91ff8e3cf1c52c3ee471bab7bfbda2fc6f26c",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0025",
+      "run_sha256": "89dc50a567a3d4c0c25e00d1664d1587c8e4765a972f62aaa505ba572052c131",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0050",
+      "run_sha256": "f83b945ede24813be98e6d110ba132eae829a6b0b73ef9b4024ec76c16dcb3bb",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0075",
+      "run_sha256": "5206b862ebf60f1a1bfb154fa0aa1cbf2878b7460a38d41a099a7779afdee1a7",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0100",
+      "run_sha256": "331ef67e42e7ef116789fd8b40c9db8dee9a36576d0bd692070642e56bb1a1fb",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0125",
+      "run_sha256": "73a8902ea6edc1032a5174b3d391bd997492c74fd2cc1681ff89a7f60a5f7ad1",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0150",
+      "run_sha256": "ffb26a3095db0b7b2e932dd7a89bf4ef6b90d5e59652b233b526c5c2e4c76d8f",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-f0175",
+      "run_sha256": "eb2691380f07759a2629f1a517cc2b7d6725011a3a2679edbb44daf3259bc2c0",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0000",
+      "run_sha256": "5eb2ffa6833245732e24a43e00a62a98296941f7de2f525a1ba449d2b6fe0458",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0025",
+      "run_sha256": "507f8006761c0a3ab2ac5b6f3b3063556140537fb33ffb4b9bc695f649f5d331",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0050",
+      "run_sha256": "c3eb73287a897add9bed885fd1173aea39b68cbd29c6e029c06a4a6f3997a1a9",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0075",
+      "run_sha256": "25b54a03df41285aadcfd2803b53115273ab2ea5b700650ece1a5bf81e0411a0",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0100",
+      "run_sha256": "96cfa9546529af39cf49f8b5a77594402c78f8c3055e6f77ba3f4f41c65398bb",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0125",
+      "run_sha256": "41c8ba0b4134fead234e2b2a627356b6161a972d91010181e4af5c17870f738f",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0150",
+      "run_sha256": "2a1f73f5e08bc55799283fb3b0b7c8b489ee8d00cf2a4204ea912fa3c51d008e",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp16-matched-bf16-fp8-fp4-f0175",
+      "run_sha256": "036b0d9c07a8d78c268e966b99453480d90bb1c6e403aac92c6f9c08d3a13168",
+      "matched_baseline": {
+        "for": [
+          "bf16",
+          "fp8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/second_kitti-lowered_family/family.json",
+          "sha256": "6214ba541e24633d6d3f4291fe981999cf27d49682c76b3859dda0be6b372684"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0000",
+      "run_sha256": "a57ddd8adbfb59a0029c05565a13f0069800ba17836309fd52390bad6002925a",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0025",
+      "run_sha256": "6a11cf146d2c12f1b0fd98d584743a7c6e4a2094de112055a96cde4d123eea26",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0050",
+      "run_sha256": "cec910e5d508e817fc80f5327a2cca4cc7e563a51a081a3ff94b0cb69b12312d",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0075",
+      "run_sha256": "77d6a2dd9979d51a20687cb400c4fd7363189c5ec3123c9397054b3db5caaaee",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0100",
+      "run_sha256": "76dc9e6c401f7b65a209156fff0db128e7b116a3d633feedde2c0da30f374cd4",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0125",
+      "run_sha256": "d24750da722164bdec15c3013f2f130d891c984c49e89720fe1ccb209f7bb11f",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0150",
+      "run_sha256": "cc6b186dca6e70fe09e14e4a210520e04d9d45e2ff390810812946ec27dde47c",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp4-f0175",
+      "run_sha256": "d4b2ac8f5bd6ea07109d837524ce5a31501878d2b23a4dd01b45d8b529fc83cf",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0000",
+      "run_sha256": "ae2c4b830f98966146e69274b8b69d141054c2f23da7469a1d99fa90cbff72fe",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0025",
+      "run_sha256": "183002c2017b00ae18ec83ca803beb4add8ef3a3ef0e32522305edbbeb1807b2",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0050",
+      "run_sha256": "0ee1c9d68e68bd66677d5781219dd8b5eb618dffe45d1feb34a0758c9400f92a",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0075",
+      "run_sha256": "2a3782fc57121f0ebdfe54056d9486ef7a015c7b94f56e452db18e8bad54d031",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0100",
+      "run_sha256": "54116666353fdbe0a0eb6133096dd6c35da1704fa8045db7d17daa4b2bc112b6",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0125",
+      "run_sha256": "573dff044ad5a8518bf76728f51db12948bbfab961956cc0bcbad87627017774",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0150",
+      "run_sha256": "ee2538de42a5072e808ab5366de34d84327c8609275e310f1d18446b435a4f47",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/fp8-f0175",
+      "run_sha256": "4561c9f70ddf21a007c3ba8a19cbed3ee73d8bd43e4ae3dc3e0a06cd5190ec82",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0000",
+      "run_sha256": "6039e8fcf65d355c41b8c4fcf47f6e5ff9190919ab73041fd610afa4c6b1b40e",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0025",
+      "run_sha256": "e16110759fcb2504fd19aba26102dc31a398ff39a8e109e74afc30b716f64ff4",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0050",
+      "run_sha256": "a95f0851978aa9bdd01aeefb8facb71acb11fb922a24919d2c642520ddde8f63",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0075",
+      "run_sha256": "3e7d265ea74d0c6e7ab8524aa999753765fced8bed85f20a7ea339a1886e1edd",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0100",
+      "run_sha256": "5aef7301b249959358aa8e0cae63af395aaee2c153e14c20de1e790e1ec51182",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0125",
+      "run_sha256": "3733c9e3dfcf9f2638fb2a5e6d80353609a0269b455ba798eddde102119d01bc",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0150",
+      "run_sha256": "ee632ca200ecbda8580b864fd5a4ab3b83732c5012e6795dedbac9a345072bbc",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-01-second_kitti/shards/int8-f0175",
+      "run_sha256": "1355619e19cbcef6122c7a59c5753289c027f3824bae754cb47a1a10ae0a3c8e",
+      "matched_baseline": null
+    }
+  ],
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "raw_sample_checks": [
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    }
+  ],
+  "kind": "phase_b_matched_characterization_summary",
+  "implementation_sha256": {
+    "scripts/summarize_matched_study.py": "b04328befd86ab9666254aa133832fe46059cc0805d8c3653c1176dd10a0bd7e",
+    "scripts/matched_characterization.py": "393b14442db0cc8e287c667f47c3007c1efee5e49188f265f90a3e65c0e2ac1e"
+  }
+}
