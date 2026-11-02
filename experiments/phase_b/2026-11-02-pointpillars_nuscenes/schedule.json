@@ -1,0 +1,557 @@
+{
+  "timestamp_utc": "2026-11-02T07:06:31.908561+00:00",
+  "kind": "phase_b_shard_schedule",
+  "configuration": "pointpillars_nuscenes",
+  "inventory": {
+    "path": "experiments/phase_a_setup/2026-11-01-a5-review/inventory.json",
+    "sha256": "fae1875911eee4c699bdb2e6e90e13dfbad81a141ee650bff288a18762e243e0"
+  },
+  "frames": 200,
+  "block": 25,
+  "seed": 7331,
+  "docker_image": "bmq:sparse-int8",
+  "jobs": [
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ]
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ]
+    }
+  ],
+  "shards": [
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 0,
+      "frames": 25,
+      "shard": "int8-f0000"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 0,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0000"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 0,
+      "frames": 25,
+      "shard": "fp16-f0000"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 0,
+      "frames": 25,
+      "shard": "bf16-f0000"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 0,
+      "frames": 25,
+      "shard": "fp4-f0000"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 0,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0000"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 0,
+      "frames": 25,
+      "shard": "fp8-f0000"
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 25,
+      "frames": 25,
+      "shard": "int8-f0025"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 25,
+      "frames": 25,
+      "shard": "bf16-f0025"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 25,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0025"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 25,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0025"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 25,
+      "frames": 25,
+      "shard": "fp8-f0025"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 25,
+      "frames": 25,
+      "shard": "fp16-f0025"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 25,
+      "frames": 25,
+      "shard": "fp4-f0025"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 50,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0050"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 50,
+      "frames": 25,
+      "shard": "fp4-f0050"
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 50,
+      "frames": 25,
+      "shard": "int8-f0050"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 50,
+      "frames": 25,
+      "shard": "bf16-f0050"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 50,
+      "frames": 25,
+      "shard": "fp8-f0050"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 50,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0050"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 50,
+      "frames": 25,
+      "shard": "fp16-f0050"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 75,
+      "frames": 25,
+      "shard": "bf16-f0075"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 75,
+      "frames": 25,
+      "shard": "fp16-f0075"
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 75,
+      "frames": 25,
+      "shard": "int8-f0075"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 75,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0075"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 75,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0075"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 75,
+      "frames": 25,
+      "shard": "fp4-f0075"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 75,
+      "frames": 25,
+      "shard": "fp8-f0075"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 100,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0100"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 100,
+      "frames": 25,
+      "shard": "fp4-f0100"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 100,
+      "frames": 25,
+      "shard": "fp8-f0100"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 100,
+      "frames": 25,
+      "shard": "bf16-f0100"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 100,
+      "frames": 25,
+      "shard": "fp16-f0100"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 100,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0100"
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 100,
+      "frames": 25,
+      "shard": "int8-f0100"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 125,
+      "frames": 25,
+      "shard": "fp8-f0125"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 125,
+      "frames": 25,
+      "shard": "fp4-f0125"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 125,
+      "frames": 25,
+      "shard": "bf16-f0125"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 125,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0125"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 125,
+      "frames": 25,
+      "shard": "fp16-f0125"
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 125,
+      "frames": 25,
+      "shard": "int8-f0125"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 125,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0125"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 150,
+      "frames": 25,
+      "shard": "fp8-f0150"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 150,
+      "frames": 25,
+      "shard": "fp4-f0150"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 150,
+      "frames": 25,
+      "shard": "bf16-f0150"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 150,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0150"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 150,
+      "frames": 25,
+      "shard": "fp16-f0150"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 150,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0150"
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 150,
+      "frames": 25,
+      "shard": "int8-f0150"
+    },
+    {
+      "name": "fp16-matched-fp4",
+      "precision": "fp16",
+      "matched_baseline": "fp4",
+      "matched_for": [
+        "fp4"
+      ],
+      "start_frame": 175,
+      "frames": 25,
+      "shard": "fp16-matched-fp4-f0175"
+    },
+    {
+      "name": "int8",
+      "precision": "int8",
+      "matched_baseline": null,
+      "start_frame": 175,
+      "frames": 25,
+      "shard": "int8-f0175"
+    },
+    {
+      "name": "fp16",
+      "precision": "fp16",
+      "matched_baseline": null,
+      "start_frame": 175,
+      "frames": 25,
+      "shard": "fp16-f0175"
+    },
+    {
+      "name": "fp4",
+      "precision": "fp4",
+      "matched_baseline": null,
+      "start_frame": 175,
+      "frames": 25,
+      "shard": "fp4-f0175"
+    },
+    {
+      "name": "fp16-matched-int8",
+      "precision": "fp16",
+      "matched_baseline": "int8",
+      "matched_for": [
+        "int8"
+      ],
+      "start_frame": 175,
+      "frames": 25,
+      "shard": "fp16-matched-int8-f0175"
+    },
+    {
+      "name": "bf16",
+      "precision": "bf16",
+      "matched_baseline": null,
+      "start_frame": 175,
+      "frames": 25,
+      "shard": "bf16-f0175"
+    },
+    {
+      "name": "fp8",
+      "precision": "fp8",
+      "matched_baseline": null,
+      "start_frame": 175,
+      "frames": 25,
+      "shard": "fp8-f0175"
+    }
+  ],
+  "implementation_sha256": {
+    "scripts/phase_b_schedule.py": "61412b7e6537f67c5488d4eae7ffe47b19e9e9d40ea60681df6801119cc43100"
+  }
+}
