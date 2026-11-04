@@ -1,0 +1,2921 @@
+{
+  "timestamp_utc": "2026-11-04T01:06:49.781291+00:00",
+  "kind": "phase_b_measurement_shard",
+  "status": "passed",
+  "phase_b_ready": true,
+  "inventory_sha256": "fae1875911eee4c699bdb2e6e90e13dfbad81a141ee650bff288a18762e243e0",
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "jobs": [
+    {
+      "configuration": "dsvt_kitti",
+      "pipeline": "dsvt",
+      "dataset": "kitti",
+      "backbone_precision": "fp16",
+      "setup_smoke_ready": true,
+      "blockers": [],
+      "study_run_ready": true,
+      "frames": 200,
+      "warmup": 10,
+      "repeats": 100,
+      "energy_samples": 200,
+      "conditions": [
+        [
+          "full",
+          "full"
+        ],
+        [
+          "isolated",
+          "nms"
+        ],
+        [
+          "ablation",
+          "preprocess"
+        ],
+        [
+          "ablation",
+          "encode"
+        ],
+        [
+          "ablation",
+          "backbone"
+        ],
+        [
+          "ablation",
+          "head_nms"
+        ]
+      ],
+      "measured": false,
+      "scope": {
+        "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+        "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+      },
+      "docker_image": "bmq:latest",
+      "matched_baseline_for": [
+        "fp8",
+        "int8",
+        "fp4"
+      ],
+      "family": {
+        "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+        "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+      }
+    }
+  ],
+  "observations": "not evaluated",
+  "study_results": true,
+  "phase_a_blockers": [],
+  "precision_contract": {
+    "path": "experiments/phase_a_setup/2026-11-01-a5-review/contract.json",
+    "sha256": "181a865a93edd46e9c41af294cafe82d5dfaef9d9a7808d6c5a6b758d9504235"
+  },
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "cpu_affinity": [
+    2
+  ],
+  "torch": "2.7.1+cu128",
+  "tf32": false,
+  "smoke": false,
+  "implementation_sha256": {
+    "/workspace/scripts/run_phase_b.py": "ad92e2b657f9394cb59d0ac48434b98dbf6595bbd40e1e3730f189f3346b1dc0",
+    "scripts/run_phase0.py": "df56093654d8ae6c4cc06ff268f4831493319237260a83a8ac9a0789e6f4082c",
+    "src/metrics/energy.py": "c8091c14a1b8b836797db944471fa984bfad90bb2e133d6713ca03fdc2325a66",
+    "src/metrics/active_characterization.py": "02974760c2458b858ec8610ae6a7d3fbe4a6ed0c59e66a573e4f26d41b7f5e7e",
+    "src/metrics/characterization.py": "6464651f99f9dacaa580b3c19d527e24f9366a4433fa289e9731686b239c9c3f",
+    "src/metrics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/metrics/measurement_validation.py": "2654b0eaa01172ac6b7ff98a1fc8d70d378be5c4b05b118891cea4559bc3a4bb",
+    "src/data/kitti_manifest.py": "9ad4a76c9ce636179c63c636f7500ceeb45181339d65cf6f38d169bdb35661af",
+    "src/data/__init__.py": "3c095afb3b0d67575b15d756713576146ff6b2269c70c5b3346c2870cebd1339",
+    "src/data/nuscenes_manifest.py": "c0c76dde879678806e0705acaf24390dcd5e566c3c18666ac5cc24663d8eae85",
+    "src/profiling/hardware.py": "d0f5bf78ae0bf13ca235d5d7354d8c0160d671ef1325042e75568c0f539f9453",
+    "src/profiling/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pipeline/second.py": "7611f468c44433f6c96bcf3846ae6248e5e8f6c1c30d2695ead47cb5645e8144",
+    "src/pipeline/nonoverlap_deconv.py": "7a976f5cdb7aba61969a668e483519056df025d817dacdbd4bd21065f288f4a8",
+    "src/pipeline/output_calibration.py": "d675235f1b8ace3026298f3c8e62b3c0c5e5c83dddadc26f635cd4010f43f4d6",
+    "src/pipeline/pointpillars_gemm_backend.py": "88d62441697684d061e1329f570df50cf6200647f0c38dc86d05309796905f9f",
+    "src/pipeline/lowered_kitti_backends.py": "d5d486a98f905dd889cf96f81735c8ed15877e07463ebc469629fd722e9b2ef6",
+    "src/pipeline/order_free_harness.py": "d56b66952195a605f9b8292da95dc0595871c5fb99b7449a785b6924cd0ff54a",
+    "src/pipeline/visible_pointpillars_backend.py": "968bf02e3d98c17b3dbf881a9b2dc9b039702ba5f444c5695691518a39fd4648",
+    "src/pipeline/precision_contract.py": "ead2d4cab8d53fe920d28c04efbd12f4d508ebf88bb314b7fe06ae2f7d0f725b",
+    "src/pipeline/study_engines.py": "fdaf350b8a58db9a2c78a3c42923793ad64ddaa083c113cf53e2d693ec93da7a",
+    "src/pipeline/active_dispatch.py": "5598d489628f726ce620cbb988023902029dd462166a8c88f46d12ff04280417",
+    "src/pipeline/active_precision_contract.py": "3fbb79bc9765415216a61b7fe14d6eb097d2ac2160161dd53f5a02c1fbefc2ab",
+    "src/pipeline/second_matched_backend.py": "3aa5ab604223922f98a1c93193c8d0ce8cab05ec08728dfc14cc7f04c8a0449b",
+    "src/pipeline/native_fp4.py": "b7958bdcb75b70f79d65f09a209b10301e6948c15d00e101ac38d7b5ca55a3aa",
+    "src/pipeline/fast_lowering.py": "4912c58c0d7d8003572484f0bc4c0a8db5de1dec8373356af48b65078aeeef18",
+    "src/pipeline/configurations.py": "073243fffbc7381697712ca0a1207af6831c43c5868085dfe3907e0cdb34e863",
+    "src/pipeline/active_scope.py": "9d8ea5c6bc6a75c7cdacb05badb98365ff14602a71c73431305ced1e42312f47",
+    "src/pipeline/quantization_diagnostics.py": "676d23123244086ab47e4ab856ab93e511bef26156e514f43fd1bb281883c098",
+    "src/pipeline/nuscenes.py": "e5917748c225c7d5d11edc122ad7c7167477773a6d544ef640cab2cf672e5711",
+    "src/pipeline/__init__.py": "5342c56509f6a1d60921c47e68426278d93b62c730c6385f715cd0f5e931186d",
+    "src/pipeline/pointpillars_float_backend.py": "710470d5f183818f47622c7550fb911a603b286e7d7b1cdb484ccfb22321fe08",
+    "src/pipeline/tensorrt_backbone.py": "861f784c798979c48f79837a6ac8900e57ed5cf93e04b0d6a18a3f02bdf3ad83",
+    "src/pipeline/padded_sparse_int8.py": "cd226550b9421e8b18f1ad50b0888d048c44ac2d9d4ffd56d8dd2968980d686a",
+    "src/pipeline/int8_calibration.py": "04557aaa9365f0d5fcadb58a1f3716b33675c48579b071c8e027eb1963fe6449",
+    "src/pipeline/stage_harness.py": "3685e4c03cc5cc432e2dcbb1d0619874cc2809285539db96024d6467cb7a630d",
+    "src/pipeline/lowered_family.py": "3134420ab94394e0b2a61cd66cf36c4be70a7f22d082989f2e0d19480f2da14b",
+    "src/pipeline/second_gemm_backend.py": "c52afa2fa347be45959357ff0de3271da15f9e2667a286b837641762427980c5",
+    "src/pipeline/matrix_lowering.py": "bd42c2ae953808e5d30b38c65b86b7e8a26330fae220d09ad7ed9b6484856ae4",
+    "src/pipeline/native_float_deconv.py": "266ca4791d012c10f313209eaf2f55a918f22ee1ab7d9233746f70db875c9cdb",
+    "src/pipeline/sparse_int8.py": "f0c84489fb2e904ffd790fc959360f5b3c3b2ace896b7d851e89a769ec63c94a",
+    "src/pipeline/mse_calibration.py": "15dd839f4cf673d1926f164ab2833f08548a008f3ec7151b227589c5da4be316",
+    "src/pipeline/lowered_backends.py": "ebbf47a67312417fe9128dc1dac1eb693724862a8d4e550172dce467f46538d9",
+    "src/pipeline/active_backends.py": "9656368a25ba1e8fb90f0c295e75e6a531b30ca89e5d597a76863ef76596217e",
+    "src/pipeline/pilot_results.py": "44bde87f894b48d37c2138bdf65fb61b74ed14385a38ae7d5bb77ef75496a1a4",
+    "src/pipeline/blackwell_runtime.py": "2ee23c7cba18a01030975f17ef5ff96150958777646467e0ba8eb3a4e1c6fc78",
+    "src/pipeline/nms_workload.py": "0852c8cf04ba6f7d4aad72997692f4d2c6039e820ea0671f043198ca5a5e0077",
+    "src/pipeline/pointpillars.py": "deb013c5fbf217abb9dca1c32692d4c6e1cd1020cc15444b64c6965aae29ec33",
+    "src/pipeline/sparse_lowering.py": "8db4d77aa0ad2bf8c8c9cd5898a242203b7048584f69e10c0bdfb705bb72c08c",
+    "src/pipeline/dsvt.py": "b124ea0956e53d8e731de7f3d1a4903262030b55d7911dbe6c59b6c71dd7f39f",
+    "src/pipeline/fixed_order_dsvt.py": "dab9e9cea2385aaf8cf9391f4da656dc1f22838ef20631c058136c942585b7ea",
+    "src/pipeline/visible_trt.py": "29296b3ba412d3346754a9b3afc83902508bc407ee76871a66f6a5547d02e04b",
+    "src/pipeline/study_backends.py": "fc3cbe9856a5ba0642fcc314dd67d598acb6d2d5e2be52ce5ab157e03cf202da",
+    "src/pipeline/native_dsvt.py": "eb04c08d8345a5010c140dab17f9d17476645339d6f85c1e042452c887197b0f",
+    "scripts/run_active_study.py": "522b19f513fab90e0577e59c326cdd080c256980d8bc1b0760e21bd0fb63b081"
+  },
+  "input_integrity": {
+    "status": "passed",
+    "checked_files": 800,
+    "error_count": 0,
+    "errors": []
+  },
+  "condition_order_seed": 7331,
+  "checks": [
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005391",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 25,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              373
+            ],
+            "topk_inputs_per_nms_call": [
+              373
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 373,
+        "topk_box_class_entries": 373,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005426",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 29,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              1089
+            ],
+            "topk_inputs_per_nms_call": [
+              1089
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 1089,
+        "topk_box_class_entries": 1089,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005458",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 5,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              58
+            ],
+            "topk_inputs_per_nms_call": [
+              58
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 58,
+        "topk_box_class_entries": 58,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005461",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 22,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              673
+            ],
+            "topk_inputs_per_nms_call": [
+              673
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 673,
+        "topk_box_class_entries": 673,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005472",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 35,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              513
+            ],
+            "topk_inputs_per_nms_call": [
+              513
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 513,
+        "topk_box_class_entries": 513,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005494",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 7,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              162
+            ],
+            "topk_inputs_per_nms_call": [
+              162
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 162,
+        "topk_box_class_entries": 162,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005523",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 21,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              639
+            ],
+            "topk_inputs_per_nms_call": [
+              639
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 639,
+        "topk_box_class_entries": 639,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005538",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 10,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              247
+            ],
+            "topk_inputs_per_nms_call": [
+              247
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 247,
+        "topk_box_class_entries": 247,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005588",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 25,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              934
+            ],
+            "topk_inputs_per_nms_call": [
+              934
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 934,
+        "topk_box_class_entries": 934,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005616",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 10,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              243
+            ],
+            "topk_inputs_per_nms_call": [
+              243
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 243,
+        "topk_box_class_entries": 243,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005635",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 14,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              324
+            ],
+            "topk_inputs_per_nms_call": [
+              324
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 324,
+        "topk_box_class_entries": 324,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005649",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 11,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              243
+            ],
+            "topk_inputs_per_nms_call": [
+              243
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 243,
+        "topk_box_class_entries": 243,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005669",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 12,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              252
+            ],
+            "topk_inputs_per_nms_call": [
+              252
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 252,
+        "topk_box_class_entries": 252,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005818",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 4,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              36
+            ],
+            "topk_inputs_per_nms_call": [
+              36
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 36,
+        "topk_box_class_entries": 36,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005822",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 15,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              358
+            ],
+            "topk_inputs_per_nms_call": [
+              358
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 358,
+        "topk_box_class_entries": 358,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005900",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 19,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              690
+            ],
+            "topk_inputs_per_nms_call": [
+              690
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 690,
+        "topk_box_class_entries": 690,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005901",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 36,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              1087
+            ],
+            "topk_inputs_per_nms_call": [
+              1087
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 1087,
+        "topk_box_class_entries": 1087,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "005988",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 36,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              468
+            ],
+            "topk_inputs_per_nms_call": [
+              468
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 468,
+        "topk_box_class_entries": 468,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "006028",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 14,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              215
+            ],
+            "topk_inputs_per_nms_call": [
+              215
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 215,
+        "topk_box_class_entries": 215,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "006031",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 15,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              368
+            ],
+            "topk_inputs_per_nms_call": [
+              368
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 368,
+        "topk_box_class_entries": 368,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "006086",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 5,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              116
+            ],
+            "topk_inputs_per_nms_call": [
+              116
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 116,
+        "topk_box_class_entries": 116,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "006093",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 10,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              385
+            ],
+            "topk_inputs_per_nms_call": [
+              385
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 385,
+        "topk_box_class_entries": 385,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "006110",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 18,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              765
+            ],
+            "topk_inputs_per_nms_call": [
+              765
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 765,
+        "topk_box_class_entries": 765,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "006278",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 10,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              261
+            ],
+            "topk_inputs_per_nms_call": [
+              261
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 261,
+        "topk_box_class_entries": 261,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    },
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "frame": "006280",
+      "prediction_preserving_ablations": [
+        "preprocess",
+        "encode",
+        "backbone",
+        "head_nms"
+      ],
+      "native_forward_equivalent": true,
+      "isolated_nms_equivalent": true,
+      "numerical_check": {
+        "native_repeat_max_abs_change": {
+          "pred_boxes": 0.0,
+          "pred_scores": 0.0
+        },
+        "equivalence_atol": {
+          "pred_boxes": 1e-06,
+          "pred_scores": 1e-06
+        },
+        "equivalence_rtol": 1e-05,
+        "label_and_detection_count": "exact",
+        "detection_pairing": "per-label minimum-cost assignment on box centres",
+        "method": "Untouched native repeat controls obey fixed stability ceilings after order-free pairing; strict ablation equivalence uses identical recorded FP32 encoder features. Prepared points and voxel coordinates must match exactly. Override is diagnostic-only.",
+        "native_repeat_controls": 10,
+        "encoder_override_removed": true,
+        "max_encoder_feature_abs_change": 0.0
+      },
+      "detections": 4,
+      "postprocessing_workload": {
+        "mode": "class_agnostic",
+        "score_threshold": 0.1,
+        "nms_pre_maxsize": 4096,
+        "decoded_box_count": 844800,
+        "heads": [
+          {
+            "box_count": 844800,
+            "class_count": 3,
+            "eligible_per_nms_call": [
+              98
+            ],
+            "topk_inputs_per_nms_call": [
+              98
+            ]
+          }
+        ],
+        "eligible_box_class_entries": 98,
+        "topk_box_class_entries": 98,
+        "boundary": "Score-filter/top-k inputs, not unique boxes or executed suppression operations; outside timing"
+      }
+    }
+  ],
+  "executed_jobs": [
+    {
+      "configuration": "dsvt_kitti",
+      "precision": "fp16",
+      "checkpoint_sha256": "2cc65acdc759a7932f4998120796fadf5880f64f92afc4b63ad9ae314aa66533",
+      "config_sha256": "cba17b6041a6bd73f52eb9f37862425be3c3ba08785ebcb839dde7b31901b080",
+      "precision_evidence": {
+        "status": "passed",
+        "source": "experiments/phase_a_setup/2026-10-31-native-dsvt/accuracy-fp16/accuracy.json",
+        "source_sha256": "324d7751e87ea425a74c03b24147d01d31fdbb196360b22ce2cf62d927fedb97",
+        "backend": "pytorch",
+        "execution": {
+          "vfe": {
+            "dtype": "torch.float32",
+            "cuda": true
+          },
+          "backbone_3d": {
+            "dtype": "torch.float16",
+            "cuda": true
+          },
+          "backbone_2d": {
+            "dtype": "torch.float16",
+            "cuda": true
+          },
+          "head_input": {
+            "dtype": "torch.float32",
+            "cuda": true
+          }
+        },
+        "scope": "Native typed PyTorch backbones with explicit attention projections; VFE/head FP32; fixed-order encoder mean",
+        "dsvt_encoder_mean": "fixed-order per-voxel sum (stable sort by voxel, torch.segment_reduce), then divide by count",
+        "dsvt_native_attention": "explicit F.linear Q/K/V/output projections + scaled_dot_product_attention in the tier dtype; NVTX per operator",
+        "native_weighted_operators": 78,
+        "weighted_fallbacks": [],
+        "setup": {
+          "path": "experiments/phase_a_setup/2026-10-31-native-dsvt/setup/setup.json",
+          "sha256": "2a8705a34ce7816967ff0c6b6dc30c5f69a67da59afe9c292774d35b2cbc83d9"
+        },
+        "instruction_proof": {
+          "path": "experiments/phase_a_setup/2026-10-31-native-dsvt/instructions/kitti-fp16/proof.json",
+          "sha256": "3845691c792d9e07b42a8856e1e6b704314c07465e4291579480f414033295b8"
+        },
+        "accuracy": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-31-native-dsvt/accuracy-fp16/accuracy.json",
+          "source_sha256": "324d7751e87ea425a74c03b24147d01d31fdbb196360b22ce2cf62d927fedb97",
+          "frames": 3769,
+          "precision": "fp16"
+        },
+        "superseded": {
+          "status": "passed",
+          "source": "experiments/phase_a_setup/2026-10-31-dsvt-native-fp16-fixed-order/accuracy.json",
+          "source_sha256": "c11fe615f9f69ab23643429481225ea9a6593af964dbc0707a1cdf742588eb49",
+          "backend": "pytorch",
+          "scope": "Native typed PyTorch 3D/dense 2D backbones; VFE/head FP32; fixed-order encoder mean",
+          "execution": {
+            "vfe": {
+              "dtype": "torch.float32",
+              "cuda": true
+            },
+            "backbone_3d": {
+              "dtype": "torch.float16",
+              "cuda": true
+            },
+            "backbone_2d": {
+              "dtype": "torch.float16",
+              "cuda": true
+            },
+            "head_input": {
+              "dtype": "torch.float32",
+              "cuda": true
+            }
+          },
+          "dsvt_encoder_mean": "fixed-order per-voxel sum (stable sort by voxel, torch.segment_reduce), then divide by count",
+          "accuracy": {
+            "status": "passed",
+            "source": "experiments/phase_a_setup/2026-10-31-dsvt-native-fp16-fixed-order/accuracy.json",
+            "source_sha256": "c11fe615f9f69ab23643429481225ea9a6593af964dbc0707a1cdf742588eb49",
+            "frames": 3769,
+            "precision": "fp16"
+          },
+          "superseded": {
+            "status": "passed",
+            "source": "experiments/phase_a_setup/2026-10-04-dsvt-kitti-fp16-evaluated/accuracy.json",
+            "source_sha256": "3aceaa5d6bde2317b0f589870865e07f3963d4ed14c6e67108de5a01fd6b783a",
+            "scope": "Full native KITTI accuracy with typed FP16 3D/dense 2D CUDA features; VFE/head FP32",
+            "backend": "pytorch",
+            "execution": {
+              "vfe": {
+                "dtype": "torch.float32",
+                "cuda": true
+              },
+              "backbone_3d": {
+                "dtype": "torch.float16",
+                "cuda": true
+              },
+              "backbone_2d": {
+                "dtype": "torch.float16",
+                "cuda": true
+              },
+              "head_input": {
+                "dtype": "torch.float32",
+                "cuda": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "gpu_state_before": "name, uuid, driver_version, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nNVIDIA GeForce RTX 5080, GPU-312cf03b-75f7-d4a1-5363-df655306b05e, 580.178.04, 59, 174.80 W, 2715 MHz, 15001 MHz",
+  "idle_energy": {
+    "samples": 200,
+    "duration_seconds": 2.2153943309676833,
+    "gpu_power_w": 74.096515327047,
+    "gpu_polled_mean_power_w": 115.06271000000002,
+    "cpu_package_power_w": 32.88336752589744,
+    "raw_samples": [
+      [
+        357435.975739971,
+        174.805,
+        25377731046,
+        60583125843
+      ],
+      [
+        357435.986712828,
+        174.805,
+        25377731046,
+        60583532652
+      ],
+      [
+        357435.997635825,
+        174.805,
+        25377731046,
+        60583961524
+      ],
+      [
+        357436.008429263,
+        174.805,
+        25377731046,
+        60584416304
+      ],
+      [
+        357436.021748697,
+        174.805,
+        25377731046,
+        60584778956
+      ],
+      [
+        357436.032629895,
+        174.805,
+        25377731046,
+        60585093088
+      ],
+      [
+        357436.044068157,
+        174.805,
+        25377731046,
+        60585461263
+      ],
+      [
+        357436.055089623,
+        174.805,
+        25377731046,
+        60585803622
+      ],
+      [
+        357436.066086969,
+        174.805,
+        25377738597,
+        60586143144
+      ],
+      [
+        357436.076887748,
+        174.805,
+        25377738597,
+        60586481307
+      ],
+      [
+        357436.087889523,
+        174.805,
+        25377738597,
+        60586977176
+      ],
+      [
+        357436.101796582,
+        174.805,
+        25377738597,
+        60587340149
+      ],
+      [
+        357436.112595001,
+        174.805,
+        25377738597,
+        60587687299
+      ],
+      [
+        357436.123513638,
+        174.805,
+        25377738597,
+        60588027552
+      ],
+      [
+        357436.134324016,
+        174.805,
+        25377738597,
+        60588354546
+      ],
+      [
+        357436.145313932,
+        174.805,
+        25377738597,
+        60588668526
+      ],
+      [
+        357436.156080101,
+        174.805,
+        25377738597,
+        60589016362
+      ],
+      [
+        357436.167069437,
+        174.805,
+        25377746025,
+        60589430556
+      ],
+      [
+        357436.179907336,
+        174.805,
+        25377746025,
+        60589775112
+      ],
+      [
+        357436.190985372,
+        174.805,
+        25377746025,
+        60590134926
+      ],
+      [
+        357436.202060658,
+        174.805,
+        25377746025,
+        60590462531
+      ],
+      [
+        357436.213056583,
+        174.805,
+        25377746025,
+        60590796818
+      ],
+      [
+        357436.22410697,
+        174.805,
+        25377746025,
+        60591206541
+      ],
+      [
+        357436.235067956,
+        174.805,
+        25377746025,
+        60591718066
+      ],
+      [
+        357436.245884454,
+        174.805,
+        25377746025,
+        60592184579
+      ],
+      [
+        357436.256643203,
+        174.805,
+        25377746025,
+        60592605395
+      ],
+      [
+        357436.267476601,
+        174.805,
+        25377753546,
+        60593044047
+      ],
+      [
+        357436.279340129,
+        174.805,
+        25377753546,
+        60593375115
+      ],
+      [
+        357436.290490864,
+        174.805,
+        25377753546,
+        60593752613
+      ],
+      [
+        357436.30152275,
+        174.805,
+        25377753546,
+        60594089983
+      ],
+      [
+        357436.312890033,
+        174.805,
+        25377753546,
+        60594447295
+      ],
+      [
+        357436.32383942,
+        174.805,
+        25377753546,
+        60594795223
+      ],
+      [
+        357436.334619098,
+        174.805,
+        25377753546,
+        60595139092
+      ],
+      [
+        357436.345646884,
+        174.805,
+        25377753546,
+        60595483878
+      ],
+      [
+        357436.35658879,
+        174.805,
+        25377753546,
+        60595827488
+      ],
+      [
+        357436.367440558,
+        174.805,
+        25377761011,
+        60596207076
+      ],
+      [
+        357436.379846361,
+        174.805,
+        25377761011,
+        60596551617
+      ],
+      [
+        357436.390904417,
+        174.805,
+        25377761011,
+        60596884165
+      ],
+      [
+        357436.401951713,
+        174.805,
+        25377761011,
+        60597218193
+      ],
+      [
+        357436.41287681,
+        174.805,
+        25377761011,
+        60597628954
+      ],
+      [
+        357436.423686378,
+        174.805,
+        25377761011,
+        60598010114
+      ],
+      [
+        357436.434493126,
+        174.805,
+        25377761011,
+        60598369913
+      ],
+      [
+        357436.445274015,
+        174.805,
+        25377761011,
+        60598752919
+      ],
+      [
+        357436.45634334,
+        174.805,
+        25377761011,
+        60599128236
+      ],
+      [
+        357436.467384017,
+        174.805,
+        25377768470,
+        60599496625
+      ],
+      [
+        357436.479523952,
+        174.805,
+        25377768470,
+        60599838663
+      ],
+      [
+        357436.490863885,
+        174.805,
+        25377768470,
+        60600176842
+      ],
+      [
+        357436.501855161,
+        174.805,
+        25377768470,
+        60600536488
+      ],
+      [
+        357436.512927316,
+        174.805,
+        25377768470,
+        60600864962
+      ],
+      [
+        357436.523974683,
+        174.805,
+        25377768470,
+        60601196671
+      ],
+      [
+        357436.5349092,
+        174.805,
+        25377768470,
+        60601538862
+      ],
+      [
+        357436.545726148,
+        174.805,
+        25377768470,
+        60601907389
+      ],
+      [
+        357436.556961992,
+        174.805,
+        25377768470,
+        60602253852
+      ],
+      [
+        357436.568014488,
+        174.805,
+        25377775958,
+        60602790110
+      ],
+      [
+        357436.583505841,
+        174.805,
+        25377775958,
+        60603211551
+      ],
+      [
+        357436.594343259,
+        174.805,
+        25377775958,
+        60603568634
+      ],
+      [
+        357436.605163147,
+        174.805,
+        25377775958,
+        60603904691
+      ],
+      [
+        357436.615994765,
+        174.805,
+        25377775958,
+        60604244670
+      ],
+      [
+        357436.627037771,
+        174.805,
+        25377775958,
+        60604583077
+      ],
+      [
+        357436.637975128,
+        174.805,
+        25377775958,
+        60604930258
+      ],
+      [
+        357436.648818795,
+        174.805,
+        25377775958,
+        60605261646
+      ],
+      [
+        357436.660113829,
+        174.805,
+        25377775958,
+        60605603502
+      ],
+      [
+        357436.671066256,
+        174.805,
+        25377783567,
+        60605996319
+      ],
+      [
+        357436.682128111,
+        174.805,
+        25377783567,
+        60606335138
+      ],
+      [
+        357436.693328356,
+        174.805,
+        25377783567,
+        60606711645
+      ],
+      [
+        357436.704299182,
+        174.805,
+        25377783567,
+        60607033695
+      ],
+      [
+        357436.715206339,
+        174.805,
+        25377783567,
+        60607389802
+      ],
+      [
+        357436.726010868,
+        174.805,
+        25377783567,
+        60607732878
+      ],
+      [
+        357436.736838705,
+        174.805,
+        25377783567,
+        60608058255
+      ],
+      [
+        357436.747793992,
+        174.805,
+        25377783567,
+        60608676753
+      ],
+      [
+        357436.761732031,
+        174.805,
+        25377783567,
+        60609217558
+      ],
+      [
+        357436.772532099,
+        174.805,
+        25377791114,
+        60609649862
+      ],
+      [
+        357436.783385517,
+        174.805,
+        25377791114,
+        60610016161
+      ],
+      [
+        357436.794129345,
+        174.805,
+        25377791114,
+        60610408017
+      ],
+      [
+        357436.804950863,
+        174.805,
+        25377791114,
+        60610788948
+      ],
+      [
+        357436.815731132,
+        174.805,
+        25377791114,
+        60611165775
+      ],
+      [
+        357436.826569759,
+        174.805,
+        25377791114,
+        60611513871
+      ],
+      [
+        357436.837537176,
+        174.805,
+        25377791114,
+        60611841613
+      ],
+      [
+        357436.848660051,
+        174.805,
+        25377791114,
+        60612172498
+      ],
+      [
+        357436.859637887,
+        174.805,
+        25377791114,
+        60612522395
+      ],
+      [
+        357436.870388556,
+        174.805,
+        25377798673,
+        60612862846
+      ],
+      [
+        357436.88168939,
+        174.805,
+        25377798673,
+        60613192526
+      ],
+      [
+        357436.892664056,
+        174.805,
+        25377798673,
+        60613544177
+      ],
+      [
+        357436.903463604,
+        174.805,
+        25377798673,
+        60613855654
+      ],
+      [
+        357436.914663749,
+        174.805,
+        25377798673,
+        60614203460
+      ],
+      [
+        357436.925657255,
+        174.805,
+        25377798673,
+        60614544827
+      ],
+      [
+        357436.936468153,
+        174.805,
+        25377798673,
+        60614886805
+      ],
+      [
+        357436.947450519,
+        174.805,
+        25377798673,
+        60615251364
+      ],
+      [
+        357436.959526646,
+        85.005,
+        25377798673,
+        60615595737
+      ],
+      [
+        357436.970535202,
+        85.005,
+        25377806103,
+        60615941239
+      ],
+      [
+        357436.981596757,
+        85.005,
+        25377806103,
+        60616289641
+      ],
+      [
+        357436.992883581,
+        85.005,
+        25377806103,
+        60616615124
+      ],
+      [
+        357437.003897057,
+        85.005,
+        25377806103,
+        60616979638
+      ],
+      [
+        357437.014870764,
+        85.005,
+        25377806103,
+        60617329702
+      ],
+      [
+        357437.02588881,
+        85.005,
+        25377806103,
+        60617660862
+      ],
+      [
+        357437.036860096,
+        85.005,
+        25377806103,
+        60618012742
+      ],
+      [
+        357437.047851353,
+        85.005,
+        25377806103,
+        60618387219
+      ],
+      [
+        357437.059548352,
+        85.005,
+        25377806103,
+        60618759972
+      ],
+      [
+        357437.070316551,
+        85.005,
+        25377813561,
+        60619123341
+      ],
+      [
+        357437.081288467,
+        85.005,
+        25377813561,
+        60619463915
+      ],
+      [
+        357437.092096505,
+        85.005,
+        25377813561,
+        60619877697
+      ],
+      [
+        357437.102895554,
+        85.005,
+        25377813561,
+        60620241676
+      ],
+      [
+        357437.113639342,
+        85.005,
+        25377813561,
+        60620584218
+      ],
+      [
+        357437.124877426,
+        85.005,
+        25377813561,
+        60620922534
+      ],
+      [
+        357437.135815223,
+        85.005,
+        25377813561,
+        60621305555
+      ],
+      [
+        357437.146618601,
+        85.005,
+        25377813561,
+        60621729011
+      ],
+      [
+        357437.15735925,
+        85.005,
+        25377813561,
+        60622056920
+      ],
+      [
+        357437.168210068,
+        85.005,
+        25377821147,
+        60622425966
+      ],
+      [
+        357437.179524062,
+        85.005,
+        25377821147,
+        60622806317
+      ],
+      [
+        357437.190507018,
+        85.005,
+        25377821147,
+        60623198692
+      ],
+      [
+        357437.201310136,
+        85.005,
+        25377821147,
+        60623538671
+      ],
+      [
+        357437.212054625,
+        85.005,
+        25377821147,
+        60623918549
+      ],
+      [
+        357437.222876893,
+        85.005,
+        25377821147,
+        60624257490
+      ],
+      [
+        357437.233833269,
+        85.005,
+        25377821147,
+        60624606105
+      ],
+      [
+        357437.244854665,
+        85.005,
+        25377821147,
+        60624937280
+      ],
+      [
+        357437.25609651,
+        85.005,
+        25377821147,
+        60625283408
+      ],
+      [
+        357437.267008397,
+        85.005,
+        25377828532,
+        60625688523
+      ],
+      [
+        357437.280014874,
+        85.005,
+        25377828532,
+        60626298141
+      ],
+      [
+        357437.290856782,
+        85.005,
+        25377828532,
+        60626750892
+      ],
+      [
+        357437.30164015,
+        85.005,
+        25377828532,
+        60627172989
+      ],
+      [
+        357437.312377799,
+        85.005,
+        25377828532,
+        60627533871
+      ],
+      [
+        357437.323180147,
+        85.005,
+        25377828532,
+        60627921394
+      ],
+      [
+        357437.333944505,
+        85.005,
+        25377828532,
+        60628275288
+      ],
+      [
+        357437.344736814,
+        85.005,
+        25377828532,
+        60628653900
+      ],
+      [
+        357437.355485632,
+        85.005,
+        25377828532,
+        60629009182
+      ],
+      [
+        357437.36632647,
+        85.005,
+        25377835930,
+        60629311886
+      ],
+      [
+        357437.377294726,
+        85.005,
+        25377835930,
+        60629675164
+      ],
+      [
+        357437.388363522,
+        85.005,
+        25377835930,
+        60630006781
+      ],
+      [
+        357437.399460777,
+        85.005,
+        25377835930,
+        60630359790
+      ],
+      [
+        357437.410411334,
+        85.005,
+        25377835930,
+        60630700715
+      ],
+      [
+        357437.421417791,
+        85.005,
+        25377835930,
+        60631037749
+      ],
+      [
+        357437.432340768,
+        85.005,
+        25377835930,
+        60631362744
+      ],
+      [
+        357437.443444893,
+        85.005,
+        25377835930,
+        60631734597
+      ],
+      [
+        357437.45441434,
+        56.955,
+        25377835930,
+        60632067130
+      ],
+      [
+        357437.465911852,
+        56.955,
+        25377843101,
+        60632410587
+      ],
+      [
+        357437.476934097,
+        56.955,
+        25377843101,
+        60632739290
+      ],
+      [
+        357437.487946743,
+        56.955,
+        25377843101,
+        60633121824
+      ],
+      [
+        357437.499427845,
+        56.955,
+        25377843101,
+        60633457835
+      ],
+      [
+        357437.510211994,
+        56.955,
+        25377843101,
+        60633795144
+      ],
+      [
+        357437.52117991,
+        56.955,
+        25377843101,
+        60634153005
+      ],
+      [
+        357437.531922679,
+        56.955,
+        25377843101,
+        60634525834
+      ],
+      [
+        357437.542922845,
+        56.955,
+        25377843101,
+        60634872069
+      ],
+      [
+        357437.553854712,
+        56.955,
+        25377843101,
+        60635215893
+      ],
+      [
+        357437.56470742,
+        56.955,
+        25377843101,
+        60635550714
+      ],
+      [
+        357437.575981573,
+        56.955,
+        25377850483,
+        60635904288
+      ],
+      [
+        357437.58702416,
+        56.955,
+        25377850483,
+        60636292390
+      ],
+      [
+        357437.597794428,
+        56.955,
+        25377850483,
+        60636653532
+      ],
+      [
+        357437.608648886,
+        56.955,
+        25377850483,
+        60637049599
+      ],
+      [
+        357437.619425974,
+        56.955,
+        25377850483,
+        60637393911
+      ],
+      [
+        357437.630178233,
+        56.955,
+        25377850483,
+        60637767961
+      ],
+      [
+        357437.640962671,
+        56.955,
+        25377850483,
+        60638132612
+      ],
+      [
+        357437.652030966,
+        56.955,
+        25377850483,
+        60638464168
+      ],
+      [
+        357437.663019153,
+        56.955,
+        25377850483,
+        60638830238
+      ],
+      [
+        357437.67393302,
+        56.955,
+        25377857945,
+        60639182408
+      ],
+      [
+        357437.685054536,
+        56.955,
+        25377857945,
+        60639526110
+      ],
+      [
+        357437.696019831,
+        56.955,
+        25377857945,
+        60639855881
+      ],
+      [
+        357437.706970059,
+        56.955,
+        25377857945,
+        60640204740
+      ],
+      [
+        357437.717744527,
+        56.955,
+        25377857945,
+        60640559946
+      ],
+      [
+        357437.728718244,
+        56.955,
+        25377857945,
+        60640945867
+      ],
+      [
+        357437.739494602,
+        56.955,
+        25377857945,
+        60641270374
+      ],
+      [
+        357437.750383438,
+        56.955,
+        25377857945,
+        60641638153
+      ],
+      [
+        357437.761373815,
+        56.955,
+        25377857945,
+        60641975293
+      ],
+      [
+        357437.772343251,
+        56.955,
+        25377865476,
+        60642317042
+      ],
+      [
+        357437.783352548,
+        56.955,
+        25377865476,
+        60642636667
+      ],
+      [
+        357437.794272285,
+        56.955,
+        25377865476,
+        60643145353
+      ],
+      [
+        357437.805030814,
+        56.955,
+        25377865476,
+        60643646456
+      ],
+      [
+        357437.815770663,
+        56.955,
+        25377865476,
+        60644078136
+      ],
+      [
+        357437.826565731,
+        56.955,
+        25377865476,
+        60644486669
+      ],
+      [
+        357437.837348399,
+        56.955,
+        25377865476,
+        60644840517
+      ],
+      [
+        357437.848106198,
+        56.955,
+        25377865476,
+        60645255046
+      ],
+      [
+        357437.859387041,
+        56.955,
+        25377865476,
+        60645572825
+      ],
+      [
+        357437.87015422,
+        56.955,
+        25377872962,
+        60645915107
+      ],
+      [
+        357437.881270185,
+        56.955,
+        25377872962,
+        60646248388
+      ],
+      [
+        357437.892276491,
+        56.955,
+        25377872962,
+        60646597827
+      ],
+      [
+        357437.903253697,
+        56.955,
+        25377872962,
+        60646933243
+      ],
+      [
+        357437.914480722,
+        56.955,
+        25377872962,
+        60647287168
+      ],
+      [
+        357437.925456178,
+        56.955,
+        25377872962,
+        60647622722
+      ],
+      [
+        357437.936444114,
+        56.955,
+        25377872962,
+        60647966500
+      ],
+      [
+        357437.947438111,
+        56.955,
+        25377872962,
+        60648355884
+      ],
+      [
+        357437.959541796,
+        56.407,
+        25377872962,
+        60648696503
+      ],
+      [
+        357437.970542373,
+        56.407,
+        25377880306,
+        60649039763
+      ],
+      [
+        357437.981527799,
+        56.407,
+        25377880306,
+        60649388973
+      ],
+      [
+        357437.992318838,
+        56.407,
+        25377880306,
+        60649700327
+      ],
+      [
+        357438.003139796,
+        56.407,
+        25377880306,
+        60650047767
+      ],
+      [
+        357438.014039113,
+        56.407,
+        25377880306,
+        60650421634
+      ],
+      [
+        357438.024835831,
+        56.407,
+        25377880306,
+        60650763612
+      ],
+      [
+        357438.035614249,
+        56.407,
+        25377880306,
+        60651102598
+      ],
+      [
+        357438.046711814,
+        56.407,
+        25377880306,
+        60651440151
+      ],
+      [
+        357438.057682711,
+        56.407,
+        25377880306,
+        60651777216
+      ],
+      [
+        357438.068667768,
+        56.407,
+        25377887865,
+        60652117255
+      ],
+      [
+        357438.079671083,
+        56.407,
+        25377887865,
+        60652459096
+      ],
+      [
+        357438.09064248,
+        56.407,
+        25377887865,
+        60652842682
+      ],
+      [
+        357438.101421449,
+        56.407,
+        25377887865,
+        60653164229
+      ],
+      [
+        357438.112203487,
+        56.407,
+        25377887865,
+        60653504849
+      ],
+      [
+        357438.123196283,
+        56.407,
+        25377887865,
+        60653841364
+      ],
+      [
+        357438.134191878,
+        56.407,
+        25377887865,
+        60654164391
+      ],
+      [
+        357438.145197425,
+        56.407,
+        25377887865,
+        60654504049
+      ],
+      [
+        357438.156129242,
+        56.407,
+        25377887865,
+        60654846500
+      ],
+      [
+        357438.16694173,
+        56.407,
+        25377895199,
+        60655198197
+      ],
+      [
+        357438.178039176,
+        56.407,
+        25377895199,
+        60655541715
+      ]
+    ]
+  },
+  "gpu_state_by_frame": [
+    {
+      "frame": "005391",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 153.40 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 230.09 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005426",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 223.05 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 138.73 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005458",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 179.16 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 136.12 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005461",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 163.48 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 136.17 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005472",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 175.86 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 226.78 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005494",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 219.89 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 216.24 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005523",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 212.10 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 218.62 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005538",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 213.78 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 222.64 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005588",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 214.90 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 55, 93.85 W, 2722 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005616",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 170.36 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 77.32 W, 2722 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005635",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 126.58 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 218.41 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005649",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 211.32 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 133.86 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005669",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 170.78 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 56, 133.83 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005818",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 59, 179.26 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 218.38 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005822",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 207.51 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 53, 78.96 W, 2722 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005900",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 59, 110.04 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 216.92 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005901",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 206.88 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 218.11 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "005988",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 206.04 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 220.25 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "006028",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 209.96 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 217.69 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "006031",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 203.36 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 223.23 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "006086",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 209.30 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 218.87 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "006093",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 62, 203.21 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 211.01 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "006110",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 59, 199.92 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 59, 211.40 W, 2715 MHz, 15001 MHz"
+    },
+    {
+      "frame": "006278",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 197.03 W, 2715 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 213.09 W, 2707 MHz, 15001 MHz"
+    },
+    {
+      "frame": "006280",
+      "before": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 61, 202.91 W, 2707 MHz, 15001 MHz",
+      "after": "uuid, temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\nGPU-312cf03b-75f7-d4a1-5363-df655306b05e, 60, 217.94 W, 2707 MHz, 15001 MHz"
+    }
+  ],
+  "completed_frames": 25,
+  "boundary": "Preloaded raw LiDAR -> FOV filtering/preprocessing/transfer -> encoder -> complete adjustable backbone -> head+GPU NMS; disk reads excluded",
+  "accuracy": "not evaluated in this runner",
+  "finished_utc": "2026-11-04T01:22:07.578267+00:00",
+  "result_sha256": "43474530011df820e743b574c62dcddd5e677170edaeb702120b4d43126eaff1",
+  "sample_sha256": "8e6a27094bfab65fdde2f28aef47b03dd855de7437b79f62f117ee91fc98a72c",
+  "energy_sha256": "5a669c41cb3b74ebd2d6191ac22330417faf1ca0fbd3627e289a25f51d1b499e",
+  "energy_windows_sha256": "9056bbad9a9554462e574cd6b348bd86d4aa00ed84f6cdb9a4f24ec05d8f5c1d",
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "active_precisions": [
+    "fp16",
+    "bf16",
+    "fp8",
+    "int8",
+    "fp4"
+  ],
+  "matched_baseline": {
+    "for": [
+      "fp8",
+      "int8",
+      "fp4"
+    ],
+    "family": {
+      "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+      "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+    }
+  }
+}

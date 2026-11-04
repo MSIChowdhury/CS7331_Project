@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; DSVT KITTI running
-**Last updated:** 2026-11-03 (Phase B, DSVT KITTI)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete (48/48), E1–E3 awaiting review**
+**Last updated:** 2026-11-04 (Phase B, DSVT KITTI)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -224,7 +224,16 @@ Findings for the A5 package (not blockers):
   they stand. Raised with Sameer, undecided: (a) frames take 7–38 ms against the 100 ms/10 Hz budget, so deadline
   misses and replay drops will likely be zero; (b) PP KITTI (Part II deep dive) leaves the controller the least
   headroom (head+NMS 12–20%) vs PP nuScenes (47%). Decide before Phase C; no scope change made.
-- [ ] DSVT KITTI sweep (running; stop at its E1–E3, then E4).
+- [x] **DSVT KITTI sweep (2026-11-03T15:38 – 11-04T03:16 UTC, 11.6 h).** 48/48 shards (6 jobs: five tiers + one
+  matched FP16 shared by the lowered FP8/INT8/FP4), 200 frames, raw-sample checks passed on all 48; all shard files
+  incl. energy committed (largest 6.9 MB). 411 passed / 26 warnings.
+  Full-frame medians (ms): FP16 22.65, BF16 22.68, FP8 44.37, INT8 49.13, FP4 51.91; matched FP16 43.60
+  (matched/production 1.93). Backbone is the bottleneck everywhere (FP16 67.8%, matched 84.5%, FP4 87.0%).
+  Speedup vs matched FP16: FP8 0.98x, INT8 0.89x, FP4 0.84x. E1 gap at FP4 −0.04% vs matched (−1.02% production):
+  not confirmed. E2 backbone→backbone: not confirmed. E3: NMS range/mean 4.0% (<10% holds); share FP4−FP16
+  −0.4 pp (production −2.2 pp); confirmed = null.
+  Phase B sweeps total 39.4 h (PP KITTI 7.7, SECOND 7.6, PP nuScenes 12.5, DSVT 11.6).
+- [ ] **Review DSVT KITTI E1–E3 with Sameer** (AGENTS.md stop), then E4 (cross-config synthesis, another stop).
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.

@@ -1,0 +1,950 @@
+{
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "frames": 200,
+  "tiers": {
+    "bf16": {
+      "full_mean_frame_median_ms": 22.679992925550323,
+      "marginal_ms": {
+        "preprocess": 2.435630169493379,
+        "encode": 1.1601348672411405,
+        "backbone": 15.393661101697944,
+        "head_nms": 3.4286593754950445
+      },
+      "marginal_share_pct": {
+        "preprocess": 10.739113444561532,
+        "encode": 5.115234696277976,
+        "backbone": 67.87330645220835,
+        "head_nms": 15.117550462868362
+      },
+      "nonadditivity_residual_ms": 0.26190741162281483,
+      "nms_isolated_ms": 0.8532403102435637,
+      "nms_share_pct": 3.7620836701511453,
+      "bottleneck": "backbone",
+      "matched_fp16": "own FP16 cell",
+      "matched_fp16_summary": null,
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.6783020997642936,
+        "measured_speedup": 0.998498928136471,
+        "amdahl_predicted_speedup": 0.9985507797917559,
+        "amdahl_gap_pct": 0.005192690881047336,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.6783020997642936,
+        "measured_speedup": 0.998498928136471,
+        "amdahl_predicted_speedup": 0.9985507797917559,
+        "amdahl_gap_pct": 0.005192690881047336,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.0
+    },
+    "fp16": {
+      "full_mean_frame_median_ms": 22.645948626304744,
+      "marginal_ms": {
+        "preprocess": 2.544240949791856,
+        "encode": 1.168378368311096,
+        "backbone": 15.360794504376827,
+        "head_nms": 3.41504260111833
+      },
+      "marginal_share_pct": {
+        "preprocess": 11.234861439350588,
+        "encode": 5.159326233540725,
+        "backbone": 67.83020997642936,
+        "head_nms": 15.08014814248733
+      },
+      "nonadditivity_residual_ms": 0.157492202706635,
+      "nms_isolated_ms": 0.8537730621173978,
+      "nms_share_pct": 3.7700918438262496,
+      "bottleneck": "backbone",
+      "matched_fp16": "own FP16 cell",
+      "matched_fp16_summary": null,
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.6783020997642936,
+        "measured_speedup": 1.0,
+        "amdahl_predicted_speedup": 1.0,
+        "amdahl_gap_pct": 0.0,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.6783020997642936,
+        "measured_speedup": 1.0,
+        "amdahl_predicted_speedup": 1.0,
+        "amdahl_gap_pct": 0.0,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.0
+    },
+    "fp4": {
+      "full_mean_frame_median_ms": 51.91165384181659,
+      "marginal_ms": {
+        "preprocess": 2.231555587350158,
+        "encode": 1.100197619816754,
+        "backbone": 45.15387960214866,
+        "head_nms": 2.8846112775499932
+      },
+      "marginal_share_pct": {
+        "preprocess": 4.298756487608886,
+        "encode": 2.119365380207763,
+        "backbone": 86.9821634651441,
+        "head_nms": 5.556770135545829
+      },
+      "nonadditivity_residual_ms": 0.5414097549510188,
+      "nms_isolated_ms": 0.8407939074095339,
+      "nms_share_pct": 1.6196631106602233,
+      "bottleneck": "backbone",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 43.604096922208555,
+        "marginal_ms": {
+          "preprocess": 2.181368342717178,
+          "encode": 1.1822560848668218,
+          "backbone": 36.824722685996676,
+          "head_nms": 2.998686887003714
+        },
+        "marginal_share_pct": {
+          "preprocess": 5.0026683194673796,
+          "encode": 2.711341750698366,
+          "backbone": 84.45243746635424,
+          "head_nms": 6.877076005847549
+        },
+        "nonadditivity_residual_ms": 0.41706292162416503,
+        "nms_isolated_ms": 0.8726137994381133,
+        "nms_share_pct": 2.001219750049843,
+        "bottleneck": "backbone"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.8445243746635425,
+        "measured_speedup": 0.8399674002889114,
+        "amdahl_predicted_speedup": 0.8396180423803977,
+        "amdahl_gap_pct": -0.0416091473598143,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.6783020997642936,
+        "measured_speedup": 0.43624016863941,
+        "amdahl_predicted_speedup": 0.4318528969367184,
+        "amdahl_gap_pct": -1.0159180901209717,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.9254700980624657
+    },
+    "fp8": {
+      "full_mean_frame_median_ms": 44.37019988094107,
+      "marginal_ms": {
+        "preprocess": 2.367412982857786,
+        "encode": 1.215976156963734,
+        "backbone": 37.58685192835401,
+        "head_nms": 2.9513687653525267
+      },
+      "marginal_share_pct": {
+        "preprocess": 5.335592332714942,
+        "encode": 2.740524406530899,
+        "backbone": 84.71192834202037,
+        "head_nms": 6.651691390329454
+      },
+      "nonadditivity_residual_ms": 0.2485900474130176,
+      "nms_isolated_ms": 0.8754115951887798,
+      "nms_share_pct": 1.9729719440926095,
+      "bottleneck": "backbone",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 43.604096922208555,
+        "marginal_ms": {
+          "preprocess": 2.181368342717178,
+          "encode": 1.1822560848668218,
+          "backbone": 36.824722685996676,
+          "head_nms": 2.998686887003714
+        },
+        "marginal_share_pct": {
+          "preprocess": 5.0026683194673796,
+          "encode": 2.711341750698366,
+          "backbone": 84.45243746635424,
+          "head_nms": 6.877076005847549
+        },
+        "nonadditivity_residual_ms": 0.41706292162416503,
+        "nms_isolated_ms": 0.8726137994381133,
+        "nms_share_pct": 2.001219750049843,
+        "bottleneck": "backbone"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.8445243746635425,
+        "measured_speedup": 0.9827338402624237,
+        "amdahl_predicted_speedup": 0.982821860044386,
+        "amdahl_gap_pct": 0.008955822569747515,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.6783020997642936,
+        "measured_speedup": 0.5103864460171649,
+        "amdahl_predicted_speedup": 0.5046787656635748,
+        "amdahl_gap_pct": -1.1309531412690443,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.9254700980624657
+    },
+    "int8": {
+      "full_mean_frame_median_ms": 49.12996726096026,
+      "marginal_ms": {
+        "preprocess": 2.4271851156663615,
+        "encode": 1.1732643804862164,
+        "backbone": 42.35946648332174,
+        "head_nms": 2.94897266139742
+      },
+      "marginal_share_pct": {
+        "preprocess": 4.940335300396294,
+        "encode": 2.3880829682915703,
+        "backbone": 86.21920356332396,
+        "head_nms": 6.002390853903006
+      },
+      "nonadditivity_residual_ms": 0.22107862008851953,
+      "nms_isolated_ms": 0.8641005703248084,
+      "nms_share_pct": 1.758805508123026,
+      "bottleneck": "backbone",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 43.604096922208555,
+        "marginal_ms": {
+          "preprocess": 2.181368342717178,
+          "encode": 1.1822560848668218,
+          "backbone": 36.824722685996676,
+          "head_nms": 2.998686887003714
+        },
+        "marginal_share_pct": {
+          "preprocess": 5.0026683194673796,
+          "encode": 2.711341750698366,
+          "backbone": 84.45243746635424,
+          "head_nms": 6.877076005847549
+        },
+        "nonadditivity_residual_ms": 0.41706292162416503,
+        "nms_isolated_ms": 0.8726137994381133,
+        "nms_share_pct": 2.001219750049843,
+        "bottleneck": "backbone"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.8445243746635425,
+        "measured_speedup": 0.8875254626285355,
+        "amdahl_predicted_speedup": 0.8873651938816518,
+        "amdahl_gap_pct": -0.018061193743988575,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.6783020997642936,
+        "measured_speedup": 0.460939623794533,
+        "amdahl_predicted_speedup": 0.45616117819440144,
+        "amdahl_gap_pct": -1.0475344743377424,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.9254700980624657
+    }
+  },
+  "matched_fp16_baselines": {
+    "fp8": {
+      "full_mean_frame_median_ms": 43.604096922208555,
+      "marginal_ms": {
+        "preprocess": 2.181368342717178,
+        "encode": 1.1822560848668218,
+        "backbone": 36.824722685996676,
+        "head_nms": 2.998686887003714
+      },
+      "marginal_share_pct": {
+        "preprocess": 5.0026683194673796,
+        "encode": 2.711341750698366,
+        "backbone": 84.45243746635424,
+        "head_nms": 6.877076005847549
+      },
+      "nonadditivity_residual_ms": 0.41706292162416503,
+      "nms_isolated_ms": 0.8726137994381133,
+      "nms_share_pct": 2.001219750049843,
+      "bottleneck": "backbone"
+    },
+    "int8": {
+      "full_mean_frame_median_ms": 43.604096922208555,
+      "marginal_ms": {
+        "preprocess": 2.181368342717178,
+        "encode": 1.1822560848668218,
+        "backbone": 36.824722685996676,
+        "head_nms": 2.998686887003714
+      },
+      "marginal_share_pct": {
+        "preprocess": 5.0026683194673796,
+        "encode": 2.711341750698366,
+        "backbone": 84.45243746635424,
+        "head_nms": 6.877076005847549
+      },
+      "nonadditivity_residual_ms": 0.41706292162416503,
+      "nms_isolated_ms": 0.8726137994381133,
+      "nms_share_pct": 2.001219750049843,
+      "bottleneck": "backbone"
+    },
+    "fp4": {
+      "full_mean_frame_median_ms": 43.604096922208555,
+      "marginal_ms": {
+        "preprocess": 2.181368342717178,
+        "encode": 1.1822560848668218,
+        "backbone": 36.824722685996676,
+        "head_nms": 2.998686887003714
+      },
+      "marginal_share_pct": {
+        "preprocess": 5.0026683194673796,
+        "encode": 2.711341750698366,
+        "backbone": 84.45243746635424,
+        "head_nms": 6.877076005847549
+      },
+      "nonadditivity_residual_ms": 0.41706292162416503,
+      "nms_isolated_ms": 0.8726137994381133,
+      "nms_share_pct": 2.001219750049843,
+      "bottleneck": "backbone"
+    }
+  },
+  "observations": {
+    "E1": {
+      "gap_at_fp4_pct": -0.0416091473598143,
+      "confirmed": false,
+      "threshold": "Amdahl gap >15% at FP4",
+      "reference": "matched FP16 (D1)",
+      "production_view_gap_at_fp4_pct": -1.0159180901209717
+    },
+    "E2": {
+      "fp16": "backbone",
+      "fp4": "backbone",
+      "confirmed": false,
+      "reference": "matched FP16 (D1)",
+      "production_fp16": "backbone"
+    },
+    "E3": {
+      "nms_range_over_mean": 0.04037218152396396,
+      "absolute_latency_varies_less_than_10pct": true,
+      "fp4_minus_fp16_share_pp": -0.3815566393896197,
+      "production_view_fp4_minus_fp16_share_pp": -2.1504287331660263,
+      "confirmed": null,
+      "scope": "NMS range over the five tier cells",
+      "limitation": "Existing methodology does not quantify 'share rises materially'; report the measured change without inventing a post-hoc cutoff."
+    }
+  },
+  "review_required": true,
+  "cross_config_consistency": "E4 requires all four complete measured configurations",
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "timestamp_utc": "2026-11-04T03:16:38.310345+00:00",
+  "sources": [
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0000",
+      "run_sha256": "0dae8d8f918cdda8e70244aa8b22592e73b5848252fde224178ca5062ebc009c",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0025",
+      "run_sha256": "417bccde60ebb24040c8deca0b8f199a6c357cbb9a384787d05d026f0c9e4561",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0050",
+      "run_sha256": "e736aace54c93c8ddf2959ab9781c1865aafc249ab16205dddd740eb2777acf2",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0075",
+      "run_sha256": "30ba92b94e9db0750e166df59054d40329fd24f97d081545550c74dd61d5601c",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0100",
+      "run_sha256": "6f5480825dce0bf6c83439a9dab180def1fc61bab4955478267920a4305733d6",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0125",
+      "run_sha256": "8f5df3d52de416f028599bc90125561b61a53d25d46d63975cba9e022e556e88",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0150",
+      "run_sha256": "3d1f0cdecc2f07e3438a00ec8981617a045504e47cb11a2a0e4a81a5328cb45a",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/bf16-f0175",
+      "run_sha256": "033827757bc4e1c9d830d2b63183283d9f9940e99d10e5b66c396373554c33ed",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0000",
+      "run_sha256": "add25228db6540885d1417f518eb66427daa4d1c55c82533bcdaf564c38d4c74",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0025",
+      "run_sha256": "a350c915b1d420ee2d1779170faf6a6121e4d74181acb3e13c84308947c91364",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0050",
+      "run_sha256": "4a68eae4ca7a5abcfa5357dcf8e4ea910a1aa638a5c50542b4f002ba0ba90156",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0075",
+      "run_sha256": "b73e203f6bd07d46f66ca443f5c36185fddc4102031701c002f65063ed51e642",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0100",
+      "run_sha256": "5ae0a1a16cd84ea58901c266098476af78039c45a5c25f7032171d3c43733742",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0125",
+      "run_sha256": "6461c8f2b374c61d272dcb6b381c747b3f1a2aff016d6f6fa2cc586f96c75cba",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0150",
+      "run_sha256": "02fae22b9dab11b1d7edd88f6334eec122d3b23fa3c0c18aeeee8d956a1e34da",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-f0175",
+      "run_sha256": "41a84f8156393579a97ed209a7c31790bf8c54f3860e8b92e2de49e3b09fee3d",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0000",
+      "run_sha256": "0cef6f96fa475efc7d5743d36ae23c5608f8235a52eb9a2fe46db836a6ba9c3b",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0025",
+      "run_sha256": "14464a1a023db16d00fbf07de5ad15994c408b6e0edecc4a6c7dce1b35de9fa8",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0050",
+      "run_sha256": "4a3ec74641abdec6934322263b7a1a58ab4b49ea6a586e7d70924982f0566aec",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0075",
+      "run_sha256": "9de8e3cb163b9507f113a7329729a14fb1a70672cb766d9877e3b7dabb869fec",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0100",
+      "run_sha256": "c124bd88e9c81adb093b637c6274eb115e2762c76c12b9fe0543acd193fb0d9e",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0125",
+      "run_sha256": "8a65e369ac06e93a6ce9e6948b8c78fb2937efb74ba04809eb8e6e4f5df4f3af",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0150",
+      "run_sha256": "0808053b5bc3fdec041c31473dc3e877152973b2d9b3973ceded76c724cde773",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp16-matched-fp8-int8-fp4-f0175",
+      "run_sha256": "257a0fe3aa37fe4e64695cb6db921c497f89a23a88edc13fcff555bacc0025a3",
+      "matched_baseline": {
+        "for": [
+          "fp8",
+          "int8",
+          "fp4"
+        ],
+        "family": {
+          "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+          "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+        }
+      }
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0000",
+      "run_sha256": "b7e160437580eb861d3c7b4320716561a96e4287b84a6fcdb3f3f0318455413f",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0025",
+      "run_sha256": "72fe710fe3c19f885a5f2bdee13e60d5990901081d08e36119c76efa351086d8",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0050",
+      "run_sha256": "14ba399835a47a73528380e7dcb03a90b8f277c44c4085e31c13d96495a66f88",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0075",
+      "run_sha256": "07a3f7f69c976b5fd67c434b6aeea446e93b101ed5b9a7f4a4328e84dd68fca8",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0100",
+      "run_sha256": "8edbf88230aa7a22ed81ca66dd0fc5ae67b72c8de605a382872ef10854890051",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0125",
+      "run_sha256": "ca057f83a28ab9aaab184a6f4354c0967d6ca0db6bdb008b5e90dfa1e1e62228",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0150",
+      "run_sha256": "a59a88ac049a3bd9086d544c61b460b38de701a2636a46104fa204799a4269d2",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp4-f0175",
+      "run_sha256": "2fed3090e596c74c62de3e6e9265c45060d1fe08b845aaad62851eb9f737fc19",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0000",
+      "run_sha256": "857acc2ab86e5d62d66d65eddcd7b896ce6b8d03ab2506aebe3ba8e4d3faf5a3",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0025",
+      "run_sha256": "845fe1296676fa936890fa5526cafa74a27d51de99218ff9100b3582eb074f88",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0050",
+      "run_sha256": "4cadc0743496116992939e95e19d453173135d0729891f13d022b12f353b06e9",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0075",
+      "run_sha256": "e071f9256225c5df41eba763f9aa6bd67a95e8a5670b97f30ed77de374cb98ac",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0100",
+      "run_sha256": "60f3e84d84a61a4198ad60b9540798557748241078efbc23dcdaebb4209df08a",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0125",
+      "run_sha256": "35074b1ad5cefe0a8ce9af3600684037b572c3e37f3a1ffbfcaed3ad82c746b7",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0150",
+      "run_sha256": "1eadfb8781a52991414a4fbd0328f5de353d89a4b3c128d72e24c92493a7f570",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/fp8-f0175",
+      "run_sha256": "47399f676fbfaa6308acd8a376acb385b853d06254f8c6a0d771eef3d6c3ecc6",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0000",
+      "run_sha256": "9555ad89aad1cbe9bba688f843f481e3eaf3e6d73c84cccd0b48b1c4b47246ad",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0025",
+      "run_sha256": "d8f0597f8a81ad0035fa821fc640a4d971b88fabb54869595c85ca75a2cce944",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0050",
+      "run_sha256": "d20c918acf072eb8e188d09406a6e852a7e89d9aa116cc087e868227041c9351",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0075",
+      "run_sha256": "e3a4969e1947fe34c3c0703b85fcf5a48dcb6b100cb991540b570c19f68c6c16",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0100",
+      "run_sha256": "7313fc7b91198ab2d649b8433bba0c19a11c0e1141a9731015780044365f2198",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0125",
+      "run_sha256": "57a2a8702a0f1c4f9c31e5578abfbcf93296e62b899916cb96b6b841f03299c0",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0150",
+      "run_sha256": "859bbee88c6b03c3002effc08295c214d53c6213f6bb46760d8c4ff9debb378d",
+      "matched_baseline": null
+    },
+    {
+      "run": "experiments/phase_b/2026-11-03-dsvt_kitti/shards/int8-f0175",
+      "run_sha256": "aa1e50158d9382448d9ec5b87ae29a5b7f3a2a861c087f970e6aa7d3e957a9ea",
+      "matched_baseline": null
+    }
+  ],
+  "manifest_sha256": "f10b5880e4dc4884336bf41dce0885e36746471f8887bf5c033d3e6f6452f6e4",
+  "raw_sample_checks": [
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    },
+    {
+      "status": "passed",
+      "conditions": 150,
+      "raw_samples": 15000,
+      "statistics": "per-condition raw median and p95 recomputed; no pooling across frames"
+    }
+  ],
+  "kind": "phase_b_matched_characterization_summary",
+  "implementation_sha256": {
+    "scripts/summarize_matched_study.py": "b04328befd86ab9666254aa133832fe46059cc0805d8c3653c1176dd10a0bd7e",
+    "scripts/matched_characterization.py": "393b14442db0cc8e287c667f47c3007c1efee5e49188f265f90a3e65c0e2ac1e"
+  }
+}
