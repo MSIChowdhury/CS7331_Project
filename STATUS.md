@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete (48/48), E1–E3 awaiting review**
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done, E4 next
 **Last updated:** 2026-11-04 (Phase B, DSVT KITTI)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -233,7 +233,8 @@ Findings for the A5 package (not blockers):
   not confirmed. E2 backbone→backbone: not confirmed. E3: NMS range/mean 4.0% (<10% holds); share FP4−FP16
   −0.4 pp (production −2.2 pp); confirmed = null.
   Phase B sweeps total 39.4 h (PP KITTI 7.7, SECOND 7.6, PP nuScenes 12.5, DSVT 11.6).
-- [ ] **Review DSVT KITTI E1–E3 with Sameer** (AGENTS.md stop), then E4 (cross-config synthesis, another stop).
+- [x] **DSVT KITTI reviewed (2026-11-04).** Sameer: "Accept the results": E1–E3 accepted as they stand.
+- [ ] E4 cross-config synthesis (analysis of existing summaries only; AGENTS.md stop).
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
