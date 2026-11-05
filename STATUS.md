@@ -241,7 +241,8 @@ Findings for the A5 package (not blockers):
   the failures follow the PointPillars INT8 detection collapse. NMS share fell or stayed flat everywhere.
   3 new tests pass.
 - [x] **E4 reviewed (2026-11-04).** Sameer: "Accept it". Go-ahead for T5 profiling and the Phase B figures/tables.
-- [ ] Part II decisions (deadline, development config): recommendation given, awaiting Sameer.
+- [x] **Part II decisions (2026-11-04).** Sameer: "Go with both Part II recommendations"; see Decisions Log.
+- [ ] Deadline factor: value awaiting Sameer's approval before any Phase C run.
 - [ ] T5 profiling (ncu backbone per tier + perf CPU stages).
 - [ ] Phase B Definition of Done: ResultRows, F1, F2, T1, T2.
 
@@ -1755,6 +1756,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       differ meaningfully across configs — check after Phase B
 
 ## Decisions Log
+
+- **2026-11-04 — Part II deadline and development configuration.**
+  Sameer: "Go with both Part II recommendations". (1) Deadline: every result reports the 100 ms/10 Hz view (frames take
+  7–52 ms, so it never binds; a real-world finding) plus a stress-test budget per configuration = one factor x the
+  FP16 p95 from the accepted Phase B sweeps. The factor comes from Phase B data only, is fixed before any Phase C run,
+  and is labelled ours, not a sensor requirement. Evaluation setting only; no new component. (2) Development stays on
+  PP KITTI as the proposal commits; every configuration's headroom is reported beside its results (head+NMS ~47% on
+  PP nuScenes vs 12–20% on PP KITTI), and PP nuScenes stays a zero-shot transfer target. Switching for better-looking
+  results and breaking the transfer test were the reasons not to move.
 
 - **2026-10-07 — Explicitly approve five native tiers and preserve history.**
   Sameer selected Option A: “Okay go with 5 native tiers.” The active grid is
