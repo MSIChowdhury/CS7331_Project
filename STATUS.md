@@ -245,7 +245,12 @@ Findings for the A5 package (not blockers):
 - [x] **Deadline factor (2026-11-04).** Sameer: "Approve 1.10 with the family reference". Stress-test budget per cell =
   1.10 x mean FP16 p95 of the cell's own family (D1), from the accepted sweeps. FP16 cells over budget on 4–12% of
   frames; FP4 cells that stay over budget (92–100% on PP KITTI, SECOND, DSVT) are reported as saturated.
-- [ ] T5 profiling (ncu backbone per tier + perf CPU stages).
+- [ ] T5 profiling (ncu backbone per tier + perf CPU stages). Probe 2026-11-05 (DSVT FP4, untracked 2026-11-04-t5-probe):
+  failed, LaunchFailed on a radix-sort kernel at launch 2364 of ~1279/pass, 28 s after an unrelated GPU job started
+  (cause unproven); 100 passes would need ~7.7 h against the 10-min bound. Sameer: "Approve one pass plus duration;
+  wait for gtrl.py to finish". GPU runs now profile 1 pass on 1 frame (CPU perf stays 100) and add
+  gpu__time_duration.sum; matched FP16 baselines can be profiled. Counters are never latency. Waiting for a free GPU,
+  then reprobe DSVT FP4 and estimate.
 - [ ] Phase B Definition of Done: ResultRows, F1, F2, T1, T2.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**

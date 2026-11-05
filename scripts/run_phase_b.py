@@ -132,6 +132,7 @@ def main():
     mode.add_argument("--smoke", action="store_true", help="Two real frames; prediction checks only, no latency/energy")
     mode.add_argument("--run", action="store_true", help="Requires completed Phase A inventory and recorded Phase B review")
     mode.add_argument("--profile-stage", choices=STAGES + ("nms",))
+    parser.add_argument("--profile-repeats", type=int, default=100, help="Backbone passes inside the profiled range")
     parser.add_argument("--perf-control", type=Path)
     parser.add_argument("--perf-ack", type=Path)
     args = parser.parse_args()
@@ -263,7 +264,7 @@ def main():
                         torch.cuda.synchronize()
                         if args.perf_control: counter_control(args.perf_control, args.perf_ack, "enable")
                         try:
-                            for _ in range(100):
+                            for _ in range(args.profile_repeats):
                                 with torch.cuda.nvtx.range("bmq_backbone" if stage == "backbone" else "bmq_" + stage):
                                     function()
                             torch.cuda.synchronize()

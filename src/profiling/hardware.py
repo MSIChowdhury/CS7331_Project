@@ -8,7 +8,8 @@ import subprocess
 CPU_EVENTS = ("cache-misses", "cache-references", "instructions", "cycles", "LLC-load-misses")
 GPU_METRICS = ("sm__throughput.avg.pct_of_peak_sustained_elapsed",
                "dram__throughput.avg.pct_of_peak_sustained_elapsed",
-               "sm__warps_active.avg.pct_of_peak_sustained_active")
+               "sm__warps_active.avg.pct_of_peak_sustained_active",
+               "gpu__time_duration.sum")
 
 
 

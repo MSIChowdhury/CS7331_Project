@@ -252,3 +252,18 @@ def test_nuscenes_inference_never_passes_ground_truth(monkeypatch):
     wrapper.dataset.prepare_data=lambda data:{**data,"gt_boxes":np.ones((1,9))}
     with pytest.raises(ValueError,match="Ground truth"):
         wrapper.pillarize(raw)
+
+
+def test_gpu_profile_runs_one_pass_with_duration_and_can_target_a_matched_baseline(tmp_path):
+    from argparse import Namespace
+    from scripts.profile_active_study import worker_command
+    from src.profiling.hardware import GPU_METRICS
+    args = Namespace(inventory="i", precision_contract="c", manifest="m", config="dsvt_kitti", precision="fp16",
+                     stage="backbone", mode="gpu", output=tmp_path, matched_baseline="fp4")
+    gpu = worker_command(args, 2)
+    assert gpu[gpu.index("--profile-repeats") + 1] == "1"
+    assert gpu[gpu.index("--matched-baseline") + 1] == "fp4"
+    assert "gpu__time_duration.sum" in GPU_METRICS
+    args.mode, args.matched_baseline, args.stage = "cpu", None, "preprocess"
+    cpu = worker_command(args, 2)
+    assert cpu[cpu.index("--profile-repeats") + 1] == "100" and "--matched-baseline" not in cpu
