@@ -103,11 +103,9 @@ def test_active_observation_math_keeps_fp4_and_rejects_partial_grid():
     assert result["observations"]["E3"]["confirmed"] is None
     with pytest.raises(ValueError,match="Incomplete"): validate_rows(rows[:-1],frames)
 
-def test_active_renderer_uses_five_ticks_and_points(tmp_path,monkeypatch):
+def synthetic_matched_summaries(tmp_path):
     # Synthetic renderer fixture only; nothing enters repository study results.
-    from scripts import render_active_study as renderer
-    from matplotlib.figure import Figure
-    summaries=[]
+    summaries,sources=[],[]
     for index,spec in enumerate(CONFIGURATIONS):
         root=tmp_path/str(index);root.mkdir()
         (root/"results.csv").write_text("synthetic fixture\n")
@@ -115,34 +113,59 @@ def test_active_renderer_uses_five_ticks_and_points(tmp_path,monkeypatch):
         run={"synthetic_test_fixture":True,"scope":approved_scope()[1],"status":"passed","study_results":True,
             "result_sha256":sha256(root/"results.csv"),"sample_sha256":sha256(root/"samples.csv")}
         (root/"run.json").write_text(json.dumps(run))
-        tiers={t:{"marginal_share_pct":{s:25 for s in ("preprocess","encode","backbone","head_nms")},
-            "nonadditivity_residual_ms":0,"full_mean_frame_median_ms":10,
-            "measured_speedup":1,"amdahl_predicted_speedup":1} for t in ACTIVE_PRECISIONS}
+        cell={"marginal_share_pct":{s:25 for s in ("preprocess","encode","backbone","head_nms")},
+            "nonadditivity_residual_ms":0,"full_mean_frame_median_ms":10}
+        view={"measured_speedup":.9,"amdahl_predicted_speedup":.9,"amdahl_valid":True}
+        tiers={t:{**cell,"matched_fp16":"own FP16 cell","versus_matched_fp16":view,"versus_production_fp16":view}
+            for t in ACTIVE_PRECISIONS}
+        for tier in ("int8","fp4"):
+            tiers[tier].update(matched_fp16="separate family baseline",matched_fp16_summary=dict(cell))
         record={"synthetic_test_fixture":True,"scope":approved_scope()[1],
-            "kind":"phase_b_characterization_summary","frames":200,"pipeline":spec["pipeline"],
+            "kind":"phase_b_matched_characterization_summary","frames":200,"pipeline":spec["pipeline"],
             "dataset":spec["dataset"],"tiers":tiers,"sources":[{"run":str(root),"run_sha256":sha256(root/"run.json")}],
-            "observations":{"E1":{"gap_at_fp4_pct":0,"confirmed":False},
-                "E2":{"fp16":"backbone","fp4":"backbone","confirmed":False},
-                "E3":{"nms_range_over_mean":0,"fp4_minus_fp16_share_pp":0}}}
+            "observations":{"E1":{"gap_at_fp4_pct":0,"production_view_gap_at_fp4_pct":0,"confirmed":False},
+                "E2":{"fp16":"backbone","fp4":"backbone","production_fp16":"backbone","confirmed":False},
+                "E3":{"nms_range_over_mean":0,"fp4_minus_fp16_share_pp":0,"production_view_fp4_minus_fp16_share_pp":0,"confirmed":None}}}
         path=root/"summary.json";path.write_text(json.dumps(record));summaries.append(str(path))
+        sources.append({"configuration":spec["id"],"sha256":sha256(path)})
+    verdict={v:{"same_verdict":True} for v in ("E1","E2","E3_latency_flat")}
+    e4={"kind":"phase_b_e4_synthesis","sources":sources,
+        "contrasts":{k:verdict for k in ("cnn_density","dataset","architecture_class")}}
+    e4_path=tmp_path/"e4.json";e4_path.write_text(json.dumps(e4))
+    return summaries,e4_path
+
+def test_renderer_shows_each_family_beside_its_matched_fp16_in_both_views(tmp_path,monkeypatch):
+    from scripts import render_active_study as renderer
+    from matplotlib.figure import Figure
+    summaries,e4_path=synthetic_matched_summaries(tmp_path)
     checked=[]
     def inspect_figure(fig,path,**kwargs):
         name=Path(path).stem
         if name=="stage_share_by_precision":
             assert len(fig.axes)==4
-            for ax in fig.axes: assert len(ax.get_xticks())==5
+            for ax in fig.axes:
+                assert [t.get_text() for t in ax.get_xticklabels()]==["FP16","BF16","FP8","FP16*","INT8","FP4"]
             checked.append("F1")
         elif name=="amdahl_predicted_vs_measured":
-            assert len(fig.axes[0].get_xticks())==5
-            assert all(len(line.get_xdata())==5 for line in fig.axes[0].lines)
+            assert len(fig.axes)==2
             checked.append("F2")
     monkeypatch.chdir(tmp_path)
     figure_root=tmp_path/"results/figures";figure_root.mkdir(parents=True)
     (figure_root/"captions.yaml").write_text("{}\n")
     monkeypatch.setattr(Figure,"savefig",inspect_figure)
-    monkeypatch.setattr(sys,"argv",["render_active_study","--summaries",*summaries])
+    monkeypatch.setattr(sys,"argv",["render_active_study","--summaries",*summaries,"--e4",str(e4_path)])
     renderer.main()
     assert checked.count("F1")==2 and checked.count("F2")==2
+    assert "E4" in (tmp_path/"results/tables/master_observations_table.tex").read_text()
+    assert (tmp_path/"results/csvs/phase_b_dsvt_kitti_characterization.csv").exists()
+
+def test_renderer_refuses_e4_from_different_summaries(tmp_path,monkeypatch):
+    from scripts import render_active_study as renderer
+    summaries,e4_path=synthetic_matched_summaries(tmp_path)
+    e4=json.loads(e4_path.read_text());e4["sources"][0]["sha256"]="0"*64;e4_path.write_text(json.dumps(e4))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys,"argv",["render_active_study","--summaries",*summaries,"--e4",str(e4_path)])
+    with pytest.raises(ValueError,match="E4 was not synthesized"): renderer.main()
 
 def test_output_equals_form_stamps_scope_and_runner_provenance(tmp_path):
     output=tmp_path/"plan"

@@ -3,7 +3,7 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; T5 and Phase B figures next
-**Last updated:** 2026-11-04 (Phase B, DSVT KITTI)
+**Last updated:** 2026-11-05 (Phase B figures; T5 waiting for the GPU)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -250,8 +250,15 @@ Findings for the A5 package (not blockers):
   (cause unproven); 100 passes would need ~7.7 h against the 10-min bound. Sameer: "Approve one pass plus duration;
   wait for gtrl.py to finish". GPU runs now profile 1 pass on 1 frame (CPU perf stays 100) and add
   gpu__time_duration.sum; matched FP16 baselines can be profiled. Counters are never latency. Waiting for a free GPU,
-  then reprobe DSVT FP4 and estimate.
-- [ ] Phase B Definition of Done: ResultRows, F1, F2, T1, T2.
+  then reprobe DSVT FP4 and estimate. 2026-11-05: gtrl.py pid 614806 exited, but it is one seed pair of Sameer's
+  run_visual_gtrl.sh sweep (10 tasks x 4 seeds; about 2 h 10 min per batch, 23 of 24 batches left when checked, roughly
+  50 h if later batches take as long). Probe not started; Sameer to decide whether T5 waits for the sweep.
+- [x] Phase B figures and ResultRows (2026-11-05): F1, F2, T2 (PDF, PNG, TeX, captions) rendered by
+  scripts/render_active_study.py from the four reviewed summaries and E4, with source hashes verified. T1 was already
+  4 of 4. ResultRows in results/csvs/phase_b_*_characterization.csv. F1 adds FP16* bars for the matched baselines beside
+  each family; F2 is two predicted-vs-measured panels (matched, production). Both follow D1 and the A5 rule, and no
+  catalog item is added. Pending Sameer's review. Full test suite not rerun while the GPU is shared; 46 relevant tests pass.
+- [ ] Phase B Definition of Done: all items above except T5 (table depends on the T5 runs).
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
@@ -1615,7 +1622,7 @@ figure, limitations, and resource statement included; submission confirmed by Sa
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures (F1–F5): 0/5   Tables (T1–T6): 1/6   Total: 1/11
+Committed — Figures (F1–F5): 2/5   Tables (T1–T6): 2/6   Total: 4/11
 T1 complete: 4/4 FP16 baselines measured; PointPillars uses matched TensorRT study engines
 Stretch — F6: 0/1
 ```
