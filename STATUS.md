@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 synthesized, awaiting review**
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; T5 and Phase B figures next
 **Last updated:** 2026-11-04 (Phase B, DSVT KITTI)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -240,8 +240,10 @@ Findings for the A5 package (not blockers):
   component inconsistent: <10% fails on PP KITTI (22%) and PP nuScenes (81%), holds on SECOND (9.4%) and DSVT (4.0%);
   the failures follow the PointPillars INT8 detection collapse. NMS share fell or stayed flat everywhere.
   3 new tests pass.
-- [ ] **Review E4 with Sameer** (AGENTS.md stop). Then: Part II decisions (deadline, development config), T5
-  profiling, Phase B Definition of Done (ResultRows, F1, F2, T1, T2).
+- [x] **E4 reviewed (2026-11-04).** Sameer: "Accept it". Go-ahead for T5 profiling and the Phase B figures/tables.
+- [ ] Part II decisions (deadline, development config): recommendation given, awaiting Sameer.
+- [ ] T5 profiling (ncu backbone per tier + perf CPU stages).
+- [ ] Phase B Definition of Done: ResultRows, F1, F2, T1, T2.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
