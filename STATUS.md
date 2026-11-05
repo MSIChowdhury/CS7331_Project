@@ -242,7 +242,9 @@ Findings for the A5 package (not blockers):
   3 new tests pass.
 - [x] **E4 reviewed (2026-11-04).** Sameer: "Accept it". Go-ahead for T5 profiling and the Phase B figures/tables.
 - [x] **Part II decisions (2026-11-04).** Sameer: "Go with both Part II recommendations"; see Decisions Log.
-- [ ] Deadline factor: value awaiting Sameer's approval before any Phase C run.
+- [x] **Deadline factor (2026-11-04).** Sameer: "Approve 1.10 with the family reference". Stress-test budget per cell =
+  1.10 x mean FP16 p95 of the cell's own family (D1), from the accepted sweeps. FP16 cells over budget on 4–12% of
+  frames; FP4 cells that stay over budget (92–100% on PP KITTI, SECOND, DSVT) are reported as saturated.
 - [ ] T5 profiling (ncu backbone per tier + perf CPU stages).
 - [ ] Phase B Definition of Done: ResultRows, F1, F2, T1, T2.
 
@@ -1761,7 +1763,8 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   Sameer: "Go with both Part II recommendations". (1) Deadline: every result reports the 100 ms/10 Hz view (frames take
   7–52 ms, so it never binds; a real-world finding) plus a stress-test budget per configuration = one factor x the
   FP16 p95 from the accepted Phase B sweeps. The factor comes from Phase B data only, is fixed before any Phase C run,
-  and is labelled ours, not a sensor requirement. Evaluation setting only; no new component. (2) Development stays on
+  and is labelled ours, not a sensor requirement. Evaluation setting only; no new component. Factor approved 2026-11-04:
+  1.10 x the mean FP16 p95 of each cell's own family. (2) Development stays on
   PP KITTI as the proposal commits; every configuration's headroom is reported beside its results (head+NMS ~47% on
   PP nuScenes vs 12–20% on PP KITTI), and PP nuScenes stays a zero-shot transfer target. Switching for better-looking
   results and breaking the transfer test were the reasons not to move.
