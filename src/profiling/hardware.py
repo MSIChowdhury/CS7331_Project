@@ -40,7 +40,10 @@ def cpu_command(worker, core, output, control, ack):
 
 
 def gpu_command(worker, output):
-    return ["ncu", "--nvtx", "--nvtx-include", "bmq_backbone/",
+    # The worker runs 100 backbone passes; Nsight replays every launch it profiles, so only the first bmq_backbone
+    # range instance is profiled (one pass) and the other 99 run unprofiled. run_phase_b.py stays byte-identical
+    # because registered backend evidence pins its hash.
+    return ["ncu", "--nvtx", "--nvtx-include", "bmq_backbone/", "--range-filter", ":0:1",
             "--metrics", ",".join(GPU_METRICS), "--target-processes", "all",
             "--csv", "--log-file", str(output), *worker]
 

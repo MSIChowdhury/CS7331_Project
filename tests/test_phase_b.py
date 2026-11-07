@@ -260,10 +260,16 @@ def test_gpu_profile_runs_one_pass_with_duration_and_can_target_a_matched_baseli
     from src.profiling.hardware import GPU_METRICS
     args = Namespace(inventory="i", precision_contract="c", manifest="m", config="dsvt_kitti", precision="fp16",
                      stage="backbone", mode="gpu", output=tmp_path, matched_baseline="fp4")
-    gpu = worker_command(args, 2)
-    assert gpu[gpu.index("--profile-repeats") + 1] == "1"
-    assert gpu[gpu.index("--matched-baseline") + 1] == "fp4"
+    from src.profiling.hardware import gpu_command
+    from src.data.kitti_manifest import sha256
+    worker = worker_command(args, 2)
+    assert "--profile-repeats" not in worker
+    assert worker[worker.index("--matched-baseline") + 1] == "fp4"
+    ncu = gpu_command(worker, tmp_path / "c.csv")
+    assert ncu[ncu.index("--range-filter") + 1] == ":0:1"
     assert "gpu__time_duration.sum" in GPU_METRICS
     args.mode, args.matched_baseline, args.stage = "cpu", None, "preprocess"
-    cpu = worker_command(args, 2)
-    assert cpu[cpu.index("--profile-repeats") + 1] == "100" and "--matched-baseline" not in cpu
+    assert "--matched-baseline" not in worker_command(args, 2)
+    # Registered SECOND evidence pins this file; profiling must not change it.
+    family = json.loads(Path("experiments/phase_a_setup/2026-10-05-second-registered-family/family.json").read_text())
+    assert sha256(Path("scripts/run_phase_b.py")) == family["implementation_sha256"]["scripts/run_phase_b.py"]

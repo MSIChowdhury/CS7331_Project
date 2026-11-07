@@ -12,13 +12,14 @@ from src.pipeline.configurations import CONFIGURATIONS
 from src.pipeline.active_scope import ACTIVE_PRECISIONS as PRECISIONS
 from src.profiling.hardware import run_profile
 
-# Nsight replays every launch (about 4.6/s on DSVT FP4), so 100 passes cannot fit run_profile's ten-minute bound.
-PROFILE_REPEATS={"cpu":100,"gpu":1}
+# The worker always runs 100 passes. Nsight replays every launch (about 4.6/s on DSVT FP4), so 100 profiled passes
+# cannot fit run_profile's ten-minute bound: gpu_command profiles only the first backbone range instance.
+PROFILED_PASSES={"cpu":100,"gpu":1}
 
 def worker_command(args,core):
     command=[sys.executable,"-m","scripts.run_active_study","--inventory",str(args.inventory),
              "--precision-contract",str(args.precision_contract),"--manifest",str(args.manifest),"--config",args.config,"--precision",args.precision,
-             "--profile-stage",args.stage,"--profile-repeats",str(PROFILE_REPEATS[args.mode]),"--frames","1","--core",str(core),
+             "--profile-stage",args.stage,"--frames","1","--core",str(core),
              "--output",str(args.output/"cache"/"worker")]
     if args.matched_baseline:
         command+=["--matched-baseline",args.matched_baseline]
@@ -54,7 +55,7 @@ def main():
     spec=next(s for s in CONFIGURATIONS if s["id"]==args.config)
     record={"timestamp_utc":datetime.now(timezone.utc).isoformat(),"kind":"phase_b_hardware_counters",
             "pipeline":spec["pipeline"],"dataset":spec["dataset"],"backbone_precision":args.precision,
-            "stage":args.stage,"mode":args.mode,"status":"passed","profile_repeats":PROFILE_REPEATS[args.mode],
+            "stage":args.stage,"mode":args.mode,"status":"passed","executed_passes":100,"profiled_passes":PROFILED_PASSES[args.mode],
             "matched_baseline":worker_record.get("matched_baseline"),"inventory_sha256":sha256(args.inventory),
             "precision_contract_sha256":sha256(args.precision_contract),"counter_csv_sha256":sha256(result["output"]),"study_latency":"Never use profiler timings as batch latency",
             "classification":"Requires interpretation of measured counters; no automatic roofline claim",**result}
