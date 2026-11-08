@@ -1,0 +1,106 @@
+{
+  "timestamp_utc": "2026-11-07T23:02:49.251111+00:00",
+  "kind": "phase_b_hardware_counters",
+  "pipeline": "pointpillars",
+  "dataset": "kitti",
+  "backbone_precision": "bf16",
+  "stage": "preprocess",
+  "mode": "cpu",
+  "status": "passed_with_gap",
+  "profile_repeats": 100,
+  "matched_baseline": null,
+  "inventory_sha256": "fae1875911eee4c699bdb2e6e90e13dfbad81a141ee650bff288a18762e243e0",
+  "precision_contract_sha256": "181a865a93edd46e9c41af294cafe82d5dfaef9d9a7808d6c5a6b758d9504235",
+  "counter_csv_sha256": "3802935822f640e089768889c8f1e7604fb3c360c46d720b1c71f6f36fc81a38",
+  "study_latency": "Never use profiler timings as batch latency",
+  "classification": "Requires interpretation of measured counters; no automatic roofline claim",
+  "command": [
+    "perf",
+    "stat",
+    "-x",
+    ",",
+    "-o",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_kitti-bf16-cpu-preprocess/counters.csv",
+    "-e",
+    "cache-misses,cache-references,instructions,cycles,LLC-load-misses",
+    "-D",
+    "-1",
+    "--control=fifo:experiments/phase_b/2026-11-07-t5/pointpillars_kitti-bf16-cpu-preprocess/control.fifo,experiments/phase_b/2026-11-07-t5/pointpillars_kitti-bf16-cpu-preprocess/ack.fifo",
+    "taskset",
+    "-c",
+    "2",
+    "/usr/local/bin/python",
+    "-m",
+    "scripts.run_active_study",
+    "--inventory",
+    "experiments/phase_a_setup/2026-11-01-a5-review/inventory.json",
+    "--precision-contract",
+    "experiments/phase_a_setup/2026-11-01-a5-review/contract.json",
+    "--manifest",
+    "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+    "--config",
+    "pointpillars_kitti",
+    "--precision",
+    "bf16",
+    "--profile-stage",
+    "preprocess",
+    "--profile-repeats",
+    "100",
+    "--frames",
+    "1",
+    "--core",
+    "2",
+    "--output",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_kitti-bf16-cpu-preprocess/cache/worker",
+    "--perf-control",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_kitti-bf16-cpu-preprocess/control.fifo",
+    "--perf-ack",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_kitti-bf16-cpu-preprocess/ack.fifo"
+  ],
+  "output": "experiments/phase_b/2026-11-07-t5/pointpillars_kitti-bf16-cpu-preprocess/counters.csv",
+  "returncode": 0,
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/profile_active_study.py": "30156e285986fc8c95e96c96a8a98eaa528fabcbc645072195c91683827b4d27"
+  },
+  "counters": [
+    {
+      "event": "cache-misses",
+      "value": 13586980.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "13586980"
+    },
+    {
+      "event": "cache-references",
+      "value": 225836451.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "225836451"
+    },
+    {
+      "event": "instructions",
+      "value": 6176662719.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "6176662719"
+    },
+    {
+      "event": "cycles",
+      "value": 1784825743.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "1784825743"
+    },
+    {
+      "event": "LLC-load-misses",
+      "value": null,
+      "unit": "count",
+      "status": "unavailable",
+      "raw": "<not supported>"
+    }
+  ]
+}

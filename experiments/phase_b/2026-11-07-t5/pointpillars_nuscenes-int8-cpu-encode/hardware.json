@@ -1,0 +1,106 @@
+{
+  "timestamp_utc": "2026-11-08T00:34:54.168120+00:00",
+  "kind": "phase_b_hardware_counters",
+  "pipeline": "pointpillars",
+  "dataset": "nuscenes",
+  "backbone_precision": "int8",
+  "stage": "encode",
+  "mode": "cpu",
+  "status": "passed_with_gap",
+  "executed_passes": 100,
+  "profiled_passes": 100,
+  "timeout_minutes": 10,
+  "matched_baseline": null,
+  "inventory_sha256": "fae1875911eee4c699bdb2e6e90e13dfbad81a141ee650bff288a18762e243e0",
+  "precision_contract_sha256": "181a865a93edd46e9c41af294cafe82d5dfaef9d9a7808d6c5a6b758d9504235",
+  "counter_csv_sha256": "39d8f1ea69596d4293737b99bab667b9d7e2dca903bd19a8b2f4e6a29b99fe3d",
+  "study_latency": "Never use profiler timings as batch latency",
+  "classification": "Requires interpretation of measured counters; no automatic roofline claim",
+  "command": [
+    "perf",
+    "stat",
+    "-x",
+    ",",
+    "-o",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_nuscenes-int8-cpu-encode/counters.csv",
+    "-e",
+    "cache-misses,cache-references,instructions,cycles,LLC-load-misses",
+    "-D",
+    "-1",
+    "--control=fifo:experiments/phase_b/2026-11-07-t5/pointpillars_nuscenes-int8-cpu-encode/control.fifo,experiments/phase_b/2026-11-07-t5/pointpillars_nuscenes-int8-cpu-encode/ack.fifo",
+    "taskset",
+    "-c",
+    "2",
+    "/usr/local/bin/python",
+    "-m",
+    "scripts.run_active_study",
+    "--inventory",
+    "experiments/phase_a_setup/2026-11-01-a5-review/inventory.json",
+    "--precision-contract",
+    "experiments/phase_a_setup/2026-11-01-a5-review/contract.json",
+    "--manifest",
+    "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+    "--config",
+    "pointpillars_nuscenes",
+    "--precision",
+    "int8",
+    "--profile-stage",
+    "encode",
+    "--frames",
+    "1",
+    "--core",
+    "2",
+    "--output",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_nuscenes-int8-cpu-encode/cache/worker",
+    "--perf-control",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_nuscenes-int8-cpu-encode/control.fifo",
+    "--perf-ack",
+    "experiments/phase_b/2026-11-07-t5/pointpillars_nuscenes-int8-cpu-encode/ack.fifo"
+  ],
+  "output": "experiments/phase_b/2026-11-07-t5/pointpillars_nuscenes-int8-cpu-encode/counters.csv",
+  "returncode": 0,
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/profile_active_study.py": "f772cbe482d3f94abc72b0f3fb08c078151303a7e39dee4c5d265677937c78e2"
+  },
+  "counters": [
+    {
+      "event": "cache-misses",
+      "value": 4081736.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "4081736"
+    },
+    {
+      "event": "cache-references",
+      "value": 30339512.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "30339512"
+    },
+    {
+      "event": "instructions",
+      "value": 3655627070.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "3655627070"
+    },
+    {
+      "event": "cycles",
+      "value": 1023527251.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "1023527251"
+    },
+    {
+      "event": "LLC-load-misses",
+      "value": null,
+      "unit": "count",
+      "status": "unavailable",
+      "raw": "<not supported>"
+    }
+  ]
+}

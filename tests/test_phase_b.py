@@ -273,3 +273,24 @@ def test_gpu_profile_runs_one_pass_with_duration_and_can_target_a_matched_baseli
     # Registered SECOND evidence pins this file; profiling must not change it.
     family = json.loads(Path("experiments/phase_a_setup/2026-10-05-second-registered-family/family.json").read_text())
     assert sha256(Path("scripts/run_phase_b.py")) == family["implementation_sha256"]["scripts/run_phase_b.py"]
+
+
+def test_t5_parser_reads_nvtx_json_lines_and_weights_by_duration(tmp_path):
+    from scripts.render_hpc_counters import parse_gpu
+    # Nsight leaves TensorRT's NVTX layer JSON unescaped inside a quoted field; a CSV reader would split it.
+    nvtx = '"1  ""TensorRT:Conv:JsonRegistered:{\\n  "Name": "conv",\\n  "Location": "Device"\\n}"" "'
+    lines = ["==PROF== Connected", '"ID","Process ID","NVTX","Kernel Name","Metric Name","Metric Unit","Metric Value"']
+    for kernel, (sm, dram, warps, ns) in enumerate(((20, 80, 50, 3000), (60, 20, 90, 1000))):
+        for name, unit, value in (("sm__throughput.avg.pct_of_peak_sustained_elapsed", "%", sm),
+                                  ("dram__throughput.avg.pct_of_peak_sustained_elapsed", "%", dram),
+                                  ("sm__warps_active.avg.pct_of_peak_sustained_active", "%", warps),
+                                  ("gpu__time_duration.sum", "ns", f"{ns:,}")):
+            lines.append(f'"{kernel}","1",{nvtx},"k","{name}","{unit}","{value}"')
+    path = tmp_path / "counters.csv"
+    path.write_text("\n".join(lines) + "\n")
+    summary = parse_gpu(path)
+    assert summary["kernels"] == 2 and summary["kernel_time_ms"] == pytest.approx(.004)
+    assert summary["sm_pct"] == pytest.approx(30) and summary["dram_pct"] == pytest.approx(65)
+    path.write_text("\n".join(lines[:-1]) + "\n")
+    with pytest.raises(ValueError, match="lacks a requested metric"):
+        parse_gpu(path)

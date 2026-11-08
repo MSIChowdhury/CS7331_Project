@@ -1,0 +1,76 @@
+{
+  "timestamp_utc": "2026-11-08T01:07:30.896275+00:00",
+  "kind": "phase_b_hardware_counters",
+  "pipeline": "dsvt",
+  "dataset": "kitti",
+  "backbone_precision": "fp16",
+  "stage": "backbone",
+  "mode": "gpu",
+  "status": "passed",
+  "executed_passes": 100,
+  "profiled_passes": 1,
+  "timeout_minutes": 10,
+  "matched_baseline": {
+    "for": [
+      "fp8",
+      "int8",
+      "fp4"
+    ],
+    "family": {
+      "path": "experiments/phase_a_setup/2026-10-31-fast-lowering-registration/dsvt_kitti-lowered_family/family.json",
+      "sha256": "44c14c82b80fdf4e29e82d16ba325e25aab350cdfd152f3aa53c0dbe49999574"
+    }
+  },
+  "inventory_sha256": "fae1875911eee4c699bdb2e6e90e13dfbad81a141ee650bff288a18762e243e0",
+  "precision_contract_sha256": "181a865a93edd46e9c41af294cafe82d5dfaef9d9a7808d6c5a6b758d9504235",
+  "counter_csv_sha256": "3e0091179bdbe15d0b92ea6b65bb0c94961b960c93ece4579499fb51ed7625e5",
+  "study_latency": "Never use profiler timings as batch latency",
+  "classification": "Requires interpretation of measured counters; no automatic roofline claim",
+  "command": [
+    "ncu",
+    "--nvtx",
+    "--nvtx-include",
+    "bmq_backbone/",
+    "--range-filter",
+    ":0:1",
+    "--metrics",
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,gpu__time_duration.sum",
+    "--target-processes",
+    "all",
+    "--csv",
+    "--log-file",
+    "experiments/phase_b/2026-11-07-t5/dsvt_kitti-fp16-matched-fp8-gpu-backbone/counters.csv",
+    "/usr/local/bin/python",
+    "-m",
+    "scripts.run_active_study",
+    "--inventory",
+    "experiments/phase_a_setup/2026-11-01-a5-review/inventory.json",
+    "--precision-contract",
+    "experiments/phase_a_setup/2026-11-01-a5-review/contract.json",
+    "--manifest",
+    "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+    "--config",
+    "dsvt_kitti",
+    "--precision",
+    "fp16",
+    "--profile-stage",
+    "backbone",
+    "--frames",
+    "1",
+    "--core",
+    "2",
+    "--output",
+    "experiments/phase_b/2026-11-07-t5/dsvt_kitti-fp16-matched-fp8-gpu-backbone/cache/worker",
+    "--matched-baseline",
+    "fp8"
+  ],
+  "output": "experiments/phase_b/2026-11-07-t5/dsvt_kitti-fp16-matched-fp8-gpu-backbone/counters.csv",
+  "returncode": 0,
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/profile_active_study.py": "f772cbe482d3f94abc72b0f3fb08c078151303a7e39dee4c5d265677937c78e2"
+  }
+}

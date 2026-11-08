@@ -28,6 +28,8 @@ The figure/table catalog and four-config panel count are unchanged.
 
 **2026-10-07 approved scope:** F1/F2/T3/T5/T6 use five native tiers: FP16, BF16, FP8, INT8, FP4. FP4 remains the four-bit endpoint, and E1/E2 thresholds are unchanged. The four panels and existing figure/table catalog remain intact; no new item is added.
 
+**2026-11-08 T5 rendering:** T5 adds the matched FP16 baselines (FP16*) beside each family under D1, and reports profiled kernel time only as context (never latency). Roofline bound is left for interpretation, with no automatic claim. No item is added.
+
 **2026-11-05 matched-baseline rendering:** under decision D1 and the A5 latency rule, F1 also shows each separately measured matched FP16 (FP16*) beside its backend family, and F2 has a matched panel and a production panel. No figure or table is added.
 
 ## Figures (5 committed)
@@ -81,6 +83,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 2/5   Tables: 2/6   Total: 4/11
+Committed — Figures: 2/5   Tables: 3/6   Total: 5/11
 Stretch — F6: 0/1
 ```

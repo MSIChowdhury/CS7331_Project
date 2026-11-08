@@ -51,3 +51,16 @@ master_observations_table: 'T2: per-configuration E1-E3 and cross-configuration 
   has no numeric threshold and compares E1, E2 and E3''s latency component for each
   named contrast; agreement of non-confirmed verdicts is consistency of a negative
   result.'
+hpc_counter_summary: 'T5: hardware counters per configuration and backbone tier. GPU
+  columns: Nsight Compute 2025.1.1 on the first of 100 backbone passes (NVTX range
+  bmq_backbone), every backbone kernel; SM and DRAM throughput are % of peak sustained
+  elapsed and warps active is % of peak sustained active, each weighted by kernel
+  duration. Kernel time is the summed gpu__time_duration under kernel replay (serialized,
+  caches flushed) and is never latency; F1/F2 latencies come from the batch sweep.
+  FP16* rows are the matched FP16 baselines of the separate backend families named
+  in parentheses (D1); plain FP16 is production. CPU columns: perf stat pinned to
+  one core over 100 passes of preprocessing and the encoder; miss % = cache-misses
+  / cache-references and IPC = instructions / cycles. Matched baselines were not CPU-profiled
+  (CPU stages do not change with the backbone family). LLC-load-misses is not supported
+  on this CPU and is omitted, not zero. No automatic compute- or memory-bound classification
+  is made.'

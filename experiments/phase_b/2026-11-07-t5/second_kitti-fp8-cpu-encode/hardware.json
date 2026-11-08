@@ -1,0 +1,106 @@
+{
+  "timestamp_utc": "2026-11-08T00:27:30.490925+00:00",
+  "kind": "phase_b_hardware_counters",
+  "pipeline": "second",
+  "dataset": "kitti",
+  "backbone_precision": "fp8",
+  "stage": "encode",
+  "mode": "cpu",
+  "status": "passed_with_gap",
+  "executed_passes": 100,
+  "profiled_passes": 100,
+  "timeout_minutes": 10,
+  "matched_baseline": null,
+  "inventory_sha256": "fae1875911eee4c699bdb2e6e90e13dfbad81a141ee650bff288a18762e243e0",
+  "precision_contract_sha256": "181a865a93edd46e9c41af294cafe82d5dfaef9d9a7808d6c5a6b758d9504235",
+  "counter_csv_sha256": "13951a08336817e1aa452568fbacf80f3615336979519f5a6f7d2d68b597fc13",
+  "study_latency": "Never use profiler timings as batch latency",
+  "classification": "Requires interpretation of measured counters; no automatic roofline claim",
+  "command": [
+    "perf",
+    "stat",
+    "-x",
+    ",",
+    "-o",
+    "experiments/phase_b/2026-11-07-t5/second_kitti-fp8-cpu-encode/counters.csv",
+    "-e",
+    "cache-misses,cache-references,instructions,cycles,LLC-load-misses",
+    "-D",
+    "-1",
+    "--control=fifo:experiments/phase_b/2026-11-07-t5/second_kitti-fp8-cpu-encode/control.fifo,experiments/phase_b/2026-11-07-t5/second_kitti-fp8-cpu-encode/ack.fifo",
+    "taskset",
+    "-c",
+    "2",
+    "/usr/local/bin/python",
+    "-m",
+    "scripts.run_active_study",
+    "--inventory",
+    "experiments/phase_a_setup/2026-11-01-a5-review/inventory.json",
+    "--precision-contract",
+    "experiments/phase_a_setup/2026-11-01-a5-review/contract.json",
+    "--manifest",
+    "experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json",
+    "--config",
+    "second_kitti",
+    "--precision",
+    "fp8",
+    "--profile-stage",
+    "encode",
+    "--frames",
+    "1",
+    "--core",
+    "2",
+    "--output",
+    "experiments/phase_b/2026-11-07-t5/second_kitti-fp8-cpu-encode/cache/worker",
+    "--perf-control",
+    "experiments/phase_b/2026-11-07-t5/second_kitti-fp8-cpu-encode/control.fifo",
+    "--perf-ack",
+    "experiments/phase_b/2026-11-07-t5/second_kitti-fp8-cpu-encode/ack.fifo"
+  ],
+  "output": "experiments/phase_b/2026-11-07-t5/second_kitti-fp8-cpu-encode/counters.csv",
+  "returncode": 0,
+  "scope": {
+    "path": "experiments/phase_a_setup/2026-10-07-five-native-scope/approval.json",
+    "sha256": "6b545488de6b4a81c0135bc98862085267eb15623be72426e859fb0bf7ef27de"
+  },
+  "implementation_sha256": {
+    "/workspace/scripts/profile_active_study.py": "f772cbe482d3f94abc72b0f3fb08c078151303a7e39dee4c5d265677937c78e2"
+  },
+  "counters": [
+    {
+      "event": "cache-misses",
+      "value": 30568.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "30568"
+    },
+    {
+      "event": "cache-references",
+      "value": 1886508.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "1886508"
+    },
+    {
+      "event": "instructions",
+      "value": 17937174.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "17937174"
+    },
+    {
+      "event": "cycles",
+      "value": 7912159.0,
+      "unit": "count",
+      "status": "passed",
+      "raw": "7912159"
+    },
+    {
+      "event": "LLC-load-misses",
+      "value": null,
+      "unit": "count",
+      "status": "unavailable",
+      "raw": "<not supported>"
+    }
+  ]
+}

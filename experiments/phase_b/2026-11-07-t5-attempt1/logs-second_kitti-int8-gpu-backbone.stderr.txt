@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/workspace/src/profiling/hardware.py", line 72, in run_profile
+    stdout, stderr = process.communicate(timeout=600)
+  File "/usr/lib/python3.10/subprocess.py", line 1154, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/usr/lib/python3.10/subprocess.py", line 2022, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.10/subprocess.py", line 1198, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['ncu', '--nvtx', '--nvtx-include', 'bmq_backbone/', '--range-filter', ':0:1', '--metrics', 'sm__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,gpu__time_duration.sum', '--target-processes', 'all', '--csv', '--log-file', 'experiments/phase_b/2026-11-07-t5/second_kitti-int8-gpu-backbone/counters.csv', '/usr/local/bin/python', '-m', 'scripts.run_active_study', '--inventory', 'experiments/phase_a_setup/2026-11-01-a5-review/inventory.json', '--precision-contract', 'experiments/phase_a_setup/2026-11-01-a5-review/contract.json', '--manifest', 'experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json', '--config', 'second_kitti', '--precision', 'int8', '--profile-stage', 'backbone', '--frames', '1', '--core', '2', '--output', 'experiments/phase_b/2026-11-07-t5/second_kitti-int8-gpu-backbone/cache/worker']' timed out after 600 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/scripts/profile_active_study.py", line 72, in <module>
+    main()
+  File "/workspace/scripts/profile_active_study.py", line 52, in main
+    result=run_profile(worker_command(args,core),args.mode,args.output,core)
+  File "/workspace/src/profiling/hardware.py", line 78, in run_profile
+    raise TimeoutError("Profiler exceeded its ten-minute bound; its workers were stopped")
+TimeoutError: Profiler exceeded its ten-minute bound; its workers were stopped
