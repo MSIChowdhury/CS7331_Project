@@ -6,7 +6,7 @@ and `results/csvs/phase_b_hpc_counters.csv`.
 
 ## What is here
 
-There are 66 runs, each in a directory holding `hardware.json`, `counters.csv`, stdout/stderr and the worker cache. `driver.log` is the schedule.
+There are 66 runs, each in a directory holding `hardware.json`, `counters.csv`, stdout/stderr (the worker `cache/` is gitignored and kept locally only). `driver.log` is the schedule.
 
 - **GPU (26 runs):** Nsight Compute 2025.1.1 on the adjustable backbone. It covers 20 tier cells plus the 6 distinct matched FP16 baselines (`*-fp16-matched-<tier>-*`):
   - PointPillars KITTI: INT8, FP4.
