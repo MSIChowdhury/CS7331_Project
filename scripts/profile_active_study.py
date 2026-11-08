@@ -38,6 +38,8 @@ def main():
     parser.add_argument("--core",type=int)
     parser.add_argument("--matched-baseline",choices=[t for t in PRECISIONS if t!="fp16"],
                         help="Profile the matched FP16 baseline of this tier's family")
+    parser.add_argument("--timeout-minutes",type=int,default=10,
+                        help="Hard bound on the profiled run; raised only for SECOND INT8 (approved 2026-11-08)")
     args=parser.parse_args()
     _,scope=approved_scope()
     inventory=json.loads(args.inventory.read_text())
@@ -49,13 +51,13 @@ def main():
         parser.error("Committed perf scope is preprocessing and encoder CPU portions")
     core=args.core if args.core is not None else min(os.sched_getaffinity(0))
     if core not in os.sched_getaffinity(0):raise ValueError("CPU core outside allowed affinity")
-    result=run_profile(worker_command(args,core),args.mode,args.output,core)
+    result=run_profile(worker_command(args,core),args.mode,args.output,core,args.timeout_minutes)
     worker_record=json.loads((args.output/"cache"/"worker"/"run.json").read_text())
     if worker_record["status"]!="passed":raise ValueError("Profiler worker did not pass the native ablation checks")
     spec=next(s for s in CONFIGURATIONS if s["id"]==args.config)
     record={"timestamp_utc":datetime.now(timezone.utc).isoformat(),"kind":"phase_b_hardware_counters",
             "pipeline":spec["pipeline"],"dataset":spec["dataset"],"backbone_precision":args.precision,
-            "stage":args.stage,"mode":args.mode,"status":"passed","executed_passes":100,"profiled_passes":PROFILED_PASSES[args.mode],
+            "stage":args.stage,"mode":args.mode,"status":"passed","executed_passes":100,"profiled_passes":PROFILED_PASSES[args.mode],"timeout_minutes":args.timeout_minutes,
             "matched_baseline":worker_record.get("matched_baseline"),"inventory_sha256":sha256(args.inventory),
             "precision_contract_sha256":sha256(args.precision_contract),"counter_csv_sha256":sha256(result["output"]),"study_latency":"Never use profiler timings as batch latency",
             "classification":"Requires interpretation of measured counters; no automatic roofline claim",**result}

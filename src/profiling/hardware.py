@@ -55,7 +55,7 @@ def counter_control(control, ack, command):
             raise RuntimeError("perf did not acknowledge counter control")
 
 
-def run_profile(worker, mode, directory, core):
+def run_profile(worker, mode, directory, core, timeout_minutes=10):
     if mode not in ("cpu", "gpu"):
         raise ValueError("Expected CPU or GPU profiling mode")
     directory = Path(directory); directory.mkdir(parents=True, exist_ok=False)
@@ -69,13 +69,13 @@ def run_profile(worker, mode, directory, core):
         command = gpu_command(worker, output)
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
     try:
-        stdout, stderr = process.communicate(timeout=600)
+        stdout, stderr = process.communicate(timeout=60 * timeout_minutes)
     except subprocess.TimeoutExpired:
         os.killpg(process.pid, signal.SIGKILL)
         stdout, stderr = process.communicate()
         (directory / "stdout.txt").write_text(stdout)
         (directory / "stderr.txt").write_text(stderr)
-        raise TimeoutError("Profiler exceeded its ten-minute bound; its workers were stopped")
+        raise TimeoutError(f"Profiler exceeded its {timeout_minutes}-minute bound; its workers were stopped")
     (directory / "stdout.txt").write_text(stdout)
     (directory / "stderr.txt").write_text(stderr)
     if process.returncode or not output.is_file():
