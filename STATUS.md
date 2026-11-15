@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; **T5 complete 2026-11-08 (66/66 runs), pending Sameer's review before Phase C**
-**Last updated:** 2026-11-08 (T5 profiling complete and rendered; awaiting review)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); Phase C not started
+**Last updated:** 2026-11-15 (Phase B review: independent recheck, four presentation changes accepted)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -259,9 +259,13 @@ Findings for the A5 package (not blockers):
   10 min (runtime-compiled spconv kernels under replay); Sameer: "Do the recommended steps" -> rerun last with a 180-min
   bound, passed in 90 min. All 66 pass. Every GPU kernel has all 4 metrics. The CPU gap is only LLC-load-misses (unsupported).
   T5 rendered by scripts/render_hpc_counters.py (table PDF/PNG/TeX, caption, results/csvs/phase_b_hpc_counters.csv).
-  Full suite 416 passed in Docker with the GPU, plus 1 new parser test. Observations (not yet interpreted, no roofline claim):
-  FP4 raises warps-active (76–83% vs 38–55% production FP16) and DRAM% (54–58%) on every config, FP4 launches about 4x
-  the production FP16 kernel count on PointPillars (1.4x on DSVT, 1.8x on SECOND). Duration-weighted DRAM% exceeds SM% for most PP/DSVT cells. CPU encode
+  Full suite 416 passed in Docker with the GPU, plus 1 new parser test. Observations (corrected 2026-11-15 to the A5
+  within-family rule; the earlier note compared FP4 with production FP16): against its matched FP16*, FP4 adds 6–11%
+  more kernels (PP KITTI 199 vs 180, PP nuScenes 185 vs 166, SECOND 484 vs 458, DSVT 1279 vs 1177) and 23–38% more
+  kernel time, with higher DRAM% (+7–13 pp) and warps-active (+12–14 pp). The ~4x kernel count vs production FP16 on
+  PointPillars belongs to the lowered backend itself (FP16* already 3.5–4x), not to FP4. Bound (Nsight Speed-of-Light
+  rule on duration-weighted SM/DRAM, not a roofline): every backbone cell is latency-bound (both <60% of peak) except
+  PP KITTI INT8 (memory, DRAM 62.7%). Duration-weighted DRAM% exceeds SM% for most PP/DSVT cells. CPU encode
   miss rate drops on PP KITTI FP8 (6.5% vs ~13%) and PP nuScenes FP8 (4.5%), and SECOND FP4 encode IPC is 1.52 vs ~2.3.
   These are single 100-pass runs of stages that should not depend on backbone tier, so they may be run-to-run noise.
 - [x] Phase B figures and ResultRows (2026-11-05): F1, F2, T2 (PDF, PNG, TeX, captions) rendered by
@@ -269,8 +273,15 @@ Findings for the A5 package (not blockers):
   4 of 4. ResultRows in results/csvs/phase_b_*_characterization.csv. F1 adds FP16* bars for the matched baselines beside
   each family; F2 is two predicted-vs-measured panels (matched, production). Both follow D1 and the A5 rule, and no
   catalog item is added. Pending Sameer's review. Full test suite not rerun while the GPU is shared; 46 relevant tests pass.
-- [ ] Phase B Definition of Done: all items rendered and committed (F1, F2, T1, T2, T5, ResultRows); open only on
-  Sameer's review of F1/F2/T2 and T5.
+- [x] **Phase B review (2026-11-15).** Independent recheck: all 26 cell medians and bottlenecks recomputed from raw
+  shards match summary.json; 416 shard hashes match run.json; 66/66 T5 runs exit 0; full suite 417 passed (Docker, GPU).
+  Sameer accepted four changes ("I accept those changes"): (1) F1/F2 accepted with caption lines (F1 negative residual on
+  PP nuScenes INT8; F2 points on the diagonal by near-additivity, PP nuScenes INT8 outlier from collapsed detections);
+  (2) T2 E3 label "Undetermined" -> "Not supported (NMS latency varies)" on PP KITTI/PP nuScenes and "Not supported
+  (share fell)" on SECOND/DSVT, display only (summary/e4 verdicts unchanged); (3) T5 interpretation corrected above;
+  (4) T5 gains the Bound column FIGURES.md requires. 2 new tests. Backbone-stage speedup vs matched FP16 never exceeds
+  1.31x (FP4 0.63–0.82x everywhere); report framing around this is open for Sameer before Phase C.
+- [x] Phase B Definition of Done: F1, F2, T1, T2, T5 and ResultRows rendered, reviewed and committed.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
@@ -1549,12 +1560,12 @@ compiles cleanly; existing measurements and figure remain unchanged.
 0  Proposal pilot: measured; proposal submitted (user confirmed 2026-09-29)
    → PROPOSAL SUBMITTED? [x] Yes — Sameer authorized Phase A
    → FIVE-TIER REVISION SUBMITTED? [x] Yes — Sameer confirmed 2026-10-30
-A  Setup: in progress — see incremental checkpoints above
-B  Characterization — Config 1 (PP+KITTI)        0/9
-B  Characterization — Config 2a (SECOND+KITTI)       0/6
-B  Characterization — Config 2b (PP+nuScenes)    0/6
-B  Characterization — Config 2c (DSVT+KITTI)     0/6
-B  HPC tooling (perf + Nsight Compute)            0/4
+A  Setup: done (A5 passed 2026-11-01)
+B  Characterization — Config 1 (PP+KITTI)        done (reviewed)
+B  Characterization — Config 2a (SECOND+KITTI)   done (reviewed)
+B  Characterization — Config 2b (PP+nuScenes)    done (reviewed)
+B  Characterization — Config 2c (DSVT+KITTI)     done (reviewed)
+B  HPC tooling (perf + Nsight Compute)            done (T5 reviewed 2026-11-15)
 C  Baselines + pre-declared targets (internal+external)  0/8
 C  Rule-based autotuner (all 4 configs)           0/5
 C  Tabular Q-learning autotuner (Config 1 dev)    0/6
@@ -1785,6 +1796,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       differ meaningfully across configs — check after Phase B
 
 ## Decisions Log
+
+- **2026-11-15 — Phase B presentation changes.** Sameer: "I accept those changes". T2 reports E3 as not supported
+  when either half fails (latency varies >=10%, or matched share change <=0); positive change alone stays undetermined.
+  T5 Bound uses Nsight's Speed-of-Light rule (<60% both = latency-bound), labelled not a roofline. Lowered-tier counters
+  are read against their FP16* row (A5). No measurement re-run; no catalog item added.
 
 - **2026-11-04 — Part II deadline and development configuration.**
   Sameer: "Go with both Part II recommendations". (1) Deadline: every result reports the 100 ms/10 Hz view (frames take

@@ -125,7 +125,7 @@ def synthetic_matched_summaries(tmp_path):
             "dataset":spec["dataset"],"tiers":tiers,"sources":[{"run":str(root),"run_sha256":sha256(root/"run.json")}],
             "observations":{"E1":{"gap_at_fp4_pct":0,"production_view_gap_at_fp4_pct":0,"confirmed":False},
                 "E2":{"fp16":"backbone","fp4":"backbone","production_fp16":"backbone","confirmed":False},
-                "E3":{"nms_range_over_mean":0,"fp4_minus_fp16_share_pp":0,"production_view_fp4_minus_fp16_share_pp":0,"confirmed":None}}}
+                "E3":{"nms_range_over_mean":0,"absolute_latency_varies_less_than_10pct":True,"fp4_minus_fp16_share_pp":0,"production_view_fp4_minus_fp16_share_pp":0,"confirmed":None}}}
         path=root/"summary.json";path.write_text(json.dumps(record));summaries.append(str(path))
         sources.append({"configuration":spec["id"],"sha256":sha256(path)})
     verdict={v:{"same_verdict":True} for v in ("E1","E2","E3_latency_flat")}
@@ -176,3 +176,25 @@ def test_output_equals_form_stamps_scope_and_runner_provenance(tmp_path):
     assert record["scope"]==approved_scope()[1]
     assert len(record["jobs"])==20
     assert "scripts/run_active_study.py" in record["implementation_sha256"]
+
+def test_t2_marks_e3_not_supported_when_either_half_fails():
+    from scripts.render_active_study import t2_rows
+    from src.pipeline.configurations import CONFIGURATIONS
+    def record(flat, share):
+        e = {"gap_at_fp4_pct":0,"production_view_gap_at_fp4_pct":0,"confirmed":False}
+        return {"observations":{"E1":e,"E2":{"fp16":"backbone","fp4":"backbone","production_fp16":"backbone","confirmed":False},
+            "E3":{"nms_range_over_mean":0,"absolute_latency_varies_less_than_10pct":flat,"fp4_minus_fp16_share_pp":share,
+                  "production_view_fp4_minus_fp16_share_pp":0,"confirmed":None}}}
+    cases = [(False, 1.0), (True, -0.5), (True, 0.0), (True, 0.4)]
+    records = {spec["id"]: record(*case) for spec, case in zip(CONFIGURATIONS, cases)}
+    verdict = {v:{"same_verdict":True} for v in ("E1","E2","E3_latency_flat")}
+    e4 = {"contrasts":{k:verdict for k in ("cnn_density","dataset","architecture_class")}}
+    e3 = [row[-1] for row in t2_rows(records, e4) if row[1] == "E3"]
+    assert e3 == ["Not supported (NMS latency varies)", "Not supported (share fell)",
+                  "Not supported (share fell)", "Undetermined"]
+
+def test_t5_bound_follows_speed_of_light_rule():
+    from scripts.render_hpc_counters import sol_bound
+    assert sol_bound(42.7, 57.5) == "latency"
+    assert sol_bound(29.2, 62.7) == "memory"
+    assert sol_bound(70.0, 61.0) == "compute"

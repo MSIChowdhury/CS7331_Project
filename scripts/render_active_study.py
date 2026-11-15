@@ -179,6 +179,14 @@ def render_f2(records, root):
 
 def t2_rows(records, e4):
     outcome = lambda value: "Undetermined" if value is None else "Yes" if value else "No"
+
+    def e3_outcome(e3):
+        # E3 needs flat NMS latency AND a rising share; either half failing means not supported.
+        if not e3["absolute_latency_varies_less_than_10pct"]:
+            return "Not supported (NMS latency varies)"
+        if e3["fp4_minus_fp16_share_pp"] <= 0:
+            return "Not supported (share fell)"
+        return outcome(e3["confirmed"])
     rows = []
     for spec in CONFIGURATIONS:
         o = records[spec["id"]]["observations"]
@@ -190,7 +198,7 @@ def t2_rows(records, e4):
              "Identity changes", outcome(o["E2"]["confirmed"])],
             [name, "E3", f"NMS range/mean {100 * o['E3']['nms_range_over_mean']:.1f}%; share {o['E3']['fp4_minus_fp16_share_pp']:+.2f} pp matched, "
                          f"{o['E3']['production_view_fp4_minus_fp16_share_pp']:+.2f} pp production",
-             "Range < 10%; share rises (no cutoff)", outcome(o["E3"]["confirmed"])]]
+             "Range < 10%; share rises (no cutoff)", e3_outcome(o["E3"])]]
     same = lambda value: "same" if value else "differs"
     for label, key in (("CNN density", "cnn_density"), ("Dataset", "dataset"), ("Architecture class", "architecture_class")):
         c = e4["contrasts"][key]
@@ -209,7 +217,7 @@ def render_t2(rows, figure_root, table_root):
     fig, ax = plt.subplots(figsize=(14, 5.6), facecolor=SURFACE)
     ax.axis("off")
     table = ax.table(cellText=rows, colLabels=headers, cellLoc="left", colLoc="left", loc="center",
-                     colWidths=[.17, .04, .5, .18, .09])
+                     colWidths=[.15, .035, .42, .17, .2])
     table.auto_set_font_size(False)
     table.set_fontsize(8)
     table.scale(1, 1.45)
@@ -249,20 +257,24 @@ def main():
         "100 repeats on each of 200 frozen sweep frames. Bars are grouped by backend family and separated by a rule. FP16 is "
         "the production baseline; FP16* is the separately measured matched FP16 of the family to its right (decision D1). "
         "Numbers above bars are full-frame medians in ms; numbers inside are backbone share (%). Residuals are shown without "
-        "normalization. For PointPillars, encoder includes BEV scatter; SECOND/DSVT BEV mapping is inside the adjustable-backbone "
+        "normalization; a negative residual is not drawn, so that bar sums above 100% (PointPillars/nuScenes INT8). "
+        "For PointPillars, encoder includes BEV scatter; SECOND/DSVT BEV mapping is inside the adjustable-backbone "
         "stage. Disk reads are excluded. Batch-mode measurements, not replay results.")
     captions["amdahl_predicted_vs_measured"] = (
         "F2: end-to-end speedup predicted by Amdahl's law from the reference FP16 marginal backbone fraction and each tier's "
         "measured marginal backbone speedup, versus measured full-pipeline speedup. Left: against the matched FP16 of the tier's "
         "backend family (D1, used for E1). Right: against production FP16 (A5 rule). Values below 1 are slower than the reference. "
         "The shaded region is measured more than 15% below prediction; E1's cutoff applies at FP4 only. FP16 reference points "
-        "at (1, 1) are omitted. Batch-mode measurements, not replay results.")
+        "at (1, 1) are omitted. Points sit on the diagonal because the stages are near-additive. The one clear outlier, "
+        "PointPillars/nuScenes INT8 (measured above prediction), comes from INT8's collapsed detections leaving NMS fewer "
+        "boxes, not from a faster backbone. Batch-mode measurements, not replay results.")
     captions["master_observations_table"] = (
         "T2: per-configuration E1-E3 and cross-configuration E4. E1 cutoff: Amdahl gap above 15% at FP4; gap is 100 x "
         "(predicted - measured) / predicted. E2 compares bottleneck identity at matched FP16 and FP4; production FP16 is shown "
         "beside it. E3 reports NMS max-minus-min over mean latency across the five tiers and the FP4-minus-FP16 share change. "
-        "The 'share rises materially' criterion has no numeric cutoff, so overall E3 stays undetermined rather than inventing "
-        "one. E4 has no numeric threshold and compares E1, E2 and E3's latency component for each named contrast; agreement of "
+        "E3 is not supported when NMS latency varies by 10% or more, or when the matched share change is zero or negative. "
+        "The 'share rises materially' criterion has no numeric cutoff, so a positive change alone would stay undetermined "
+        "rather than inventing one. E4 has no numeric threshold and compares E1, E2 and E3's latency component for each named contrast; agreement of "
         "non-confirmed verdicts is consistency of a negative result.")
     caption_path.write_text(yaml.safe_dump(captions, sort_keys=False, allow_unicode=True))
     print("Saved F1/F2/T2 PDF/PNG/TeX, Phase B ResultRows and captions.")
