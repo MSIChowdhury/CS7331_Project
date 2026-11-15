@@ -1,0 +1,45 @@
+== (1) backbone-stage speedup vs matched FP16, 95% bootstrap CI over 200 frames
+  pointpillars_kitti     bf16 0.85 [0.84,0.85]  fp8 1.08 [1.06,1.09]  int8 1.07 [1.06,1.07]  fp4 0.73 [0.73,0.73]
+  second_kitti           bf16 1.00 [1.00,1.01]  fp8 1.12 [1.11,1.13]  int8 0.91 [0.91,0.92]  fp4 0.75 [0.74,0.75]
+  pointpillars_nuscenes  bf16 0.76 [0.70,0.82]  fp8 1.07 [0.97,1.19]  int8 1.31 [1.19,1.44]  fp4 0.63 [0.61,0.65]
+  dsvt_kitti             bf16 1.00 [0.99,1.00]  fp8 0.98 [0.98,0.98]  int8 0.87 [0.87,0.87]  fp4 0.82 [0.81,0.82]
+
+== (2) per-kernel Speed-of-Light classification (T5, 1 profiled pass of 1 frame)
+  dsvt_kitti-bf16                            time latency-bound  77.6%  memory  19.6%  compute   2.8%  kernels<10us   65%  median kernel    4.9us
+  dsvt_kitti-fp16                            time latency-bound  77.4%  memory  19.8%  compute   2.8%  kernels<10us   64%  median kernel    5.9us
+  dsvt_kitti-fp16-matched-fp8                time latency-bound  67.2%  memory  32.8%  compute   0.0%  kernels<10us   51%  median kernel    9.9us
+  dsvt_kitti-fp4                             time latency-bound  28.4%  memory  48.9%  compute  22.7%  kernels<10us   54%  median kernel    8.7us
+  dsvt_kitti-fp8                             time latency-bound  61.1%  memory  38.9%  compute  -0.0%  kernels<10us   53%  median kernel    9.6us
+  dsvt_kitti-int8                            time latency-bound  49.2%  memory  49.8%  compute   1.0%  kernels<10us   46%  median kernel   10.7us
+  pointpillars_kitti-bf16                    time latency-bound  58.8%  memory  39.7%  compute   1.5%  kernels<10us   15%  median kernel   42.7us
+  pointpillars_kitti-fp16                    time latency-bound  56.0%  memory  44.0%  compute   0.0%  kernels<10us    6%  median kernel   39.6us
+  pointpillars_kitti-fp16-matched-fp4        time latency-bound  67.1%  memory  32.9%  compute  -0.0%  kernels<10us   31%  median kernel   16.3us
+  pointpillars_kitti-fp16-matched-int8       time latency-bound  47.9%  memory  46.5%  compute   5.6%  kernels<10us    6%  median kernel   40.8us
+  pointpillars_kitti-fp4                     time latency-bound  40.6%  memory  31.2%  compute  28.3%  kernels<10us   35%  median kernel   16.4us
+  pointpillars_kitti-fp8                     time latency-bound  52.1%  memory  47.9%  compute   0.0%  kernels<10us   14%  median kernel   30.0us
+  pointpillars_kitti-int8                    time latency-bound  35.5%  memory  56.1%  compute   8.4%  kernels<10us   17%  median kernel   21.0us
+  pointpillars_nuscenes-bf16                 time latency-bound  71.2%  memory  26.8%  compute   2.0%  kernels<10us   12%  median kernel   23.3us
+  pointpillars_nuscenes-fp16                 time latency-bound  61.0%  memory  25.9%  compute  13.1%  kernels<10us    2%  median kernel   28.4us
+  pointpillars_nuscenes-fp16-matched-fp4     time latency-bound  72.6%  memory  27.4%  compute   0.0%  kernels<10us   25%  median kernel   19.0us
+  pointpillars_nuscenes-fp16-matched-int8    time latency-bound  70.0%  memory  20.4%  compute   9.7%  kernels<10us    5%  median kernel   26.9us
+  pointpillars_nuscenes-fp4                  time latency-bound  41.8%  memory  26.8%  compute  31.4%  kernels<10us   25%  median kernel   17.6us
+  pointpillars_nuscenes-fp8                  time latency-bound  73.4%  memory  26.6%  compute  -0.0%  kernels<10us   17%  median kernel   20.4us
+  pointpillars_nuscenes-int8                 time latency-bound  42.0%  memory  40.5%  compute  17.5%  kernels<10us   12%  median kernel   19.2us
+  second_kitti-bf16                          time latency-bound  74.0%  memory  24.7%  compute   1.2%  kernels<10us   58%  median kernel    7.9us
+  second_kitti-fp16                          time latency-bound  59.8%  memory  18.8%  compute  21.3%  kernels<10us   65%  median kernel    6.6us
+  second_kitti-fp16-matched-bf16             time latency-bound  74.2%  memory  25.8%  compute   0.0%  kernels<10us   57%  median kernel    7.9us
+  second_kitti-fp4                           time latency-bound  47.3%  memory  26.1%  compute  26.6%  kernels<10us   56%  median kernel    8.4us
+  second_kitti-fp8                           time latency-bound  68.5%  memory  27.4%  compute   4.1%  kernels<10us   55%  median kernel    9.1us
+  second_kitti-int8                          time latency-bound  52.2%  memory  19.8%  compute  28.0%  kernels<10us   69%  median kernel    5.8us
+
+== (3) where FP4 extra kernel time goes vs its FP16* (two largest additions, two largest savings, ms)
+  pointpillars_kitti: +1.66 ms; pack_two_level +2.50; cutlass::device_kernel +0.46; cutlass::Kernel2 -1.26; at::vectorized_elementwise_kernel -0.24
+  pointpillars_nuscenes: +2.24 ms; pack_two_level +3.03; cutlass::device_kernel +0.46; cutlass::Kernel2 -1.25; at::vectorized_elementwise_kernel -0.20
+  second_kitti: +4.07 ms; pack_two_level +5.81; cutlass::device_kernel +0.83; cutlass::Kernel2 -2.81; at::vectorized_elementwise_kernel -0.28
+  dsvt_kitti: +9.14 ms; pack_two_level +14.85; cutlass::device_kernel +2.36; cutlass::Kernel2 -7.71; native::vectorized_elementwise_kernel -1.04
+
+== (4) FP4 GEMM vs FP16* GEMM, and packing (ms, kernel count)
+  pointpillars_kitti     GEMM FP16* 1.26 (19) -> FP4 0.46 (19) = 2.72x | pack 2.50 ms (19 launches, 33% of FP4 kernel time) | FP4 w/o pack 1.17x vs FP16*
+  pointpillars_nuscenes  GEMM FP16* 1.25 (19) -> FP4 0.46 (19) = 2.75x | pack 3.03 ms (19 launches, 37% of FP4 kernel time) | FP4 w/o pack 1.16x vs FP16*
+  second_kitti           GEMM FP16* 2.81 (26) -> FP4 0.83 (26) = 3.39x | pack 5.81 ms (26 launches, 34% of FP4 kernel time) | FP4 w/o pack 1.16x vs FP16*
+  dsvt_kitti             GEMM FP16* 7.71 (78) -> FP4 2.36 (78) = 3.27x | pack 14.85 ms (78 launches, 30% of FP4 kernel time) | FP4 w/o pack 1.16x vs FP16*

@@ -282,6 +282,18 @@ Findings for the A5 package (not blockers):
   (4) T5 gains the Bound column FIGURES.md requires. 2 new tests. Backbone-stage speedup vs matched FP16 never exceeds
   1.31x (FP4 0.63–0.82x everywhere); report framing around this is open for Sameer before Phase C.
 - [x] Phase B Definition of Done: F1, F2, T1, T2, T5 and ResultRows rendered, reviewed and committed.
+- [ ] **Report framing check (2026-11-15).** Sameer: lead with "no backbone speedup" only if the experiments prove it.
+  Analysis of committed data only: experiments/phase_b/2026-11-15-speedup-evidence/ (evidence.py, output.txt).
+  (1) Supported, stated precisely: backbone-stage speedup vs matched FP16 (95% frame-bootstrap CI) is FP4 0.63–0.82x,
+  CI below 1 in all four configs; best tier is INT8 on PP nuScenes at 1.31x [1.19,1.44] where the backbone is ~4% of the frame;
+  FP8 1.07–1.12x on the CNNs (PP nuScenes CI includes 1), 0.98x on DSVT. "No speedup" overstates FP8/INT8.
+  (2) "Because latency-bound" is NOT supported. Per kernel, FP4 is the least latency-bound tier (28–47% of kernel time
+  vs 56–78% for FP16). Mechanism found instead: the FP4 GEMM is 2.7–3.4x faster than the FP16* GEMM, but the
+  per-GEMM activation packer pack_two_level (src/pipeline/native/nvfp4_packed.cu; one launch per GEMM, reference copy
+  off in timed runs) costs 2.0–6.3x the FP4 GEMM time and 30–37% of FP4 kernel time, outweighing the gain. Without it,
+  FP4 kernel time would be ~1.16x faster than FP16* (counterfactual from one replayed frame, not a measurement).
+  The T5 aggregate Bound column reads "latency" for FP4 and hides this; whether to switch it to the per-kernel split
+  is for Sameer. Not an Observation result; no measurement run.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
