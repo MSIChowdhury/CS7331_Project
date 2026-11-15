@@ -291,6 +291,9 @@ def test_t5_parser_reads_nvtx_json_lines_and_weights_by_duration(tmp_path):
     summary = parse_gpu(path)
     assert summary["kernels"] == 2 and summary["kernel_time_ms"] == pytest.approx(.004)
     assert summary["sm_pct"] == pytest.approx(30) and summary["dram_pct"] == pytest.approx(65)
+    # Per kernel: the 3 us kernel is memory-bound (DRAM 80%), the 1 us kernel compute-bound (SM 60%).
+    assert (summary["latency_bound_time_pct"], summary["memory_bound_time_pct"],
+            summary["compute_bound_time_pct"]) == pytest.approx((0, 75, 25))
     path.write_text("\n".join(lines[:-1]) + "\n")
     with pytest.raises(ValueError, match="lacks a requested metric"):
         parse_gpu(path)

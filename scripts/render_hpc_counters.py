@@ -4,9 +4,9 @@ GPU: Nsight Compute on the first backbone pass of each tier and of each distinct
 throughput and warps active are kernel-duration-weighted means over every profiled backbone kernel.
 CPU: perf stat over 100 passes of preprocessing and encoder; cache-miss rate = cache-misses / cache-references,
 IPC = instructions / cycles. LLC-load-misses is unsupported on this CPU and is reported as a gap, never as zero.
-Profiler kernel time is serialized under replay and is never latency. Bound follows Nsight Compute's Speed-of-Light
-rule on the duration-weighted SM/DRAM throughput: both below 60% of peak is latency-bound, otherwise the higher unit.
-It is not a roofline (no arithmetic intensity).
+Profiler kernel time is serialized under replay and is never latency. Each kernel is classified by Nsight Compute's
+Speed-of-Light rule (SM and DRAM both below 60% of peak: latency-bound, otherwise the higher unit) and the table shows
+the share of kernel time in each class. It is not a roofline (no arithmetic intensity).
 Verifies each record's status, counter hash, inventory, contract and implementation hashes; measures nothing new.
 """
 import argparse
@@ -59,7 +59,10 @@ def parse_gpu(path):
             raise ValueError("Unexpected Nsight duration unit")
     total = sum(m["gpu__time_duration.sum"][1] for m in kernels.values())
     weighted = lambda name: sum(m[name][1] * m["gpu__time_duration.sum"][1] for m in kernels.values()) / total
-    return {"kernels": len(kernels), "kernel_time_ms": total / 1e6,
+    share = {"latency": 0., "memory": 0., "compute": 0.}
+    for m in kernels.values():
+        share[sol_bound(m[GPU_METRICS[0]][1], m[GPU_METRICS[1]][1])] += 100 * m["gpu__time_duration.sum"][1] / total
+    return {**{f"{k}_bound_time_pct": v for k, v in share.items()},"kernels": len(kernels), "kernel_time_ms": total / 1e6,
             "sm_pct": weighted(GPU_METRICS[0]), "dram_pct": weighted(GPU_METRICS[1]),
             "warps_active_pct": weighted(GPU_METRICS[2])}
 
@@ -92,7 +95,6 @@ def load(root, name, mode, stage, precision, matched=None):
 
 
 def sol_bound(sm_pct, dram_pct):
-    # shortcut: classifies the duration-weighted mean, not each kernel; per-kernel bounds need the raw ncu report.
     if max(sm_pct, dram_pct) < 60:
         return "latency"
     return "memory" if dram_pct > sm_pct else "compute"
@@ -113,7 +115,6 @@ def collect(root):
             row = {"config": config, "pipeline": spec["pipeline"], "dataset": spec["dataset"],
                    "backbone_precision": precision, "matched_baseline_for": "/".join(gpu_record["matched_baseline"]["for"]) if matched else "",
                    **parse_gpu(gpu_record["output"])}
-            row["bound"] = sol_bound(row["sm_pct"], row["dram_pct"])
             for stage in ("preprocess", "encode"):
                 if matched:
                     row[f"{stage}_cache_miss_pct"] = row[f"{stage}_ipc"] = None
@@ -136,13 +137,13 @@ def display(rows):
         tier = "FP16* (" + row["matched_baseline_for"].upper().replace("/", ", ") + ")" if row["matched_baseline_for"] else row["backbone_precision"].upper()
         out.append([LABEL[row["config"]] if row["config"] != previous else "", tier, str(row["kernels"]),
                     fmt(row["kernel_time_ms"], ".2f"), fmt(row["sm_pct"], ".1f"), fmt(row["dram_pct"], ".1f"),
-                    fmt(row["warps_active_pct"], ".1f"), row["bound"], fmt(row["preprocess_cache_miss_pct"], ".2f"),
+                    fmt(row["warps_active_pct"], ".1f"), "/".join(f"{row[k + '_bound_time_pct']:.0f}" for k in ("latency", "memory", "compute")), fmt(row["preprocess_cache_miss_pct"], ".2f"),
                     fmt(row["preprocess_ipc"], ".2f"), fmt(row["encode_cache_miss_pct"], ".2f"), fmt(row["encode_ipc"], ".2f")])
         previous = row["config"]
     return out
 
 
-HEADERS = ["Configuration", "Tier", "Kernels", "Kernel time (ms)", "SM %", "DRAM %", "Warps active %", "Bound",
+HEADERS = ["Configuration", "Tier", "Kernels", "Kernel time (ms)", "SM %", "DRAM %", "Warps active %", "Lat/Mem/Comp %",
            "Pre. miss %", "Pre. IPC", "Enc. miss %", "Enc. IPC"]
 
 
@@ -161,7 +162,7 @@ def render(rows, figure_root, table_root):
     fig, ax = plt.subplots(figsize=(14, 7.4), facecolor=SURFACE)
     ax.axis("off")
     table = ax.table(cellText=cells, colLabels=HEADERS, cellLoc="right", colLoc="right", loc="center",
-                     colWidths=[.13, .13, .06, .1, .05, .06, .1, .06, .07, .06, .07, .06])
+                     colWidths=[.13, .12, .06, .1, .05, .06, .1, .1, .07, .06, .07, .06])
     table.auto_set_font_size(False)
     table.set_fontsize(8)
     table.scale(1, 1.35)
@@ -190,7 +191,7 @@ def main():
     render(rows, args.figures, args.tables)
     with args.csv.open("w", newline="") as stream:
         fields = ["pipeline", "dataset", "backbone_precision", "matched_baseline_for", "kernels", "kernel_time_ms",
-                  "sm_pct", "dram_pct", "warps_active_pct", "bound", "preprocess_cache_miss_pct", "preprocess_ipc",
+                  "sm_pct", "dram_pct", "warps_active_pct", "latency_bound_time_pct", "memory_bound_time_pct", "compute_bound_time_pct", "preprocess_cache_miss_pct", "preprocess_ipc",
                   "encode_cache_miss_pct", "encode_ipc", "cpu_gaps", "experiment", "evaluation_mode", "autotuner_mode", "note"]
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
@@ -209,9 +210,9 @@ def main():
         "named in parentheses (D1); plain FP16 is production. CPU columns: perf stat pinned to one core over 100 passes "
         "of preprocessing and the encoder; miss % = cache-misses / cache-references and IPC = instructions / cycles. "
         "Matched baselines were not CPU-profiled (CPU stages do not change with the backbone family). LLC-load-misses "
-        "is not supported on this CPU and is omitted, not zero. Bound applies Nsight Compute's Speed-of-Light rule to the "
-        "duration-weighted SM and DRAM throughput: both below 60% of peak is latency-bound, otherwise the higher of the two. "
-        "It classifies the weighted mean, not each kernel, and is not a roofline. Compare lowered tiers with their FP16* "
+        "is not supported on this CPU and is omitted, not zero. Lat/Mem/Comp % is the share of kernel time in "
+        "latency-, memory- and compute-bound kernels, each kernel classified by Nsight Compute's Speed-of-Light rule (SM "
+        "and DRAM both below 60% of peak is latency-bound, otherwise the higher of the two); it is not a roofline. Compare lowered tiers with their FP16* "
         "row, not with production FP16 (A5 rule).")
     caption_path.write_text(yaml.safe_dump(captions, sort_keys=False, allow_unicode=True))
     print("Saved T5 PDF/PNG/TeX, counter CSV and caption.")

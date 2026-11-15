@@ -263,9 +263,10 @@ Findings for the A5 package (not blockers):
   within-family rule; the earlier note compared FP4 with production FP16): against its matched FP16*, FP4 adds 6–11%
   more kernels (PP KITTI 199 vs 180, PP nuScenes 185 vs 166, SECOND 484 vs 458, DSVT 1279 vs 1177) and 23–38% more
   kernel time, with higher DRAM% (+7–13 pp) and warps-active (+12–14 pp). The ~4x kernel count vs production FP16 on
-  PointPillars belongs to the lowered backend itself (FP16* already 3.5–4x), not to FP4. Bound (Nsight Speed-of-Light
-  rule on duration-weighted SM/DRAM, not a roofline): every backbone cell is latency-bound (both <60% of peak) except
-  PP KITTI INT8 (memory, DRAM 62.7%). Duration-weighted DRAM% exceeds SM% for most PP/DSVT cells. CPU encode
+  PointPillars belongs to the lowered backend itself (FP16* already 3.5–4x), not to FP4. Bound, per kernel (Nsight Speed-of-Light
+  rule, not a roofline; column Lat/Mem/Comp % of kernel time): FP16/BF16/FP8 are mostly latency-bound (52–78%), FP4 is
+  the least (28–47%) with 23–31% compute-bound. (The first, run-averaged version labelled every cell latency-bound and
+  was replaced 2026-11-15.) Duration-weighted DRAM% exceeds SM% for most PP/DSVT cells. CPU encode
   miss rate drops on PP KITTI FP8 (6.5% vs ~13%) and PP nuScenes FP8 (4.5%), and SECOND FP4 encode IPC is 1.52 vs ~2.3.
   These are single 100-pass runs of stages that should not depend on backbone tier, so they may be run-to-run noise.
 - [x] Phase B figures and ResultRows (2026-11-05): F1, F2, T2 (PDF, PNG, TeX, captions) rendered by
@@ -282,7 +283,7 @@ Findings for the A5 package (not blockers):
   (4) T5 gains the Bound column FIGURES.md requires. 2 new tests. Backbone-stage speedup vs matched FP16 never exceeds
   1.31x (FP4 0.63–0.82x everywhere); report framing around this is open for Sameer before Phase C.
 - [x] Phase B Definition of Done: F1, F2, T1, T2, T5 and ResultRows rendered, reviewed and committed.
-- [ ] **Report framing check (2026-11-15).** Sameer: lead with "no backbone speedup" only if the experiments prove it.
+- [x] **Report framing check (2026-11-15).** Sameer: lead with "no backbone speedup" only if the experiments prove it.
   Analysis of committed data only: experiments/phase_b/2026-11-15-speedup-evidence/ (evidence.py, output.txt).
   (1) Supported, stated precisely: backbone-stage speedup vs matched FP16 (95% frame-bootstrap CI) is FP4 0.63–0.82x,
   CI below 1 in all four configs; best tier is INT8 on PP nuScenes at 1.31x [1.19,1.44] where the backbone is ~4% of the frame;
@@ -292,8 +293,8 @@ Findings for the A5 package (not blockers):
   per-GEMM activation packer pack_two_level (src/pipeline/native/nvfp4_packed.cu; one launch per GEMM, reference copy
   off in timed runs) costs 2.0–6.3x the FP4 GEMM time and 30–37% of FP4 kernel time, outweighing the gain. Without it,
   FP4 kernel time would be ~1.16x faster than FP16* (counterfactual from one replayed frame, not a measurement).
-  The T5 aggregate Bound column reads "latency" for FP4 and hides this; whether to switch it to the per-kernel split
-  is for Sameer. Not an Observation result; no measurement run.
+  Sameer: "Approve all 3" — (a) headline below, (b) T5 Bound switched to the per-kernel time split, (c) no faster
+  packer built; stated as a limitation. Not an Observation result; no measurement run.
 
 **Previous session (2026-10-07T20:25:28.814540+00:00, applying the approved five-native-tier scope):**
 Sameer explicitly approved Option A: “Okay go with 5 native tiers.” Active precision is FP16/BF16/FP8/INT8/FP4 across the same four configurations, giving 20 required measurement-contract cells. Native FP4 remains committed; INT4 emulation is not approved. The four excluded INT4 records, negative instruction evidence, original six-tier inventory and source hashes are retained. Earlier entries below retain their historical scope wording and are superseded for active planning by this approval.
@@ -1809,9 +1810,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-15 — Report headline and FP4 mechanism.** Sameer: "Approve all 3". (1) Headline: Blackwell FP4 GEMMs are
+  ~3x faster than FP16, but the per-GEMM activation packing costs more than that saves, so the backbone gets 18–37%
+  slower; no tier speeds it up by more than 1.31x, so there is no speedup for the bottleneck to migrate from. Scope it
+  to unfused activation quantization as implemented here. (2) T5 reports a per-kernel Lat/Mem/Comp % time split instead
+  of one run-averaged label. (3) No faster/fused packer is built (would be new scope); the report states that a better
+  packer could change the FP4 result. Evidence: experiments/phase_b/2026-11-15-speedup-evidence/.
+
 - **2026-11-15 — Phase B presentation changes.** Sameer: "I accept those changes". T2 reports E3 as not supported
   when either half fails (latency varies >=10%, or matched share change <=0); positive change alone stays undetermined.
-  T5 Bound uses Nsight's Speed-of-Light rule (<60% both = latency-bound), labelled not a roofline. Lowered-tier counters
+  T5 Bound uses Nsight's Speed-of-Light rule (<60% both = latency-bound) per kernel, as a time split (see below). Lowered-tier counters
   are read against their FP16* row (A5). No measurement re-run; no catalog item added.
 
 - **2026-11-04 — Part II deadline and development configuration.**

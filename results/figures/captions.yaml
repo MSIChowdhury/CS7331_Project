@@ -67,8 +67,8 @@ hpc_counter_summary: 'T5: hardware counters per configuration and backbone tier.
   one core over 100 passes of preprocessing and the encoder; miss % = cache-misses
   / cache-references and IPC = instructions / cycles. Matched baselines were not CPU-profiled
   (CPU stages do not change with the backbone family). LLC-load-misses is not supported
-  on this CPU and is omitted, not zero. Bound applies Nsight Compute''s Speed-of-Light
-  rule to the duration-weighted SM and DRAM throughput: both below 60% of peak is
-  latency-bound, otherwise the higher of the two. It classifies the weighted mean,
-  not each kernel, and is not a roofline. Compare lowered tiers with their FP16* row,
-  not with production FP16 (A5 rule).'
+  on this CPU and is omitted, not zero. Lat/Mem/Comp % is the share of kernel time
+  in latency-, memory- and compute-bound kernels, each kernel classified by Nsight
+  Compute''s Speed-of-Light rule (SM and DRAM both below 60% of peak is latency-bound,
+  otherwise the higher of the two); it is not a roofline. Compare lowered tiers with
+  their FP16* row, not with production FP16 (A5 rule).'
