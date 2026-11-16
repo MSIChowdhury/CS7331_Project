@@ -1821,6 +1821,12 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-16 — Headline: FP4 break-even is set by layer width.** Sameer: "Make idea 1 the headline and proceed".
+  Literature: unfused activation quantization overhead is known (NVIDIA "Pushing Intelligence to 4-bit"; QuTLASS,
+  arXiv 2509.23202, fuses it); no measured break-even or LiDAR study found. Measured (experiments/phase_b/
+  2026-11-16-fp4-breakeven/): the M break-even claim is falsified; FP4 wins only at N >= 1024, ideal packer N ~ 512;
+  packer is 1.34-1.39x its bandwidth floor; LiDAR GEMMs are N = 16-256, FP4 0.41-0.46x per GEMM. N threshold was
+  stated after the data: needs a pre-declared held-out-N confirmation before it is reported as confirmed.
 - **2026-11-15 — Report headline and FP4 mechanism.** Sameer: "Approve all 3". (1) Headline: Blackwell FP4 GEMMs are
   ~3x faster than FP16, but the per-GEMM activation packing costs more than that saves, so the backbone gets 18–37%
   slower; no tier speeds it up by more than 1.31x, so there is no speedup for the bottleneck to migrate from. Scope it

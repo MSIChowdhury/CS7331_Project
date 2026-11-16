@@ -1,0 +1,33 @@
+Measured copy bandwidth 779 GB/s; speedup = FP16* torch.mm / FP4 path (CUDA median)
+(1) Grid: FP4 pack+GEMM | ideal packer | GEMM only, at the largest M that fits, and the best over all M
+  N=   16 K=  128  M= 2097152: 0.28x | 0.34x | 1.56x   best p+g over M 0.38x
+  N=   16 K=  448  M=  524288: 0.28x | 0.34x | 2.59x   best p+g over M 0.37x
+  N=   32 K=  448  M=  524288: 0.30x | 0.35x | 2.79x   best p+g over M 0.54x
+  N=   32 K=  864  M=  262144: 0.32x | 0.40x | 3.06x   best p+g over M 0.32x
+  N=   64 K=  576  M=  262144: 0.35x | 0.41x | 3.15x   best p+g over M 0.39x
+  N=   64 K=  864  M=  262144: 0.33x | 0.40x | 3.30x   best p+g over M 0.34x
+  N=   64 K= 1728  M=  131072: 0.30x | 0.37x | 3.53x   best p+g over M 0.67x
+  N=  128 K=   64  M= 2097152: 0.59x | 0.63x | 1.24x   best p+g over M 0.61x
+  N=  128 K=  128  M= 2097152: 0.47x | 0.54x | 1.51x   best p+g over M 0.49x
+  N=  128 K=  192  M= 1048576: 0.43x | 0.49x | 1.68x   best p+g over M 0.43x
+  N=  128 K=  256  M= 1048576: 0.38x | 0.46x | 1.85x   best p+g over M 0.41x
+  N=  128 K=  576  M=  262144: 0.33x | 0.39x | 2.32x   best p+g over M 0.41x
+  N=  128 K= 1152  M=  131072: 0.33x | 0.40x | 3.02x   best p+g over M 0.45x
+  N=  128 K= 1728  M=  131072: 0.33x | 0.40x | 3.21x   best p+g over M 0.45x
+  N=  128 K= 2304  M=   65536: 0.35x | 0.43x | 3.91x   best p+g over M 0.44x
+  N=  192 K=   32  M= 2097152: 0.77x | 0.81x | 1.10x   best p+g over M 0.77x
+  N=  192 K=  192  M= 1048576: 0.47x | 0.53x | 1.46x   best p+g over M 0.48x
+  N=  192 K=  384  M=  524288: 0.58x | 0.66x | 2.64x   best p+g over M 0.63x
+  N=  256 K=  128  M= 2097152: 0.56x | 0.63x | 1.26x   best p+g over M 0.64x
+  N=  256 K= 1152  M=  131072: 0.59x | 0.71x | 4.17x   best p+g over M 0.70x
+  N=  256 K= 2304  M=   65536: 0.63x | 0.77x | 5.73x   best p+g over M 0.70x
+  N=  384 K=  192  M= 1048576: 0.64x | 0.73x | 1.45x   best p+g over M 0.73x
+  N=  512 K=  128  M= 2097152: 0.76x | 0.82x | 1.24x   best p+g over M 0.87x
+  N=  512 K=  256  M= 1048576: 0.80x | 0.91x | 1.80x   best p+g over M 0.87x
+  N= 1024 K=  256  M= 1048576: 1.16x | 1.25x | 1.89x   best p+g over M 1.46x
+  N= 2048 K=  256  M= 1048576: 1.52x | 1.61x | 2.04x   best p+g over M 1.89x
+(2) Observed LiDAR shapes, call-weighted over the 5 recorded frames (per-call times summed)
+  pointpillars_kitti     p+g 0.46x | ideal packer 0.61x | GEMM only 3.25x | pack 85% of FP4 time, 1.39x its bandwidth floor | FP4 wins on 5% of calls
+  second_kitti           p+g 0.42x | ideal packer 0.55x | GEMM only 3.97x | pack 88% of FP4 time, 1.36x its bandwidth floor | FP4 wins on 4% of calls
+  pointpillars_nuscenes  p+g 0.41x | ideal packer 0.54x | GEMM only 3.49x | pack 88% of FP4 time, 1.38x its bandwidth floor | FP4 wins on 0% of calls
+  dsvt_kitti             p+g 0.44x | ideal packer 0.55x | GEMM only 2.97x | pack 87% of FP4 time, 1.34x its bandwidth floor | FP4 wins on 1% of calls
