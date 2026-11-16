@@ -1821,6 +1821,10 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-16 — Report drafting started around the FP4 width headline.** Sameer: "Go and do it in the manner you
+  suggested" (option 3: write the report; autotuner as a short low-headroom section). report/report.tex (ACM sigconf,
+  4 pages so far) with F1, F2, F7, T2, T5; every number traced to a committed artifact. Red \pending{} marks: T3/T4/F3-F5
+  autotuner results, T6 replay, calibration of the other three configs, energy. Not submitted.
 - **2026-11-16 — Rule placement corrected to calibrated faster NMS.** Sameer: "Option 2". The rule's FP4
   head_nms move now goes to the calibrated faster placement (CALIBRATED_FASTER_NMS, PP KITTI = CPU) instead of always
   GPU, which calibration showed is 0.8-1.7% slower. METHODOLOGY.md rule sketch updated. Consequence on PP KITTI: the
