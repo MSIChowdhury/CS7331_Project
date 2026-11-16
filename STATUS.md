@@ -1821,6 +1821,13 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-16 — Q-learning autotuner build started; 8.8 GPU-hour trace collection approved.** Sameer: "Yes" (build
+  TQL now on PP KITTI), then chose "All 5 tiers, ~8.8 h". Built src/autotuner/{env,learners,reference}.py (trace-driven
+  environment, kernel and discrete-table TD learners with deferral/fallback, hindsight DP); tests/test_controllers.py.
+  Additivity shortcut (full = floor + post-processing difference) rejected: median error 0.05 ms, p95 0.35 ms vs a
+  0.14 ms setting effect. Design choices: first-visit prior r/(1-gamma); offline coverage exploration on training data
+  only; rule bottleneck = Phase B per-tier dominant stage; post-processing share replaces per-frame stage ablation.
+  Traces: scripts/run_controller_traces.sh -> experiments/phase_c/2026-11-16-controller-traces/ (15 runs).
 - **2026-11-16 — Report drafting started around the FP4 width headline.** Sameer: "Go and do it in the manner you
   suggested" (option 3: write the report; autotuner as a short low-headroom section). report/report.tex (ACM sigconf,
   4 pages so far) with F1, F2, F7, T2, T5; every number traced to a committed artifact. Red \pending{} marks: T3/T4/F3-F5
