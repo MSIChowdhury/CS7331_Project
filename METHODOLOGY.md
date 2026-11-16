@@ -375,17 +375,23 @@ already-considered bandit-for-kernel-selection design.
 ```python
 # src/autotuner/rule_based.py
 def route(backbone_precision: str, current_bottleneck: str,
-          nms_share_pct: float) -> dict:
+          nms_share_pct: float, faster_nms: str) -> dict:
     """Closed-form dispatch, built directly from Observations E1-E3.
     Same decision table structure applied per config — thresholds
     may need per-config calibration if E1-E3 magnitudes differ."""
     config = {"nms_variant": "cpu", "confidence_threshold": 0.5}
     if backbone_precision == "fp4" and current_bottleneck == "head_nms":
-        config["nms_variant"] = "gpu"
+        config["nms_variant"] = faster_nms  # calibrated per config (was "gpu")
     if backbone_precision == "fp4" and nms_share_pct > 35.0:
         config["confidence_threshold"] = 0.7
     return config
 ```
+
+**Correction (2026-11-16, Sameer: "Option 2"):** the placement move goes to the
+NMS placement that calibration profiling measured as faster for that config,
+not always to GPU. PP KITTI calibration found CPU NMS faster at every tier
+(GPU +0.8-1.7% of the frame; INT8 tie), so there the rule makes no placement
+move. Uncalibrated configs must be calibrated before the rule runs on them.
 
 This is a target configuration, not permission to apply two actions at once.
 For matched controller comparisons, move toward it with one eligible supported

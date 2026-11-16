@@ -1,30 +1,40 @@
 """Phase C knobs and rule-based autotuner."""
 import torch
-from src.autotuner.rule_based import ACTIONS, FIXED, apply, decide, target
+from src.autotuner.rule_based import ACTIONS, CALIBRATED_FASTER_NMS, FIXED, apply, decide, target
 
 
 def test_rule_targets_follow_the_methodology_table():
-    assert target("fp16", "head_nms", 90) == FIXED  # precision other than FP4 never moves
-    assert target("fp4", "backbone", 10) == FIXED
-    assert target("fp4", "head_nms", 10) == {"nms": "gpu", "threshold": 0.5}
-    assert target("fp4", "head_nms", 40) == {"nms": "gpu", "threshold": 0.7}
-    assert target("fp4", "head_nms", 35.0) == {"nms": "gpu", "threshold": 0.5}  # strictly above the cutoff
+    assert target("fp16", "head_nms", 90, "gpu") == FIXED  # precision other than FP4 never moves
+    assert target("fp4", "backbone", 10, "gpu") == FIXED
+    assert target("fp4", "head_nms", 10, "gpu") == {"nms": "gpu", "threshold": 0.5}
+    assert target("fp4", "head_nms", 40, "gpu") == {"nms": "gpu", "threshold": 0.7}
+    assert target("fp4", "head_nms", 35.0, "gpu") == {"nms": "gpu", "threshold": 0.5}  # strictly above the cutoff
+
+
+def test_rule_moves_nms_to_the_calibrated_faster_placement():
+    import pytest
+    faster = CALIBRATED_FASTER_NMS["pointpillars_kitti"]
+    assert faster == "cpu"  # calibration: CPU NMS faster on PP KITTI
+    assert target("fp4", "head_nms", 10, faster) == FIXED  # already on CPU: no placement move
+    assert decide(dict(FIXED), "fp4", "head_nms", 10, faster) is None
+    with pytest.raises(ValueError):
+        target("fp4", "head_nms", 10, None)
 
 
 def test_rule_moves_one_knob_per_decision_placement_first():
     config = dict(FIXED)
-    first = decide(config, "fp4", "head_nms", 40)
+    first = decide(config, "fp4", "head_nms", 40, "gpu")
     assert first == ("nms", "gpu") and first in ACTIONS
     config = apply(config, first)
-    assert decide(config, "fp4", "head_nms", 40) == ("threshold", 0.7)
+    assert decide(config, "fp4", "head_nms", 40, "gpu") == ("threshold", 0.7)
     config = apply(config, ("threshold", 0.7))
-    assert decide(config, "fp4", "head_nms", 40) is None
+    assert decide(config, "fp4", "head_nms", 40, "gpu") is None
 
 
 def test_ineligible_moves_are_skipped_then_hold():
     no_gpu = lambda c: c["nms"] != "gpu"
-    assert decide(dict(FIXED), "fp4", "head_nms", 40, eligible=no_gpu) == ("threshold", 0.7)
-    assert decide(dict(FIXED), "fp4", "head_nms", 40, eligible=lambda c: False) is None
+    assert decide(dict(FIXED), "fp4", "head_nms", 40, "gpu", eligible=no_gpu) == ("threshold", 0.7)
+    assert decide(dict(FIXED), "fp4", "head_nms", 40, "gpu", eligible=lambda c: False) is None
 
 
 def _box(x, y, length=4.0, width=2.0):

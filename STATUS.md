@@ -1821,6 +1821,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-16 — Rule placement corrected to calibrated faster NMS.** Sameer: "Option 2". The rule's FP4
+  head_nms move now goes to the calibrated faster placement (CALIBRATED_FASTER_NMS, PP KITTI = CPU) instead of always
+  GPU, which calibration showed is 0.8-1.7% slower. METHODOLOGY.md rule sketch updated. Consequence on PP KITTI: the
+  placement move never fires and the 35% threshold cutoff never triggers (max NMS share 9.6%), so the rule always
+  holds the floor (CPU@0.5). Other configs need calibration before the rule runs on them.
 - **2026-11-16 — FP4 width break-even confirmed; F7 added.** Sameer: "Do as you suggested". Roofline model and 36
   held-out predictions committed before measuring (87741f6); three runs CONFIRMED (sign 30/30, ratio error 1.16,
   break-even N 436-859 vs predicted 365-698). Microbenchmark explains 62-97% of the Phase B FP4 backbone slowdown.
