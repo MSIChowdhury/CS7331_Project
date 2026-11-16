@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); Phase C not started
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; paused for Sameer on the headroom finding**
 **Last updated:** 2026-11-15 (Phase B review: independent recheck, four presentation changes accepted)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -283,6 +283,13 @@ Findings for the A5 package (not blockers):
   (4) T5 gains the Bound column FIGURES.md requires. 2 new tests. Backbone-stage speedup vs matched FP16 never exceeds
   1.31x (FP4 0.63–0.82x everywhere); report framing around this is open for Sameer before Phase C.
 - [x] Phase B Definition of Done: F1, F2, T1, T2, T5 and ResultRows rendered, reviewed and committed.
+- [x] **Phase C start (2026-11-15).** Sameer: "Go ahead with these steps". Built src/pipeline/nms_control.py (CPU NMS
+  over OpenPCDet's boxes_bev_iou_cpu, same greedy rule as nms_gpu; configure() sets placement/threshold) and
+  src/autotuner/rule_based.py (METHODOLOGY table; one knob per decision, placement first, ineligible moves skipped).
+  tests/test_autotuner.py 5 pass. Smoke (diagnostic, 10 calibration frames, PP KITTI FP16/FP4): CPU NMS identical to
+  GPU at 0.3/0.5/0.7 on every frame, and faster (0.31–0.44 vs 0.50–0.69 ms). Pre-declaration with the predicted
+  target miss: experiments/phase_c/2026-11-15-predeclaration/README.md — NMS ceiling at FP4 is 1.6–8.8% of the frame,
+  so ">=10% at FP4" cannot be met anywhere, and the 35% cutoff never triggers. Paused before calibration profiling.
 - [x] **Report framing check (2026-11-15).** Sameer: lead with "no backbone speedup" only if the experiments prove it.
   Analysis of committed data only: experiments/phase_b/2026-11-15-speedup-evidence/ (evidence.py, output.txt).
   (1) Supported, stated precisely: backbone-stage speedup vs matched FP16 (95% frame-bootstrap CI) is FP4 0.63–0.82x,
@@ -1793,7 +1800,7 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 - [x] nuscenes-devkit pinned to 1.1.11
 - [ ] Complete native FP4 kernel integration on sm_120 for conv/sparse backbones.
       INT4 is excluded from the approved active scope; tested-route negative evidence is retained.
-- [ ] CPU NMS reference implementation choice — TBD
+- [x] CPU NMS reference implementation: greedy over OpenPCDet's boxes_bev_iou_cpu (2026-11-15), identical output to nms_gpu
 - [x] perf/ncu counter access verified inside the opt-in profiling container
 - [ ] Memory buffer cap size and KD-tree rebuild frequency — start at
       max_size=10,000, rebuild every 100 new observations, tune if
@@ -1804,9 +1811,8 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       that budget, fall back to batch-mode-only results and note
       replay validation as future work rather than letting it
       displace committed Phase B/C scope.
-- [ ] Per-config decision-table thresholds for the rule-based
-      autotuner may need separate calibration if E1-E3 magnitudes
-      differ meaningfully across configs — check after Phase B
+- [x] Per-config rule thresholds checked 2026-11-15: magnitudes differ, but the 35% NMS-share cutoff never
+      triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
 
