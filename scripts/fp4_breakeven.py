@@ -93,6 +93,10 @@ def sweep(args):
     observed = sorted({(m, n, k) for _, m, n, k in seen})
     grid = [(m, n, k) for n, k in nk for m in (2 ** e for e in range(8, 22)) if m * k <= args.max_elements]
     points = sorted(set(observed) | set(grid))
+    held_out = set()
+    if args.points:  # pre-declared confirmation run: observed LiDAR shapes plus the held-out points only
+        held_out = {tuple(p) for p in json.loads(args.points.read_text())["held_out"]}
+        points = sorted(set(observed) | held_out)
     gen = torch.Generator(device="cuda").manual_seed(7331)
     big = torch.empty(args.max_elements, device="cuda")
     copy_out = torch.empty_like(big)
@@ -110,7 +114,7 @@ def sweep(args):
             pa, sa, _ = ext.pack(a, m, n, True, a_global, False)
             a16, w16 = a.half(), w.t().contiguous().half()
             alpha = a_global * w_global
-            result = {"m": m, "n": n, "k": k, "observed": (m, n, k) in observed,
+            result = {"m": m, "n": n, "k": k, "observed": (m, n, k) in observed, "held_out": (m, n, k) in held_out,
                       "configs": sorted({c for c, *s in seen if tuple(s) == (m, n, k)}),
                       "fp16_mm": timed(lambda: torch.mm(a16, w16), deadline),
                       "fp4_pack": timed(lambda: ext.pack(a, m, n, True, a_global, False), deadline),
@@ -142,6 +146,7 @@ def main():
     s.add_argument("--frames", type=int, default=5)
     w = sub.add_parser("sweep")
     w.add_argument("--shapes", nargs="+", required=True)
+    w.add_argument("--points", type=Path, help="prediction.json; sweep its held_out points instead of the M grid")
     w.add_argument("--max-elements", type=int, default=2 ** 28)
     for p in (s, w):
         p.add_argument("--output", type=Path, required=True)
