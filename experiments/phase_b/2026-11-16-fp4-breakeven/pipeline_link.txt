@@ -1,0 +1,5 @@
+Microbenchmark vs pipeline (per backbone forward; three runs, median of medians)
+  pointpillars_kitti     GEMM-path delta +1.30 ms (packing 2.11 ms) | Phase B backbone FP4 6.60 - FP16* 4.81 = +1.79 ms (200 frames) | explains 72%
+  second_kitti           GEMM-path delta +3.14 ms (packing 4.80 ms) | Phase B backbone FP4 14.09 - FP16* 10.54 = +3.55 ms (200 frames) | explains 89%
+  pointpillars_nuscenes  GEMM-path delta +1.68 ms (packing 2.52 ms) | Phase B backbone FP4 7.23 - FP16* 4.52 = +2.71 ms (200 frames) | explains 62%
+  dsvt_kitti             GEMM-path delta +8.10 ms (packing 12.74 ms) | Phase B backbone FP4 45.15 - FP16* 36.82 = +8.33 ms (200 frames) | explains 97%

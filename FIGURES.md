@@ -32,7 +32,7 @@ The figure/table catalog and four-config panel count are unchanged.
 
 **2026-11-05 matched-baseline rendering:** under decision D1 and the A5 latency rule, F1 also shows each separately measured matched FP16 (FP16*) beside its backend family, and F2 has a matched panel and a production panel. No figure or table is added.
 
-## Figures (5 committed)
+## Figures (6 committed)
 
 | ID | File | Shows | Evidence for |
 |---|---|---|---|
@@ -41,6 +41,7 @@ The figure/table catalog and four-config panel count are unchanged.
 | F3 | `autotuner_behavior_and_drops_over_sequence.pdf` | 2-panel: (a) which config the rule-based/kernel-TQL autotuner selects per frame across a KITTI sequence, backbone precision annotated; (b) frame-drop events aligned on the same time axis (real-time replay) — shows whether autotuner reactions prevent drops or lag behind them | §6/§7 — shows the autotuner reacting to real conditions AND the closed-loop consequence of that reaction |
 | F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), (c) safety-violation count over time, (d) Q-estimate stability vs. memory size (robustness pt. 7) | §6 — the robustness evidence, covering points 1/3/4/7 |
 | F5 | `cross_config_transfer.pdf` | Bar chart: Q-table trained on Config 1, evaluated (no retraining) on Configs 1/2a/2b/2c (incl. CNN-to-transformer) — reward or oracle-gap %, one bar per config | §6 — the transfer test (robustness point 6) |
+| F7 | `fp4_breakeven_by_width.pdf` | Log-log scatter: FP4 (pack+GEMM) speedup over FP16* vs. GEMM output width N; every LiDAR backbone GEMM shape (color=config), held-out shapes, pre-declared roofline model lines | **Headline (added 2026-11-16, Sameer: "Make idea 1 the headline")** — FP4 break-even is set by layer width; LiDAR layers sit below it |
 
 ## Tables (6 committed)
 
@@ -83,6 +84,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 2/5   Tables: 3/6   Total: 5/11
+Committed — Figures: 3/6   Tables: 3/6   Total: 6/12
 Stretch — F6: 0/1
 ```

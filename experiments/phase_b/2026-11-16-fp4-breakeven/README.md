@@ -23,3 +23,18 @@ Sameer: "Make idea 1 the headline and proceed". `scripts/fp4_breakeven.py`, RTX 
 - Pipeline backbone ratios (0.63-0.82x, Phase B) are higher than these per-GEMM ratios because non-GEMM work is shared.
 - The N break-even was stated after seeing the data; it needs a pre-declared confirmation on held-out N values.
 - One run, medians only; fused quantization (prior art: QuTLASS/MR-GPTQ) was not measured; "GEMM only" bounds it.
+
+## Confirmation (items 1-4, Sameer: "Do as you suggested")
+- Roofline model (`scripts/fp4_breakeven_model.py`: per kernel t = c + max(bytes/B, flops/P), fitted on `sweep.json`
+  only) and 36 held-out shapes with (N, K) never swept were committed **before** measuring (`prediction.json`,
+  commit 87741f6). N = 192/320 were added to the held-out grid before any measurement because the predicted
+  K = 1152 break-even sat at the grid edge.
+- Three independent runs (`confirm-{1,2,3}.json`, fresh container each; run-to-run spread <= 0.06x) scored by
+  `check` -> `confirmation.txt`: **CONFIRMED**. Sign right on 30/30 decided points; median ratio error 1.16
+  (<= 1.25); break-even N measured 436-859 vs predicted 365-698 (<= 1.5x). The model is ~16% optimistic for FP4.
+- Pipeline link (`scripts/render_fp4_breakeven.py` -> `pipeline_link.txt`): per forward, the summed per-GEMM
+  FP4 - FP16* difference explains 72% (PP KITTI), 89% (SECOND), 62% (PP nuScenes), 97% (DSVT) of the Phase B
+  backbone FP4 - FP16* difference; packing alone is 2.1-12.7 ms per forward. The remainder is unexplained here
+  (likely FP4's FP32 operand build, which is 2x the FP16* operand bytes; not measured).
+- F7: `results/figures/fp4_breakeven_by_width.{pdf,png}`, caption in `captions.yaml`.
+- Not done: vendor packer comparison (optional; the bandwidth-floor result covers it), fused quantization (prior art).

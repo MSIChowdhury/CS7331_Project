@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**
-**Last updated:** 2026-11-15 (Phase B review: independent recheck, four presentation changes accepted)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**
+**Last updated:** 2026-11-16 (FP4 width break-even confirmed on held-out shapes; F7)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1821,6 +1821,10 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-16 — FP4 width break-even confirmed; F7 added.** Sameer: "Do as you suggested". Roofline model and 36
+  held-out predictions committed before measuring (87741f6); three runs CONFIRMED (sign 30/30, ratio error 1.16,
+  break-even N 436-859 vs predicted 365-698). Microbenchmark explains 62-97% of the Phase B FP4 backbone slowdown.
+  F7 fp4_breakeven_by_width added to FIGURES.md as the headline figure. experiments/phase_b/2026-11-16-fp4-breakeven/.
 - **2026-11-16 — Headline: FP4 break-even is set by layer width.** Sameer: "Make idea 1 the headline and proceed".
   Literature: unfused activation quantization overhead is known (NVIDIA "Pushing Intelligence to 4-bit"; QuTLASS,
   arXiv 2509.23202, fuses it); no measured break-even or LiDAR study found. Measured (experiments/phase_b/

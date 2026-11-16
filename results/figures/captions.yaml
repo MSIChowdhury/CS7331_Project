@@ -72,3 +72,11 @@ hpc_counter_summary: 'T5: hardware counters per configuration and backbone tier.
   Compute''s Speed-of-Light rule (SM and DRAM both below 60% of peak is latency-bound,
   otherwise the higher of the two); it is not a roofline. Compare lowered tiers with
   their FP16* row, not with production FP16 (A5 rule).'
+fp4_breakeven_by_width: 'F7: FP4 speedup over the lowered FP16* GEMM (torch.mm, decision D1) versus GEMM
+  output width N, RTX 5080, CUDA-event medians (10 warmups, 100 repeats), median over three independent
+  runs. FP4 includes per-call activation packing (unfused). Coloured markers: every packed GEMM shape
+  the four FP4 backbones issue (small horizontal offsets separate configs). Black markers: held-out shapes
+  at M=65,536 with (N, K) never seen when the roofline model (grey lines) was fitted and its predictions
+  committed. Pre-declared confirmation passed: measured break-even N = 436-859 (predicted 365-698; model
+  ~16% optimistic for FP4); LiDAR backbone GEMMs are N=16-256 apart from a few wide layers. Synthetic
+  operands with the real shapes; FP16* excludes its cast; a fused quantizer (prior art) was not measured.'
