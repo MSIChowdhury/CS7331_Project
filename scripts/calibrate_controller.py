@@ -37,7 +37,10 @@ def main():
     parser.add_argument("--tier", required=True, choices=["fp16", "bf16", "fp8", "int8", "fp4"])
     parser.add_argument("--inventory", type=Path, default=Path("experiments/phase_a_setup/2026-11-01-a5-review/inventory.json"))
     parser.add_argument("--manifest", type=Path, default=Path("experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json"))
-    parser.add_argument("--frames", type=int, default=100)
+    parser.add_argument("--role", default="calibration",
+                        choices=["calibration", "controller_train", "controller_validation", "controller_test"])
+    parser.add_argument("--frames", type=int, default=None, help="first N frames of the role (default: all)")
+    parser.add_argument("--no-default", action="store_true", help="skip the OpenPCDet default gpu@0.1 (not an action)")
     parser.add_argument("--core", type=int, default=2)
     parser.add_argument("--seed", type=int, default=7331)
     parser.add_argument("--output", type=Path, required=True)
@@ -52,18 +55,19 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     spec = next(s for s in CONFIGURATIONS if s["id"] == args.config)
     entry = next(e for e in json.loads(args.inventory.read_text())["configs"] if e["id"] == args.config)
-    frames = json.loads(args.manifest.read_text())["roles"]["calibration"][:args.frames]
+    frames = json.loads(args.manifest.read_text())["roles"][args.role][:args.frames]
+    settings = SETTINGS[:-1] if args.no_default else SETTINGS
     args.output.mkdir(parents=True)
     record = {"kind": "phase_c_calibration", "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-              "configuration": args.config, "backbone_precision": args.tier, "role": "calibration",
-              "frames": frames, "settings": [label(s) for s in SETTINGS], "warmup": 10, "repeats": 100,
+              "configuration": args.config, "backbone_precision": args.tier, "role": args.role,
+              "frames": frames, "settings": [label(s) for s in settings], "warmup": 10, "repeats": 100,
               "order_seed": args.seed, "cpu_affinity": sorted(os.sched_getaffinity(0)), "torch_threads": 1, "tf32": False,
               "gpu": torch.cuda.get_device_name(), "status": "running"}
     save = lambda: (args.output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
     save()
     from pcdet.datasets.kitti.kitti_dataset import KittiDataset
     rng = random.Random(args.seed)
-    rows, predictions = [], {label(s): [] for s in SETTINGS}
+    rows, predictions = [], {label(s): [] for s in settings}
     with torch.inference_mode():
         harness = study_harness_from_spec(spec, args.tier, Path("data/kitti").resolve(), entry["precision"][args.tier])
         model, config = harness.model, harness.wrapper.config
@@ -83,7 +87,7 @@ def main():
             if index == 0:
                 harness.remove_diagnostics()
             meta = {"frame_id": [frame], "calib": [raw["calib"]], "image_shape": torch.from_numpy(np.array([raw["image_shape"]]))}
-            order = list(SETTINGS); rng.shuffle(order)
+            order = list(settings); rng.shuffle(order)
             for setting in order:
                 configure(model, *setting)
                 pred = model.post_processing(dict(head_batch))[0]
@@ -93,7 +97,7 @@ def main():
                     wall, cuda = measure(function, 10, 100, deadline)
                     rows.append({"frame_id": frame, "backbone_precision": args.tier, "setting": label(setting),
                                  "nms_placement": setting[0], "score_threshold": setting[1], "measurement": kind,
-                                 "detections": int(pred[0]["pred_boxes"].shape[0]),
+                                 "detections": int(pred[0]["pred_boxes"].shape[0]), "points": int(raw["points"].shape[0]),
                                  "latency_median_ms": statistics.median(wall), "latency_p95_ms": percentile(wall, .95),
                                  "cuda_median_ms": statistics.median(cuda), "cuda_p95_ms": percentile(cuda, .95)})
             with (args.output / "results.csv").open("w", newline="") as stream:
@@ -101,6 +105,13 @@ def main():
             record["completed_frames"] = index + 1
             save()
         configure(model, "gpu", 0.1)
+        import pickle  # per-setting predictions, so a policy's held-out accuracy can be scored later
+        with (args.output / "predictions.pkl").open("wb") as stream:
+            pickle.dump(predictions, stream)
+        if args.role != "calibration":  # labels of controller roles are never read here
+            record.update(status="passed", finished_utc=datetime.now(timezone.utc).isoformat())
+            save()
+            return
         dataset.kitti_infos = dataset.get_infos(num_workers=4, has_label=True, count_inside_pts=False, sample_id_list=frames)
         record["accuracy"] = {}
         for name, preds in predictions.items():
