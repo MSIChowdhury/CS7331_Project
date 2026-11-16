@@ -2,7 +2,7 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; paused for Sameer on the headroom finding**
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**
 **Last updated:** 2026-11-15 (Phase B review: independent recheck, four presentation changes accepted)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
@@ -290,6 +290,11 @@ Findings for the A5 package (not blockers):
   GPU at 0.3/0.5/0.7 on every frame, and faster (0.31–0.44 vs 0.50–0.69 ms). Pre-declaration with the predicted
   target miss: experiments/phase_c/2026-11-15-predeclaration/README.md — NMS ceiling at FP4 is 1.6–8.8% of the frame,
   so ">=10% at FP4" cannot be met anywhere, and the 35% cutoff never triggers. Paused before calibration profiling.
+- [x] **Phase C calibration (2026-11-16 UTC).** Sameer: "1. Yes do that". PP KITTI, 5 tiers, 100 calibration frames,
+  all passed: experiments/phase_c/2026-11-15-calibration/ (README, summary.txt). Placement never changes accuracy; CPU
+  NMS beats GPU NMS by 0.8–1.7% of the frame (INT8 tie), so the rule's FP4 GPU move hurts. Measured FP4 ceiling over
+  the 5 actions: 0.39% [0.19, 0.61] (cpu@0.7, −15.2 mAP); the >=10% / <1.0 mAP target is missed. Floor vs OpenPCDet
+  default at FP4: 2.33% faster, −6.1 mAP. Switch cost ~0.85 us. Paused for Sameer on how to proceed.
 - [x] **Report framing check (2026-11-15).** Sameer: lead with "no backbone speedup" only if the experiments prove it.
   Analysis of committed data only: experiments/phase_b/2026-11-15-speedup-evidence/ (evidence.py, output.txt).
   (1) Supported, stated precisely: backbone-stage speedup vs matched FP16 (95% frame-bootstrap CI) is FP4 0.63–0.82x,

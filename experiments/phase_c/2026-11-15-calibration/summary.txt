@@ -1,0 +1,59 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+fp16 switch 0.86us
+  gpu@0.3    6.992 ms   -2.14% [-2.44, -1.82]  mAP 66.09
+  gpu@0.7    6.868 ms   -0.15% [-0.45, 0.15]  mAP 46.64
+  cpu@0.3    6.864 ms   -1.15% [-1.61, -0.74]  mAP 66.09
+  cpu@0.5    6.791 ms   +0.00% [0.0, 0.0]  mAP 62.35
+  gpu@0.5    6.925 ms   -1.42% [-1.86, -1.05]  mAP 62.35
+  gpu@0.1    7.099 ms   -3.99% [-4.31, -3.66]  mAP 66.6
+  cpu@0.7    6.773 ms   +0.94% [0.72, 1.2]  mAP 46.64
+bf16 switch 0.85us
+  gpu@0.3    7.245 ms   -2.01% [-2.32, -1.71]  mAP 66.05
+  gpu@0.7    7.117 ms   -0.23% [-0.52, 0.07]  mAP 46.6
+  cpu@0.3    7.149 ms   -0.95% [-1.22, -0.72]  mAP 66.05
+  cpu@0.5    7.054 ms   +0.00% [0.0, 0.0]  mAP 61.63
+  gpu@0.5    7.211 ms   -1.17% [-1.46, -0.89]  mAP 61.63
+  gpu@0.1    7.385 ms   -4.04% [-4.46, -3.65]  mAP 66.53
+  cpu@0.7    7.016 ms   +0.90% [0.68, 1.11]  mAP 46.6
+fp8 switch 0.89us
+  gpu@0.3    6.829 ms   -2.28% [-2.57, -1.99]  mAP 65.88
+  gpu@0.7    6.726 ms   -0.46% [-0.93, -0.08]  mAP 47.95
+  cpu@0.3    6.775 ms   -1.42% [-1.88, -1.06]  mAP 65.88
+  cpu@0.5    6.650 ms   +0.00% [0.0, 0.0]  mAP 61.47
+  gpu@0.5    6.812 ms   -1.69% [-2.27, -1.24]  mAP 61.47
+  gpu@0.1    6.926 ms   -4.18% [-4.66, -3.73]  mAP 66.64
+  cpu@0.7    6.614 ms   +0.69% [0.24, 1.02]  mAP 47.95
+int8 switch 0.85us
+  gpu@0.3    6.573 ms   -1.96% [-2.27, -1.67]  mAP 13.01
+  gpu@0.7    6.384 ms   +1.17% [0.91, 1.43]  mAP 0.62
+  cpu@0.3    6.500 ms   -1.39% [-1.75, -1.06]  mAP 13.01
+  cpu@0.5    6.445 ms   +0.00% [0.0, 0.0]  mAP 6.45
+  gpu@0.5    6.449 ms   +0.01% [-0.07, 0.08]  mAP 6.45
+  gpu@0.1    6.873 ms   -6.14% [-6.61, -5.66]  mAP 30.1
+  cpu@0.7    6.380 ms   +1.15% [0.9, 1.42]  mAP 0.62
+fp4 switch 0.84us
+  gpu@0.3   11.805 ms   -1.38% [-1.63, -1.15]  mAP 65.33
+  gpu@0.7   11.677 ms   -0.18% [-0.36, 0.0]  mAP 45.23
+  cpu@0.3   11.685 ms   -0.68% [-0.86, -0.51]  mAP 65.33
+  cpu@0.5   11.630 ms   +0.00% [0.0, 0.0]  mAP 60.46
+  gpu@0.5   11.744 ms   -0.83% [-1.06, -0.59]  mAP 60.46
+  gpu@0.1   11.910 ms   -2.33% [-2.55, -2.11]  mAP 66.57
+  cpu@0.7   11.580 ms   +0.39% [0.19, 0.61]  mAP 45.23
