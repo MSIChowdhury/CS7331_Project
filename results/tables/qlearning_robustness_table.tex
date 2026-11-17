@@ -1,0 +1,16 @@
+\begin{tabular}{lrr}
+\toprule
+Metric (5 seeds $\times$ 5 tiers) & Plain-table TQL & Kernel TQL \\
+\midrule
+Latency vs.\ fixed, with overhead (ms) & +0.097 $\pm$ 0.004 & +0.361 $\pm$ 0.034 \\
+Frame time vs.\ fixed (ms) & +0.055 $\pm$ 0.005 & +0.064 $\pm$ 0.034 \\
+Return gap to hindsight reference (\%) & 1.011 $\pm$ 0.071 & 0.764 $\pm$ 0.530 \\
+Gap closure (range over tiers) & -12.49 to -0.03 & -8.94 to -0.00 \\
+Safety (lookup) violations & 0 & 0 \\
+Accuracy violations ($\geq$1 point) & 0 of 25 & 0 of 25 \\
+Deadline misses & 0 & 0 \\
+Updates until Q estimates stabilize & 11,745 $\pm$ 135 (5/5) & 3,190 $\pm$ 1,696 (5/5) \\
+Largest second-half Q change & 2.67 & 0.30 \\
+Validation latency spread (sensitivity grid) & $\epsilon$ only (3 settings) & 0.075 ms over 27 settings \\
+\bottomrule
+\end{tabular}

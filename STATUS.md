@@ -3,7 +3,7 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **Phase C closed 2026-11-17 (PP KITTI controller results accepted; replay and transfer dropped)**
-**Last updated:** 2026-11-17 (literature check; report retitled and related work updated)
+**Last updated:** 2026-11-17 (report W1 evidence; awaiting review)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1824,6 +1824,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+- **2026-11-17 — Report W1 evidence done (awaiting Sameer's review).** Sameer approved the writing plan
+  (report/WRITING_PLAN.md) and all 4 decisions. FIGURES.md revised (F3, F5, replay T6 dropped; new T6 related-work
+  table). Rendered T3, T4, F4 (scripts/render_controller.py), T6, captions; ledger report/CLAIMS.md. Findings:
+  (1) the OpenPCDet default GPU@0.1 is 3.03-4.21 mAP points more accurate than fixed CPU@0.5 (INT8 +26.19), so the
+  0.28-0.39 ms it costs is a latency/accuracy trade, not a loss; (2) the learners are 1.1-4.3 points more accurate than
+  fixed (they use threshold 0.3), a gain the reward ignores; (3) kernel Q estimates stabilize in 3,190 +- 1,696 updates,
+  plain table 11,745 +- 135 (tolerance 0.5 Q-units fixed before the run); (4) energy (experiments/phase_b/
+  2026-11-17-energy): FP4 uses 1.25-1.50x the GPU+CPU energy per frame of matched FP16* while latency rises 1.09-1.24x.
+  F4 panel (c) not drawn: safety violations are 0 everywhere and per-frame counts were not stored.
 
 - **2026-11-17 — Literature check; report title and related-work edits.** Sameer: "Make the three edits and use your
   title". New title: "When Does FP4 Pay Off? Layer-Width Break-Even for LiDAR 3D Detection on Blackwell GPUs".

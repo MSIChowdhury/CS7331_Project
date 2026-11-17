@@ -89,6 +89,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 3/4 (F1 F2 F7; F4 pending)   Tables: 3/6 (T1 T2 T5; T3 T4 T6 pending)   Total: 6/10
+Committed — Figures: 4/4   Tables: 6/6   Total: 10/10 (rendered; not yet placed in report)
 Stretch — F6: 0/1
 ```

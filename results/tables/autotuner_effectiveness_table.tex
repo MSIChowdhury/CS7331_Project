@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Mean latency (ms; rows below: change vs.\ fixed)} & Overhead & mAP change & Deadline \\
+Policy & FP16 & BF16 & FP8 & INT8 & FP4 & (ms/frame) & (points) & met \\
+\midrule
+Fixed CPU@0.5 (no autotuner) & 6.866 & 6.999 & 6.694 & 6.490 & 12.083 & 0.000 & 0 & 100\% \\
+Rule-based & +0.002 & +0.002 & +0.002 & +0.002 & +0.002 & 0.002 & +0.00 to +0.00 & 100\% \\
+Plain-table TQL & +0.109 & +0.102 & +0.095 & +0.062 & +0.116 & 0.042 & +1.10 to +2.11 & 100\% \\
+Kernel TQL & +0.361 & +0.352 & +0.376 & +0.350 & +0.364 & 0.296 & +1.26 to +4.25 & 100\% \\
+Kernel TQL, $\gamma=0$ & +0.196 & +0.210 & +0.218 & +0.196 & +0.228 & 0.169 & +0.60 to +2.95 & 100\% \\
+Kernel TQL, uniform weights & +0.349 & +0.354 & +0.381 & +0.348 & +0.361 & 0.292 & +1.35 to +4.27 & 100\% \\
+Kernel TQL, no stage features & +0.362 & +0.383 & +0.392 & +0.342 & +0.415 & 0.279 & +2.00 to +4.71 & 100\% \\
+Hindsight reference & -0.026 & -0.017 & -0.019 & -0.006 & -0.089 & -- & -- & 100\% \\
+OpenPCDet default (GPU@0.1) & +0.289 & +0.280 & +0.280 & +0.390 & +0.312 & 0 & +3.03 to +26.19 & 100\% \\
+\bottomrule
+\end{tabular}

@@ -1,82 +1,104 @@
-pilot_stage_share: Proposal-only PointPillars/KITTI pilot, 50 fixed validation frames,
-  10 warmups and 100 repeats. Both backbone tiers use TensorRT; other stages retain
-  fixed precision/settings. Contributions are means of paired full-minus-ablated per-frame
-  median wall times divided by mean full time. Signed non-additivity residuals are
-  shown left of zero, not normalized away. Segment labels give percentages; backbone
-  callout uses marginal cost, while total latency uses pooled median. No bottleneck
-  identity change was observed. This is not the full-study F1.
-fp16_baseline_reproduction: 'T1: 4 of four measured FP16 backbone baselines, KITTI
-  baselines use all 3,769 val frames and nuScenes uses all 6,019 val keyframes. Feature
-  encoder/head and fixed GPU NMS remain FP32. PointPillars uses TensorRT; DSVT uses
-  the fixed self-trained epoch-80 checkpoint with native PyTorch FP16 transformer
-  3D/dense 2D backbones. Comparisons use strict KITTI Car 3D AP_R11 at moderate difficulty.
-  DSVT published 77.4% is the LION authors'' DSVT-Pillar reproduction (NeurIPS 2024,
-  appendix A.1, Table 8), not an original DSVT-author KITTI result. The same 3,712/3,769
-  split and SECOND BEV/head recipe are used; local microbatch 2 with accumulation
-  2 changes source batch-4 BatchNorm. Published values are rounded; one local seed
-  does not establish statistical equivalence. No speed/energy reproduction claim.
-  0 configurations remain pending; KITTI and nuScenes use different native accuracy
-  protocols. PointPillars source: https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md.
+pilot_stage_share: Proposal-only PointPillars/KITTI pilot, 50 fixed validation frames, 10
+  warmups and 100 repeats. Both backbone tiers use TensorRT; other stages retain fixed precision/settings.
+  Contributions are means of paired full-minus-ablated per-frame median wall times divided
+  by mean full time. Signed non-additivity residuals are shown left of zero, not normalized
+  away. Segment labels give percentages; backbone callout uses marginal cost, while total
+  latency uses pooled median. No bottleneck identity change was observed. This is not the
+  full-study F1.
+fp16_baseline_reproduction: 'T1: 4 of four measured FP16 backbone baselines, KITTI baselines
+  use all 3,769 val frames and nuScenes uses all 6,019 val keyframes. Feature encoder/head
+  and fixed GPU NMS remain FP32. PointPillars uses TensorRT; DSVT uses the fixed self-trained
+  epoch-80 checkpoint with native PyTorch FP16 transformer 3D/dense 2D backbones. Comparisons
+  use strict KITTI Car 3D AP_R11 at moderate difficulty. DSVT published 77.4% is the LION
+  authors'' DSVT-Pillar reproduction (NeurIPS 2024, appendix A.1, Table 8), not an original
+  DSVT-author KITTI result. The same 3,712/3,769 split and SECOND BEV/head recipe are used;
+  local microbatch 2 with accumulation 2 changes source batch-4 BatchNorm. Published values
+  are rounded; one local seed does not establish statistical equivalence. No speed/energy
+  reproduction claim. 0 configurations remain pending; KITTI and nuScenes use different native
+  accuracy protocols. PointPillars source: https://github.com/open-mmlab/OpenPCDet/blob/233f849829b6ac19afb8af8837a0246890908755/README.md.
   DSVT comparator source: https://papers.nips.cc/paper_files/paper/2024/file/189699197ead7a012c7fa4cdc4cc413d-Paper-Conference.pdf
-  SECOND uses the published pretrained checkpoint with strict upstream spconv layout
-  conversion, native CUDA FP16 sparse 3D/dense 2D backbones and FP32 VFE/head. Car
-  moderate AP_R11 78.6033% differs from published 78.62% by -0.0167 pp. nuScenes uses
-  the pinned native ten-sweep PointPillars-MultiHead checkpoint; its dense 2D backbone
-  is FP16 and VFE/head stay FP32. Accuracy follows center-distance mAP/NDS. PointPillars/KITTI
-  and nuScenes use the dedicated matched TensorRT FP16 study engines, verified by
-  inspector and engine hashes. Quantized tiers are calibrated on frozen training roles
-  only.'
-stage_share_by_precision: 'F1: signed mean per-frame full-minus-ablated median wall
-  latency, divided by mean full latency; 10 warmups and 100 repeats on each of 200
-  frozen sweep frames. Bars are grouped by backend family and separated by a rule.
-  FP16 is the production baseline; FP16* is the separately measured matched FP16 of
-  the family to its right (decision D1). Numbers above bars are full-frame medians
-  in ms; numbers inside are backbone share (%). Residuals are shown without normalization;
-  a negative residual is not drawn, so that bar sums above 100% (PointPillars/nuScenes
-  INT8). For PointPillars, encoder includes BEV scatter; SECOND/DSVT BEV mapping is
-  inside the adjustable-backbone stage. Disk reads are excluded. Batch-mode measurements,
-  not replay results.'
-amdahl_predicted_vs_measured: 'F2: end-to-end speedup predicted by Amdahl''s law from
-  the reference FP16 marginal backbone fraction and each tier''s measured marginal
-  backbone speedup, versus measured full-pipeline speedup. Left: against the matched
-  FP16 of the tier''s backend family (D1, used for E1). Right: against production
-  FP16 (A5 rule). Values below 1 are slower than the reference. The shaded region
-  is measured more than 15% below prediction; E1''s cutoff applies at FP4 only. FP16
-  reference points at (1, 1) are omitted. Points sit on the diagonal because the stages
-  are near-additive. The one clear outlier, PointPillars/nuScenes INT8 (measured above
-  prediction), comes from INT8''s collapsed detections leaving NMS fewer boxes, not
-  from a faster backbone. Batch-mode measurements, not replay results.'
-master_observations_table: 'T2: per-configuration E1-E3 and cross-configuration E4.
-  E1 cutoff: Amdahl gap above 15% at FP4; gap is 100 x (predicted - measured) / predicted.
-  E2 compares bottleneck identity at matched FP16 and FP4; production FP16 is shown
-  beside it. E3 reports NMS max-minus-min over mean latency across the five tiers
-  and the FP4-minus-FP16 share change. E3 is not supported when NMS latency varies
-  by 10% or more, or when the matched share change is zero or negative. The ''share
-  rises materially'' criterion has no numeric cutoff, so a positive change alone would
-  stay undetermined rather than inventing one. E4 has no numeric threshold and compares
-  E1, E2 and E3''s latency component for each named contrast; agreement of non-confirmed
-  verdicts is consistency of a negative result.'
-hpc_counter_summary: 'T5: hardware counters per configuration and backbone tier. GPU
-  columns: Nsight Compute 2025.1.1 on the first of 100 backbone passes (NVTX range
-  bmq_backbone), every backbone kernel; SM and DRAM throughput are % of peak sustained
-  elapsed and warps active is % of peak sustained active, each weighted by kernel
-  duration. Kernel time is the summed gpu__time_duration under kernel replay (serialized,
-  caches flushed) and is never latency; F1/F2 latencies come from the batch sweep.
-  FP16* rows are the matched FP16 baselines of the separate backend families named
-  in parentheses (D1); plain FP16 is production. CPU columns: perf stat pinned to
-  one core over 100 passes of preprocessing and the encoder; miss % = cache-misses
-  / cache-references and IPC = instructions / cycles. Matched baselines were not CPU-profiled
-  (CPU stages do not change with the backbone family). LLC-load-misses is not supported
-  on this CPU and is omitted, not zero. Lat/Mem/Comp % is the share of kernel time
-  in latency-, memory- and compute-bound kernels, each kernel classified by Nsight
-  Compute''s Speed-of-Light rule (SM and DRAM both below 60% of peak is latency-bound,
-  otherwise the higher of the two); it is not a roofline. Compare lowered tiers with
-  their FP16* row, not with production FP16 (A5 rule).'
-fp4_breakeven_by_width: 'F7: FP4 speedup over the lowered FP16* GEMM (torch.mm, decision D1) versus GEMM
-  output width N, RTX 5080, CUDA-event medians (10 warmups, 100 repeats), median over three independent
-  runs. FP4 includes per-call activation packing (unfused). Coloured markers: every packed GEMM shape
-  the four FP4 backbones issue (small horizontal offsets separate configs). Black markers: held-out shapes
-  at M=65,536 with (N, K) never seen when the roofline model (grey lines) was fitted and its predictions
-  committed. Pre-declared confirmation passed: measured break-even N = 436-859 (predicted 365-698; model
-  ~16% optimistic for FP4); LiDAR backbone GEMMs are N=16-256 apart from a few wide layers. Synthetic
-  operands with the real shapes; FP16* excludes its cast; a fused quantizer (prior art) was not measured.'
+  SECOND uses the published pretrained checkpoint with strict upstream spconv layout conversion,
+  native CUDA FP16 sparse 3D/dense 2D backbones and FP32 VFE/head. Car moderate AP_R11 78.6033%
+  differs from published 78.62% by -0.0167 pp. nuScenes uses the pinned native ten-sweep PointPillars-MultiHead
+  checkpoint; its dense 2D backbone is FP16 and VFE/head stay FP32. Accuracy follows center-distance
+  mAP/NDS. PointPillars/KITTI and nuScenes use the dedicated matched TensorRT FP16 study engines,
+  verified by inspector and engine hashes. Quantized tiers are calibrated on frozen training
+  roles only.'
+stage_share_by_precision: 'F1: signed mean per-frame full-minus-ablated median wall latency,
+  divided by mean full latency; 10 warmups and 100 repeats on each of 200 frozen sweep frames.
+  Bars are grouped by backend family and separated by a rule. FP16 is the production baseline;
+  FP16* is the separately measured matched FP16 of the family to its right (decision D1).
+  Numbers above bars are full-frame medians in ms; numbers inside are backbone share (%).
+  Residuals are shown without normalization; a negative residual is not drawn, so that bar
+  sums above 100% (PointPillars/nuScenes INT8). For PointPillars, encoder includes BEV scatter;
+  SECOND/DSVT BEV mapping is inside the adjustable-backbone stage. Disk reads are excluded.
+  Batch-mode measurements, not replay results.'
+amdahl_predicted_vs_measured: 'F2: end-to-end speedup predicted by Amdahl''s law from the
+  reference FP16 marginal backbone fraction and each tier''s measured marginal backbone speedup,
+  versus measured full-pipeline speedup. Left: against the matched FP16 of the tier''s backend
+  family (D1, used for E1). Right: against production FP16 (A5 rule). Values below 1 are slower
+  than the reference. The shaded region is measured more than 15% below prediction; E1''s
+  cutoff applies at FP4 only. FP16 reference points at (1, 1) are omitted. Points sit on the
+  diagonal because the stages are near-additive. The one clear outlier, PointPillars/nuScenes
+  INT8 (measured above prediction), comes from INT8''s collapsed detections leaving NMS fewer
+  boxes, not from a faster backbone. Batch-mode measurements, not replay results.'
+master_observations_table: 'T2: per-configuration E1-E3 and cross-configuration E4. E1 cutoff:
+  Amdahl gap above 15% at FP4; gap is 100 x (predicted - measured) / predicted. E2 compares
+  bottleneck identity at matched FP16 and FP4; production FP16 is shown beside it. E3 reports
+  NMS max-minus-min over mean latency across the five tiers and the FP4-minus-FP16 share change.
+  E3 is not supported when NMS latency varies by 10% or more, or when the matched share change
+  is zero or negative. The ''share rises materially'' criterion has no numeric cutoff, so
+  a positive change alone would stay undetermined rather than inventing one. E4 has no numeric
+  threshold and compares E1, E2 and E3''s latency component for each named contrast; agreement
+  of non-confirmed verdicts is consistency of a negative result.'
+hpc_counter_summary: 'T5: hardware counters per configuration and backbone tier. GPU columns:
+  Nsight Compute 2025.1.1 on the first of 100 backbone passes (NVTX range bmq_backbone), every
+  backbone kernel; SM and DRAM throughput are % of peak sustained elapsed and warps active
+  is % of peak sustained active, each weighted by kernel duration. Kernel time is the summed
+  gpu__time_duration under kernel replay (serialized, caches flushed) and is never latency;
+  F1/F2 latencies come from the batch sweep. FP16* rows are the matched FP16 baselines of
+  the separate backend families named in parentheses (D1); plain FP16 is production. CPU columns:
+  perf stat pinned to one core over 100 passes of preprocessing and the encoder; miss % =
+  cache-misses / cache-references and IPC = instructions / cycles. Matched baselines were
+  not CPU-profiled (CPU stages do not change with the backbone family). LLC-load-misses is
+  not supported on this CPU and is omitted, not zero. Lat/Mem/Comp % is the share of kernel
+  time in latency-, memory- and compute-bound kernels, each kernel classified by Nsight Compute''s
+  Speed-of-Light rule (SM and DRAM both below 60% of peak is latency-bound, otherwise the
+  higher of the two); it is not a roofline. Compare lowered tiers with their FP16* row, not
+  with production FP16 (A5 rule).'
+fp4_breakeven_by_width: 'F7: FP4 speedup over the lowered FP16* GEMM (torch.mm, decision D1)
+  versus GEMM output width N, RTX 5080, CUDA-event medians (10 warmups, 100 repeats), median
+  over three independent runs. FP4 includes per-call activation packing (unfused). Coloured
+  markers: every packed GEMM shape the four FP4 backbones issue (small horizontal offsets
+  separate configs). Black markers: held-out shapes at M=65,536 with (N, K) never seen when
+  the roofline model (grey lines) was fitted and its predictions committed. Pre-declared confirmation
+  passed: measured break-even N = 436-859 (predicted 365-698; model ~16% optimistic for FP4);
+  LiDAR backbone GEMMs are N=16-256 apart from a few wide layers. Synthetic operands with
+  the real shapes; FP16* excludes its cast; a fused quantizer (prior art) was not measured.'
+autotuner_effectiveness_table: 'T3: PointPillars/KITTI controller policies on the 500 held-out
+  controller_test frames, 5 seeds, per backbone tier. Fixed row: absolute mean latency (ms);
+  other rows: change vs. fixed CPU@0.5 of the same tier, including per-frame controller decision
+  and update time (Overhead column). Hindsight reference: undiscounted backward-DP sequence
+  over the same eligible settings, frame time only, model-based (assumes no hardware history).
+  mAP: KITTI 3D AP_R40 moderate averaged over Car, Pedestrian and Cyclist; change vs. fixed,
+  range over tiers. The OpenPCDet default (GPU NMS, score threshold 0.1) is outside the action
+  set. Deadline: 100 ms at 10 Hz. Batch-mode trace replay, not real-time replay. Sources:
+  experiments/phase_c/2026-11-17-controller-evaluation/{results,accuracy}.csv and openpcdet-default/accuracy.csv.'
+qlearning_robustness_table: 'T4: Q-learning robustness on PointPillars/KITTI, aggregated over
+  5 tiers; mean +- sd across 5 seeds where shown. Memory pretrained on controller_train (250
+  frames), hyperparameters chosen on controller_validation (250), results on controller_test
+  (500), disjoint. Return gap uses frame-time reward only (controller overhead excluded) as
+  a percentage of the hindsight return. Gap closure is undefined where the reference gain
+  is below 0.1 return units. Stability: largest change in Q at 5 probe states between checkpoints
+  25 updates apart stays below 0.5 Q-units (tolerance fixed before the run). Plain-table TQL
+  tuned epsilon only. The cross-configuration transfer test (robustness point 6) was not run
+  (STATUS.md, 2026-11-17). Sources: experiments/phase_c/2026-11-17-controller-evaluation/{results,accuracy,sensitivity,convergence_seeds}.csv.'
+qlearning_robustness_summary: 'F4: (a) largest later change in Q at the 5 probe states versus
+  pretraining updates, mean +- sd over 5 seeds; a curve below the dashed tolerance means estimates
+  no longer move by more than 0.5 Q-units. (b) Kernel TQL validation mean latency over the
+  sigma x k grid, averaged over epsilon in {0.02, 0.05, 0.1}; total spread 0.075 ms. Safety
+  violations were 0 for every policy and seed (T4), so no time series is drawn. Sources as
+  T4.'
+related_work_comparison: 'T6: related work against this study. Y: yes; --: no or not reported;
+  P: partial (width sweep without a stated crossover); ?: not verified from the paper text.
+  Sources and verification notes are in the comment header of results/tables/related_work_comparison.tex.'
