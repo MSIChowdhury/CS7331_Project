@@ -42,3 +42,23 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | PP nuScenes INT8 outlier cause | fewer boxes for NMS | `results/figures/captions.yaml` (amdahl_predicted_vs_measured) |
 | FP4 accuracy loss vs FP16* | 0.85, 5.77, 1.58 points; 5.46 mAP | `results/csvs/phase_a_lowered_operand_first_accuracy.csv` |
 | PP INT8 collapse | -32.05 KITTI, -41.64 nuScenes mAP | STATUS.md W1 findings |
+
+## Sections 5-7 (W3 batch b)
+
+| Claim | Value | Source |
+|---|---|---|
+| PP KITTI FP4 vs FP16* kernels / kernel time | 199 vs 180; 7.46 vs 5.80 ms | `results/tables/hpc_counter_summary.tex` |
+| FP4 GEMMs faster than FP16* GEMMs; packer share of FP4 kernel time | 2.7-3.4x; 30-37% | `experiments/phase_b/2026-11-15-speedup-evidence/output.txt` |
+| Distinct shapes, M range | 8-14 per config; 3,360-140,800 | prior draft; `experiments/phase_b/2026-11-16-fp4-breakeven/summary.txt` |
+| Packer floor and efficiency | 4.56 B/element; 1.34-1.39x bound at 779 GB/s; perfect packer 0.54-0.61x | same |
+| Largest-M speedups | 0.28-0.77x for N<=512; 1.16x N=1024; 1.52x N=2048 | same |
+| Held-out confirmation | 36 shapes; sign 30/30; median error 16%; break-even N 436-859 vs 365-698; spread <=0.06x | `experiments/phase_b/2026-11-16-fp4-breakeven/confirmation.txt` |
+| LiDAR calls | N 16-256; 0.41-0.46x; packing 85-88%; FP4 wins 0-5% of calls | same dir, summary.txt |
+| Explained slowdown | 72 / 89 / 62 / 97% | same dir, pipeline_link.txt |
+| Calibration | placement never changes accuracy; CPU faster by 0.8-1.7%; FP4 best saves 0.39% [0.19, 0.61] at -15.2 mAP; switch 0.85 us | `experiments/phase_c/2026-11-15-calibration/summary.txt` |
+| Threshold 0.3 vs 0.5 mAP in calibration, FP16 | 66.09 vs 62.35 | same |
+| Rule triggers and NMS share max | head_nms bottleneck; NMS share > 35%; max 9.6% | `src/autotuner/rule_based.py`; STATUS.md Open Issues |
+| T3/T4 numbers | see W1 rows | `results/tables/autotuner_effectiveness_table.tex`, `qlearning_robustness_table.tex` |
+| Kernel overhead mean | 0.296 ms/frame | T3 |
+| FP4 diagnosis | hold-vs-hold sd 3.9 units; 52% at best setting with noise-free latencies | `experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md` |
+| Energy CIs | within +-0.02 (FP16*), +-0.06 (production) | `experiments/phase_b/2026-11-17-energy/summary.csv` |
