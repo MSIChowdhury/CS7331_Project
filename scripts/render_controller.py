@@ -137,7 +137,8 @@ def f4():
     sig, ks = sorted({float(r["sigma"]) for r in sens}), sorted({int(r["k"]) for r in sens})
     grid = np.array([[st.mean(float(r["mean_latency_ms"]) for r in sens if float(r["sigma"]) == s and int(r["k"]) == k)
                       for k in ks] for s in sig])
-    im = b.imshow(grid, cmap="Blues", aspect="auto")
+    b.pcolormesh(np.arange(len(ks) + 1) - .5, np.arange(len(sig) + 1) - .5, grid, cmap="Blues")  # vector cells
+    b.invert_yaxis()
     for i in range(len(sig)):
         for j in range(len(ks)):
             b.text(j, i, f"{grid[i, j]:.3f}", ha="center", va="center", fontsize=7,

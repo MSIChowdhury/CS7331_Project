@@ -49,9 +49,9 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 |---|---|---|
 | PP KITTI FP4 vs FP16* kernels / kernel time | 199 vs 180; 7.46 vs 5.80 ms | `results/tables/hpc_counter_summary.tex` |
 | FP4 GEMMs faster than FP16* GEMMs; packer share of FP4 kernel time | 2.7-3.4x; 30-37% | `experiments/phase_b/2026-11-15-speedup-evidence/output.txt` |
-| Distinct shapes, M range | 8-14 per config; 3,360-140,800 | prior draft; `experiments/phase_b/2026-11-16-fp4-breakeven/summary.txt` |
+| Distinct shapes, M range | 8-14 per config on frame 0 (log-shapes-*.txt); M 3,360-140,800 over 5 frames (shapes-*.json) | `experiments/phase_b/2026-11-16-fp4-breakeven/` |
 | Packer floor and efficiency | 4.56 B/element; 1.34-1.39x bound at 779 GB/s; perfect packer 0.54-0.61x | same |
-| Largest-M speedups | 0.28-0.77x for N<=512; 1.16x N=1024; 1.52x N=2048 | same |
+| Largest-M speedups | 0.28-0.80x for N<=512 (corrected in W4 from 0.77; N=512 K=256 is 0.80x); 1.16x N=1024; 1.52x N=2048 | same |
 | Held-out confirmation | 36 shapes; sign 30/30; median error 16%; break-even N 436-859 vs 365-698; spread <=0.06x | `experiments/phase_b/2026-11-16-fp4-breakeven/confirmation.txt` |
 | LiDAR calls | N 16-256; 0.41-0.46x; packing 85-88%; FP4 wins 0-5% of calls | same dir, summary.txt |
 | Explained slowdown | 72 / 89 / 62 / 97% | same dir, pipeline_link.txt |

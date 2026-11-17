@@ -3,7 +3,7 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **Phase C closed 2026-11-17 (PP KITTI controller results accepted; replay and transfer dropped)**
-**Last updated:** 2026-11-17 (report W1 evidence; awaiting review)
+**Last updated:** 2026-11-17 (report draft complete and audited)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1603,7 +1603,7 @@ C  Plain-EMA vs. kernel-weighted ablation           done (table Q = plain TD/EMA
 C  Cross-config transfer test                       DROPPED 2026-11-17: untestable with no headroom
 C  Real-time replay validation (frame-drop rate)     DROPPED 2026-11-17: future work (AGENTS.md fallback)
 D  Stretch (CenterPoint+nuScenes)                 0/3
-E  Report (≤10pp, ACM template)                   0/3
+E  Report (≤10pp, ACM template)                   draft 9 pp, audited; awaiting Sameer's read
 ```
 
 ## Phase 0 Findings — Proposal Pilot
@@ -1824,6 +1824,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+- **2026-11-17 — Report draft complete (W3) and audited (W4); awaiting Sameer's read.** report/report.tex rewritten
+  in the AUTHOR_WRITING_STYLE.md voice in 3 reviewed batches: 9 pages, ACM sigconf, all 10 catalogued items placed,
+  0 errors/overfull/undefined. Fact audit (report/CLAIMS.md) caught 3 inherited errors, all fixed: largest-M speedup
+  range 0.28-0.80x (was 0.77x; N=512 K=256 is 0.80x); "8-14 distinct shapes" is per single frame; the 25% criterion
+  is "at most". My earlier claim that the headroom is below every learner's overhead was wrong for plain-table TQL at
+  FP4 (0.042 ms vs 0.089 ms); the report says neither learner recovered it. Abbreviations expanded at first use; F4
+  heatmap redrawn as vector cells; T3 at natural size. Style audit (scripts/style_audit.py): 0 semicolons, e.g.,
+  dashes, contractions, questions; sentence medians 16-21 words.
 
 - **2026-11-17 — Report W1 evidence done (awaiting Sameer's review).** Sameer approved the writing plan
   (report/WRITING_PLAN.md) and all 4 decisions. FIGURES.md revised (F3, F5, replay T6 dropped; new T6 related-work

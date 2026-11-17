@@ -89,6 +89,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 4/4   Tables: 6/6   Total: 10/10 (rendered; not yet placed in report)
+Committed — Figures: 4/4   Tables: 6/6   Total: 10/10 (all placed in report/report.tex, 2026-11-17)
 Stretch — F6: 0/1
 ```
