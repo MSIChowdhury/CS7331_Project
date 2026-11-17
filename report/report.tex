@@ -152,8 +152,8 @@ As we have described how the study was measured, in the next section, we present
 In this section, we present the stage-level results of the 4 configurations at the 5 precision tiers, and test them
 against E1 to E4.
 
-Figure~\ref{fig:f1} shows the share of frame time taken by each stage, for every configuration and tier. Against
-\fpstar, BF16, FP8 and INT8 change end-to-end latency by at most 11\% in either direction. No tier speeds up the
+Figure~\ref{fig:f1} shows the share of frame time taken by each stage, for every configuration and tier. We observed that
+BF16, FP8 and INT8 change end-to-end latency by at most 11\% against \fpstar, in either direction. No tier speeds up the
 backbone itself by more than 1.31$\times$. FP4 makes every pipeline 8 to 19\% slower end to end and its backbone 18 to
 37\% slower, with 95\% frame-bootstrap intervals below 1 in every configuration. Against production FP16, the FP4
 pipelines are slower still. For instance, PointPillars on KITTI takes 12.16\,ms per frame at FP4 against 7.20\,ms at
@@ -173,25 +173,25 @@ on the diagonal, which shows that the stage costs add up almost exactly to the f
 PointPillars on nuScenes at INT8, which sits above the prediction. Its collapsed detections leave NMS fewer boxes to
 process, so the frame is faster without the backbone being faster.
 
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{../results/figures/amdahl_predicted_vs_measured.pdf}
+\begin{figure*}[t]
+\includegraphics[width=0.8\textwidth]{../results/figures/amdahl_predicted_vs_measured.pdf}
 \caption{End-to-end speedup predicted by Amdahl's law against measured speedup, relative to matched FP16 (left) and
 production FP16 (right)}
 \label{fig:f2}
-\end{figure}
+\end{figure*}
 
 Table~\ref{tab:t2} lists the outcome of each observation for every configuration. The observations are as follows:
 \begin{enumerate}
 \item E1 is not confirmed in any configuration. At FP4, the Amdahl prediction matches the measured speedup to within
 1.02\%, far from the 15\% threshold. Thus, the backbone speedup alone determines the end-to-end result.
-\item E2 is not confirmed. The dominant stage at FP4 is the same as at \fpstar. It is the backbone for PointPillars on
+\item E2 is not confirmed. We observed that the dominant stage at FP4 is the same as at \fpstar. It is the backbone for PointPillars on
 KITTI, SECOND and DSVT, and the head with NMS for PointPillars on nuScenes. The bottleneck does not migrate, since there
 is no backbone speedup for it to migrate from.
 \item E3 is not supported. On PointPillars, NMS latency varies by 22.2\% (KITTI) and 80.6\% (nuScenes) across the
-tiers, because it depends on how many boxes each tier detects. On SECOND and DSVT, NMS latency is stable (9.4\% and
-4.0\%), but its share of the frame falls at FP4.
-\item E4 holds as a negative result. E1 and E2 give the same outcome across all three contrasts, and only the latency
-part of E3 differs for the CNN-density and architecture contrasts. This shows that the bottleneck stays in place for
+tiers, because it depends on how many boxes each tier detects. On SECOND and DSVT, we found NMS latency to be stable (9.4\%
+and 4.0\%), but its share of the frame falls at FP4.
+\item E4 is confirmed for E1 and E2, which give the same outcome across all three contrasts. Only the latency part of
+E3 differs, for the CNN-density and architecture contrasts. This shows that the bottleneck stays in place for
 sparse and dense CNNs, for both datasets and for the transformer backbone.
 \end{enumerate}
 
@@ -202,7 +202,7 @@ with \fpstar\ and ``production'' with production FP16}
 \resizebox{\textwidth}{!}{\input{../results/tables/master_observations_table.tex}}
 \end{table*}
 
-FP4 also costs accuracy against \fpstar\ on the full validation splits. It loses 0.85 points of Car 3D AP$_{R11}$ at
+We also measured the accuracy cost of FP4 against \fpstar\ on the full validation splits. FP4 loses 0.85 points of Car 3D AP$_{R11}$ at
 moderate difficulty on PointPillars, 5.77 points on SECOND and 1.58 points on DSVT, and 5.46 mAP points on nuScenes.
 INT8 accuracy collapses on PointPillars, by 32.05 points on KITTI and 41.64 mAP points on nuScenes. We report this
 collapse as measured, since every tier is calibrated once on frozen training frames and not tuned afterwards.
