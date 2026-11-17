@@ -45,7 +45,7 @@ FP16/FP4 endpoints, as below.
 |---|---|---|---|
 | F1 | `stage_share_by_precision.pdf` | Stacked bar: each stage's % time-share, one panel per config (4 panels), one bar per precision tier within each | Central figure — the bottleneck does not migrate (dominant stage unchanged), backs E2/E3, all configs |
 | F2 | `amdahl_predicted_vs_measured.pdf` | Line/scatter: Amdahl-predicted vs. measured end-to-end speedup, across precision tiers, all 4 configs overlaid (color=config) | **E1 — most important figure in the paper** |
-| F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), (c) safety-violation count over time; PointPillars/KITTI | §6 — the robustness evidence, covering points 1/3/4/7 |
+| F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), PointPillars/KITTI. Panel (c), safety count over time, dropped 2026-11-17: every count is 0 and per-frame counts were not stored; the count is in T4 | §6 — the robustness evidence, covering points 1/3/4/7 |
 | F7 | `fp4_breakeven_by_width.pdf` | Log-log scatter: FP4 (pack+GEMM) speedup over FP16* vs. GEMM output width N; every LiDAR backbone GEMM shape (color=config), held-out shapes, pre-declared roofline model lines | **Headline (added 2026-11-16, Sameer: "Make idea 1 the headline")** — FP4 break-even is set by layer width; LiDAR layers sit below it |
 
 ## Tables (6 committed)

@@ -4,15 +4,18 @@
 % actual acceleration"); Fuengfusin et al. arXiv:2601.12638 (TensorRT engines on Orin and RTX 4070Ti, whole-engine and
 % per-layer latency only, no shape analysis); MR-GPTQ/QuTLASS arXiv:2509.23202 (Blackwell FP4 kernels for LLMs);
 % Fishman et al. arXiv:2605.06067 (GB200 single-layer NVFP4 width sweep, no crossover stated).
+% 2026-11-17 recheck: LiDAR-PTQ reports whole-model latency only (Jetson AGX Orin, runtime not named), no stage
+% breakdown, no shape analysis. MR-GPTQ/QuTLASS (B200 and RTX 5090) sweeps batch on one LLM layer and notes little
+% to no improvement at small batch, no crossover stated (P). These four cells rest on summarized, not verbatim, text.
 \begin{tabular}{lcccccc}
 \toprule
 Work & LiDAR 3D & Timed low-bit & 4-bit & Stage & Shape or & Blackwell \\
  & detection & kernels & & breakdown & break-even & GPU \\
 \midrule
-LiDAR-PTQ & Y & Y & -- & ? & ? & -- \\
+LiDAR-PTQ & Y & Y & -- & -- & -- & -- \\
 Point4bit & Y & -- & Y & -- & -- & -- \\
 Fuengfusin et al. & Y & Y & -- & -- & -- & -- \\
-MR-GPTQ / QuTLASS & -- & Y & Y & -- & ? & Y \\
+MR-GPTQ / QuTLASS & -- & Y & Y & -- & P & Y \\
 Fishman et al. & -- & Y & Y & -- & P & Y \\
 Our study & Y & Y & Y & Y & Y & Y \\
 \bottomrule

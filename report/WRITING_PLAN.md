@@ -56,6 +56,13 @@ Approved by Sameer 2026-11-17 ("I agree with all 4"). Style source: `AUTHOR_WRIT
 8. Energy (0.25-0.5): prose.
 9. Conclusion (0.5): recap with headline numbers, implication, Limitations and Future Work list, closing paragraph.
 
+## Control-section framing (Sameer, 2026-11-17)
+
+Downstream knobs have almost no latency headroom (at most 0.09 ms, below every learner's overhead), but the score
+threshold is an accuracy lever worth 3-4 mAP points (26 at INT8) for about 0.3 ms. The controller objective penalized
+only drops relative to CPU@0.5, which turned out to be the less accurate baseline, so it missed this. State that
+openly. No re-run with an accuracy-aware reward; list it as future work.
+
 ## Iteration chains (true only, at most one per section)
 
 1. M break-even hypothesis falsified, which led to N and a pre-declared held-out test.
