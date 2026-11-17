@@ -1857,6 +1857,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — Full-pipeline clock check and paper integration (R2-R7) done (awaiting Sameer's read).** Sameer: "Do
+  all of these, the run first". PP KITTI full pipeline, 12 frames, 6 locked clocks: production FP16, FP16* and FP4 all
+  minimize GPU + CPU energy at 1,600 MHz, saving 16.6/18.6/25.8% vs 3,090 MHz at 1.20-1.32x latency; FP4 is 1.31-1.46x
+  FP16* at every clock (`experiments/phase_b/2026-11-17-clock-pipeline/README.md`). Report: fused-FP4 subsection 5.5
+  (X1 falsified, break-even moves; DSVT FFN block B1 falsified), controller speed paragraph, clock results in Section
+  7, new Discussion, methodology and results lists turned into prose, signposts on major sections only, BibTeX with
+  ACM-Reference-Format (4 entries keep "and others"), in-figure titles removed from F4 and F7, DRAFT/pending macros
+  removed. 9 pages, 0 overfull boxes or undefined references.
+
 - **2026-11-17 — Clock pilot: C1 no-go (awaiting Sameer).** For the current unfused FP4 path, FP4's energy-optimal
   graphics clock matches or is near FP16*'s in all 4 configurations (0.0-8.4% cost of swapping optima, < 10%), so the
   precision-aware clock controller is dropped per the pre-declared rule. Fused FP4 would cross 10% in 2 of 4 (not the

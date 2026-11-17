@@ -1,0 +1,11 @@
+PointPillars/KITTI full pipeline, 12 sweep frames x 2 passes; per-frame means
+GPU+CPU energy above idle (mJ) / wall median latency (ms); idle GPU W; * = energy optimum
+  fp16          1200: 258.7 /10.77ms  1600: 222.9*/ 9.29ms  2000: 236.6 / 8.46ms  2400: 250.1 / 7.93ms  2800: 268.5 / 7.76ms  3090: 267.1 / 7.76ms
+                saving at optimum vs 3090 MHz: 16.6%; latency x1.20
+  fp16_matched  1200: 431.5 /16.66ms  1600: 395.0*/13.88ms  2000: 424.4 /12.21ms  2400: 425.2 /11.12ms  2800: 476.4 /10.76ms  3090: 485.3 /10.87ms
+                saving at optimum vs 3090 MHz: 18.6%; latency x1.28
+  fp4           1200: 592.4 /20.29ms  1600: 517.0*/16.36ms  2000: 576.9 /14.24ms  2400: 616.7 /12.86ms  2800: 694.8 /12.34ms  3090: 696.7 /12.36ms
+                saving at optimum vs 3090 MHz: 25.8%; latency x1.32
+  idle GPU W: 1200:60.3  1600:61.0  2000:61.2  2400:63.0  2800:66.7  3090:66.7
+FP4 vs FP16* energy ratio at each clock: 1200:1.37  1600:1.31  2000:1.36  2400:1.45  2800:1.46  3090:1.44
+FP4 at FP16*'s optimum (1600) vs its own (1600): 0.0% more

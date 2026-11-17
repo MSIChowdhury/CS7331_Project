@@ -103,3 +103,9 @@ Each pass ends with a build, the style audit and a stop for review, as before.
 3. **Title:** keep the question form, or switch to a declarative title, since the style guide avoids questions. A
    candidate is "Layer Width Decides: Why Unfused FP4 Slows LiDAR 3D Detection on Blackwell GPUs".
 4. **T3 ablation rows:** move the 3 kernel-TQL ablation rows out of T3 (to T4 or the text). Recommended: yes.
+
+## Status (2026-11-17)
+R1-R6 done and R7 checks run: build clean (9 pages, 0 overfull boxes, 0 undefined references), style audit clean,
+new numbers traced to their experiment summaries, full-page visual check. Added content: Section 5.5 (fused FP4),
+the controller speed paragraph, clock results in Section 7, and the Discussion. Four bibliography entries keep
+"and others" until their author lists are checked against the papers. Awaiting Sameer's read before submission.

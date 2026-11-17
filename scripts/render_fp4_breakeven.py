@@ -103,8 +103,6 @@ def main():
     ax.tick_params(colors=INK_2, labelsize=8)
     ax.set_xlabel("GEMM output width N (output channels)", color=INK_2, fontsize=8.5)
     ax.set_ylabel("FP4 (pack + GEMM) speedup over FP16*", color=INK_2, fontsize=8.5)
-    ax.set_title("Unfused FP4 pays off only on wide layers; LiDAR backbone layers are narrow", color=INK, fontsize=10,
-                 loc="left", weight="bold")
     handles = [Line2D([], [], ls="", marker=CONFIG_STYLE[c][1], color=CONFIG_STYLE[c][0], ms=6, label=CONFIG_STYLE[c][2])
                for c in CONFIGS]
     handles += [Line2D([], [], ls="", marker="o", color=INK, ms=6, label="Held-out, K=1152"),

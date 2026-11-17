@@ -131,7 +131,7 @@ def f4():
         a.fill_between(x, np.clip(m - sd, 1e-3, None), m + sd, color=color, alpha=.2, lw=0)
     a.axhline(TOL, color="k", ls="--", lw=.8, label=f"Tolerance ({TOL} Q-units)")
     a.set_yscale("log"); a.set_xlabel("Pretraining updates"); a.set_ylabel("Largest later |change in Q|")
-    a.set_title("(a) Estimate stability, mean ± sd over 5 seeds", fontsize=8); a.legend(fontsize=6.5, frameon=False)
+    a.legend(fontsize=6.5, frameon=False)
     sig, ks = sorted({float(r["sigma"]) for r in sens}), sorted({int(r["k"]) for r in sens})
     grid = np.array([[st.mean(float(r["mean_latency_ms"]) for r in sens if float(r["sigma"]) == s and int(r["k"]) == k)
                       for k in ks] for s in sig])
@@ -143,7 +143,6 @@ def f4():
                    color="white" if grid[i, j] > grid.mean() else "black")
     b.set_xticks(range(len(ks)), ks); b.set_yticks(range(len(sig)), sig)
     b.set_xlabel("Neighbours k"); b.set_ylabel(r"Bandwidth $\sigma$")
-    b.set_title("(b) Validation latency (ms), mean over ε", fontsize=8)
     for ax in (a, b):
         ax.tick_params(labelsize=7); ax.xaxis.label.set_size(8); ax.yaxis.label.set_size(8)
     fig.tight_layout()
