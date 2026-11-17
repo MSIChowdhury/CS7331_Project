@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**
-**Last updated:** 2026-11-16 (FP4 width break-even confirmed on held-out shapes; F7)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **controller traces: FP4 done, FP16/BF16/FP8/INT8 running (started 2026-11-17)**
+**Last updated:** 2026-11-17 (FP4 controller diagnosis; remaining controller traces running)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1820,6 +1820,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+- **2026-11-17 — FP4 controller diagnosis; remaining traces approved at ~10 GPU-hours.** Host hard-stopped
+  2026-11-16T07:10:57Z (journal ends mid-stream, no Xid/OOM/thermal lines; cause unknown) during FP4 controller_test at
+  166/500 frames; partial run kept as fp4-controller_test.interrupted-2026-11-16, FP4 test re-run and passed (83 min).
+  Sameer: "Look into the Q learner result first", then "Do both of them with the 30 min one first". FP4-only evaluation
+  (experiments/phase_c/2026-11-17-fp4-controller-diagnosis/): kernel Q 12.395 vs fixed 12.083 ms, of which 0.23 ms is
+  controller overhead; per-frame oracle headroom 0.096 ms; Q estimates cannot resolve the ~1 Q-unit gap even on
+  noise-free latencies; no code bug; 0 safety and 0 accuracy violations. Learner tuning not pursued (new scope, cannot
+  beat the overhead at FP4). Sameer then approved the remaining 12 trace runs (FP16/BF16/FP8/INT8) at ~10 GPU-hours,
+  above the 8.8 h estimate (test role is 500 frames x 7 settings); started 2026-11-17T04:41Z.
 
 - **2026-11-16 — Q-learning autotuner build started; 8.8 GPU-hour trace collection approved.** Sameer: "Yes" (build
   TQL now on PP KITTI), then chose "All 5 tiers, ~8.8 h". Built src/autotuner/{env,learners,reference}.py (trace-driven
