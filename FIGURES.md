@@ -30,17 +30,22 @@ The figure/table catalog and four-config panel count are unchanged.
 
 **2026-11-08 T5 rendering:** T5 adds the matched FP16 baselines (FP16*) beside each family under D1, and reports profiled kernel time only as context (never latency). Roofline bound is left for interpretation, with no automatic claim. No item is added.
 
+**2026-11-17 report revision (Sameer: "I agree with all 4"):** F3, F5 and the replay T6 are dropped with replay
+and the cross-config transfer test (STATUS.md Decisions Log, 2026-11-17). F4 loses panel (d), since memory size was
+never varied. T3 covers PointPillars/KITTI only and drops the TensorRT-default column, which was never run. F1 now
+evidences that the bottleneck does not migrate. A new T6 compares related work in one small table, reusing the
+proposal's literature-gap table; it summarizes literature and adds no experiment. Energy stays in prose at the
+FP16/FP4 endpoints, as below.
+
 **2026-11-05 matched-baseline rendering:** under decision D1 and the A5 latency rule, F1 also shows each separately measured matched FP16 (FP16*) beside its backend family, and F2 has a matched panel and a production panel. No figure or table is added.
 
-## Figures (6 committed)
+## Figures (4 committed)
 
 | ID | File | Shows | Evidence for |
 |---|---|---|---|
-| F1 | `stage_share_by_precision.pdf` | Stacked bar: each stage's % time-share, one panel per config (4 panels), one bar per precision tier within each | Central figure — bottleneck migration, backs E2/E3, all configs |
+| F1 | `stage_share_by_precision.pdf` | Stacked bar: each stage's % time-share, one panel per config (4 panels), one bar per precision tier within each | Central figure — the bottleneck does not migrate (dominant stage unchanged), backs E2/E3, all configs |
 | F2 | `amdahl_predicted_vs_measured.pdf` | Line/scatter: Amdahl-predicted vs. measured end-to-end speedup, across precision tiers, all 4 configs overlaid (color=config) | **E1 — most important figure in the paper** |
-| F3 | `autotuner_behavior_and_drops_over_sequence.pdf` | 2-panel: (a) which config the rule-based/kernel-TQL autotuner selects per frame across a KITTI sequence, backbone precision annotated; (b) frame-drop events aligned on the same time axis (real-time replay) — shows whether autotuner reactions prevent drops or lag behind them | §6/§7 — shows the autotuner reacting to real conditions AND the closed-loop consequence of that reaction |
-| F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), (c) safety-violation count over time, (d) Q-estimate stability vs. memory size (robustness pt. 7) | §6 — the robustness evidence, covering points 1/3/4/7 |
-| F5 | `cross_config_transfer.pdf` | Bar chart: Q-table trained on Config 1, evaluated (no retraining) on Configs 1/2a/2b/2c (incl. CNN-to-transformer) — reward or oracle-gap %, one bar per config | §6 — the transfer test (robustness point 6) |
+| F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), (c) safety-violation count over time; PointPillars/KITTI | §6 — the robustness evidence, covering points 1/3/4/7 |
 | F7 | `fp4_breakeven_by_width.pdf` | Log-log scatter: FP4 (pack+GEMM) speedup over FP16* vs. GEMM output width N; every LiDAR backbone GEMM shape (color=config), held-out shapes, pre-declared roofline model lines | **Headline (added 2026-11-16, Sameer: "Make idea 1 the headline")** — FP4 break-even is set by layer width; LiDAR layers sit below it |
 
 ## Tables (6 committed)
@@ -49,10 +54,10 @@ The figure/table catalog and four-config panel count are unchanged.
 |---|---|---|
 | T1 | `fp16_baseline_reproduction.tex` | Published vs. measured accuracy (dataset-native metric), all 4 configs, delta |
 | T2 | `master_observations_table.tex` | E1 (Amdahl gap %), E2 (bottleneck identity FP16 vs. FP4), E3 (NMS share growth), E4 (cross-config consistency) — one row per config per observation, threshold, measured value, confirmed? |
-| T3 | `autotuner_effectiveness_table.tex` | No-autotuner / uniform-only / rule-based / plain-EMA-TQL / kernel-TQL / oracle / OpenPCDet-default / TensorRT-default — latency, mAP delta, deadline-compliance rate, per config, per precision tier |
+| T3 | `autotuner_effectiveness_table.tex` | PointPillars/KITTI only: fixed (no autotuner) / rule-based / plain-table TQL / kernel-TQL / hindsight reference / OpenPCDet default (gpu@0.1) — latency (frame time and controller overhead separately), mAP delta, deadline compliance, per precision tier |
 | T4 | `qlearning_robustness_table.tex` | Multi-seed mean±std for key metrics; oracle-gap %; safety-violation raw count; hyperparameter sensitivity (sigma/k/epsilon) numeric backing for F4; convergence checkpoint; explicit plain-EMA vs. kernel-weighted comparison (oracle-gap and convergence speed side by side) |
 | T5 | `hpc_counter_summary.tex` | perf (cache-miss rate, IPC) for CPU stages + Nsight Compute (SM/DRAM throughput %, roofline bound) for GPU backbone, per precision tier — explains E1's gap mechanistically |
-| T6 | `realtime_replay_results.tex` | Frame-drop rate: no-autotuner / rule-based / plain-EMA-TQL / kernel-TQL / oracle, per precision tier, Config 1 at minimum — the closed-loop-relevance validation (§7), separate from batch-mode T3 |
+| T6 | `related_work_comparison.tex` | Related-work comparison: LiDAR detector, real low-bit kernels timed, 4-bit, pipeline stage breakdown, shape/break-even analysis, Blackwell; one row per work, "Our study" last; unverified cells marked |
 
 ## Explicitly Not Separate Figures (kept in CSVs / prose only)
 
@@ -74,7 +79,7 @@ relationship claims and tables for value comparisons.
 
 ## Completion Tracker (mirror in `STATUS.md`)
 
-**Note on going from 5 to 6 tables:** T6 (real-time replay) is a
+**Note (superseded 2026-11-17, replay dropped):** T6 (real-time replay) is a
 deliberate, justified addition — it's the specific evidence that
 elevates this project from pure offline characterization toward
 closed-loop relevance for the IROS submission. Not scope creep;
@@ -84,6 +89,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 3/6   Tables: 3/6   Total: 6/12
+Committed — Figures: 3/4 (F1 F2 F7; F4 pending)   Tables: 3/6 (T1 T2 T5; T3 T4 T6 pending)   Total: 6/10
 Stretch — F6: 0/1
 ```
