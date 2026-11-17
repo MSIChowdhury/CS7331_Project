@@ -3,7 +3,7 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **Phase C closed 2026-11-17 (PP KITTI controller results accepted; replay and transfer dropped)**
-**Last updated:** 2026-11-17 (Phase C closed; literature check next)
+**Last updated:** 2026-11-17 (literature check; report retitled and related work updated)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1824,6 +1824,19 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+- **2026-11-17 — Literature check; report title and related-work edits.** Sameer: "Make the three edits and use your
+  title". New title: "When Does FP4 Pay Off? Layer-Width Break-Even for LiDAR 3D Detection on Blackwell GPUs".
+  Found and cited: Point4bit (NeurIPS 2025; W4A4 accuracy on voxel detectors, V100, "not yet realized actual
+  acceleration") replaces "LiDAR-PTQ calls 4-bit an open problem"; Fuengfusin et al. arXiv:2601.12638 (TensorRT
+  PointPillars FP16/INT8 on Orin and 4070Ti; extra FP16 layers slow the engine via quantize/dequantize, INT8 slower
+  than FP16 on 3/23 layers, no shape analysis); Fishman et al. arXiv:2605.06067 (GB200 single-layer sweep, NVFP4 benefit
+  grows with width, small widths blamed on Python/launch fixed costs, no crossover stated). Contribution reworded:
+  the width trend and unfused-cast cost are known; ours is the measured and predicted break-even and the first
+  measured FP4 latency on LiDAR detectors. Checked, not threats: Blackwell microbenchmarking arXiv:2512.02189 (B200,
+  no shape sweep), SharQ arXiv:2606.26587 and Disaggregated Quantization arXiv:2609.26333 (fused LLM FP4), llama.cpp
+  PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
+  blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
 - **2026-11-17 — Phase C closed on PP KITTI; replay and cross-config transfer dropped.** Sameer: "go with 1, skip
   replay and contention check". (1) The 5-tier PP KITTI controller evaluation (1d58a9e) is accepted as the T3/T4

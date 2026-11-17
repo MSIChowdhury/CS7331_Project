@@ -10,7 +10,7 @@
 \newcommand{\fpstar}{FP16$^*$}
 
 \begin{document}
-\title{Narrow Layers Defeat Unfused FP4: Backbone Quantization in LiDAR 3D Detection Pipelines on Blackwell GPUs}
+\title{When Does FP4 Pay Off? Layer-Width Break-Even for LiDAR 3D Detection on Blackwell GPUs}
 \author{MD Sameer Iqbal Chowdhury}
 \affiliation{\institution{CS7331 High-Performance Computing} \country{USA}}
 
@@ -45,8 +45,9 @@ frames each), measured end-to-end speedup tracks the Amdahl prediction to within
 by more than 1.31$\times$, FP4 slows it in every configuration, and the dominant stage never changes.
 \item \textbf{Mechanism (Sec.~\ref{sec:fp4}).} The FP4 GEMMs are fast; the per-call activation packing is not. The FP4
 break-even is set by GEMM output width $N$, not by row count $M$; a pre-declared roofline model predicts it on held-out
-shapes, and LiDAR backbones sit below it. To our knowledge no prior work measures this break-even or characterizes FP4
-on LiDAR detectors; that unfused activation quantization costs time is known~\cite{nvfp4blog,mrgptq}.
+shapes, and LiDAR backbones sit below it. That FP4 gains grow with layer width~\cite{normfp4} and that unfused activation
+quantization costs time~\cite{nvfp4blog,mrgptq} are known; to our knowledge no prior work measures where the break-even
+falls, predicts it, or measures FP4 latency on LiDAR detectors.
 \item \textbf{Control (Sec.~\ref{sec:control}).} The two downstream knobs (NMS placement, score threshold) can save at
 most 0.39\% of an FP4 PointPillars/KITTI frame.
 \end{itemize}
@@ -56,7 +57,10 @@ most 0.39\% of an FP4 PointPillars/KITTI frame.
 SECOND~\cite{second} uses a sparse 3D CNN before a 2D CNN; DSVT~\cite{dsvt} replaces the 3D backbone with a sparse voxel
 transformer. We use OpenPCDet~\cite{openpcdet} implementations on KITTI~\cite{kitti} and nuScenes~\cite{nuscenes}.
 \textbf{Quantization.} Mixed-precision search (HAQ~\cite{haq}, HAWQ-V3~\cite{hawqv3}) chooses bit widths; LiDAR-PTQ~\cite{lidarptq}
-reports INT8 speedups for 3D detection on Jetson and calls 4-bit an open problem. We treat precision as an exogenous
+reports INT8 speedups for 3D detection on Jetson; Point4bit~\cite{point4bit} keeps W4A4 accuracy on voxel detectors but
+reports no measured 4-bit acceleration. A TensorRT study of PointPillars~\cite{mppillars} finds that adding FP16 layers to
+an INT8 engine slows it, attributed to quantize/dequantize conversions, and that INT8 is slower than FP16 on 3 of 23
+layers, without a shape analysis. We treat precision as an exogenous
 input and measure its pipeline effect. \textbf{FP4.} NVFP4 stores E2M1 values with an E4M3 scale per 16 elements and an FP32
 tensor scale. NVIDIA notes that an unfused activation cast adds a pass through memory that erodes speedups on small
 layers~\cite{nvfp4blog}; QuTLASS/MR-GPTQ fuses it for LLMs and reports large Blackwell speedups~\cite{mrgptq}. LLM
@@ -224,7 +228,10 @@ FP4 for these detectors needs quantization fused into the producing kernel, or w
 \bibitem{haq} K. Wang, Z. Liu, Y. Lin, J. Lin, and S. Han. 2019. HAQ: Hardware-aware automated quantization with mixed precision. In \emph{CVPR}.
 \bibitem{hawqv3} Z. Yao et al. 2021. HAWQ-V3: Dyadic neural network quantization. In \emph{ICML}.
 \bibitem{lidarptq} S. Zhou et al. 2024. LiDAR-PTQ: Post-training quantization for point cloud 3D object detection. In \emph{ICLR}. arXiv:2401.15865.
-\bibitem{nvfp4blog} NVIDIA Research. Pushing intelligence to 4-bit. \url{https://research.nvidia.com/labs/eai/blogs/pushing-intelligence-to-4-bit/}.
+\bibitem{point4bit} J. Wang, Y. Wang, S. Zhao, and S. Zhou. 2025. Point4bit: Post training 4-bit quantization for point cloud 3D detection. In \emph{NeurIPS}.
+\bibitem{mppillars} N. Fuengfusin, K. Yoneda, and N. Suganuma. 2026. Mixed precision PointPillars for efficient 3D object detection with TensorRT. arXiv:2601.12638.
+\bibitem{normfp4} M. Fishman, B. Chmiel, R. Banner, D. Soudry, and B. Ginsburg. 2026. Normalized architectures are natively 4-bit. arXiv:2605.06067.
+\bibitem{nvfp4blog}NVIDIA Research. Pushing intelligence to 4-bit. \url{https://research.nvidia.com/labs/eai/blogs/pushing-intelligence-to-4-bit/}.
 \bibitem{mrgptq} V. Egiazarian et al. 2026. Bridging the gap between promise and performance for microscaling FP4 quantization. In \emph{ICLR}. arXiv:2509.23202.
 \bibitem{anytimelidar} A. Soyyigit, S. Yao, and H. Yun. 2022. Anytime-Lidar: Deadline-aware 3D object detection. In \emph{RTCSA}.
 \bibitem{valo} A. Soyyigit, S. Yao, and H. Yun. 2024. VALO: A versatile anytime framework for LiDAR-based object detection deep neural networks. In \emph{EMSOFT}. arXiv:2409.11542.
