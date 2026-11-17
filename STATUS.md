@@ -1857,6 +1857,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — Measured fused FP4 block and clock pilot approved; claims pre-declared.** Sameer: "Do it and run it
+  and show me" (recommendation: measure a real fused block, then a 15-minute clock pilot as go/no-go). Claims, fixed
+  before measuring: (B1) on DSVT's FFN block (LayerNorm, 192->384 + bias, GELU, 384->192 + bias, residual, LayerNorm)
+  at every recorded DSVT M, the fused FP4 block (activation packed once, first GEMM writes FP4 with bias + GELU in its
+  epilogue) is at least as fast as FP16* with cuBLASLt's own fused bias + GELU, and the unfused FP4 block is slower
+  than both. (C1) Clock pilot go/no-go: on the real backbone GEMM-path work for one forward, if running FP4 at
+  FP16*'s energy-optimal graphics clock costs at least 10% more energy than at FP4's own optimum (or vice versa), the
+  clock controller goes ahead (with a separate ask before the 6-10 GPU-hour traces); otherwise it is dropped.
+
 - **2026-11-17 — Controller speed fixes done; GPU-clock controller blocked on permissions (awaiting Sameer).**
   Sameer: "Do the speed fixes and your recommended steps". FastKernelQ (`src/autotuner/learners.py`) gives identical
   decisions (0/12,500 mismatches, plus a unit test) at 0.181 vs 0.304 ms/frame; overlapping decision and update with
