@@ -62,3 +62,16 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | Kernel overhead mean | 0.296 ms/frame | T3 |
 | FP4 diagnosis | hold-vs-hold sd 3.9 units; 52% at best setting with noise-free latencies | `experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md` |
 | Energy CIs | within +-0.02 (FP16*), +-0.06 (production) | `experiments/phase_b/2026-11-17-energy/summary.csv` |
+
+## Abstract, Sections 1, 2, 8 (W3 batch c)
+
+| Claim | Value | Source |
+|---|---|---|
+| KITTI sensor at 10 Hz, ~100 ms per frame | 10 Hz | KITTI paper [kitti] |
+| LiDAR-PTQ ~3x on Jetson AGX Orin | abstract "3x"; 26.01 -> 8.82 | arXiv:2401.15865 (2026-11-17 recheck) |
+| Point4bit W4A4 within ~1.6 mAP (CP-Voxel, VoxelNeXt), no acceleration realized | -1.48, -1.56; Sec. 7 | Point4bit NeurIPS 2025 PDF |
+| Fuengfusin et al. findings | Orin, RTX 4070Ti; FP16 layers slow INT8 engine; 3 of 23 layers | arXiv:2601.12638 |
+| MR-GPTQ/QuTLASS speedups | up to 3.6x B200, 6x RTX 5090 layer-wise vs FP16 | arXiv:2509.23202 abstract |
+| Fishman et al. | GB200 single-layer training; 3.3-3.6x over BF16 at largest; fixed costs at small widths | arXiv:2605.06067 Sec. 5.4 |
+| Neither learner recovers the headroom | table +0.062-0.116, kernel +0.350-0.376 ms vs fixed | T3 |
+| GEMM-only speedup on real shapes | 2.97-3.97x | prior draft Limitations; `experiments/phase_b/2026-11-16-fp4-breakeven/summary.txt` |

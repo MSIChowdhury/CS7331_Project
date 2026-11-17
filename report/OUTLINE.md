@@ -79,7 +79,7 @@ is an accuracy lever.
 ### 6 Downstream Control and Its Limits
 - Knobs and policies as a numbered list; trace-driven evaluation, held-out roles.
 - Iteration chain 3 (rule moved NMS to GPU -> calibration showed CPU faster -> corrected; never moves).
-- "Table 3 lists..." results: latency headroom at most 0.09 ms, below every learner's overhead; learners slower but
+- "Table 3 lists..." results: latency headroom at most 0.09 ms, not recovered by either learner; learners slower but
   1.1-4.3 points more accurate; OpenPCDet default 0.28-0.39 ms slower and 3.0-4.2 points more accurate.
 - Iteration chain 4 compressed into the diagnosis (overhead + resolution).
 - "Table 4 and Figure 4 show..." robustness; transfer test not run, stated.

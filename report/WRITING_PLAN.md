@@ -58,7 +58,7 @@ Approved by Sameer 2026-11-17 ("I agree with all 4"). Style source: `AUTHOR_WRIT
 
 ## Control-section framing (Sameer, 2026-11-17)
 
-Downstream knobs have almost no latency headroom (at most 0.09 ms, below every learner's overhead), but the score
+Downstream knobs have almost no latency headroom (at most 0.09 ms, and neither learner recovered any of it; corrected 2026-11-17: plain-table overhead 0.042 ms is below the FP4 headroom), but the score
 threshold is an accuracy lever worth 3-4 mAP points (26 at INT8) for about 0.3 ms. The controller objective penalized
 only drops relative to CPU@0.5, which turned out to be the less accurate baseline, so it missed this. State that
 openly. No re-run with an accuracy-aware reward; list it as future work.
