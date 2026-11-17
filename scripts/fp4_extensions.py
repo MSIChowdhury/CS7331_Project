@@ -207,15 +207,17 @@ def check(args):
         if s <= 1:
             below.append(key)
         lines.append(f"  M,N,K={key:18s} fused predicted {predicted:.2f}x measured {s:.2f}x | unfused measured {u:.2f}x")
+    from scripts.render_fp4_breakeven import GEMMS_PER_FORWARD  # same per-forward accounting as pipeline_link.txt
     calls = real_calls()
     weighted = {}
     for config, counter in calls.items():
+        forwards = sum(counter.values()) / GEMMS_PER_FORWARD[config]
         usable = {f"{m},{n},{k}": cnt for (m, n, k), cnt in counter.items() if n % 32 == 0}
         t = lambda name: sum(cnt * med([r[name]["cuda_median_ms"] for r in measured[key]]) for key, cnt in usable.items())
         weighted[config] = {"fused": t("fp16_mm") / t("fp4_fused"), "unfused": t("fp16_mm") / t("fp4_pack_gemm"),
                             "gemm_only": t("fp16_mm") / t("fp4_gemm"),
-                            "fused_minus_fp16_ms_per_forward": (t("fp4_fused") - t("fp16_mm")) / 5,
-                            "unfused_minus_fp16_ms_per_forward": (t("fp4_pack_gemm") - t("fp16_mm")) / 5}
+                            "fused_minus_fp16_ms_per_forward": (t("fp4_fused") - t("fp16_mm")) / forwards,
+                            "unfused_minus_fp16_ms_per_forward": (t("fp4_pack_gemm") - t("fp16_mm")) / forwards}
     x2 = {}
     for run in runs:
         for e in run["x2"]:
@@ -229,7 +231,7 @@ def check(args):
            f"X1 (1) fused S > 1 on {sum(signs)}/{len(signs)} decided points: {'pass' if c1 else 'FAIL'}"
            + (f" (at or below 1: {', '.join(below)})" if below else ""),
            f"X1 (2) median ratio error {math.exp(med(ratios)):.3f} (<= {c['median_ratio_error']}): {'pass' if c2 else 'FAIL'}",
-           "X1 call-weighted over the real LiDAR GEMMs (5 frames; N % 32 != 0 excluded):",
+           "X1 call-weighted over the real LiDAR GEMMs (5 frames; N % 32 != 0 excluded; per forward as pipeline_link.txt):",
            *[f"  {k:22s} fused {v['fused']:.2f}x, unfused {v['unfused']:.2f}x, GEMM only {v['gemm_only']:.2f}x; "
              f"per forward fused {v['fused_minus_fp16_ms_per_forward']:+.2f} ms, unfused {v['unfused_minus_fp16_ms_per_forward']:+.2f} ms vs FP16*"
              for k, v in weighted.items()],

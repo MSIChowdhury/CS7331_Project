@@ -1857,6 +1857,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — FP4 extensions X1-X3 measured (3 runs); X1 falsified as stated (awaiting Sameer).** Fused NVFP4
+  output wins on 70/112 decided points, not all (loses at K <= 256 with narrow N and DSVT N = K = 192; model ratio
+  error 1.94 vs 1.25 because the epilogue cost is not modelled): the break-even moves from N ~436-859 to ~100-250 at
+  K = 256 rather than disappearing. Call-weighted over real LiDAR GEMMs fused FP4 is 2.38-3.13x FP16* (unfused
+  0.43-0.48x); projected backbone 0.93-1.11x FP16* (1.12-1.20x if the unexplained remainder vanished). X2 confirmed
+  (0.37-0.46x -> 0.56-0.63x, below 1). X3 confirmed analytically (< 0.05%). Chain check 9.5% (one NVFP4 rounding).
+  `experiments/phase_b/2026-11-17-fp4-extensions/README.md`.
+
 - **2026-11-17 — Novelty extensions approved and pre-declared.** Sameer: "Do your recommendations in the order you
   suggested and run it and show me", after the literature check (no published FP4 latency for LiDAR detectors; fused
   NVFP4 output exists in CUTLASS 79b/QuTLASS for LLMs only; no Blackwell FP4/FP8 sparse conv). Order: (1) X1 fused

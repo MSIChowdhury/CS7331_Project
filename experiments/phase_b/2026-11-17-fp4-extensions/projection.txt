@@ -1,0 +1,6 @@
+Projected backbone with fused FP4 GEMMs (per forward). FP16* + fused GEMM-path delta + the part of the measured
+FP4 slowdown that the unfused GEMM path does not explain (kept, since fusion is not shown to remove it).
+  pointpillars_kitti     FP16* 4.81 | unfused FP4 6.60 (0.73x) | fused projected 4.66 (1.03x), if the remainder also vanished 4.13 (1.17x) | unexplained remainder +0.53
+  second_kitti           FP16* 10.54 | unfused FP4 14.09 (0.75x) | fused projected 9.52 (1.11x), if the remainder also vanished 8.97 (1.17x) | unexplained remainder +0.54
+  pointpillars_nuscenes  FP16* 4.52 | unfused FP4 7.23 (0.63x) | fused projected 4.84 (0.93x), if the remainder also vanished 3.78 (1.20x) | unexplained remainder +1.07
+  dsvt_kitti             FP16* 36.82 | unfused FP4 45.15 (0.82x) | fused projected 33.26 (1.11x), if the remainder also vanished 32.85 (1.12x) | unexplained remainder +0.41
