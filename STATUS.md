@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **controller traces: FP4 done, FP16/BF16/FP8/INT8 running (started 2026-11-17)**
-**Last updated:** 2026-11-17 (FP4 controller diagnosis; remaining controller traces running)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **controller traces complete (15/15); 5-tier controller evaluation awaiting review 2026-11-17**
+**Last updated:** 2026-11-17 (controller traces complete; 5-tier controller evaluation)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1820,6 +1820,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+- **2026-11-17 — Controller traces complete; 5-tier controller evaluation run (awaiting Sameer's review).** All 15
+  trace runs passed (finished 10:38Z, ~6 h). Sameer: "Yes" to step 2. experiments/phase_c/2026-11-17-controller-
+  evaluation/ (5 seeds; validation chose kernel sigma 1.0, k 25, epsilon 0.02; table epsilon 0.05). On every tier
+  CPU@0.5 is the best eligible static setting and per-frame hindsight headroom is 0.006-0.096 ms (0.09-0.79%). Fixed
+  and rule tie; table Q is 0.06-0.12 ms and kernel Q 0.30-0.36 ms slower than fixed (kernel overhead ~0.28-0.31 ms;
+  frame time alone +0.05-0.08 ms). OpenPCDet default gpu@0.1 is 0.28-0.39 ms slower than fixed. 0 lookup violations,
+  0 deadline misses, 0 accuracy violations in 175 groups (largest drop 0.02 pp).
 
 - **2026-11-17 — FP4 controller diagnosis; remaining traces approved at ~10 GPU-hours.** Host hard-stopped
   2026-11-16T07:10:57Z (journal ends mid-stream, no Xid/OOM/thermal lines; cause unknown) during FP4 controller_test at
