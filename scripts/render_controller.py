@@ -17,10 +17,8 @@ import numpy as np
 EVAL = Path("experiments/phase_c/2026-11-17-controller-evaluation")
 TIERS = ("fp16", "bf16", "fp8", "int8", "fp4")
 TOL = 0.5  # scripts/controller_convergence.py
-POLICIES = [("fixed", "Fixed CPU@0.5 (no autotuner)"), ("rule", "Rule-based"), ("table_q", "Plain-table TQL"),
-            ("kernel_q", "Kernel TQL"), ("kernel_q_gamma0", r"Kernel TQL, $\gamma=0$"),
-            ("kernel_q_uniform", "Kernel TQL, uniform weights"),
-            ("kernel_q_no_stage_features", "Kernel TQL, no stage features")]
+POLICIES = [("rule", "Rule-based"), ("table_q", "Binned TQL"), ("kernel_q", "Kernel TQL")]
+ABLATIONS = ("kernel_q_gamma0", "kernel_q_uniform", "kernel_q_no_stage_features")  # reported in the text, not in T3
 f = lambda x: float(x) if x not in ("", None) else None
 
 
@@ -38,29 +36,29 @@ def load():
 def t3(rows, acc):
     fixed = {t: st.mean(f(r["mean_latency_ms"]) for r in rows[("fixed", t)]) for t in TIERS}
     fixed_map = {t: st.mean(acc[("fixed", t)]) for t in TIERS}
-    lines = [r"\begin{tabular}{l" + "r" * len(TIERS) + "rrr}", r"\toprule",
-             r" & \multicolumn{5}{c}{Mean latency (ms; rows below: change vs.\ fixed)} & Overhead & mAP change & Deadline \\",
-             "Policy & " + " & ".join(t.upper() for t in TIERS) + r" & (ms/frame) & (points) & met \\", r"\midrule"]
-    for key, name in POLICIES:
-        cells = []
-        for t in TIERS:
-            v = [f(r["mean_latency_ms"]) for r in rows[(key, t)]]
-            cells.append(f"{fixed[t]:.3f}" if key == "fixed" else f"{st.mean(v) - fixed[t]:+.3f}")
-        overhead = st.mean(f(r["decision_ms_mean"]) + f(r["update_ms_mean"]) for t in TIERS for r in rows[(key, t)])
-        change = [st.mean(acc[(key, t)]) - fixed_map[t] for t in TIERS]
-        misses = sum(int(f(r["deadline_misses"])) for t in TIERS for r in rows[(key, t)])
-        mchange = "0" if key == "fixed" else f"{min(change):+.2f} to {max(change):+.2f}"
-        lines.append(f"{name} & " + " & ".join(cells) + f" & {overhead:.3f} & {mchange} & {'100' if misses == 0 else '?'}\\% \\\\")
-    ref = []
-    for t in TIERS:  # undiscounted hindsight reference: frame time only, same frame orders as the fixed rows
-        fr = rows[("fixed", t)]
-        ref.append(st.mean(f(r["mean_latency_gap_to_undiscounted_reference_ms"]) for r in fr))
-    lines.append("Hindsight reference & " + " & ".join(f"{-g:+.3f}" for g in ref) + r" & -- & -- & 100\% \\")
-    dflt = [st.mean(f(r["mean_latency_ms"]) for r in rows[("openpcdet_default_gpu@0.1", t)]) - fixed[t] for t in TIERS]
-    dmap = [st.mean(acc[("openpcdet_default_gpu@0.1", t)]) - fixed_map[t] for t in TIERS]
-    dmiss = sum(int(f(r["deadline_misses"])) for t in TIERS for r in rows[("openpcdet_default_gpu@0.1", t)])
-    lines.append("OpenPCDet default (GPU@0.1) & " + " & ".join(f"{d:+.3f}" for d in dflt)
-                 + f" & 0 & {min(dmap):+.2f} to {max(dmap):+.2f} & {'100' if dmiss == 0 else '?'}\\% \\\\")
+    lines = [r"\begin{tabular}{l" + "r" * len(TIERS) + "rr}", r"\toprule",
+             r" & \multicolumn{5}{c}{Latency change against the fixed policy (ms)} & Controller & mAP change \\",
+             r"\cmidrule(lr){2-6}",
+             "Policy & " + " & ".join(t.upper() for t in TIERS) + r" & time (ms) & (points) \\", r"\midrule",
+             r"Fixed policy (absolute latency, ms) & " + " & ".join(f"{fixed[t]:.3f}" for t in TIERS) + r" & -- & -- \\", r"\midrule"]
+
+    def row(name, key, overhead=True):
+        delta = [st.mean(f(r["mean_latency_ms"]) for r in rows[(key, t)]) - fixed[t] for t in TIERS]
+        change = {t: st.mean(acc[(key, t)]) - fixed_map[t] for t in TIERS}
+        normal = [v for t, v in change.items() if t != "int8" or abs(v) < 10]
+        lo, hi = f"{min(normal):+.2f}", f"{max(normal):+.2f}"
+        mchange = lo if lo == hi else f"{lo} to {hi}"
+        if len(normal) < len(TIERS):  # INT8 accuracy collapses at the fixed threshold; keep its outlier visible
+            mchange += f" ({change['int8']:+.2f} at INT8)"
+        ovh = (f'{st.mean(f(r["decision_ms_mean"]) + f(r["update_ms_mean"]) for t in TIERS for r in rows[(key, t)]):.3f}'
+               if overhead else "--")
+        return f"{name} & " + " & ".join(f"{d:+.3f}" for d in delta) + f" & {ovh} & {mchange} \\\\"
+    lines += [row(name, key) for key, name in POLICIES]
+    ref = [st.mean(f(r["mean_latency_gap_to_undiscounted_reference_ms"]) for r in rows[("fixed", t)]) for t in TIERS]
+    lines.append("Offline oracle & " + " & ".join(f"{-g:+.3f}" for g in ref) + r" & -- & -- \\")
+    lines.append(row("OpenPCDet default", "openpcdet_default_gpu@0.1", overhead=False))
+    misses = sum(int(f(r["deadline_misses"])) for (k, _), rs in rows.items() for r in rs)
+    assert misses == 0, "caption states every policy met the deadline"
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines) + "\n"
 
@@ -109,10 +107,10 @@ def t4(rows, acc):
     cols["kernel_q"].append(f"{max(lat) - min(lat):.3f} ms over 27 settings")
     cols["table_q"].append(r"$\epsilon$ only (3 settings)")
     names = ["Latency vs.\\ fixed, with overhead (ms)", "Frame time vs.\\ fixed (ms)",
-             "Return gap to hindsight reference (\\%)", "Gap closure (range over tiers)", "Safety (lookup) violations",
+             "Return gap to offline oracle (\\%)", "Gap closure (range over tiers)", "Safety (lookup) violations",
              "Accuracy violations ($\\geq$1 point)", "Deadline misses", "Updates until Q estimates stabilize",
              "Largest second-half Q change", "Validation latency spread (sensitivity grid)"]
-    lines = [r"\begin{tabular}{lrr}", r"\toprule", r"Metric (5 seeds $\times$ 5 tiers) & Plain-table TQL & Kernel TQL \\", r"\midrule"]
+    lines = [r"\begin{tabular}{lrr}", r"\toprule", r"Metric (5 seeds $\times$ 5 tiers) & Binned TQL & Kernel TQL \\", r"\midrule"]
     lines += [f"{n} & {a} & {b} \\\\" for n, a, b in zip(names, cols["table_q"], cols["kernel_q"])]
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines) + "\n"
@@ -122,7 +120,7 @@ def f4():
     runs, _ = stabilization()
     sens = list(csv.DictReader((EVAL / "sensitivity.csv").open()))
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.6, 1]})
-    for learner, label, color in (("table_q", "Plain-table TQL", "#c05a2a"), ("kernel_q", "Kernel TQL", "#2a6fc0")):
+    for learner, label, color in (("table_q", "Binned TQL", "#c05a2a"), ("kernel_q", "Kernel TQL", "#2a6fc0")):
         seeds = [runs[(learner, s)] for s in range(5)]
         x = [u for u, _ in seeds[0]]
         y = np.array([[c if c is not None else np.inf for _, c in s] for s in seeds])

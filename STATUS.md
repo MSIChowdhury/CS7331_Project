@@ -1857,6 +1857,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — Final-paper revision; F2, T2 and T3 redesigned.** Sameer approved report/REVISION_PLAN.md with
+  affiliation "Department of Computer Science, Texas State University", signposts on major sections only, the
+  declarative title, and T3 ablation rows moved to the text. After R1 Sameer flagged printed Figure 2, Table 3 (T2) and
+  Table 5 (T3) as odd. F2: print-sized (7 in), per-panel axis ranges, no in-image titles or callout text, H1 cutoff in
+  the legend. T2: one row per configuration with plain stage names and paired matched/production values, H4 as a
+  footer row. T3: deadline column dropped (all met, asserted in the renderer), 3 kernel ablation rows moved to the text,
+  absolute fixed-policy latency in its own row, OpenPCDet INT8 outlier shown separately. E1-E4 renamed H1-H4
+  (definitions unchanged); plain-table TQL renamed binned TQL, hindsight reference renamed offline oracle.
+
 - **2026-11-17 — Phase C closed on PP KITTI; replay and cross-config transfer dropped.** Sameer: "go with 1, skip
   replay and contention check". (1) The 5-tier PP KITTI controller evaluation (1d58a9e) is accepted as the T3/T4
   results, reported as low headroom with controller overhead and frame time shown separately. (2) Real-time replay

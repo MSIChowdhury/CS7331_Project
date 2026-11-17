@@ -1,21 +1,13 @@
-\begin{tabular}{lllll}
+\begin{tabular}{lrlrrccc}
 \toprule
-Configuration & Obs. & Measured & Threshold & Confirmed? \\
+Configuration & Amdahl gap at & Dominant stage & NMS latency & NMS share change & \multicolumn{3}{c}{Confirmed} \\
+ & FP4 (\%) & (FP16$^*$ and FP4) & range (\%) & at FP4 (points) & H1 & H2 & H3 \\
 \midrule
-PointPillars / KITTI & E1 & Gap at FP4 +0.37\% matched; -0.01\% production & Gap $>$ 15\% at FP4 & No \\
-PointPillars / KITTI & E2 & backbone $\to$ backbone matched; production FP16 preprocess & Identity changes & No \\
-PointPillars / KITTI & E3 & NMS range/mean 22.2\%; share -1.00 pp matched, -4.60 pp production & Range $<$ 10\%; share rises (no cutoff) & Not supported (NMS latency varies) \\
-SECOND / KITTI & E1 & Gap at FP4 -0.07\% matched; -0.04\% production & Gap $>$ 15\% at FP4 & No \\
-SECOND / KITTI & E2 & backbone $\to$ backbone matched; production FP16 backbone & Identity changes & No \\
-SECOND / KITTI & E3 & NMS range/mean 9.4\%; share -1.20 pp matched, -3.65 pp production & Range $<$ 10\%; share rises (no cutoff) & Not supported (share fell) \\
-PointPillars / nuScenes & E1 & Gap at FP4 +0.93\% matched; +0.67\% production & Gap $>$ 15\% at FP4 & No \\
-PointPillars / nuScenes & E2 & head\_nms $\to$ head\_nms matched; production FP16 head\_nms & Identity changes & No \\
-PointPillars / nuScenes & E3 & NMS range/mean 80.6\%; share +0.11 pp matched, -0.80 pp production & Range $<$ 10\%; share rises (no cutoff) & Not supported (NMS latency varies) \\
-DSVT / KITTI & E1 & Gap at FP4 -0.04\% matched; -1.02\% production & Gap $>$ 15\% at FP4 & No \\
-DSVT / KITTI & E2 & backbone $\to$ backbone matched; production FP16 backbone & Identity changes & No \\
-DSVT / KITTI & E3 & NMS range/mean 4.0\%; share -0.38 pp matched, -2.15 pp production & Range $<$ 10\%; share rises (no cutoff) & Not supported (share fell) \\
-Contrast: CNN density & E4 & E1 same; E2 same; E3 latency differs & Report per contrast & Per contrast \\
-Contrast: Dataset & E4 & E1 same; E2 same; E3 latency same & Report per contrast & Per contrast \\
-Contrast: Architecture class & E4 & E1 same; E2 same; E3 latency differs & Report per contrast & Per contrast \\
+PointPillars / KITTI & +0.37 / -0.01 & Backbone & 22.2 & -1.00 / -4.60 & No & No & No \\
+SECOND / KITTI & -0.07 / -0.04 & Backbone & 9.4 & -1.20 / -3.65 & No & No & No \\
+PointPillars / nuScenes & +0.93 / +0.67 & Head + NMS & 80.6 & +0.11 / -0.80 & No & No & No \\
+DSVT / KITTI & -0.04 / -1.02 & Backbone & 4.0 & -0.38 / -2.15 & No & No & No \\
+\midrule
+\multicolumn{8}{l}{H4: H1 and H2 agree across all 3 contrasts; NMS latency (H3) differs for the CNN density and architecture contrasts} \\
 \bottomrule
 \end{tabular}

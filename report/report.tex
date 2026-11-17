@@ -206,25 +206,25 @@ Speed-of-Light throughput of the streaming multiprocessors (SM) and of DRAM of e
 of peak. Otherwise, it is memory-bound or compute-bound according to the higher of the two. CPU-side stages were
 profiled with \texttt{perf stat}, pinned to the same core with \texttt{taskset}.
 
-\subsection{Pre-Declared Observations}
-Before the sweep, we declared 4 observations, each with the condition that would confirm it:
+\subsection{Hypotheses}
+Before the sweep, we declared 4 hypotheses, each with the condition that would confirm it:
 \begin{enumerate}
-\item \textbf{E1 (Amdahl gap):} At FP4, the measured speedup of the whole pipeline falls more than 15\%
+\item \textbf{H1 (Amdahl gap):} At FP4, the measured speedup of the whole pipeline falls more than 15\%
 below the prediction of Amdahl's law, given the baseline backbone share and the measured backbone speedup.
-\item \textbf{E2 (bottleneck migration):} The dominant stage at FP4 differs from the dominant stage at \fpstar.
-\item \textbf{E3 (NMS share growth):} NMS latency varies by less than 10\% across the 5 tiers, while its share of the
+\item \textbf{H2 (bottleneck migration):} The dominant stage at FP4 differs from the dominant stage at \fpstar.
+\item \textbf{H3 (NMS share growth):} NMS latency varies by less than 10\% across the 5 tiers, while its share of the
 frame rises.
-\item \textbf{E4 (consistency):} E1 to E3 give the same outcome across the three contrasts of
+\item \textbf{H4 (consistency):} H1 to H3 give the same outcome across the three contrasts of
 Section~\ref{sec:config}.
 \end{enumerate}
-E1 to E3 together describe the expected story, in which a faster backbone moves the bottleneck to another stage. E4
+H1 to H3 together describe the expected story, in which a faster backbone moves the bottleneck to another stage. H4
 tests whether the outcome holds for LiDAR pipelines in general rather than for one detector.
 
 As we have described how the study was measured, in the next section, we present what the sweep found.
 
 \section{Bottleneck Behaviour Across Precision Tiers}\label{sec:char}
 In this section, we present the stage-level results of the 4 configurations at the 5 precision tiers, and test them
-against E1 to E4.
+against H1 to H4.
 
 Figure~\ref{fig:f1} shows the share of frame time taken by each stage, for every configuration and tier. We observed that
 BF16, FP8 and INT8 change end-to-end latency by at most 11\% against \fpstar, in either direction. No tier speeds up the
@@ -248,32 +248,34 @@ PointPillars on nuScenes at INT8, which sits above the prediction. Its collapsed
 process, so the frame is faster without the backbone being faster.
 
 \begin{figure*}[t]
-\includegraphics[width=0.8\textwidth]{../results/figures/amdahl_predicted_vs_measured.pdf}
-\caption{End-to-end speedup predicted by Amdahl's law against measured speedup, relative to matched FP16 (left) and
-production FP16 (right)}
+\includegraphics[width=\textwidth]{../results/figures/amdahl_predicted_vs_measured.pdf}
+\caption{End-to-end speedup predicted by Amdahl's law against measured speedup, relative to \fpstar\ (left) and
+production FP16 (right), for BF16, FP8, INT8 and FP4}
 \label{fig:f2}
 \end{figure*}
 
-Table~\ref{tab:t2} lists the outcome of each observation for every configuration. The observations are as follows:
+Table~\ref{tab:t2} lists the outcome of each hypothesis for every configuration. The outcomes are as follows:
 \begin{enumerate}
-\item E1 is not confirmed in any configuration. At FP4, the Amdahl prediction matches the measured speedup to within
+\item H1 is not confirmed in any configuration. At FP4, the Amdahl prediction matches the measured speedup to within
 1.02\%, far from the 15\% threshold. Thus, the backbone speedup alone determines the end-to-end result.
-\item E2 is not confirmed. We observed that the dominant stage at FP4 is the same as at \fpstar. It is the backbone for PointPillars on
+\item H2 is not confirmed. We observed that the dominant stage at FP4 is the same as at \fpstar. It is the backbone for PointPillars on
 KITTI, SECOND and DSVT, and the head with NMS for PointPillars on nuScenes. The bottleneck does not migrate, since there
 is no backbone speedup for it to migrate from.
-\item E3 is not supported. On PointPillars, NMS latency varies by 22.2\% (KITTI) and 80.6\% (nuScenes) across the
+\item H3 is not supported. On PointPillars, NMS latency varies by 22.2\% (KITTI) and 80.6\% (nuScenes) across the
 tiers, because it depends on how many boxes each tier detects. On SECOND and DSVT, we found NMS latency to be stable (9.4\%
 and 4.0\%), but its share of the frame falls at FP4.
-\item E4 is confirmed for E1 and E2, which give the same outcome across all three contrasts. Only the latency part of
-E3 differs, for the CNN-density and architecture contrasts. This shows that the bottleneck stays in place for
+\item H4 is confirmed for H1 and H2, which give the same outcome across all three contrasts. Only the latency part of
+H3 differs, for the CNN-density and architecture contrasts. This shows that the bottleneck stays in place for
 sparse and dense CNNs, for both datasets and for the transformer backbone.
 \end{enumerate}
 
 \begin{table*}[t]
-\caption{Outcome of the pre-declared observations E1 to E4 for each configuration and contrast. ``Matched'' compares
-with \fpstar\ and ``production'' with production FP16}
+\caption{Outcome of hypotheses H1 to H4 for each configuration. Paired values are against \fpstar\ and against
+production FP16. The Amdahl gap is the measured speedup's shortfall from the prediction, and the NMS latency range is
+its spread across the 5 precisions relative to the mean}
 \label{tab:t2}
-\resizebox{\textwidth}{!}{\input{../results/tables/master_observations_table.tex}}
+\small\centering
+\input{../results/tables/master_observations_table.tex}
 \end{table*}
 
 We also measured the accuracy cost of FP4 against \fpstar\ on the full validation splits. FP4 loses 0.85 points of Car 3D AP$_{R11}$ at
@@ -389,14 +391,13 @@ holds the precision tier, the latency and post-processing share of the previous 
 frame and the current setting. The reward is the negative frame latency, with penalties for an accuracy drop of 1 point
 or more and for missing the 100\,ms deadline of a 10\,Hz sensor. We compared the following policies:
 \begin{enumerate}
-\item \textbf{Fixed:} CPU NMS at a score threshold of 0.5 (CPU@0.5), with no autotuner.
+\item \textbf{Fixed:} CPU NMS at a score threshold of 0.5, with no autotuner.
 \item \textbf{Rule-based:} A decision table that acts only at FP4. It moves NMS to the calibrated faster placement when
 the head and NMS are the dominant stage, and raises the threshold to 0.7 when NMS takes more than 35\% of the frame.
-\item \textbf{Plain-table TQL:} Q-learning over states bucketed by quantiles of the training data.
+\item \textbf{Binned TQL:} Q-learning over states bucketed by quantiles of the training data.
 \item \textbf{Kernel TQL:} Q-learning that estimates each value from the $k$ nearest stored transitions with Gaussian
-weights, without any neural network. We also ran 3 controls: no discounting ($\gamma=0$), uniform weights, and no
-stage-timing features.
-\item \textbf{Hindsight reference:} Backward dynamic programming over the same settings, knowing the latency of every
+weights, without any neural network.
+\item \textbf{Offline oracle:} Backward dynamic programming over the same settings, knowing the latency of every
 frame in advance.
 \item \textbf{OpenPCDet default:} GPU NMS at a score threshold of 0.1, which lies outside the action set.
 \end{enumerate}
@@ -422,22 +423,25 @@ stage at FP4, and the NMS share of the frame never exceeds 9.6\%, far below the 
 Table~\ref{tab:t3} lists the latency, accuracy and deadline compliance of every policy at every tier. The observations
 are as follows:
 \begin{enumerate}
-\item The latency headroom is at most 0.089\,ms. The hindsight reference, which knows every latency in advance, gains
-only 0.006 to 0.089\,ms over the fixed policy. CPU@0.5 is already the fastest eligible fixed setting at every tier.
-\item Both learners are slower than the fixed policy. Plain-table TQL adds 0.062 to 0.116\,ms and kernel TQL adds 0.350
+\item The latency headroom is at most 0.089\,ms. The offline oracle, which knows every latency in advance, gains
+only 0.006 to 0.089\,ms over the fixed policy. The fixed setting is already the fastest eligible fixed setting at every tier.
+\item Both learners are slower than the fixed policy. Binned TQL adds 0.062 to 0.116\,ms and kernel TQL adds 0.350
 to 0.376\,ms per frame, of which 0.042 and 0.296\,ms are their own decision and update time. Even on frame time alone,
 they remain 0.055 and 0.064\,ms slower.
-\item The learners are more accurate than the fixed policy, by 1.10 to 2.11 points (plain-table) and 1.26 to 4.25
+\item The learners are more accurate than the fixed policy, by 1.10 to 2.11 points (binned) and 1.26 to 4.25
 points (kernel), because they sometimes choose the 0.3 threshold. The reward does not count this gain.
 \item The OpenPCDet default is 0.280 to 0.390\,ms slower than the fixed policy, but 3.03 to 4.21 points more accurate,
-and 26.19 points more accurate at INT8.
+and 26.19 points more accurate at INT8, where accuracy at the 0.5 threshold collapses.
 \item No policy caused a safety violation, an accuracy violation or a deadline miss.
+\item Three variants of kernel TQL, without discounting ($\gamma=0$), with uniform weights or without the stage-timing
+features, were also slower than the fixed policy, by 0.196 to 0.415\,ms, and changed accuracy by +0.60 to +4.71
+points.
 \end{enumerate}
 
 \begin{table*}[t]
-\caption{Controller policies on PointPillars/KITTI over 500 held-out test frames and 5 seeds per tier. Rows below the
-fixed policy give the change against it, including controller overhead. mAP is KITTI 3D AP$_{R40}$ at moderate
-difficulty, averaged over 3 classes}
+\caption{Latency and accuracy of each control policy on PointPillars/KITTI, over 500 held-out test frames and 5 seeds
+per precision. Latency changes include the controller's own time. mAP is KITTI 3D AP$_{R40}$ at moderate difficulty,
+averaged over 3 classes. Every policy met the 100\,ms deadline on every frame}
 \label{tab:t3}
 \small\centering
 \input{../results/tables/autotuner_effectiveness_table.tex}
@@ -454,7 +458,7 @@ kernel TQL kept the best setting on only 52\% of frames.
 \subsection{Robustness}
 Table~\ref{tab:t4} and Figure~\ref{fig:f4} summarize the robustness of the two learners. The kernel learner is not
 fragile to its hyperparameters, since its validation latency varies by only 0.075\,ms over 27 settings of $\sigma$, $k$
-and $\epsilon$. Its Q estimates stabilize after 3,190 $\pm$ 1,696 updates, against 11,745 $\pm$ 135 for the plain table.
+and $\epsilon$. Its Q estimates stabilize after 3,190 $\pm$ 1,696 updates, against 11,745 $\pm$ 135 for binned TQL.
 However, they stabilize at values whose errors are larger than the gaps between settings. We did not run the
 cross-configuration transfer test, since a policy that holds one setting has nothing to transfer.
 
@@ -475,7 +479,7 @@ the $\sigma\times k$ grid (right)}
 
 These results show that, on these pipelines, the downstream settings are an accuracy decision rather than a latency one.
 The calibration had recorded the gain of the 0.3 threshold, such as 66.09 against 62.35 mAP at FP16. Our objective
-rewarded latency and penalized only accuracy drops from CPU@0.5, so it treated a 3 to 4-point accuracy lever as worth
+rewarded latency and penalized only accuracy drops from the fixed setting, so it treated a 3 to 4-point accuracy lever as worth
 nothing.
 
 As we have covered the limits of downstream control, in the next section, we report the energy cost of FP4.
