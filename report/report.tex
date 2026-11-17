@@ -10,24 +10,26 @@
 \newcommand{\fpstar}{FP16$^*$}
 
 \begin{document}
-\title{When Does FP4 Pay Off? Layer-Width Break-Even for LiDAR 3D Detection on Blackwell GPUs}
+\title[Layer Width Decides]{Layer Width Decides: Why Unfused FP4 Slows LiDAR 3D Detection on Blackwell GPUs}
 \author{MD Sameer Iqbal Chowdhury}
-\affiliation{\institution{CS7331 High-Performance Computing} \country{USA}}
+\affiliation{\department{Department of Computer Science}\institution{Texas State University}\country{USA}}
 
 \begin{abstract}
-Quantizing the backbone of a LiDAR 3D object detector is expected to make the whole pipeline faster, and the time saved
-is expected to move the bottleneck to another stage. As such, we measured both expectations on an NVIDIA RTX~5080
-(Blackwell) across 4 detector and dataset configurations and 5 native backbone precisions, from FP16 to NVFP4. No
-precision speeds up the backbone by more than 1.31$\times$, and NVFP4 makes it 18 to 37\% slower in every
-configuration. The dominant stage never changes, so the bottleneck does not migrate. We found that the FP4 matrix multiplications (GEMMs) are
-2.7 to 3.4$\times$ faster than matched FP16, but the per-call packing of activations to FP4 costs more than they save.
-A microbenchmark of every GEMM shape the backbones issue shows that the FP4 break-even is set by the layer output width
-$N$, not by the problem size. Unfused FP4 wins only above $N$ of about 436 to 859, while LiDAR backbone layers are
-mostly 16 to 256 wide. A roofline model fitted before the confirmation run predicted this on 36 held-out shapes, with
-the sign right on all 30 decided points. FP4 also uses 1.25 to 1.50$\times$ the energy per frame of matched FP16.
-Lastly, downstream control of non-maximum suppression (NMS) placement and score threshold can recover at most 0.09\,ms per frame, and neither learned
-controller recovered any of it, although the threshold changes accuracy by 3 to 4 points of mean average precision (mAP).
+Quantizing the backbone of a LiDAR 3D object detector is expected to shorten the whole pipeline and to move the
+bottleneck to a later stage. NVIDIA's Blackwell GPUs add native 4-bit floating-point (NVFP4) matrix multiplication,
+which makes this expectation worth testing with real low-bit kernels. As such, we measured 4 detector and dataset
+configurations at 5 native backbone precisions on an RTX~5080, with stage-level ablation and hardware counters. No
+precision sped up the backbone by more than 1.31$\times$, NVFP4 made every pipeline slower, and the dominant stage
+never changed. We found that the FP4 matrix multiplications themselves are fast, but packing the activations to FP4
+before each call costs more than they save. A microbenchmark of every backbone layer shape shows that the break-even
+is set by the layer output width, which must be about 436 to 859 channels, while LiDAR backbone layers are mostly 16
+to 256 channels wide. A roofline model fitted on one sweep predicted this break-even on held-out shapes. FP4 also
+raised the energy per frame, and control of the stages after the backbone recovered at most 0.09\,ms per frame. Thus,
+unfused FP4 does not pay off for current LiDAR backbones.
 \end{abstract}
+
+\keywords{LiDAR 3D object detection, quantization, NVFP4, Blackwell GPU, performance characterization, Amdahl's law}
+
 \maketitle
 
 \section{Introduction}
@@ -37,35 +39,35 @@ backbone, and apply the detection head and non-maximum suppression (NMS). Quanti
 is the usual way to shorten this pipeline. NVIDIA's Blackwell GPUs add native 4-bit floating-point (NVFP4) tensor-core
 general matrix multiplications (GEMMs), which offer much higher arithmetic throughput than FP16 for the same layer.
 
-Amdahl's law~\cite{amdahl} bounds the end-to-end gain by the backbone's share of the frame. The common expectation is
-that once the backbone is faster, the bottleneck migrates to another stage, which can then be tuned to recover more
-time. However, after going through the existing literature, we observed that this expectation has not been measured on
-LiDAR pipelines with real low-bit kernels. The 4-bit work on LiDAR detectors reports accuracy without measured
-acceleration~\cite{point4bit}. Measured FP4 speedups come from large language models (LLMs), whose layers are thousands
-of channels wide~\cite{mrgptq,normfp4}.
+Amdahl's law~\cite{amdahl} bounds the end-to-end gain by the backbone's share of the frame time. A common expectation
+is that once the backbone becomes faster, the bottleneck moves to another stage, which can then be tuned to recover
+further time. However, after going through the existing literature, we observed that this expectation has not been
+tested on LiDAR pipelines with real low-bit kernels. The 4-bit work on LiDAR detectors reports accuracy but not
+measured speed~\cite{point4bit}. Measured FP4 speedups come from large language models (LLMs), whose layers are
+thousands of channels wide~\cite{mrgptq,normfp4}.
 
-This study asks the following questions:
-\begin{enumerate}
-\item Whether backbone quantization speeds up the whole LiDAR detection pipeline on a Blackwell GPU, and where the
-bottleneck goes when it does.
-\item Why FP4, the narrowest native format, behaves as it does on these backbones.
-\item How much time downstream control of NMS can recover once the backbone precision is fixed.
-\end{enumerate}
+In this paper, we address the following research questions (RQs):
+\begin{description}
+\item[RQ1:] We examine whether backbone quantization speeds up the whole pipeline on a Blackwell GPU, and whether the
+bottleneck moves to another stage.
+\item[RQ2:] We examine why FP4, the narrowest native format, behaves as it does on LiDAR backbones.
+\item[RQ3:] We examine how much frame time downstream control of NMS can recover once the backbone precision is fixed.
+\end{description}
 
 To answer them, we measured 4 detector and dataset configurations at 5 native backbone precisions, with stage-level
-ablation, Amdahl analysis, Nsight Compute and \texttt{perf}. The contributions of this study are as follows:
+ablation, Amdahl analysis, Nsight Compute and \texttt{perf}. The contributions of this paper are as follows:
 \begin{enumerate}
-\item \textbf{Characterization (Section~\ref{sec:char}):} Across 20 configuration and precision cells, the measured
-end-to-end speedup tracks the Amdahl prediction to within 1.02\%. No tier speeds up the backbone by more than
-1.31$\times$, FP4 slows it in every configuration, and the dominant stage never changes.
-\item \textbf{Mechanism (Section~\ref{sec:fp4}):} The FP4 GEMMs are fast, but the per-call packing of activations is not.
-The FP4 break-even is set by the GEMM output width $N$, and a pre-declared roofline model predicts it on held-out
-shapes. That FP4 gains grow with layer width~\cite{normfp4} and that unfused activation quantization costs
-time~\cite{nvfp4blog,mrgptq} are known. To our knowledge, no prior work measures where the break-even falls, predicts
-it, or measures FP4 latency on LiDAR detectors.
-\item \textbf{Control (Section~\ref{sec:control}):} The latency headroom of the 2 downstream settings is at most
-0.09\,ms per frame, and neither learned controller recovered any of it. The score threshold is instead an accuracy lever worth 3
-to 4 points of mean average precision (mAP).
+\item \textbf{Characterization (Section~\ref{sec:char}):} Across 20 configuration and precision pairs, the measured
+end-to-end speedup matches Amdahl's law to within 1.02\%. FP4 slows the backbone in every configuration, and the
+dominant stage never changes, so the bottleneck does not migrate.
+\item \textbf{Mechanism (Section~\ref{sec:fp4}):} We show that the FP4 slowdown comes from packing the activations
+before every GEMM, and that the break-even is set by the layer output width rather than by the problem size. A
+roofline model fitted on one sweep predicts the break-even on held-out shapes. Prior work has noted that FP4 gains
+grow with width~\cite{normfp4} and that unfused activation quantization costs time~\cite{nvfp4blog,mrgptq}. To our
+knowledge, this is the first work to locate and predict the break-even width, and to measure FP4 latency on LiDAR
+detectors.
+\item \textbf{Control (Section~\ref{sec:control}):} We show that controlling NMS placement and the score threshold can
+recover at most 0.09\,ms per frame, and that the score threshold is an accuracy setting rather than a latency one.
 \item \textbf{Energy (Section~\ref{sec:energy}):} FP4 uses 1.25 to 1.50$\times$ the energy per frame of matched FP16,
 more than its latency increase.
 \end{enumerate}
