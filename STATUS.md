@@ -1857,6 +1857,19 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — Novelty extensions approved and pre-declared.** Sameer: "Do your recommendations in the order you
+  suggested and run it and show me", after the literature check (no published FP4 latency for LiDAR detectors; fused
+  NVFP4 output exists in CUTLASS 79b/QuTLASS for LLMs only; no Blackwell FP4/FP8 sparse conv). Order: (1) X1 fused
+  NVFP4 output, X2 DSVT query+key grouping, X3 weight-only bound; (2) controller speed fixes and a GPU-clock energy
+  controller (traces > 4 h, so stop and ask before collecting them); (3) cross-GPU prediction needs hardware we do
+  not have. Claims, each falsifiable, predicted by `scripts/fp4_extensions.py predict` from the committed 2026-11-16
+  roofline fit with no refit, committed before measuring
+  (`experiments/phase_b/2026-11-17-fp4-extensions/prediction.json`): X1 fused FP4 beats FP16* on every measured shape
+  (the width break-even disappears; predicted 2.99-4.03x call-weighted); X2 grouping DSVT's query and key into one
+  N = 384 GEMM raises unfused FP4 but stays below 1 (predicted 0.46-0.61x); X3 a weight-only FP4 path is bounded
+  below 10% (analytic, predicted < 0.05%). Kernel: `src/pipeline/native/nvfp4_fused.cu`, 79b types with E4M3 output
+  scales so the output is valid NVFP4 input for the next GEMM (checked by a two-layer chain against FP32).
+
 - **2026-11-17 — Final-paper revision; F2, T2 and T3 redesigned.** Sameer approved report/REVISION_PLAN.md with
   affiliation "Department of Computer Science, Texas State University", signposts on major sections only, the
   declarative title, and T3 ablation rows moved to the text. After R1 Sameer flagged printed Figure 2, Table 3 (T2) and
