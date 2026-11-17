@@ -70,75 +70,145 @@ VALO~\cite{valo} trade work for deadlines inside the detector; our control knobs
 bound~\cite{roofline} for kernels.
 
 \section{Methodology}\label{sec:method}
-\textbf{Platform.} RTX~5080 (16\,GB, compute capability 12.0, driver 580.178.04), AMD Ryzen~7 9800X3D, Docker with CUDA
-12.8.1, PyTorch 2.7.1, TensorRT 10.9, CUTLASS 3.9.2 (example 79a NVFP4 GEMM), OpenPCDet commit 233f849.
-\textbf{Configurations.} PointPillars/KITTI, SECOND/KITTI, PointPillars/nuScenes and DSVT/KITTI, published or
-self-trained (DSVT, epoch 80) checkpoints. Only the backbone precision varies; encoder and head stay FP32.
-\textbf{Tiers and matched baselines.} Five native tiers; every weighted backbone operator runs in the requested
-precision (verified per kernel). Tiers that need a lowered GEMM implementation are compared with an FP16 baseline on the same
-lowering (\fpstar), so the comparison isolates arithmetic precision from implementation. FP4 activations are packed to
-NVFP4 by our CUDA kernel before each GEMM; weights are packed once.
-\textbf{Timing.} Synchronized wall time with CUDA-event cross-check, 10 warmups and 100 repeats per frame and condition,
-median and p95, one pinned core, one PyTorch thread, TF32 off. Stage cost is the full-frame time minus the time with that
-stage replaced by its cached output; ablations must preserve predictions, and signed non-additivity residuals are
-reported. 200 fixed sweep frames per configuration; accuracy on full validation splits with each dataset's native metric.
-\textbf{Profiling.} Nsight Compute on the backbone (one pass, Speed-of-Light SM/DRAM throughput; a kernel is latency-bound
-if both are below 60\%), \texttt{perf stat} on CPU stages.
-\textbf{Pre-declared tests.} E1: Amdahl gap $>$15\% at FP4; E2: the dominant stage changes; E3: NMS time varies $<$10\%
-while its share rises; E4: consistency across the three contrasts. Thresholds were fixed before the sweep.
+In this section, we describe the platform, the detector configurations, the precision tiers and the measurement
+procedure used throughout the study. Every procedure and threshold below was fixed before the characterization sweep.
 
-\section{Characterization}\label{sec:char}
-Table~\ref{tab:e2e} gives end-to-end and backbone speedups against the matched baseline. FP8 and INT8 are within
-$\pm$11\% end to end; FP4 is 8--19\% slower end to end and 18--37\% slower in the backbone (95\% frame-bootstrap CIs all
-below 1). Against production FP16 the FP4 pipelines are slower still (e.g.\ PointPillars/KITTI 7.20\,ms vs.\ 12.16\,ms),
-because the lowered implementation is itself slower than production TensorRT/cuDNN kernels.
+\subsection{Experimental Platform}
+All experiments were run on one workstation, inside Docker containers. The platform comprises the following:
+\begin{enumerate}
+\item \textbf{GPU:} An NVIDIA RTX~5080 (Blackwell, compute capability 12.0) with 16\,GB of memory, on driver
+580.178.04.
+\item \textbf{CPU:} An AMD Ryzen~7 9800X3D. CPU-side stages run on one pinned core with one PyTorch thread.
+\item \textbf{Software:} CUDA 12.8.1, PyTorch 2.7.1, TensorRT 10.9, CUTLASS 3.9.2 (example 79a for the NVFP4 GEMM),
+OpenPCDet commit 233f849 and nuscenes-devkit 1.1.11.
+\end{enumerate}
+
+\subsection{Configurations and Precision Tiers}\label{sec:config}
+We study 4 detector and dataset configurations: PointPillars on KITTI, SECOND on KITTI, PointPillars on nuScenes and
+DSVT on KITTI. Against the PointPillars/KITTI reference, they give three contrasts. SECOND changes the CNN density with a
+sparse 3D backbone, nuScenes changes the sensor and the dataset, and DSVT replaces the CNN with a transformer.
+PointPillars and SECOND use published checkpoints, while DSVT uses a checkpoint we trained for 80 epochs.
+Table~\ref{tab:t1} shows that every FP16 baseline reproduces its published accuracy to within 0.18 points.
+
+Only the backbone precision changes between runs. The feature encoder and the detection head stay in FP32. Each
+configuration runs at 5 native backbone precision tiers: FP16, BF16, FP8, INT8 and NVFP4, written FP4 below. In every
+tier, each weighted backbone operator executes in the requested precision, which we verified kernel by kernel.
+
+Not every tier can run on the production FP16 implementation of a detector. Tiers that need our own lowered GEMM
+implementation are therefore compared with an FP16 baseline on the same lowering, which we call matched FP16 (\fpstar).
+This separates the effect of arithmetic precision from the effect of the implementation. Since the lowered
+implementations are themselves slower, we also report each lowered tier against production FP16. For FP4, our CUDA
+kernel packs the activations to NVFP4 before each GEMM, while the weights are packed once at load time.
+
 \begin{table}[t]
-\caption{Speedup vs.\ matched FP16 (200 frames). End to end: ratio of mean per-frame medians. Backbone: stage cost
-ratio, 95\% bootstrap CI for FP4.}
-\label{tab:e2e}
+\caption{Published and measured FP16 accuracy of each configuration on its full validation split. DSVT's published
+value (*) is the LION authors' DSVT-Pillar reproduction}
+\label{tab:t1}
 \small
-\begin{tabular}{lrrrrr}
-\toprule
- & \multicolumn{4}{c}{End to end} & Backbone \\
-Config. & BF16 & FP8 & INT8 & FP4 & FP4 \\
-\midrule
-PP/KITTI & 0.97 & 1.02 & 1.03 & 0.85 & 0.73 [0.73,0.73] \\
-SECOND/KITTI & 1.00 & 1.09 & 0.95 & 0.81 & 0.75 [0.74,0.75] \\
-PP/nuScenes & 0.99 & 1.00 & 1.08 & 0.92 & 0.63 [0.61,0.65] \\
-DSVT/KITTI & 1.00 & 0.98 & 0.89 & 0.84 & 0.82 [0.81,0.82] \\
-\bottomrule
-\end{tabular}
+\resizebox{\columnwidth}{!}{\input{../results/tables/fp16_baseline_reproduction.tex}}
 \end{table}
-% Sources: experiments/phase_b/*/summary/summary.json; experiments/phase_b/2026-11-15-speedup-evidence/output.txt (1).
+% Source: results/tables/fp16_baseline_reproduction.tex; caption source results/figures/captions.yaml.
 
-\textbf{Observations.} Table~\ref{tab:t2} reports E1--E4. E1 is not confirmed anywhere: the Amdahl prediction from
-baseline shares and backbone speedup matches the measured end-to-end speedup to within 1.02\% (Fig.~\ref{fig:f2}). E2
-is not confirmed: the dominant stage is the same at FP4 as at \fpstar\ (backbone for three configurations, head+NMS for
-PointPillars/nuScenes; Fig.~\ref{fig:f1}). E3 is not supported: NMS latency varies with the detections a tier produces
-(e.g.\ INT8's accuracy collapse on PointPillars removes boxes), and the NMS share falls or stays flat. E4: these outcomes
-are the same across the CNN-density, dataset and architecture contrasts. In short, nothing migrates: there is no
-backbone speedup for the bottleneck to migrate from.
+\subsection{Measurement Procedure}
+Each configuration is measured on 200 fixed frames from its validation split. For every frame and condition, the
+measurement follows these steps:
+\begin{enumerate}
+\item The pipeline is warmed up with 10 runs and then timed over 100 repeats. We report the median and the 95th
+percentile.
+\item Each run is timed with synchronized wall-clock time and cross-checked with CUDA events. TF32 is disabled.
+\item The cost of a stage is the full-frame time minus the time with that stage replaced by its cached output. Each
+ablation must reproduce the predictions of the full pipeline. The signed residual between the stage costs and the full
+frame is reported rather than normalized away.
+\item GPU energy is read from the NVML total-energy counter and CPU energy from the AMD package RAPL counter. Both are
+read over a window of 200 samples at 10\,ms intervals while the frame runs repeatedly. Idle power, measured over an
+equal window at the start of each run, is subtracted.
+\end{enumerate}
+Accuracy is measured separately on the full validation split of each dataset with its native metric. KITTI uses Car
+3D AP$_{R11}$ at moderate difficulty, and nuScenes uses mAP and NDS.
 
-\begin{figure}[t]
-\includegraphics[width=\linewidth]{../results/figures/stage_share_by_precision.pdf}
-\caption{F1: stage time shares per tier and configuration.}
+\subsection{Profiling}
+We profiled the backbone with Nsight Compute 2025.1.1 on the first of the 100 backbone passes, collecting the
+Speed-of-Light SM and DRAM throughput of every kernel. A kernel is latency-bound when both throughputs are below 60\%
+of peak. Otherwise, it is memory-bound or compute-bound according to the higher of the two. CPU-side stages were
+profiled with \texttt{perf stat}, pinned to the same core with \texttt{taskset}.
+
+\subsection{Pre-Declared Observations}
+Before the sweep, we declared 4 observations, each with the condition that would confirm it:
+\begin{enumerate}
+\item \textbf{E1 (Amdahl gap):} At FP4, the measured end-to-end speedup falls more than 15\% below the Amdahl
+prediction from the baseline backbone share and the measured backbone speedup.
+\item \textbf{E2 (bottleneck migration):} The dominant stage at FP4 differs from the dominant stage at \fpstar.
+\item \textbf{E3 (NMS share growth):} NMS latency varies by less than 10\% across the 5 tiers, while its share of the
+frame rises.
+\item \textbf{E4 (consistency):} E1 to E3 give the same outcome across the three contrasts of
+Section~\ref{sec:config}.
+\end{enumerate}
+E1 to E3 together describe the expected story, in which a faster backbone moves the bottleneck to another stage. E4
+tests whether the outcome holds for LiDAR pipelines in general rather than for one detector.
+
+As we have described how the study was measured, in the next section, we present what the sweep found.
+
+\section{Bottleneck Behaviour Across Precision Tiers}\label{sec:char}
+In this section, we present the stage-level results of the 4 configurations at the 5 precision tiers, and test them
+against E1 to E4.
+
+Figure~\ref{fig:f1} shows the share of frame time taken by each stage, for every configuration and tier. Against
+\fpstar, BF16, FP8 and INT8 change end-to-end latency by at most 11\% in either direction. No tier speeds up the
+backbone itself by more than 1.31$\times$. FP4 makes every pipeline 8 to 19\% slower end to end and its backbone 18 to
+37\% slower, with 95\% frame-bootstrap intervals below 1 in every configuration. Against production FP16, the FP4
+pipelines are slower still. For instance, PointPillars on KITTI takes 12.16\,ms per frame at FP4 against 7.20\,ms at
+production FP16.
+% Sources: experiments/phase_b/*/summary/summary.json; experiments/phase_b/2026-11-15-speedup-evidence/output.txt.
+% End to end vs FP16*: BF16 0.97-1.00, FP8 0.98-1.09, INT8 0.89-1.08, FP4 0.81-0.92; FP4 backbone 0.63-0.82.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../results/figures/stage_share_by_precision.pdf}
+\caption{Share of frame time taken by each pipeline stage, for each configuration and precision tier, with the
+full-frame median latency above each bar}
 \label{fig:f1}
-\end{figure}
+\end{figure*}
+
+Figure~\ref{fig:f2} compares the end-to-end speedup predicted by Amdahl's law with the measured speedup. The points lie
+on the diagonal, which shows that the stage costs add up almost exactly to the full frame. The one visible outlier is
+PointPillars on nuScenes at INT8, which sits above the prediction. Its collapsed detections leave NMS fewer boxes to
+process, so the frame is faster without the backbone being faster.
+
 \begin{figure}[t]
-\includegraphics[width=\linewidth]{../results/figures/amdahl_predicted_vs_measured.pdf}
-\caption{F2: Amdahl-predicted vs.\ measured end-to-end speedup; points lie on the diagonal.}
+\includegraphics[width=\columnwidth]{../results/figures/amdahl_predicted_vs_measured.pdf}
+\caption{End-to-end speedup predicted by Amdahl's law against measured speedup, relative to matched FP16 (left) and
+production FP16 (right)}
 \label{fig:f2}
 \end{figure}
+
+Table~\ref{tab:t2} lists the outcome of each observation for every configuration. The observations are as follows:
+\begin{enumerate}
+\item E1 is not confirmed in any configuration. At FP4, the Amdahl prediction matches the measured speedup to within
+1.02\%, far from the 15\% threshold. Thus, the backbone speedup alone determines the end-to-end result.
+\item E2 is not confirmed. The dominant stage at FP4 is the same as at \fpstar. It is the backbone for PointPillars on
+KITTI, SECOND and DSVT, and the head with NMS for PointPillars on nuScenes. The bottleneck does not migrate, since there
+is no backbone speedup for it to migrate from.
+\item E3 is not supported. On PointPillars, NMS latency varies by 22.2\% (KITTI) and 80.6\% (nuScenes) across the
+tiers, because it depends on how many boxes each tier detects. On SECOND and DSVT, NMS latency is stable (9.4\% and
+4.0\%), but its share of the frame falls at FP4.
+\item E4 holds as a negative result. E1 and E2 give the same outcome across all three contrasts, and only the latency
+part of E3 differs for the CNN-density and architecture contrasts. This shows that the bottleneck stays in place for
+sparse and dense CNNs, for both datasets and for the transformer backbone.
+\end{enumerate}
+
 \begin{table*}[t]
-\caption{T2: pre-declared observations E1--E4. ``Matched'' compares with \fpstar; ``production'' with the production FP16 cell.}
+\caption{Outcome of the pre-declared observations E1 to E4 for each configuration and contrast. ``Matched'' compares
+with \fpstar\ and ``production'' with production FP16}
 \label{tab:t2}
 \resizebox{\textwidth}{!}{\input{../results/tables/master_observations_table.tex}}
 \end{table*}
 
-\textbf{Accuracy.} FP4 costs 0.85 (PointPillars), 5.77 (SECOND) and 1.58 (DSVT) points of KITTI Car moderate strict
-3D AP$_{R11}$, and 5.46 nuScenes mAP points, versus \fpstar\ on the full validation splits. PointPillars INT8 accuracy
-collapses (KITTI $-$32.05 points, nuScenes mAP $-$41.64); we report it rather than tune it.
+FP4 also costs accuracy against \fpstar\ on the full validation splits. It loses 0.85 points of Car 3D AP$_{R11}$ at
+moderate difficulty on PointPillars, 5.77 points on SECOND and 1.58 points on DSVT, and 5.46 mAP points on nuScenes.
+INT8 accuracy collapses on PointPillars, by 32.05 points on KITTI and 41.64 mAP points on nuScenes. We report this
+collapse as measured, since every tier is calibrated once on frozen training frames and not tuned afterwards.
 % Source: results/csvs/phase_a_lowered_operand_first_accuracy.csv; STATUS.md open issues.
+
+As we have shown that FP4 makes the backbone slower rather than faster, in the next section, we investigate why.
 
 \section{Why FP4 Is Slower}\label{sec:fp4}
 \textbf{Counters.} Table~\ref{tab:t5} shows the FP4 backbones launching more kernels and spending more kernel time
