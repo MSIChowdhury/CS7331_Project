@@ -1,0 +1,31 @@
+Active energy above idle per forward (mJ) and time (ms), mean of 2 passes; * marks each variant's optimum
+pointpillars_kitti
+  fp16         1200:  134.9 /2.71ms  1600:  130.6*/2.13ms  2000:  132.1 /1.59ms  2400:  145.5 /1.30ms  2800:  186.3 /1.21ms  3090:  181.2 /1.17ms
+  fp4_unfused  1200:  481.3 /5.55ms  1600:  441.2*/4.13ms  2000:  454.0 /3.28ms  2400:  538.0 /2.77ms  2800:  626.1 /2.50ms  3090:  617.0 /2.63ms
+  fp4_fused    1200:   33.0*/1.00ms  1600:   37.6 /0.73ms  2000:   35.0 /0.61ms  2400:   44.0 /0.48ms  2800:   55.8 /0.46ms  3090:   51.5 /0.47ms
+  C1 fp4_unfused: optimum FP16* 1600 MHz vs fp4_unfused 1600 MHz; fp4_unfused at FP16*'s optimum costs 0.0% more; FP16* at fp4_unfused's optimum costs 0.0% more
+  C1 fp4_fused: optimum FP16* 1600 MHz vs fp4_fused 1200 MHz; fp4_fused at FP16*'s optimum costs 14.1% more; FP16* at fp4_fused's optimum costs 3.3% more
+  idle W at clock: 1200:38.3  1600:42.7  2000:44.8  2400:49.2  2800:59.2  3090:61.8
+second_kitti
+  fp16         1200:  440.4 /6.29ms  1600:  406.4*/4.46ms  2000:  410.1 /3.58ms  2400:  449.3 /2.92ms  2800:  557.6 /2.74ms  3090:  544.0 /2.66ms
+  fp4_unfused  1200: 1256.0*/13.06ms  1600: 1295.0 /10.44ms  2000: 1261.9 /7.88ms  2400: 1408.0 /6.46ms  2800: 1593.7 /6.09ms  3090: 1721.6 /6.35ms
+  fp4_fused    1200:  101.7 /2.05ms  1600:  103.5 /1.54ms  2000:  100.0*/1.16ms  2400:  119.8 /1.00ms  2800:  145.6 /0.89ms  3090:  151.2 /0.94ms
+  C1 fp4_unfused: optimum FP16* 1600 MHz vs fp4_unfused 1200 MHz; fp4_unfused at FP16*'s optimum costs 3.1% more; FP16* at fp4_unfused's optimum costs 8.4% more
+  C1 fp4_fused: optimum FP16* 1600 MHz vs fp4_fused 2000 MHz; fp4_fused at FP16*'s optimum costs 3.5% more; FP16* at fp4_fused's optimum costs 0.9% more
+  idle W at clock: 1200:40.5  1600:41.2  2000:44.1  2400:49.7  2800:60.3  3090:59.0
+pointpillars_nuscenes
+  fp16         1200:  166.0 /3.00ms  1600:  153.6 /2.05ms  2000:  151.0*/1.63ms  2400:  183.4 /1.36ms  2800:  215.8 /1.20ms  3090:  217.9 /1.22ms
+  fp4_unfused  1200:  587.5 /6.68ms  1600:  544.6*/4.71ms  2000:  552.2 /3.76ms  2400:  682.2 /3.11ms  2800:  757.2 /2.91ms  3090:  754.5 /2.94ms
+  fp4_fused    1200:   35.5*/0.99ms  1600:   36.8 /0.68ms  2000:   39.7 /0.57ms  2400:   44.0 /0.45ms  2800:   57.5 /0.42ms  3090:   58.9 /0.42ms
+  C1 fp4_unfused: optimum FP16* 2000 MHz vs fp4_unfused 1600 MHz; fp4_unfused at FP16*'s optimum costs 1.4% more; FP16* at fp4_unfused's optimum costs 1.7% more
+  C1 fp4_fused: optimum FP16* 2000 MHz vs fp4_fused 1200 MHz; fp4_fused at FP16*'s optimum costs 11.7% more; FP16* at fp4_fused's optimum costs 9.9% more
+  idle W at clock: 1200:40.1  1600:41.5  2000:44.6  2400:48.3  2800:57.5  3090:57.6
+dsvt_kitti
+  fp16         1200: 1125.6*/15.86ms  1600: 1130.3 /11.39ms  2000: 1126.6 /8.97ms  2400: 1308.0 /7.69ms  2800: 1604.2 /6.65ms  3090: 1482.3 /6.76ms
+  fp4_unfused  1200: 3291.6 /35.81ms  1600: 3339.2 /24.72ms  2000: 3166.1*/19.52ms  2400: 3793.9 /16.79ms  2800: 4447.5 /15.26ms  3090: 4238.7 /15.14ms
+  fp4_fused    1200:  322.8 /5.52ms  1600:  293.7*/3.95ms  2000:  312.9 /3.25ms  2400:  359.7 /2.70ms  2800:  483.0 /2.60ms  3090:  495.7 /2.46ms
+  C1 fp4_unfused: optimum FP16* 1200 MHz vs fp4_unfused 2000 MHz; fp4_unfused at FP16*'s optimum costs 4.0% more; FP16* at fp4_unfused's optimum costs 0.1% more
+  C1 fp4_fused: optimum FP16* 1200 MHz vs fp4_fused 1600 MHz; fp4_fused at FP16*'s optimum costs 9.9% more; FP16* at fp4_fused's optimum costs 0.4% more
+  idle W at clock: 1200:40.6  1600:42.4  2000:44.6  2400:49.0  2800:58.1  3090:58.6
+C1 (>= 10% for the current unfused FP4): pointpillars_kitti no (0.0%), second_kitti no (8.4%), pointpillars_nuscenes no (1.7%), dsvt_kitti no (4.0%)
+Same test for fused FP4: pointpillars_kitti GO (14.1%), second_kitti no (3.5%), pointpillars_nuscenes GO (11.7%), dsvt_kitti no (9.9%)

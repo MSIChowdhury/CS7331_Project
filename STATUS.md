@@ -1857,6 +1857,13 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — Clock pilot: C1 no-go (awaiting Sameer).** For the current unfused FP4 path, FP4's energy-optimal
+  graphics clock matches or is near FP16*'s in all 4 configurations (0.0-8.4% cost of swapping optima, < 10%), so the
+  precision-aware clock controller is dropped per the pre-declared rule. Fused FP4 would cross 10% in 2 of 4 (not the
+  declared test). Precision-independent: every optimum is 1200-2000 MHz; the 3090 MHz maximum costs 24-40% more active
+  GEMM-path energy. Ran with `--cap-add SYS_ADMIN`, clocks reset and checked. Another process used the GPU throughout.
+  `experiments/phase_b/2026-11-17-clock-pilot/README.md`.
+
 - **2026-11-17 — B1 falsified (3 runs).** On DSVT's FFN block, fused FP4 is 1.3-1.5x faster than unfused FP4 and
   numerically identical, but 0.69-0.78x of FP16* with cuBLASLt fused bias + GELU at every M (0.83-0.95x even with no
   x packing). Consistent with X1's shallow-K losses; the FFN is 1.2% of DSVT backbone time.
