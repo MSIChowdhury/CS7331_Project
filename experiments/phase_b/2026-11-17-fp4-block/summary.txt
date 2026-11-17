@@ -1,0 +1,10 @@
+DSVT FFN block, median of 3 runs (ms); ratio = FP16* fused / variant (>1 means faster than FP16*)
+  M= 4256 fp16_fused 0.0478 (1.00x)  fp16_plain 0.0518 (0.92x)  fp4_unfused 0.0938 (0.51x)  fp4_fused 0.0662 (0.72x)  fp4_fused_ln 0.0551 (0.87x)
+  M= 4768 fp16_fused 0.0481 (1.00x)  fp16_plain 0.0553 (0.87x)  fp4_unfused 0.1013 (0.47x)  fp4_fused 0.0700 (0.69x)  fp4_fused_ln 0.0577 (0.83x)
+  M= 5472 fp16_fused 0.0622 (1.00x)  fp16_plain 0.0668 (0.93x)  fp4_unfused 0.1181 (0.53x)  fp4_fused 0.0802 (0.78x)  fp4_fused_ln 0.0658 (0.95x)
+  M= 5664 fp16_fused 0.0625 (1.00x)  fp16_plain 0.0678 (0.92x)  fp4_unfused 0.1202 (0.52x)  fp4_fused 0.0822 (0.76x)  fp4_fused_ln 0.0678 (0.92x)
+  M= 6560 fp16_fused 0.0643 (1.00x)  fp16_plain 0.0716 (0.90x)  fp4_unfused 0.1284 (0.50x)  fp4_fused 0.0841 (0.77x)  fp4_fused_ln 0.0680 (0.95x)
+Per backbone forward (calls / forwards): fp16_fused 0.456 ms  fp16_plain 0.501 ms  fp4_unfused 0.899 ms  fp4_fused 0.612 ms  fp4_fused_ln 0.503 ms
+FFN blocks per forward: 8.0; FP16* FFN time is 1.2% of the 36.82 ms FP16* DSVT backbone
+Median relative error vs FP32 reference: fp16_fused 0.0004  fp16_plain 0.0005  fp4_unfused 0.1045  fp4_fused 0.1045  fp4_fused_ln 0.1045
+B1 (fused FP4 >= FP16* fused at every M, unfused slower than both): FALSIFIED

@@ -1857,6 +1857,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — B1 falsified (3 runs).** On DSVT's FFN block, fused FP4 is 1.3-1.5x faster than unfused FP4 and
+  numerically identical, but 0.69-0.78x of FP16* with cuBLASLt fused bias + GELU at every M (0.83-0.95x even with no
+  x packing). Consistent with X1's shallow-K losses; the FFN is 1.2% of DSVT backbone time.
+  `experiments/phase_b/2026-11-17-fp4-block/README.md`.
+
 - **2026-11-17 — Measured fused FP4 block and clock pilot approved; claims pre-declared.** Sameer: "Do it and run it
   and show me" (recommendation: measure a real fused block, then a 15-minute clock pilot as go/no-go). Claims, fixed
   before measuring: (B1) on DSVT's FFN block (LayerNorm, 192->384 + bias, GELU, 384->192 + bias, residual, LayerNorm)
