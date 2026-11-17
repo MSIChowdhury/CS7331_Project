@@ -10,7 +10,9 @@ Inputs: `experiments/phase_c/2026-11-16-controller-traces/fp4-controller_{train,
 ## Files
 
 - `fp4-eval/`: `scripts/run_controllers.py` then `scripts/score_policy_accuracy.py`, with `TIERS` patched to `("fp4",)`
-  from outside (no committed code changed), 5 seeds, 3 grid seeds.
+  from outside (no committed code changed), 5 seeds, 3 grid seeds. Validation chose kernel sigma 0.5, k 10,
+  epsilon 0.1 and table epsilon 0.02. Its JSON outputs (run.json, policy_settings.json, convergence.json) stay local
+  because the repo ignores `*.json`; `diagnose_estimates.py` reads the chosen values from that run.json.
 - `diagnose_loss.py` / `.txt`: static per-setting latency, per-frame oracle headroom, predictability of the per-frame
   best setting, and the loss split into exploration vs greedy choice (fresh learners per seed).
 - `diagnose_estimates.py` / `.txt`: Q-estimate noise in three environments: A measured traces; B per-frame setting
