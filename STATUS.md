@@ -2,8 +2,8 @@
 
 Update this file after every session. `AGENTS.md` stays static.
 
-**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **controller traces complete (15/15); 5-tier controller evaluation awaiting review 2026-11-17**
-**Last updated:** 2026-11-17 (controller traces complete; 5-tier controller evaluation)
+**Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **Phase C closed 2026-11-17 (PP KITTI controller results accepted; replay and transfer dropped)**
+**Last updated:** 2026-11-17 (Phase C closed; literature check next)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1591,13 +1591,17 @@ B  Characterization — Config 2a (SECOND+KITTI)   done (reviewed)
 B  Characterization — Config 2b (PP+nuScenes)    done (reviewed)
 B  Characterization — Config 2c (DSVT+KITTI)     done (reviewed)
 B  HPC tooling (perf + Nsight Compute)            done (T5 reviewed 2026-11-15)
-C  Baselines + pre-declared targets (internal+external)  0/8
-C  Rule-based autotuner (all 4 configs)           0/5
-C  Tabular Q-learning autotuner (Config 1 dev)    0/6
-C  Q-learning robustness (all 7 requirements)     0/7
-C  Plain-EMA vs. kernel-weighted ablation           0/2
-C  Cross-config transfer test                       0/3
-C  Real-time replay validation (frame-drop rate)     0/4
+C  Phase C closed 2026-11-17 (Sameer); PP KITTI only, see Decisions Log
+C  Baselines + pre-declared targets (internal+external)  done: fixed, rule, table Q, kernel Q + 3 controls,
+                                                         hindsight reference, OpenPCDet default gpu@0.1; targets missed
+C  Rule-based autotuner                           done on PP KITTI; other 3 configs dropped (not calibrated)
+C  Tabular Q-learning autotuner (Config 1 dev)    done (5 tiers, 5 seeds)
+C  Q-learning robustness (7 requirements)         multi-seed, held-out split, sensitivity grid, safety count (0),
+                                                  oracle gap: done; convergence: data saved, not summarized;
+                                                  cross-tier transfer: dropped
+C  Plain-EMA vs. kernel-weighted ablation           done (table Q = plain TD/EMA table, 5 tiers)
+C  Cross-config transfer test                       DROPPED 2026-11-17: untestable with no headroom
+C  Real-time replay validation (frame-drop rate)     DROPPED 2026-11-17: future work (AGENTS.md fallback)
 D  Stretch (CenterPoint+nuScenes)                 0/3
 E  Report (≤10pp, ACM template)                   0/3
 ```
@@ -1810,7 +1814,7 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 - [ ] Memory buffer cap size and KD-tree rebuild frequency — start at
       max_size=10,000, rebuild every 100 new observations, tune if
       query latency or estimate quality suffers
-- [ ] Async producer/consumer harness for real-time replay — genuine
+- [x] (Closed 2026-11-17: replay dropped to future work, harness not built.) Async producer/consumer harness for real-time replay — genuine
       new engineering, not a config change. Budget ~1 week. If drop-
       detection sanity check fails or the harness proves buggy within
       that budget, fall back to batch-mode-only results and note
@@ -1820,6 +1824,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+- **2026-11-17 — Phase C closed on PP KITTI; replay and cross-config transfer dropped.** Sameer: "go with 1, skip
+  replay and contention check". (1) The 5-tier PP KITTI controller evaluation (1d58a9e) is accepted as the T3/T4
+  results, reported as low headroom with controller overhead and frame time shown separately. (2) Real-time replay
+  dropped to future work via the AGENTS.md fallback: frames take 6.5-12.1 ms against a 100 ms deadline with 0 misses,
+  so drop rates would be 0 and uninformative, and the autotuner it was meant to validate holds one setting. The
+  narrower CPU-contention check (does CPU@0.5 stay best under concurrent loading) was offered and also declined.
+  (3) Cross-config transfer test and calibration of SECOND, PP nuScenes and DSVT dropped: a policy that holds one
+  setting has nothing to transfer, and calibration would need new code and ~3-8 GPU-hours for a supporting result.
+  The report gives the Phase B NMS-share bound (<= 9.6%) for those configs instead. Next: fresh literature check,
+  title decision, report.
 
 - **2026-11-17 — Controller traces complete; 5-tier controller evaluation run (awaiting Sameer's review).** All 15
   trace runs passed (finished 10:38Z, ~6 h). Sameer: "Yes" to step 2. experiments/phase_c/2026-11-17-controller-
