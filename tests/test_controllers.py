@@ -3,7 +3,7 @@ import csv
 import json
 import numpy as np
 from src.autotuner.env import ACTIONS, FIXED, SETTINGS, Features, Quality, Traces, apply, fallback_action, label, run_episode
-from src.autotuner.learners import Fixed, KernelQ, TableQ
+from src.autotuner.learners import FastKernelQ, Fixed, KernelQ, TableQ
 from src.autotuner.reference import discounted, hindsight
 
 FAST = ("gpu", 0.5)  # 1 ms faster than every other setting; 0.7 loses accuracy, so it is ineligible
@@ -104,3 +104,19 @@ def test_online_learner_falls_back_when_unsupported(tmp_path):
     learner = KernelQ(dim=13, epsilon=0.0)
     records = run_episode(traces, quality, features, "fp4", frames, learner, learn=False)
     assert all(r["fallback"] and r["setting"] == label(FIXED) for r in records)
+
+
+def test_fast_kernel_learner_matches_kernel_learner(tmp_path):
+    traces, quality, features, frames = _env(tmp_path)
+    runs = []
+    for cls in (KernelQ, FastKernelQ):
+        learner = cls(dim=13, sigma=0.5, k=10, radius=1.0, cap=200, rebuild=7, epsilon=0.3, seed=3)
+        learner.offline = True
+        trace = []
+        for _ in range(15):  # cap 200 forces FIFO overwrites; rebuild 7 exercises tree + recent candidates
+            trace += [(r["setting"], r["reward"]) for r in run_episode(traces, quality, features, "fp4", frames, learner)]
+            learner.repair()
+        learner.offline = False
+        trace += [(r["setting"], r["reward"]) for r in run_episode(traces, quality, features, "fp4", frames, learner)]
+        runs.append(trace)
+    assert runs[0] == runs[1]

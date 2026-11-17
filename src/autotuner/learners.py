@@ -162,3 +162,54 @@ class KernelQ(_TD):
         slot = self.count[action] % self.cap
         self.states[action][slot], self.q[action][slot] = state, q
         self.count[action] += 1
+
+
+class FastKernelQ(KernelQ):
+    """KernelQ with the same estimates, computed faster (speed fixes, 2026-11-17):
+    1. vectorized candidate gathering (no Python sets or per-index loops);
+    2. a value cache keyed by state: the next-state values computed for the TD target are reused by the next act(),
+       and the old value of (s, a) reuses act()'s values. A store into action a invalidates only a's cached values,
+       since memory for the other actions is unchanged. Decisions must match KernelQ (checked in controller_speed.py)."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._cache = {}  # state bytes -> {action: value}
+
+    def _value(self, state, action):
+        n = min(self.count[action], self.cap)
+        if n == 0:
+            return None
+        if self.count[action] - self.built_at[action] >= self.rebuild:
+            self.tree[action] = cKDTree(self.states[action][:n])
+            self.built_at[action] = self.count[action]
+        lo = max(self.built_at[action], self.count[action] - self.cap)
+        idx = np.arange(lo, self.count[action]) % self.cap
+        tree = self.tree[action]
+        if tree is not None:
+            _, found = tree.query(state, k=min(self.k, tree.n), distance_upper_bound=self.radius)
+            found = np.atleast_1d(found)
+            idx = np.unique(np.concatenate([idx, found[found < tree.n]]))
+        d = np.linalg.norm(self.states[action][idx] - state, axis=1)
+        keep = d <= self.radius
+        if not keep.any():
+            return None
+        d, idx = d[keep], idx[keep]
+        order = np.argsort(d, kind="stable")[:self.k]
+        d, idx = d[order], idx[order]
+        w = np.ones_like(d) if self.uniform else np.exp(-(d ** 2) / (2 * self.sigma ** 2))
+        if w.sum() <= 1e-12:
+            w = np.ones_like(d)
+        return float(np.dot(w, self.q[action][idx]) / w.sum())
+
+    def value(self, state, action):
+        entry = self._cache.setdefault(state.tobytes(), {})
+        if action not in entry:
+            entry[action] = self._value(state, action)
+        return entry[action]
+
+    def store(self, state, action, q):
+        super().store(state, action, q)
+        for entry in self._cache.values():
+            entry.pop(action, None)
+        if len(self._cache) > 4:  # only the current and next state are ever reused
+            self._cache = dict(list(self._cache.items())[-2:])

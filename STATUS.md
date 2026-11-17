@@ -1857,6 +1857,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
   PR 21896. Limits: 2605.06067 figure values unreadable (its small widths may show FP4 slower than BF16); the NVIDIA
   blog was mostly unreadable on this fetch. Report builds clean, 4 pages (texlive/texlive container, repo root mounted).
 
+- **2026-11-17 — Controller speed fixes done; GPU-clock controller blocked on permissions (awaiting Sameer).**
+  Sameer: "Do the speed fixes and your recommended steps". FastKernelQ (`src/autotuner/learners.py`) gives identical
+  decisions (0/12,500 mismatches, plus a unit test) at 0.181 vs 0.304 ms/frame; overlapping decision and update with
+  pre-NMS work leaves <= 0.004 ms on the critical path (modelled); a compiled 12-bin grid decides in 0.005 ms. Frame
+  time is unchanged (learners still 0.041-0.064 ms slower than fixed): speed does not create headroom.
+  `experiments/phase_c/2026-11-17-controller-speed/README.md`. Clock locking (`nvidia-smi -lgc`) is refused inside
+  the container ("current user does not have permission to change clocks"); it needs host root or a privileged
+  container, which is Sameer's call. Sameer's idea (one large GEMM shape adapted by sparsity) checked on the X1 grid:
+  padding N up to the 128-wide tile is free and sometimes helps (3.43x -> 4.16x at N = 32, K = 1152), but never rescues
+  a losing shallow-K shape (0.61x stays 0.61x at K = 256).
+
 - **2026-11-17 — FP4 extensions X1-X3 measured (3 runs); X1 falsified as stated (awaiting Sameer).** Fused NVFP4
   output wins on 70/112 decided points, not all (loses at K <= 256 with narrow N and DSVT N = K = 192; model ratio
   error 1.94 vs 1.25 because the epilogue cost is not modelled): the break-even moves from N ~436-859 to ~100-250 at
