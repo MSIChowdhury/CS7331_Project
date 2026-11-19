@@ -1825,6 +1825,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-19 — Strengthening plan approved; clean rerun R0 pre-declared.** Sameer: "Skip the doing it on another
+  GPU one and do the rest" (recommendation: (3) rerun the Nov 17 GPU measurements on an idle GPU, (1) measure fused FP4
+  end to end in the DSVT pipeline, (4) the cross-configuration transfer test and replay under GPU co-tenancy; the
+  second-GPU validation is skipped). This reverses the 2026-11-17 decision that dropped transfer and replay. Steps run
+  in that order with a stop for review after each. R0, fixed before measuring: the four Nov 17 runs that shared the GPU
+  with another process (fp4-extensions, fp4-block, clock-pilot, clock-pipeline) are repeated with the same scripts,
+  seeds and scoring (`scripts/rerun_summaries.py` reproduces the Nov 17 summaries exactly) on an idle GPU, checked
+  before and after each run (no other compute process; idle near 32 W at 180 MHz on 2026-11-19). The clean numbers
+  replace the Nov 17 numbers in the paper whatever they show, and the verdicts are re-scored by the original rules
+  (X1-X3, B1, C1, energy-optimal clock). Expected: every verdict unchanged.
+
 - **2026-11-17 — Report draft complete (W3) and audited (W4); awaiting Sameer's read.** report/report.tex rewritten
   in the AUTHOR_WRITING_STYLE.md voice in 3 reviewed batches: 9 pages, ACM sigconf, all 10 catalogued items placed,
   0 errors/overfull/undefined. Fact audit (report/CLAIMS.md) caught 3 inherited errors, all fixed: largest-M speedup
