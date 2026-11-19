@@ -1,0 +1,584 @@
+val sample_idx: 000001
+val sample_idx: 000002
+/usr/local/lib/python3.10/dist-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/usr/local/lib/python3.10/dist-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/usr/local/lib/python3.10/dist-packages/numba/core/typed_passes.py:336: NumbaPerformanceWarning: 
+The keyword argument 'parallel=True' was specified but no transformation for parallel execution was possible.
+
+To find out why, try turning on parallel diagnostics, see https://numba.readthedocs.io/en/stable/user/parallel.html#diagnostics for help.
+
+File "../usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_object_eval_python/eval.py", line 122:
+@numba.jit(nopython=True, parallel=True)
+def d3_box_overlap_kernel(boxes, qboxes, rinc, criterion=-1):
+^
+
+  warnings.warn(errors.NumbaPerformanceWarning(msg,
+/usr/local/lib/python3.10/dist-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/usr/local/lib/python3.10/dist-packages/numba/core/typed_passes.py:336: NumbaPerformanceWarning: 
+The keyword argument 'parallel=True' was specified but no transformation for parallel execution was possible.
+
+To find out why, try turning on parallel diagnostics, see https://numba.readthedocs.io/en/stable/user/parallel.html#diagnostics for help.
+
+File "../usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_object_eval_python/eval.py", line 122:
+@numba.jit(nopython=True, parallel=True)
+def d3_box_overlap_kernel(boxes, qboxes, rinc, criterion=-1):
+^
+
+  warnings.warn(errors.NumbaPerformanceWarning(msg,
+/usr/local/lib/python3.10/dist-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/usr/local/lib/python3.10/dist-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+dsvt_kitti fp4: 9 distinct sequences scored
+2026-11-19 16:51:33,440   INFO  Loading NuScenes dataset
+2026-11-19 16:51:33,597   INFO  Total samples for NuScenes dataset: 6019
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 14.718 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.3 seconds.
+======
+2026-11-19 16:51:51,667   INFO  The predictions of NuScenes have been saved to /tmp/tmpuf00s5yz/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmpuf00s5yz/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 273/6019 [00:00<00:02, 2719.42it/s]  9%|▉         | 545/6019 [00:00<00:02, 1943.41it/s] 13%|█▎        | 753/6019 [00:00<00:02, 1895.22it/s] 16%|█▌        | 949/6019 [00:00<00:03, 1596.94it/s] 19%|█▊        | 1117/6019 [00:00<00:03, 1349.49it/s] 22%|██▏       | 1300/6019 [00:00<00:03, 1470.14it/s] 25%|██▌       | 1528/6019 [00:00<00:02, 1680.14it/s] 28%|██▊       | 1707/6019 [00:01<00:02, 1467.07it/s] 31%|███       | 1865/6019 [00:01<00:02, 1487.35it/s] 34%|███▎      | 2022/6019 [00:01<00:02, 1375.57it/s] 36%|███▌      | 2166/6019 [00:01<00:02, 1342.16it/s] 38%|███▊      | 2307/6019 [00:01<00:02, 1359.35it/s] 41%|████      | 2475/6019 [00:01<00:02, 1444.44it/s] 44%|████▍     | 2645/6019 [00:01<00:02, 1514.68it/s] 47%|████▋     | 2800/6019 [00:01<00:02, 1461.11it/s] 49%|████▉     | 2963/6019 [00:01<00:02, 1507.59it/s] 52%|█████▏    | 3151/6019 [00:02<00:01, 1610.82it/s] 56%|█████▌    | 3346/6019 [00:02<00:01, 1708.77it/s] 59%|█████▉    | 3560/6019 [00:02<00:01, 1833.31it/s] 62%|██████▏   | 3745/6019 [00:02<00:01, 1792.54it/s] 67%|██████▋   | 4041/6019 [00:02<00:00, 2130.39it/s] 71%|███████   | 4256/6019 [00:02<00:00, 2100.12it/s] 74%|███████▍  | 4468/6019 [00:02<00:00, 1837.12it/s] 80%|███████▉  | 4801/6019 [00:02<00:00, 2235.08it/s] 85%|████████▍ | 5100/6019 [00:02<00:00, 2443.11it/s] 89%|████████▉ | 5353/6019 [00:03<00:00, 2112.12it/s] 99%|█████████▉| 5984/6019 [00:03<00:00, 3189.99it/s]100%|██████████| 6019/6019 [00:03<00:00, 1893.06it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 32
+=> After distance based filtering: 31
+=> After LIDAR and RADAR points based filtering: 31
+=> After bike rack filtering: 31
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmpuf00s5yz
+mAP: 0.2702
+mATE: 0.6188
+mASE: 0.6477
+mAOE: 0.7996
+mAVE: 0.7249
+mAAE: 0.5000
+NDS: 0.3060
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.610 	0.205 	0.170 	0.116 	0.125 	0.000 
+truck               	0.734 	0.254 	0.233 	0.019 	0.874 	0.000 
+bus                 	0.102 	0.233 	0.153 	0.030 	1.657 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	1.000 	0.280 	0.586 	2.931 	0.000 	0.000 
+pedestrian          	0.256 	0.217 	0.334 	0.100 	0.143 	0.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 18.120 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.3 seconds.
+======
+2026-11-19 16:52:16,397   INFO  The predictions of NuScenes have been saved to /tmp/tmp07gg_spr/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmp07gg_spr/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 274/6019 [00:00<00:02, 2721.26it/s]  9%|▉         | 547/6019 [00:00<00:02, 1949.37it/s] 13%|█▎        | 755/6019 [00:00<00:02, 1913.66it/s] 16%|█▌        | 953/6019 [00:00<00:03, 1604.57it/s] 19%|█▊        | 1122/6019 [00:00<00:03, 1358.51it/s] 22%|██▏       | 1313/6019 [00:00<00:03, 1498.74it/s] 25%|██▌       | 1532/6019 [00:00<00:02, 1678.46it/s] 28%|██▊       | 1711/6019 [00:01<00:02, 1477.02it/s] 31%|███       | 1869/6019 [00:01<00:02, 1496.16it/s] 34%|███▎      | 2026/6019 [00:01<00:02, 1393.37it/s] 36%|███▌      | 2171/6019 [00:01<00:02, 1349.59it/s] 38%|███▊      | 2316/6019 [00:01<00:02, 1373.83it/s] 41%|████▏     | 2488/6019 [00:01<00:02, 1466.65it/s] 44%|████▍     | 2655/6019 [00:01<00:02, 1521.24it/s] 47%|████▋     | 2810/6019 [00:01<00:02, 1495.09it/s] 50%|████▉     | 2982/6019 [00:01<00:01, 1558.98it/s] 53%|█████▎    | 3162/6019 [00:02<00:01, 1626.74it/s] 56%|█████▌    | 3358/6019 [00:02<00:01, 1722.83it/s] 59%|█████▉    | 3574/6019 [00:02<00:01, 1848.03it/s] 62%|██████▏   | 3760/6019 [00:02<00:01, 1817.45it/s] 67%|██████▋   | 4052/6019 [00:02<00:00, 2140.36it/s] 71%|███████   | 4268/6019 [00:02<00:00, 2109.15it/s] 74%|███████▍  | 4480/6019 [00:02<00:00, 1859.77it/s] 80%|████████  | 4845/6019 [00:02<00:00, 2340.87it/s] 85%|████████▌ | 5139/6019 [00:02<00:00, 2506.08it/s] 90%|████████▉ | 5398/6019 [00:03<00:00, 2129.25it/s]100%|██████████| 6019/6019 [00:03<00:00, 1913.82it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 15
+=> After distance based filtering: 15
+=> After LIDAR and RADAR points based filtering: 15
+=> After bike rack filtering: 15
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmp07gg_spr
+mAP: 0.0854
+mATE: 0.8371
+mASE: 0.8373
+mAOE: 0.7811
+mAVE: 0.9064
+mAAE: 0.7500
+NDS: 0.1315
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.409 	0.176 	0.169 	0.018 	0.110 	0.000 
+truck               	0.444 	0.195 	0.203 	0.012 	1.141 	0.000 
+bus                 	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+pedestrian          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 15.520 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.3 seconds.
+======
+2026-11-19 16:52:38,499   INFO  The predictions of NuScenes have been saved to /tmp/tmptl1whtxz/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmptl1whtxz/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 273/6019 [00:00<00:02, 2729.18it/s]  9%|▉         | 546/6019 [00:00<00:02, 1945.50it/s] 13%|█▎        | 754/6019 [00:00<00:02, 1907.23it/s] 16%|█▌        | 952/6019 [00:00<00:03, 1604.64it/s] 19%|█▊        | 1121/6019 [00:00<00:03, 1363.19it/s] 22%|██▏       | 1314/6019 [00:00<00:03, 1506.21it/s] 25%|██▌       | 1533/6019 [00:00<00:02, 1684.50it/s] 28%|██▊       | 1712/6019 [00:01<00:02, 1488.78it/s] 31%|███       | 1871/6019 [00:01<00:02, 1505.86it/s] 34%|███▎      | 2029/6019 [00:02<00:11, 351.08it/s]  36%|███▌      | 2157/6019 [00:02<00:09, 425.42it/s] 38%|███▊      | 2296/6019 [00:02<00:07, 524.40it/s] 41%|████      | 2453/6019 [00:02<00:05, 658.21it/s] 44%|████▍     | 2641/6019 [00:02<00:03, 845.94it/s] 46%|████▋     | 2791/6019 [00:03<00:03, 936.69it/s] 49%|████▉     | 2957/6019 [00:03<00:02, 1081.74it/s] 52%|█████▏    | 3151/6019 [00:03<00:02, 1270.91it/s] 56%|█████▌    | 3347/6019 [00:03<00:01, 1436.84it/s] 59%|█████▉    | 3562/6019 [00:03<00:01, 1619.11it/s] 62%|██████▏   | 3748/6019 [00:03<00:01, 1646.77it/s] 67%|██████▋   | 4045/6019 [00:03<00:00, 2004.76it/s] 71%|███████   | 4261/6019 [00:03<00:00, 2016.12it/s] 74%|███████▍  | 4474/6019 [00:03<00:00, 1804.74it/s] 80%|████████  | 4827/6019 [00:04<00:00, 2256.78it/s] 85%|████████▌ | 5131/6019 [00:04<00:00, 2467.65it/s] 90%|████████▉ | 5390/6019 [00:04<00:00, 2111.01it/s]100%|██████████| 6019/6019 [00:04<00:00, 1378.20it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 9
+=> After distance based filtering: 9
+=> After LIDAR and RADAR points based filtering: 9
+=> After bike rack filtering: 9
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmptl1whtxz
+mAP: 0.0233
+mATE: 0.9157
+mASE: 0.9170
+mAOE: 0.8902
+mAVE: 0.8892
+mAAE: 0.8750
+NDS: 0.0630
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.233 	0.157 	0.170 	0.012 	0.113 	0.000 
+truck               	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bus                 	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+pedestrian          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 15.769 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.4 seconds.
+======
+2026-11-19 16:53:02,081   INFO  The predictions of NuScenes have been saved to /tmp/tmp9ezes_uf/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmp9ezes_uf/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 274/6019 [00:00<00:02, 2718.00it/s]  9%|▉         | 546/6019 [00:00<00:02, 1954.33it/s] 13%|█▎        | 754/6019 [00:00<00:02, 1913.82it/s] 16%|█▌        | 952/6019 [00:00<00:03, 1606.87it/s] 19%|█▊        | 1121/6019 [00:00<00:03, 1360.38it/s] 22%|██▏       | 1312/6019 [00:00<00:03, 1499.44it/s] 25%|██▌       | 1531/6019 [00:00<00:02, 1680.95it/s] 28%|██▊       | 1710/6019 [00:01<00:02, 1477.90it/s] 31%|███       | 1868/6019 [00:01<00:02, 1495.96it/s] 34%|███▎      | 2025/6019 [00:01<00:02, 1388.09it/s] 36%|███▌      | 2170/6019 [00:01<00:02, 1345.00it/s] 38%|███▊      | 2314/6019 [00:01<00:02, 1367.02it/s] 41%|████▏     | 2485/6019 [00:01<00:02, 1459.04it/s] 44%|████▍     | 2652/6019 [00:01<00:02, 1515.87it/s] 47%|████▋     | 2807/6019 [00:01<00:02, 1481.77it/s] 49%|████▉     | 2976/6019 [00:01<00:01, 1539.66it/s] 52%|█████▏    | 3156/6019 [00:02<00:01, 1613.15it/s] 56%|█████▌    | 3352/6019 [00:02<00:01, 1712.07it/s] 59%|█████▉    | 3567/6019 [00:02<00:01, 1840.49it/s] 62%|██████▏   | 3753/6019 [00:02<00:01, 1800.94it/s] 67%|██████▋   | 4048/6019 [00:02<00:00, 2134.34it/s] 71%|███████   | 4264/6019 [00:02<00:00, 2106.46it/s] 74%|███████▍  | 4476/6019 [00:02<00:00, 1848.70it/s] 80%|████████  | 4832/6019 [00:02<00:00, 2306.00it/s] 85%|████████▌ | 5132/6019 [00:02<00:00, 2495.89it/s] 90%|████████▉ | 5391/6019 [00:03<00:00, 2115.17it/s]100%|██████████| 6019/6019 [00:03<00:00, 1905.97it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 32
+=> After distance based filtering: 31
+=> After LIDAR and RADAR points based filtering: 31
+=> After bike rack filtering: 31
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmp9ezes_uf
+mAP: 0.2702
+mATE: 0.6188
+mASE: 0.6477
+mAOE: 0.7996
+mAVE: 0.7249
+mAAE: 0.5000
+NDS: 0.3060
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.610 	0.205 	0.170 	0.116 	0.125 	0.000 
+truck               	0.734 	0.254 	0.233 	0.019 	0.874 	0.000 
+bus                 	0.102 	0.233 	0.153 	0.030 	1.657 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	1.000 	0.280 	0.586 	2.931 	0.000 	0.000 
+pedestrian          	0.256 	0.217 	0.334 	0.100 	0.143 	0.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 16.378 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.4 seconds.
+======
+2026-11-19 16:53:25,075   INFO  The predictions of NuScenes have been saved to /tmp/tmp1vfdz9qy/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmp1vfdz9qy/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 274/6019 [00:00<00:02, 2715.77it/s]  9%|▉         | 546/6019 [00:00<00:02, 1959.67it/s] 13%|█▎        | 755/6019 [00:00<00:02, 1919.57it/s] 16%|█▌        | 954/6019 [00:00<00:03, 1610.15it/s] 19%|█▊        | 1123/6019 [00:00<00:03, 1362.66it/s] 22%|██▏       | 1318/6019 [00:00<00:03, 1510.35it/s] 25%|██▌       | 1534/6019 [00:00<00:02, 1678.64it/s] 28%|██▊       | 1713/6019 [00:01<00:02, 1485.44it/s] 31%|███       | 1872/6019 [00:01<00:02, 1499.91it/s] 34%|███▎      | 2029/6019 [00:01<00:02, 1399.58it/s] 36%|███▌      | 2175/6019 [00:01<00:02, 1346.13it/s] 38%|███▊      | 2314/6019 [00:02<00:11, 321.32it/s]  41%|████▏     | 2484/6019 [00:02<00:08, 432.73it/s] 44%|████▍     | 2652/6019 [00:02<00:05, 561.43it/s] 46%|████▋     | 2787/6019 [00:03<00:04, 660.52it/s] 49%|████▉     | 2951/6019 [00:03<00:03, 811.43it/s] 52%|█████▏    | 3147/6019 [00:03<00:02, 1019.31it/s] 56%|█████▌    | 3343/6019 [00:03<00:02, 1211.62it/s] 59%|█████▉    | 3558/6019 [00:03<00:01, 1424.41it/s] 62%|██████▏   | 3742/6019 [00:03<00:01, 1495.56it/s] 67%|██████▋   | 4038/6019 [00:03<00:01, 1868.72it/s] 71%|███████   | 4253/6019 [00:03<00:00, 1914.26it/s] 74%|███████▍  | 4464/6019 [00:03<00:00, 1736.70it/s] 80%|███████▉  | 4795/6019 [00:04<00:00, 2138.96it/s] 85%|████████▍ | 5095/6019 [00:04<00:00, 2369.24it/s] 89%|████████▉ | 5348/6019 [00:04<00:00, 2091.82it/s] 99%|█████████▉| 5959/6019 [00:04<00:00, 3116.48it/s]100%|██████████| 6019/6019 [00:04<00:00, 1368.49it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 15
+=> After distance based filtering: 15
+=> After LIDAR and RADAR points based filtering: 15
+=> After bike rack filtering: 15
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmp1vfdz9qy
+mAP: 0.0854
+mATE: 0.8371
+mASE: 0.8373
+mAOE: 0.7811
+mAVE: 0.9064
+mAAE: 0.7500
+NDS: 0.1315
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.409 	0.176 	0.169 	0.018 	0.110 	0.000 
+truck               	0.444 	0.195 	0.203 	0.012 	1.141 	0.000 
+bus                 	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+pedestrian          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 15.921 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.4 seconds.
+======
+2026-11-19 16:53:48,855   INFO  The predictions of NuScenes have been saved to /tmp/tmpuuihzsir/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmpuuihzsir/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 273/6019 [00:00<00:02, 2724.98it/s]  9%|▉         | 546/6019 [00:00<00:02, 1947.56it/s] 13%|█▎        | 754/6019 [00:00<00:02, 1904.08it/s] 16%|█▌        | 951/6019 [00:00<00:03, 1603.04it/s] 19%|█▊        | 1119/6019 [00:00<00:03, 1357.13it/s] 22%|██▏       | 1306/6019 [00:00<00:03, 1486.84it/s] 25%|██▌       | 1530/6019 [00:00<00:02, 1683.71it/s] 28%|██▊       | 1709/6019 [00:01<00:02, 1475.97it/s] 31%|███       | 1867/6019 [00:01<00:02, 1495.50it/s] 34%|███▎      | 2025/6019 [00:01<00:02, 1388.07it/s] 36%|███▌      | 2170/6019 [00:01<00:02, 1345.35it/s] 38%|███▊      | 2314/6019 [00:01<00:02, 1369.52it/s] 41%|████▏     | 2486/6019 [00:01<00:02, 1462.82it/s] 44%|████▍     | 2654/6019 [00:01<00:02, 1520.11it/s] 47%|████▋     | 2809/6019 [00:01<00:02, 1488.47it/s] 50%|████▉     | 2980/6019 [00:01<00:01, 1550.55it/s] 52%|█████▏    | 3159/6019 [00:02<00:01, 1617.91it/s] 56%|█████▌    | 3355/6019 [00:02<00:01, 1717.13it/s] 59%|█████▉    | 3571/6019 [00:02<00:01, 1845.80it/s] 62%|██████▏   | 3757/6019 [00:02<00:01, 1808.67it/s] 67%|██████▋   | 4051/6019 [00:02<00:00, 2135.17it/s] 71%|███████   | 4266/6019 [00:02<00:00, 2107.73it/s] 74%|███████▍  | 4478/6019 [00:02<00:00, 1855.80it/s] 80%|████████  | 4838/6019 [00:02<00:00, 2324.21it/s] 85%|████████▌ | 5136/6019 [00:02<00:00, 2505.00it/s] 90%|████████▉ | 5395/6019 [00:03<00:00, 2120.99it/s]100%|██████████| 6019/6019 [00:03<00:00, 1908.35it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 9
+=> After distance based filtering: 9
+=> After LIDAR and RADAR points based filtering: 9
+=> After bike rack filtering: 9
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmpuuihzsir
+mAP: 0.0233
+mATE: 0.9157
+mASE: 0.9170
+mAOE: 0.8902
+mAVE: 0.8892
+mAAE: 0.8750
+NDS: 0.0630
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.233 	0.157 	0.170 	0.012 	0.113 	0.000 
+truck               	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bus                 	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+pedestrian          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 17.032 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.4 seconds.
+======
+2026-11-19 16:54:12,506   INFO  The predictions of NuScenes have been saved to /tmp/tmpvoj04wn4/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmpvoj04wn4/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 275/6019 [00:00<00:02, 2726.25it/s]  9%|▉         | 548/6019 [00:00<00:02, 1962.56it/s] 13%|█▎        | 757/6019 [00:00<00:02, 1918.75it/s] 16%|█▌        | 956/6019 [00:00<00:03, 1608.63it/s] 19%|█▊        | 1125/6019 [00:00<00:03, 1361.79it/s] 22%|██▏       | 1321/6019 [00:00<00:03, 1512.00it/s] 26%|██▌       | 1535/6019 [00:00<00:02, 1679.11it/s] 28%|██▊       | 1714/6019 [00:01<00:02, 1487.07it/s] 31%|███       | 1873/6019 [00:01<00:02, 1501.98it/s] 34%|███▎      | 2031/6019 [00:01<00:02, 1404.13it/s] 36%|███▌      | 2177/6019 [00:01<00:02, 1346.01it/s] 39%|███▊      | 2325/6019 [00:01<00:02, 1378.36it/s] 42%|████▏     | 2501/6019 [00:01<00:02, 1479.51it/s] 44%|████▍     | 2663/6019 [00:01<00:02, 1518.27it/s] 47%|████▋     | 2818/6019 [00:01<00:02, 1510.09it/s] 50%|████▉     | 3000/6019 [00:01<00:01, 1598.83it/s] 53%|█████▎    | 3175/6019 [00:02<00:01, 1642.31it/s] 56%|█████▌    | 3368/6019 [00:02<00:01, 1726.08it/s] 60%|█████▉    | 3582/6019 [00:02<00:01, 1848.05it/s] 63%|██████▎   | 3768/6019 [00:02<00:01, 1834.07it/s] 67%|██████▋   | 4059/6019 [00:02<00:00, 2150.71it/s] 71%|███████   | 4276/6019 [00:02<00:00, 2109.10it/s] 75%|███████▍  | 4488/6019 [00:02<00:00, 1868.70it/s] 81%|████████  | 4879/6019 [00:02<00:00, 2419.93it/s] 86%|████████▌ | 5148/6019 [00:02<00:00, 2494.06it/s] 90%|████████▉ | 5405/6019 [00:03<00:00, 2133.80it/s]100%|██████████| 6019/6019 [00:03<00:00, 1923.40it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 190
+=> After distance based filtering: 166
+=> After LIDAR and RADAR points based filtering: 166
+=> After bike rack filtering: 166
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmpvoj04wn4
+mAP: 0.3017
+mATE: 0.6178
+mASE: 0.6490
+mAOE: 0.8123
+mAVE: 0.7423
+mAAE: 0.5000
+NDS: 0.3187
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.745 	0.227 	0.171 	0.256 	0.128 	0.000 
+truck               	0.731 	0.254 	0.233 	0.019 	0.874 	0.000 
+bus                 	0.100 	0.233 	0.153 	0.030 	1.657 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	0.989 	0.280 	0.586 	2.931 	0.000 	0.000 
+pedestrian          	0.452 	0.184 	0.346 	0.075 	0.278 	0.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 18.024 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.4 seconds.
+======
+2026-11-19 16:54:37,110   INFO  The predictions of NuScenes have been saved to /tmp/tmpozgetspc/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmpozgetspc/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 274/6019 [00:00<00:02, 2730.71it/s]  9%|▉         | 548/6019 [00:00<00:02, 1958.43it/s] 13%|█▎        | 757/6019 [00:00<00:02, 1920.45it/s] 16%|█▌        | 956/6019 [00:00<00:03, 1612.62it/s] 19%|█▊        | 1126/6019 [00:00<00:03, 1363.87it/s] 22%|██▏       | 1322/6019 [00:00<00:03, 1515.29it/s] 26%|██▌       | 1536/6019 [00:00<00:02, 1678.46it/s] 28%|██▊       | 1715/6019 [00:01<00:02, 1490.08it/s] 31%|███       | 1874/6019 [00:01<00:02, 1502.13it/s] 34%|███▍      | 2032/6019 [00:01<00:02, 1407.40it/s] 36%|███▌      | 2178/6019 [00:01<00:02, 1347.01it/s] 39%|███▊      | 2326/6019 [00:01<00:02, 1379.66it/s] 42%|████▏     | 2503/6019 [00:01<00:02, 1483.77it/s] 44%|████▍     | 2664/6019 [00:01<00:02, 1517.00it/s] 47%|████▋     | 2819/6019 [00:01<00:02, 1511.56it/s] 50%|████▉     | 2999/6019 [00:01<00:01, 1593.82it/s] 53%|█████▎    | 3175/6019 [00:02<00:01, 1641.09it/s] 56%|█████▌    | 3368/6019 [00:02<00:01, 1724.58it/s] 60%|█████▉    | 3582/6019 [00:02<00:01, 1844.79it/s] 63%|██████▎   | 3768/6019 [00:02<00:01, 1829.42it/s] 67%|██████▋   | 4057/6019 [00:02<00:00, 2138.75it/s] 71%|███████   | 4272/6019 [00:02<00:00, 2103.82it/s] 74%|███████▍  | 4484/6019 [00:02<00:00, 1861.24it/s] 81%|████████  | 4860/6019 [00:02<00:00, 2373.92it/s] 85%|████████▌ | 5143/6019 [00:02<00:00, 2496.67it/s] 90%|████████▉ | 5401/6019 [00:03<00:00, 2121.37it/s]100%|██████████| 6019/6019 [00:03<00:00, 1919.79it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 24
+=> After distance based filtering: 23
+=> After LIDAR and RADAR points based filtering: 23
+=> After bike rack filtering: 23
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmpozgetspc
+mAP: 0.2326
+mATE: 0.6106
+mASE: 0.6446
+mAOE: 0.7888
+mAVE: 0.7569
+mAAE: 0.5000
+NDS: 0.2862
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.434 	0.182 	0.169 	0.026 	0.114 	0.000 
+truck               	0.436 	0.195 	0.203 	0.012 	1.141 	0.000 
+bus                 	0.200 	0.233 	0.153 	0.030 	1.657 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	1.000 	0.280 	0.586 	2.931 	0.000 	0.000 
+pedestrian          	0.256 	0.217 	0.334 	0.100 	0.143 	0.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 16.417 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.4 seconds.
+======
+2026-11-19 16:55:00,132   INFO  The predictions of NuScenes have been saved to /tmp/tmpuddgqg19/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from /tmp/tmpuddgqg19/results_nusc.json. Found detections for 2 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 274/6019 [00:00<00:02, 2706.45it/s]  9%|▉         | 545/6019 [00:00<00:02, 1956.32it/s] 13%|█▎        | 753/6019 [00:00<00:02, 1903.42it/s] 16%|█▌        | 950/6019 [00:00<00:03, 1604.03it/s] 19%|█▊        | 1118/6019 [00:00<00:03, 1356.69it/s] 22%|██▏       | 1302/6019 [00:00<00:03, 1479.38it/s] 25%|██▌       | 1529/6019 [00:00<00:02, 1685.57it/s] 28%|██▊       | 1708/6019 [00:01<00:02, 1476.15it/s] 31%|███       | 1866/6019 [00:01<00:02, 1496.62it/s] 34%|███▎      | 2024/6019 [00:01<00:02, 1387.52it/s] 36%|███▌      | 2169/6019 [00:01<00:02, 1347.56it/s] 38%|███▊      | 2312/6019 [00:01<00:02, 1368.33it/s] 41%|████      | 2482/6019 [00:01<00:02, 1457.59it/s] 44%|████▍     | 2650/6019 [00:01<00:02, 1518.83it/s] 47%|████▋     | 2805/6019 [00:01<00:02, 1478.14it/s] 49%|████▉     | 2973/6019 [00:01<00:01, 1534.83it/s] 52%|█████▏    | 3154/6019 [00:02<00:01, 1613.93it/s] 56%|█████▌    | 3350/6019 [00:02<00:01, 1713.45it/s] 59%|█████▉    | 3566/6019 [00:02<00:01, 1842.95it/s] 62%|██████▏   | 3752/6019 [00:02<00:01, 1803.66it/s] 67%|██████▋   | 4048/6019 [00:02<00:00, 2136.82it/s] 71%|███████   | 4264/6019 [00:02<00:00, 2109.07it/s] 74%|███████▍  | 4477/6019 [00:02<00:00, 1858.15it/s] 80%|████████  | 4838/6019 [00:02<00:00, 2326.97it/s] 85%|████████▌ | 5137/6019 [00:02<00:00, 2507.42it/s] 90%|████████▉ | 5396/6019 [00:03<00:00, 2127.24it/s]100%|██████████| 6019/6019 [00:03<00:00, 1908.29it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 15
+=> After distance based filtering: 15
+=> After LIDAR and RADAR points based filtering: 15
+=> After bike rack filtering: 15
+Filtering ground truth annotations
+=> Original number of boxes: 54
+=> After distance based filtering: 38
+=> After LIDAR and RADAR points based filtering: 36
+=> After bike rack filtering: 36
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: /tmp/tmpuddgqg19
+mAP: 0.0854
+mATE: 0.8371
+mASE: 0.8373
+mAOE: 0.7811
+mAVE: 0.9064
+mAAE: 0.7500
+NDS: 0.1315
+Eval time: 0.0s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.409 	0.176 	0.169 	0.018 	0.110 	0.000 
+truck               	0.444 	0.195 	0.203 	0.012 	1.141 	0.000 
+bus                 	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+pedestrian          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+motorcycle          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+bicycle             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+pointpillars_nuscenes fp4: 9 distinct sequences scored
+val sample_idx: 000001
+val sample_idx: 000002
+/usr/local/lib/python3.10/dist-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+second_kitti fp4: 9 distinct sequences scored
+0 accuracy violations in 60 policy groups

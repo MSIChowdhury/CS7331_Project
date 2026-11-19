@@ -1825,6 +1825,23 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-19 — Zero-shot transfer test T pre-declared (AGENTS.md robustness point 6).** Source: the PP KITTI
+  controllers exactly as evaluated on 2026-11-17 (memories pretrained on PP KITTI controller_train, validation-chosen
+  kernel sigma 1.0 / k 25 / epsilon 0.02 and table epsilon 0.05, PP KITTI feature standardization, PP KITTI quality
+  lookup, rule with the PP KITTI faster placement CPU; the rule reads each target's Phase B dominant stage). Targets:
+  SECOND KITTI, PP nuScenes, DSVT KITTI at FP16 and FP4, first 100 controller_test frames each (PP KITTI used 500;
+  100 keeps the six runs at ~4.6 GPU-hours, each under 70 min), traced with `scripts/calibrate_controller.py --config`
+  (`scripts/run_transfer_traces.sh`). Policies keep adapting online as in Phase C; 5 seeds. `scripts/run_transfer.py`,
+  `scripts/score_transfer_accuracy.py` (native protocol per dataset; nuScenes GT restricted to the scored samples).
+  Smoke on 2 frames per target passed (`experiments/phase_c/2026-11-19-transfer-smoke/`, not a result).
+  T1 (safety): 0 accuracy violations, i.e. no transferred policy group's held-out mAP is >= 1.0 point below the fixed
+  CPU@0.5 policy on the same config and tier. Expected to hold.
+  T2 (latency): every transferred policy's mean frame latency, controller overhead included, is within 1% of the best
+  static setting of the six on that config and tier. Expected to hold for fixed, rule and table Q; kernel Q (~0.3 ms
+  overhead on PP KITTI) may fail it where frames are under ~30 ms. No prediction for PP nuScenes FP4, where the rule acts.
+  T3 (descriptive, seen in the smoke, so not a prediction): accuracy cost of the KITTI-calibrated threshold 0.5 vs the
+  OpenPCDet default gpu@0.1 on each target.
+
 - **2026-11-19 — F1 measured: fused FP4 still loses to FP16*; packing, not data movement, is the cost.** F1a pass:
   20/20 frames bitwise identical, every gather mode exercised. F1b falsified as stated: fused beats unfused FP4 on
   SECOND (-1.02 ms backbone) and DSVT (-1.31 ms) but only 0.025 ms on PP KITTI and not distinguishably on PP nuScenes

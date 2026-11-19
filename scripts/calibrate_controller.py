@@ -33,7 +33,8 @@ def label(setting):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default="pointpillars_kitti", choices=["pointpillars_kitti"])
+    parser.add_argument("--config", default="pointpillars_kitti",
+                        choices=["pointpillars_kitti", "second_kitti", "pointpillars_nuscenes", "dsvt_kitti"])
     parser.add_argument("--tier", required=True, choices=["fp16", "bf16", "fp8", "int8", "fp4"])
     parser.add_argument("--inventory", type=Path, default=Path("experiments/phase_a_setup/2026-11-01-a5-review/inventory.json"))
     parser.add_argument("--manifest", type=Path, default=Path("experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json"))
@@ -55,7 +56,11 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     spec = next(s for s in CONFIGURATIONS if s["id"] == args.config)
     entry = next(e for e in json.loads(args.inventory.read_text())["configs"] if e["id"] == args.config)
-    frames = json.loads(args.manifest.read_text())["roles"][args.role][:args.frames]
+    nuscenes = spec["dataset"] == "nuscenes"
+    if nuscenes and args.role == "calibration":
+        raise ValueError("Calibration-role accuracy is KITTI-only; nuScenes is scored on controller_test")
+    manifest = Path(entry["precision"][args.tier]["data_manifest"]) if nuscenes else args.manifest
+    frames = json.loads(manifest.read_text())["roles"][args.role][:args.frames]
     settings = SETTINGS[:-1] if args.no_default else SETTINGS
     args.output.mkdir(parents=True)
     record = {"kind": "phase_c_calibration", "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -76,7 +81,8 @@ def main():
         for i in range(1000):
             configure(model, *SETTINGS[i % len(SETTINGS)])
         record["switch_cost_ms"] = (time.perf_counter() - tick) * 1000 / 1000
-        dataset = KittiDataset(config.DATA_CONFIG, config.CLASS_NAMES, training=False, root_path=Path("data/kitti").resolve())
+        dataset = harness.wrapper.dataset if nuscenes else KittiDataset(
+            config.DATA_CONFIG, config.CLASS_NAMES, training=False, root_path=Path("data/kitti").resolve())
         for index, frame in enumerate(frames):
             active = subprocess.check_output(["nvidia-smi", "--id=0", "--query-compute-apps=pid",
                                               "--format=csv,noheader,nounits"], text=True).split()
@@ -86,7 +92,8 @@ def main():
             cached, head_batch, _ = harness.check_frame(raw)
             if index == 0:
                 harness.remove_diagnostics()
-            meta = {"frame_id": [frame], "calib": [raw["calib"]], "image_shape": torch.from_numpy(np.array([raw["image_shape"]]))}
+            meta = {"frame_id": [frame], "metadata": [{"token": frame}]} if nuscenes else {
+                "frame_id": [frame], "calib": [raw["calib"]], "image_shape": torch.from_numpy(np.array([raw["image_shape"]]))}
             order = list(settings); rng.shuffle(order)
             for setting in order:
                 configure(model, *setting)

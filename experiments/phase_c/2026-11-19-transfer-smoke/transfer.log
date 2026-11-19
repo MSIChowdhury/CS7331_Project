@@ -1,0 +1,47 @@
+second_kitti fp4: 2 frames
+pointpillars_nuscenes fp4: 2 frames
+dsvt_kitti fp4: 2 frames
+val sample_idx: 000001
+val sample_idx: 000002
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/scripts/score_transfer_accuracy.py", line 124, in <module>
+    main()
+  File "/workspace/scripts/score_transfer_accuracy.py", line 108, in main
+    **evaluate_sequence({f: setting for f in frames})})
+  File "/workspace/scripts/score_transfer_accuracy.py", line 104, in evaluate_sequence
+    memo[key] = score([by_frame[chosen[f]][f] for f in frames])
+  File "/workspace/scripts/score_transfer_accuracy.py", line 42, in score
+    _, metrics = dataset.evaluation(preds, cfg.CLASS_NAMES)
+  File "/usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_dataset.py", line 358, in evaluation
+    from .kitti_object_eval_python import eval as kitti_eval
+  File "/usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_object_eval_python/eval.py", line 6, in <module>
+    from .rotate_iou import rotate_iou_gpu_eval
+  File "/usr/local/lib/python3.10/dist-packages/pcdet/datasets/kitti/kitti_object_eval_python/rotate_iou.py", line 18, in <module>
+    def trangle_area(a, b, c):
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/decorators.py", line 131, in _jit
+    disp.compile_device(argtypes, restype)
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/dispatcher.py", line 882, in compile_device
+    cc = get_current_device().compute_capability
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/api.py", line 443, in get_current_device
+    return current_context().device
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/cudadrv/devices.py", line 220, in get_context
+    return _runtime.get_or_create_context(devnum)
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/cudadrv/devices.py", line 138, in get_or_create_context
+    return self._get_or_create_context_uncached(devnum)
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/cudadrv/devices.py", line 153, in _get_or_create_context_uncached
+    with driver.get_active_context() as ac:
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/cudadrv/driver.py", line 490, in __enter__
+    hctx = driver.cuCtxGetCurrent()
+  File "/usr/local/lib/python3.10/dist-packages/numba/cuda/cudadrv/driver.py", line 295, in __getattr__
+    raise CudaSupportError("Error at driver init: \n%s:" %
+numba.cuda.cudadrv.error.CudaSupportError: Error at driver init: 
+
+CUDA driver library cannot be found.
+If you are sure that a CUDA driver is installed,
+try setting environment variable NUMBA_CUDA_DRIVER
+with the file path of the CUDA driver shared library.
+:
