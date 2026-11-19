@@ -1825,6 +1825,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-19 — F1 measured: fused FP4 still loses to FP16*; packing, not data movement, is the cost.** F1a pass:
+  20/20 frames bitwise identical, every gather mode exercised. F1b falsified as stated: fused beats unfused FP4 on
+  SECOND (-1.02 ms backbone) and DSVT (-1.31 ms) but only 0.025 ms on PP KITTI and not distinguishably on PP nuScenes
+  (+0.006 [-0.002, +0.015]). F1c holds: fused FP4 backbone is 0.70-0.83x of FP16* (1.66-7.45 ms slower). Kernel profile:
+  the gather-pack kernel costs about what it replaces (PP KITTI 4.14 ms vs 1.84 ms copies + 2.05 ms packing); packing
+  exceeds the whole fused-FP16* gap in every config while FP4 GEMMs take 0.5-3.0 ms per frame. The pre-declared
+  go/no-go rule for the FP4-resident chain is met; held for Sameer because the profile points first at packer
+  efficiency (one thread per 16-value block, uncoalesced) rather than at the chain. `experiments/phase_b/2026-11-19-fused-e2e/`.
+
 - **2026-11-19 — Step F1 (end-to-end fused FP4) pre-declared.** Sameer, after R0: "Do all these and stop before
   updating the paper" (F1, then a go/no-go on an FP4-resident chain, the transfer test, co-tenancy replay if time
   remains; the paper revision waits for review). F1 builds each FP4 layer's A operand with quantize-on-gather
