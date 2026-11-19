@@ -1,0 +1,22 @@
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/scripts/clock_pipeline.py", line 97, in <module>
+    main()
+  File "/workspace/scripts/clock_pipeline.py", line 53, in main
+    "fp16_matched": study_harness_from_spec(spec, "fp16", root, baseline_evidence(matched)),
+  File "/workspace/src/pipeline/active_dispatch.py", line 23, in study_harness_from_spec
+    harness = fast_lowering.study_harness_from_spec(spec, precision, root, evidence)
+  File "/workspace/src/pipeline/fast_lowering.py", line 314, in study_harness_from_spec
+    lowered = lowered_family_evidence(evidence) is not None
+  File "/workspace/src/pipeline/fast_lowering.py", line 299, in lowered_family_evidence
+    family, _ = verify_record(identity["path"], identity["sha256"])
+  File "/workspace/src/pipeline/study_backends.py", line 14, in verify_record
+    raise ValueError("Backend evidence implementation changed: " + filename)
+ValueError: Backend evidence implementation changed: src/pipeline/fast_lowering.py
