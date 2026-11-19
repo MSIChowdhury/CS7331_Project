@@ -1825,6 +1825,22 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-19 — Step F1 (end-to-end fused FP4) pre-declared.** Sameer, after R0: "Do all these and stop before
+  updating the paper" (F1, then a go/no-go on an FP4-resident chain, the transfer test, co-tenancy replay if time
+  remains; the paper revision waits for review). F1 builds each FP4 layer's A operand with quantize-on-gather
+  (`src/pipeline/native/nvfp4_gather.cu`: dense, im2col, transposed-conv and sparse rows gathered and packed in one
+  pass, same per-block arithmetic as the pinned packer; `src/pipeline/fused_lowering.py` patches at run time, pinned
+  files untouched). Claims, fixed before measuring:
+  F1a: on the first 5 sweep frames of all 4 configs, detections with quantize-on-gather are bitwise identical to the
+  unfused FP4 path (any mismatch stops F1; no timing is reported for a path that changes detections).
+  F1b: on 50 sweep frames per config (Phase B backbone = full - backbone-ablated frame, wall median, seed 7331),
+  fused FP4's backbone is faster than unfused FP4's in every config.
+  F1c: fused FP4's backbone is still slower than matched FP16*'s in every config (packing remains; only the FP32
+  operand round trip is removed). F1c is falsified if fused FP4 is faster than FP16* in any config.
+  Go/no-go for the FP4-resident chain (previous layer emits NVFP4, no packing pass): built only if F1 shows the
+  remaining packing pass is the majority of the fused-FP4 vs FP16* backbone gap in at least one config, estimated as
+  (packing kernel time from an nsys trace of one frame) / (fused FP4 - FP16* backbone time).
+
 - **2026-11-19 — R0 clean rerun done; every pre-declared verdict unchanged (awaiting Sameer).** Idle GPU checked
   before and after each run. X1 still falsified (70/112, error 1.83, call-weighted 2.37-3.15x), X2/X3 pass, B1 still
   falsified (fused 0.69-0.78x of FP16*), C1 still no-go (unfused swap cost 0-6.6%; fused crosses 10% only on DSVT,
