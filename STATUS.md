@@ -1825,6 +1825,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-19 — R0 clean rerun done; every pre-declared verdict unchanged (awaiting Sameer).** Idle GPU checked
+  before and after each run. X1 still falsified (70/112, error 1.83, call-weighted 2.37-3.15x), X2/X3 pass, B1 still
+  falsified (fused 0.69-0.78x of FP16*), C1 still no-go (unfused swap cost 0-6.6%; fused crosses 10% only on DSVT,
+  12.0%, was 2/4). Changed magnitudes: the 3090 MHz maximum costs 31-52% more GEMM-path energy (was 24-40%); in the PP
+  KITTI pipeline FP16* and FP4 still minimize energy at 1,600 MHz but production FP16 at 2,000 MHz (1,600 within 8%),
+  saving 18.6/20.7/17.8% vs 3,090 MHz, FP4/FP16* energy 1.37-1.45x. `experiments/phase_b/2026-11-19-clean-rerun/`.
+  The pinned-implementation check refused a working-tree edit to fast_lowering.py on the first pipeline attempt; the
+  fused-FP4 glue now lives in src/pipeline/fused_lowering.py. Paper numbers to be replaced with these.
+
 - **2026-11-19 — Strengthening plan approved; clean rerun R0 pre-declared.** Sameer: "Skip the doing it on another
   GPU one and do the rest" (recommendation: (3) rerun the Nov 17 GPU measurements on an idle GPU, (1) measure fused FP4
   end to end in the DSVT pipeline, (4) the cross-configuration transfer test and replay under GPU co-tenancy; the
