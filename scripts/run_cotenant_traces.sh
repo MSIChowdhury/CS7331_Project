@@ -5,9 +5,10 @@ set -u
 DIR=$1 CORE=${2:-2}
 LOG=$DIR/driver.log
 mkdir -p "$DIR/pointpillars_kitti"
+# The co-tenant is pinned off the traced core so the contention is GPU-only.
 stop() { docker stop bmq-cotenant >/dev/null 2>&1; echo "$(date -u +%FT%TZ) co-tenant stopped" >> "$LOG"; }
 trap stop EXIT
-docker run -d --rm --name bmq-cotenant --gpus all -v "$(pwd)":/workspace -e PYTHONPATH=/workspace -w /workspace \
+docker run -d --rm --name bmq-cotenant --gpus all --cpuset-cpus 8-15 -v "$(pwd)":/workspace -e PYTHONPATH=/workspace -w /workspace \
   bmq:sparse-int8 python -m scripts.cotenant_load --size 4096 --log "$DIR/cotenant.log" >/dev/null || exit 1
 echo "$(date -u +%FT%TZ) co-tenant started" >> "$LOG"
 sleep 60  # let the load reach steady state before any timing

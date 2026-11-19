@@ -1825,6 +1825,23 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-19 — T measured: transferred controllers are safe; table Q misses the 1% latency bar on 3 of 6 cells.**
+  T1 holds: 0 accuracy violations in 120 policy groups (3 targets x 2 tiers x 4 policies x 5 seeds). T2 partly
+  falsified: fixed and rule within 0.74% of the best of the six statics everywhere; table Q +1.24-1.32% on SECOND FP16
+  and PP nuScenes FP16/FP4 (predicted to hold); kernel Q fails 4 cells including PP nuScenes FP4 (~35 ms frames, above
+  the ~30 ms caveat). The best static is usually threshold 0.7, which itself violates accuracy; against the best
+  accuracy-admissible static (not pre-declared) only kernel Q on SECOND fails. The rule never switches on any target.
+  T3: the KITTI-calibrated threshold 0.5 costs 1.0-2.2 mAP (DSVT), 2.9-6.9 (SECOND) and 25.0-28.2 mAP (PP nuScenes,
+  NDS 28.97 vs 57.31 at FP16) vs the OpenPCDet default gpu@0.1, so "no worse than fixed" is a weak bar on nuScenes.
+  `experiments/phase_c/2026-11-19-transfer/`.
+- **2026-11-19 — F2 measured: with a faster packer, FP4 beats FP16* in all four configs.** F2a pass: 20/20 bitwise
+  identical. F2b falsified as stated: gather-pack kernel 1.88-2.31x faster than F1's, not >=3x. F2c holds, and beyond
+  the PP KITTI prediction: paired backbone F2 - FP16* = -0.84 [-0.93,-0.79] ms (PP KITTI), -2.11 [-2.26,-1.96]
+  (SECOND), -0.86 [-1.09,-0.64] (PP nuScenes), -4.54 [-5.01,-4.04] (DSVT); 1.13-1.25x backbone speedup, frame also
+  faster in all four. End-to-end saving vs F1 matches the kernel-time saving. This reverses the Phase B/F1 statement
+  that matched FP4 never beats FP16* (0.63-0.83x): the earlier loss was packer implementation cost, not FP4 itself.
+  FP16* is the matched lowered FP16, not production TensorRT. Held for Sameer before any report change.
+  `experiments/phase_b/2026-11-19-fused-e2e-f2/`.
 - **2026-11-19 — F2 (faster FP4 packer) and C2 (controller headroom under GPU co-tenancy) pre-declared.** Sameer chose
   "Faster converter" over the FP4-resident chain after F1. F2: a second gather-pack kernel in nvfp4_gather.cu (one
   8-byte store per 16-value block instead of 16 atomicCAS sub-byte stores; conv/deconv threads row-fastest; float4
