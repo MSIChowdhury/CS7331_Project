@@ -52,7 +52,8 @@ def fused_gemm(op, x, table, shape, rows):
     """FP4 GEMM on a gathered-and-packed A operand; same GEMM call and epilogue as fast_lowering.gemm."""
     m = max(32, ceil_to(rows, 32))
     with torch.cuda.nvtx.range("bmq_lowered_fp4_fused:" + op.name):
-        packed, scales = STATE["gather"].gather_pack(x, table, shape, m, op.padded_n, op.padded_k, op.activation_global)
+        packed, scales = STATE["gather"].gather_pack(x, table, shape, m, op.padded_n, op.padded_k, op.activation_global,
+                                                     STATE.get("fast", False))
         output = fl.EXTENSION["fp4"].gemm(packed, scales, op.packed_weight, op.weight_scales, m, op.padded_n,
                                           op.padded_k, op.activation_global * op.weight_global)
     output = output[:rows, :op.n].float()
@@ -114,13 +115,15 @@ def sparse_forward(self, source):
     return output
 
 
-def use_fused(on):
-    """Swap the lowered forwards between the pinned glue and quantize-on-gather for FP4 operators."""
+def use_fused(on, fast=False):
+    """Swap the lowered forwards between the pinned glue and quantize-on-gather for FP4 operators.
+    fast=True selects the F2 packer (one 8-byte store per block, coalesced reads); F1's kernel otherwise."""
     from src.pipeline.sparse_lowering import LoweredSparseConv
     if not fl.ORIGINAL:  # fl.installed() turns False once our forwards replace its own
         raise RuntimeError("fast_lowering must be installed first")
     if on and "gather" not in STATE:
         STATE["gather"] = load_gather_fp4()
+    STATE["fast"] = bool(on and fast)
     pick = (matrix_forward, conv_forward, deconv_forward, sparse_forward) if on else (
         fl.matrix_forward, fl.conv_forward, fl.deconv_forward, fl.sparse_forward)
     MatrixOp.forward, LoweredConv2d.forward, LoweredDeconv2d.forward, LoweredSparseConv.forward = pick

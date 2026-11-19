@@ -68,3 +68,75 @@ int bmq_gather_pack(const float* x,const long* table,GatherParams p,void* packed
       BmqGatherConfig::tile_atom_to_shape_SFA(cute::make_shape(m,n,k,1)));
   return cudaGetLastError()==cudaSuccess ? 0 : -1;
 }
+
+// ---- F2 (2026-11-19): same values and scales, cheaper memory traffic -------------------------------------------
+// F1's kernel writes each 4-bit value through cute's sub-byte reference (an atomicCAS loop per value, 16 per thread)
+// and maps neighbouring threads to neighbouring 16-column blocks, so im2col reads are strided by h*w. Here each
+// thread assembles its 8 packed bytes in a register and stores them once; conv/deconv threads run row-fastest
+// (neighbouring output pixels -> neighbouring input addresses); dense and channel-aligned sparse rows use float4 loads.
+__device__ __forceinline__ void load16(const float* x,const long* table,const GatherParams& p,int row,int col,float* v) {
+  if(row<p.rows&&col+16<=p.k) {
+    const float* src=nullptr;
+    if(p.mode==kDense&&(p.k&3)==0) src=x+(long)row*p.k+col;
+    else if(p.mode==kSparse&&p.c%16==0) {
+      long source=table[(long)row*p.volume+col/p.c];
+      if(source==p.n) { for(int j=0;j<16;++j) v[j]=0.f; return; }
+      src=x+source*p.c+col%p.c;
+    }
+    if(src) {
+      const float4* s4=reinterpret_cast<const float4*>(src);
+      for(int q=0;q<4;++q) { float4 f=__ldg(s4+q); v[4*q]=f.x; v[4*q+1]=f.y; v[4*q+2]=f.z; v[4*q+3]=f.w; }
+      return;
+    }
+    if(p.mode==kConv) {
+      int b=row/(p.hout*p.wout), ho=(row/p.wout)%p.hout, wo=row%p.wout, area=p.kh*p.kw;
+      int ch=col/area, i=(col%area)/p.kw, j=col%p.kw;
+      const float* plane=x+((long)b*p.c+ch)*p.h*p.w;
+      for(int e=0;e<16;++e) {
+        int y=ho*p.sh-p.ph+i*p.dh, xx=wo*p.sw-p.pw+j*p.dw;
+        v[e]=(y<0||y>=p.h||xx<0||xx>=p.w) ? 0.f : __ldg(plane+(long)y*p.w+xx);
+        if(++j==p.kw) { j=0; if(++i==p.kh) { i=0; plane+=(long)p.h*p.w; } }
+      }
+      return;
+    }
+    if(p.mode==kDeconv) {
+      int b=row/(p.h*p.w), pixel=row%(p.h*p.w);
+      const float* base=x+((long)b*p.c+col)*p.h*p.w+pixel;
+      for(int e=0;e<16;++e) v[e]=__ldg(base+(long)e*p.h*p.w);
+      return;
+    }
+  }
+  for(int e=0;e<16;++e) v[e]=fetch(x,table,p,row,col+e);  // padding edges and unaligned shapes
+}
+
+template<class Element,class Scale,class SFLayout>
+__global__ void gather_pack_fast(const float* x,const long* table,GatherParams p,uint8_t* packed,Scale* scales,
+                                 int rows,int columns,float global,SFLayout layout,bool row_fast) {
+  long index=(long)blockIdx.x*blockDim.x+threadIdx.x;
+  int blocks=columns/16;
+  if(index>=(long)rows*blocks) return;
+  int row=row_fast ? int(index%rows) : int(index/blocks);
+  int column=16*(row_fast ? int(index/rows) : int(index%blocks));
+  float v[16];
+  load16(x,table,p,row,column,v);
+  float maximum=0.f;
+  for(int j=0;j<16;++j) maximum=fmaxf(maximum,fabsf(v[j]));
+  float desired=fmaxf(1.f/512.f,fminf(maximum/(6.f*global),448.f));  // pack_two_level's arithmetic, unchanged
+  Scale sf(desired);
+  scales[layout(row,column,0)]=sf;
+  float scale=float(sf)*global;
+  unsigned long long bits=0;
+  for(int j=0;j<16;++j)
+    bits|=(unsigned long long)(Element(fmaxf(-6.f,fminf(6.f,v[j]/scale))).raw()&0xF)<<(4*j);  // value j -> nibble j
+  *reinterpret_cast<unsigned long long*>(packed+((long)row*columns+column)/2)=bits;
+}
+
+int bmq_gather_pack_fast(const float* x,const long* table,GatherParams p,void* packed,void* scales,int m,int n,int k,
+                         float global,cudaStream_t stream) {
+  long threads=(long)m*(k/16);
+  bool row_fast=p.mode==kConv||p.mode==kDeconv;
+  gather_pack_fast<ElementA::DataType><<<int((threads+255)/256),256,0,stream>>>(x,table,p,static_cast<uint8_t*>(packed),
+      static_cast<ElementA::ScaleFactorType*>(scales),m,k,global,
+      BmqGatherConfig::tile_atom_to_shape_SFA(cute::make_shape(m,n,k,1)),row_fast);
+  return cudaGetLastError()==cudaSuccess ? 0 : -1;
+}

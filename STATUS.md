@@ -1825,6 +1825,24 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-19 — F2 (faster FP4 packer) and C2 (controller headroom under GPU co-tenancy) pre-declared.** Sameer chose
+  "Faster converter" over the FP4-resident chain after F1. F2: a second gather-pack kernel in nvfp4_gather.cu (one
+  8-byte store per 16-value block instead of 16 atomicCAS sub-byte stores; conv/deconv threads row-fastest; float4
+  loads for dense and channel-aligned sparse rows; per-block arithmetic unchanged). F1's kernel is kept and remeasured
+  alongside (`fused_e2e measure --fast`, 4 variants, same 50 frames, seed 7331). Claims:
+  F2a: detections bitwise identical to unfused FP4 on the first 5 sweep frames of all 4 configs (mismatch stops F2).
+  F2b: per-frame gather-pack kernel time (prof.py method) falls >= 3x vs F1's kernel in every config.
+  F2c: on PP KITTI, fused FP4 with the F2 packer has a faster backbone than FP16* (paired 95% CI excludes 0);
+  falsified otherwise. Other configs reported without prediction.
+  C2 (narrow extension; contention-aware adaptive 3D detection exists: Agile3D, MobiSys 2025, adapts model branches
+  with an RL controller; Prophet and PP-DNN coordinate multi-tenant perception DNNs. None asks whether co-tenancy
+  creates headroom for post-processing control at fixed backbone precision). PP KITTI controller_test, first 100
+  frames, FP16 and FP4, traced while a second container loops 4096^2 FP16 GEMMs (`scripts/run_cotenant_traces.sh`).
+  C2a: per-frame hindsight headroom (mean of best static eligible setting minus mean per-frame best eligible setting)
+  exceeds 1% of frame time at FP16 or FP4 (idle 2026-11-17: 0.09-0.79%). Falsified if <= 1% at both.
+  C2b: the idle-trained controllers (run_transfer.py, same source memories as T) have 0 lookup and 0 deadline violations
+  under contention. Real-time replay (frame drops) is built only if C2 shows deadline misses or C2a holds.
+
 - **2026-11-19 — Zero-shot transfer test T pre-declared (AGENTS.md robustness point 6).** Source: the PP KITTI
   controllers exactly as evaluated on 2026-11-17 (memories pretrained on PP KITTI controller_train, validation-chosen
   kernel sigma 1.0 / k 25 / epsilon 0.02 and table epsilon 0.05, PP KITTI feature standardization, PP KITTI quality

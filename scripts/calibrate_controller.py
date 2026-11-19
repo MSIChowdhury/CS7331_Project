@@ -43,6 +43,7 @@ def main():
     parser.add_argument("--frames", type=int, default=None, help="first N frames of the role (default: all)")
     parser.add_argument("--no-default", action="store_true", help="skip the OpenPCDet default gpu@0.1 (not an action)")
     parser.add_argument("--core", type=int, default=2)
+    parser.add_argument("--cotenant", default=None, help="C2 only: name of the deliberate GPU co-tenant; disables the refusal")
     parser.add_argument("--seed", type=int, default=7331)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -67,7 +68,7 @@ def main():
               "configuration": args.config, "backbone_precision": args.tier, "role": args.role,
               "frames": frames, "settings": [label(s) for s in settings], "warmup": 10, "repeats": 100,
               "order_seed": args.seed, "cpu_affinity": sorted(os.sched_getaffinity(0)), "torch_threads": 1, "tf32": False,
-              "gpu": torch.cuda.get_device_name(), "status": "running"}
+              "gpu": torch.cuda.get_device_name(), "cotenant": args.cotenant, "status": "running"}
     save = lambda: (args.output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
     save()
     from pcdet.datasets.kitti.kitti_dataset import KittiDataset
@@ -86,7 +87,7 @@ def main():
         for index, frame in enumerate(frames):
             active = subprocess.check_output(["nvidia-smi", "--id=0", "--query-compute-apps=pid",
                                               "--format=csv,noheader,nounits"], text=True).split()
-            if len(set(active)) > 1:
+            if len(set(active)) > 1 and not args.cotenant:
                 raise RuntimeError("Competing GPU compute process detected; refusing timing")
             raw = harness.load_frame(frame)  # disk I/O outside timing
             cached, head_batch, _ = harness.check_frame(raw)

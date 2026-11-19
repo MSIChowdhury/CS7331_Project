@@ -22,7 +22,8 @@ from src.autotuner.reference import discounted, hindsight
 from src.autotuner.rule_based import CALIBRATED_FASTER_NMS
 
 SOURCE = Path("experiments/phase_c")
-PHASE_B = {"second_kitti": "2026-11-01-second_kitti", "pointpillars_nuscenes": "2026-11-02-pointpillars_nuscenes",
+PHASE_B = {"pointpillars_kitti": "2026-11-01-pointpillars_kitti",  # C2: the source itself under a GPU co-tenant
+           "second_kitti": "2026-11-01-second_kitti", "pointpillars_nuscenes": "2026-11-02-pointpillars_nuscenes",
            "dsvt_kitti": "2026-11-03-dsvt_kitti"}
 
 
@@ -51,6 +52,8 @@ def main():
 
     results, chosen_settings = [], {}
     for config in PHASE_B:
+        if not (args.target_traces / config).is_dir():
+            continue
         bottleneck = {t: v["bottleneck"] for t, v in json.loads(
             (Path("experiments/phase_b") / PHASE_B[config] / "summary/summary.json").read_text())["tiers"].items()}
         runs = sorted((args.target_traces / config).glob("*-controller_test"))
@@ -81,6 +84,10 @@ def main():
                 results.append({"config": config, "policy": "static_" + label(setting), "tier": tier, "seed": None,
                                 "mean_latency_ms": statistics.mean(lat), "p95_latency_ms": float(np.percentile(lat, 95)),
                                 "deadline_misses": sum(x > 100 for x in lat), "frames": len(lat)})
+            # Per-frame hindsight floor over the eligible settings (same lookup as the policies): the C2 headroom.
+            floor = [min(target.latency(tier, f, s) for s in SETTINGS if quality.eligible(tier, s)) for f in frames]
+            results.append({"config": config, "policy": "per_frame_oracle", "tier": tier, "seed": None,
+                            "mean_latency_ms": statistics.mean(floor), "frames": len(floor)})
             print(f"{config} {tier}: {len(frames)} frames", flush=True)
     fields = sorted({k for r in results for k in r}, key=lambda k: (k not in ("config", "policy", "tier", "seed"), k))
     with (args.output / "results.csv").open("w", newline="") as stream:

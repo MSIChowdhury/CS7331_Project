@@ -10,11 +10,12 @@ struct GatherParams {
 };
 size_t bmq_gather_scale_bytes(int m, int n, int k);
 int bmq_gather_pack(const float*, const long*, GatherParams, void*, void*, int, int, int, float, cudaStream_t);
+int bmq_gather_pack_fast(const float*, const long*, GatherParams, void*, void*, int, int, int, float, cudaStream_t);
 
 // Packs the padded [m, k_padded] A operand described by geometry (see nvfp4_gather.cu) straight from x.
 // geometry: [mode, rows, k, n, c, h, w, kh, kw, sh, sw, ph, pw, dh, dw, hout, wout, volume].
 std::vector<torch::Tensor> gather_pack(torch::Tensor x, torch::Tensor table, std::vector<int64_t> geometry,
-                                       int64_t m, int64_t n, int64_t k, double global) {
+                                       int64_t m, int64_t n, int64_t k, double global, bool fast) {
   TORCH_CHECK(x.is_cuda() && x.scalar_type() == torch::kFloat32 && x.is_contiguous(), "Contiguous CUDA FP32 input required");
   TORCH_CHECK(geometry.size() == 18, "Geometry has 18 entries");
   TORCH_CHECK(k % 32 == 0 && n % 8 == 0 && m % 32 == 0 && m > 0, "Padded GEMM shape required");
@@ -34,12 +35,14 @@ std::vector<torch::Tensor> gather_pack(torch::Tensor x, torch::Tensor table, std
   auto bytes = x.options().dtype(torch::kUInt8);
   auto packed = torch::empty({m * k / 2}, bytes);
   auto scales = torch::zeros({int64_t(bmq_gather_scale_bytes(m, n, k))}, bytes);
-  int result = bmq_gather_pack(x.data_ptr<float>(), indices, p, packed.data_ptr(), scales.data_ptr(), m, n, k,
-                               float(global), at::cuda::getCurrentCUDAStream().stream());
+  auto launch = fast ? bmq_gather_pack_fast : bmq_gather_pack;  // F2 kernel or F1 kernel, same outputs
+  int result = launch(x.data_ptr<float>(), indices, p, packed.data_ptr(), scales.data_ptr(), m, n, k,
+                      float(global), at::cuda::getCurrentCUDAStream().stream());
   TORCH_CHECK(result == 0, "NVFP4 gather-pack launch failed");
   return {packed, scales};
 }
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
-  m.def("gather_pack", &gather_pack);
+  m.def("gather_pack", &gather_pack, pybind11::arg("x"), pybind11::arg("table"), pybind11::arg("geometry"),
+        pybind11::arg("m"), pybind11::arg("n"), pybind11::arg("k"), pybind11::arg("global"), pybind11::arg("fast") = false);
 }

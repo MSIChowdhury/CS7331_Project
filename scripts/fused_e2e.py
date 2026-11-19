@@ -59,11 +59,11 @@ def check(args):
             for frame in frames[:args.frames]:
                 raw = harness.load_frame(frame)
                 fused_lowering.use_fused(False); a = detections(harness, raw)
-                fused_lowering.use_fused(True); b = detections(harness, raw)
+                fused_lowering.use_fused(True, args.fast); b = detections(harness, raw)
                 same.append(a.keys() == b.keys() and all(torch.equal(a[k], b[k]) for k in a))
             fused_lowering.use_fused(False)
             harness.remove_diagnostics()
-            report[config] = {"frames": args.frames, "bitwise_identical": same}
+            report[config] = {"frames": args.frames, "packer": "f2" if args.fast else "f1", "bitwise_identical": same}
             print(f"{config}: {sum(same)}/{len(same)} frames bitwise identical", flush=True)
             del harness
             torch.cuda.empty_cache()
@@ -84,11 +84,14 @@ def run_measure(args):
             spec, entry, root, fp4, frames = setup(config)
             matched = next(b for b in matched_baselines(entry) if "fp4" in b["for"])
             fp16 = study_harness_from_spec(spec, "fp16", root, baseline_evidence(matched))
-            variants = {"fp16_matched": (fp16, False), "fp4_unfused": (fp4, False), "fp4_fused": (fp4, True)}
+            variants = {"fp16_matched": (fp16, False, False), "fp4_unfused": (fp4, False, False),
+                        "fp4_fused": (fp4, True, False)}
+            if args.fast:  # F2: the faster packer as a fourth variant, same frames and shuffled order
+                variants["fp4_fused_fast"] = (fp4, True, True)
             for frame in frames[:args.frames]:
                 prepared = {}
-                for name, (harness, on) in variants.items():
-                    fused_lowering.use_fused(on)
+                for name, (harness, on, fast) in variants.items():
+                    fused_lowering.use_fused(on, fast)
                     raw = harness.load_frame(frame)
                     cached, head_batch, _ = harness.check_frame(raw)
                     prepared[name] = {kind: harness.condition(raw, kind, stage, cached, head_batch)
@@ -96,12 +99,12 @@ def run_measure(args):
                 order = [(name, kind) for name in variants for kind in ("full", "ablation")]
                 rng.shuffle(order)
                 for name, kind in order:
-                    fused_lowering.use_fused(variants[name][1])
+                    fused_lowering.use_fused(*variants[name][1:])
                     wall, cuda = measure(prepared[name][kind], 10, 100, deadline)
                     rows.append({"config": config, "frame_id": frame, "variant": name, "measurement": kind,
                                  "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda)})
                 done = [r for r in rows if r["config"] == config]
-                print(f"{config} frame {len(done) // 6}/{args.frames}", flush=True)
+                print(f"{config} frame {len(done) // (2 * len(variants))}/{args.frames}", flush=True)
             fused_lowering.use_fused(False)
             for harness in (fp4, fp16):
                 harness.remove_diagnostics()
@@ -111,7 +114,8 @@ def run_measure(args):
                 writer = csv.DictWriter(stream, list(rows[0])); writer.writeheader(); writer.writerows(rows)
     (args.output / "run.json").write_text(json.dumps({
         "kind": "fused_e2e", "timestamp_utc": datetime.now(timezone.utc).isoformat(), "frames": args.frames,
-        "seed": args.seed, "complete": len(rows) == len(CONFIGS) * args.frames * 6}, indent=2) + "\n")
+        "seed": args.seed, "packers": ["f1", "f2"] if args.fast else ["f1"],
+        "complete": len(rows) == len(CONFIGS) * args.frames * (8 if args.fast else 6)}, indent=2) + "\n")
 
 
 def summarize(directory):
@@ -126,14 +130,19 @@ def summarize(directory):
               f"({bb('fp16_matched') / bb('fp4_unfused'):.2f}x) | fused FP4 {bb('fp4_fused'):.2f} "
               f"({bb('fp16_matched') / bb('fp4_fused'):.2f}x)   frame FP16* {full('fp16_matched'):.2f} | unfused "
               f"{full('fp4_unfused'):.2f} | fused {full('fp4_fused'):.2f}  ({len(frames)} frames)")
+        if any(v == "fp4_fused_fast" for c, _, v, _ in get if c == config):
+            print(f"  {'':22s} F2 packer: backbone {bb('fp4_fused_fast'):.2f} ({bb('fp16_matched') / bb('fp4_fused_fast'):.2f}x of "
+                  f"FP16*) | frame {full('fp4_fused_fast'):.2f}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     c = sub.add_parser("check"); c.add_argument("--output", type=Path, required=True); c.add_argument("--frames", type=int, default=5)
+    c.add_argument("--fast", action="store_true")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=50); m.add_argument("--seed", type=int, default=7331)
+    m.add_argument("--fast", action="store_true", help="add the F2 packer as a fourth variant")
     s = sub.add_parser("summary"); s.add_argument("directory", type=Path)
     a = parser.parse_args()
     {"check": check, "measure": run_measure, "summary": lambda a: summarize(a.directory)}[a.command](a)
