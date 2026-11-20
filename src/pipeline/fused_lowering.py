@@ -6,17 +6,26 @@ one pass instead of writing an FP32 operand and packing it separately. The per-b
 packer's, so packed values and scales, and hence detections, are expected bitwise identical (checked by
 `scripts.fused_e2e check`). Non-FP4 operators and the unfused path are untouched. use_fused(True/False) swaps the
 four lowered forwards at run time; fast_lowering must already be installed.
+
+F3 (2026-11-20): configure(packer="f3", epilogue=True). The F3 packer converts with the hardware e2m1x2 instruction
+(gated on an exhaustive self-test against cutlass's software rounding) and stores conv/deconv operands coalesced.
+The epilogue replaces `output[:rows, :n].float() + bias` and the following permute/contiguous with one kernel; it
+applies to FP16 operators as well as FP4, so the matched FP16* baseline gets the same glue (fair comparison).
+fp16_gather=True also gives FP16* a one-pass gather kernel (FP32 input -> padded FP16 operand), the counterpart of
+quantize-on-gather, so neither tier keeps PyTorch's generic im2col/pad/cat copies.
 """
 import os
 from pathlib import Path
 import subprocess
 import torch
+import torch.nn.functional as F
 from src.pipeline import fast_lowering as fl
 from src.pipeline import matrix_lowering as w2
 from src.pipeline.matrix_lowering import LoweredConv2d, LoweredDeconv2d, MatrixOp, ceil_to
 
 CACHE = Path("experiments/phase_b/2026-11-19-fused-e2e/cache/nvfp4_gather")
-STATE = {}
+STATE = {"packer": None, "epilogue": False, "fp16_gather": False}
+PACKERS = {"f1": 0, "f2": 1, "f3": 2}
 
 
 def load_gather_fp4(cache=CACHE):
@@ -48,32 +57,82 @@ def geometry(mode, rows, k, n=0, c=0, h=0, w=0, kh=0, kw=0, sh=0, sw=0, ph=0, pw
     return [mode, rows, k, n, c, h, w, kh, kw, sh, sw, ph, pw, dh, dw, hout, wout, volume]
 
 
-def fused_gemm(op, x, table, shape, rows):
-    """FP4 GEMM on a gathered-and-packed A operand; same GEMM call and epilogue as fast_lowering.gemm."""
+def raw_fp4(op, x, table, shape, rows):
+    """FP4 GEMM on a gathered-and-packed A operand: BF16 [m, padded_n], before the epilogue."""
     m = max(32, ceil_to(rows, 32))
     with torch.cuda.nvtx.range("bmq_lowered_fp4_fused:" + op.name):
         packed, scales = STATE["gather"].gather_pack(x, table, shape, m, op.padded_n, op.padded_k, op.activation_global,
-                                                     STATE.get("fast", False))
-        output = fl.EXTENSION["fp4"].gemm(packed, scales, op.packed_weight, op.weight_scales, m, op.padded_n,
-                                          op.padded_k, op.activation_global * op.weight_global)
-    output = output[:rows, :op.n].float()
-    return output if op.bias is None else output + op.bias
+                                                     PACKERS[STATE["packer"]])
+        return fl.EXTENSION["fp4"].gemm(packed, scales, op.packed_weight, op.weight_scales, m, op.padded_n,
+                                        op.padded_k, op.activation_global * op.weight_global)
 
 
-def active(op):
-    return op.precision == "fp4" and fl.deployed(op)
+def gathered_fp16(op, x, table, shape, rows):
+    """FP16 operand by one gather kernel (fp16_gather) or None to build it with fast_lowering's code."""
+    if not STATE["fp16_gather"]:
+        return None
+    return STATE["gather"].gather_half(x, table, shape, max(32, ceil_to(rows, 32)), op.padded_k)
+
+
+def raw_fp16(op, matrix):
+    """The FP16 tier's GEMM exactly as fast_lowering.gemm calls it, before the epilogue."""
+    with torch.cuda.nvtx.range("bmq_lowered_" + op.precision + ":" + op.name):
+        return torch.mm(matrix, op.typed)
+
+
+def finish(op, raw, rows, mode=0, nb=0, h=0, w=0, kh=1, kw=1, bias2=None):
+    """GEMM output -> FP32 in the next module's layout; fused kernel or fast_lowering's glue, same values."""
+    if STATE["epilogue"]:
+        empty = raw.new_empty(0, dtype=torch.float32)
+        return STATE["gather"].epilogue(raw, empty if op.bias is None else op.bias, empty if bias2 is None else bias2,
+                                        mode, rows, op.n, nb, h, w, kh, kw)
+    output = raw[:rows, :op.n].float()
+    output = output if op.bias is None else output + op.bias
+    if mode == 1:
+        return output.reshape(nb, h, w, op.n).permute(0, 3, 1, 2).contiguous()
+    if mode == 2:
+        output = output.reshape(nb, h, w, op.n // (kh * kw), kh, kw).permute(0, 3, 1, 4, 2, 5)
+        output = output.reshape(nb, op.n // (kh * kw), h * kh, w * kw)
+        return output if bias2 is None else output + bias2[None, :, None, None]
+    return output
+
+
+def fused_gemm(op, x, table, shape, rows):
+    """F1/F2 path, unchanged: FP4 GEMM plus fast_lowering's epilogue, FP32 [rows, n]."""
+    return finish(op, raw_fp4(op, x, table, shape, rows), rows)
+
+
+def kind(op):
+    """'fp4' for a packed FP4 operator, 'fp16' for an FP16 operator under the fused epilogue, else None."""
+    if not fl.deployed(op):
+        return None
+    if op.precision == "fp4" and STATE["packer"]:
+        return "fp4"
+    if op.precision == "fp16" and (STATE["epilogue"] or STATE["fp16_gather"]):
+        return "fp16"
+    return None
 
 
 def matrix_forward(self, x):
-    if not active(self) or x.ndim != 2 or x.shape[1] != self.k:
+    k = kind(self)
+    if k is None or x.ndim != 2 or x.shape[1] != self.k:
         return fl.matrix_forward(self, x)
-    x = x.float().contiguous()
-    return fused_gemm(self, x, x, geometry(0, x.shape[0], self.k), x.shape[0])
+    rows = x.shape[0]
+    if k == "fp4":
+        x = x.float().contiguous()
+        return finish(self, raw_fp4(self, x, x, geometry(0, rows, self.k), rows), rows)
+    xf = x.float().contiguous()
+    matrix = gathered_fp16(self, xf, xf, geometry(0, rows, self.k), rows)
+    if matrix is None:
+        matrix, view = fl.buffer(self, rows, x.device)
+        view.copy_(x)
+    return finish(self, raw_fp16(self, matrix), rows)
 
 
 def conv_forward(self, x):
     op = self.op
-    if not active(op):
+    k = kind(op)
+    if k is None:
         return fl.conv_forward(self, x)
     n, c, h, w = x.shape
     (kh, kw), (sh, sw), (ph, pw), (dh, dw) = self.kernel_size, self.stride, self.padding, self.dilation
@@ -81,49 +140,102 @@ def conv_forward(self, x):
     wout = (w + 2 * pw - dw * (kw - 1) - 1) // sw + 1
     if c * kh * kw != op.k:
         raise ValueError("Convolution operand shape mismatch at " + op.name)
-    x = x.float().contiguous()
     rows = n * hout * wout
-    output = fused_gemm(op, x, x, geometry(1, rows, op.k, n, c, h, w, kh, kw, sh, sw, ph, pw, dh, dw, hout, wout), rows)
-    return output.reshape(n, hout, wout, self.out_channels).permute(0, 3, 1, 2).contiguous()
+    if k == "fp4":
+        x = x.float().contiguous()
+        raw = raw_fp4(op, x, x, geometry(1, rows, op.k, n, c, h, w, kh, kw, sh, sw, ph, pw, dh, dw, hout, wout), rows)
+    elif STATE["fp16_gather"]:
+        x = x.float().contiguous()
+        raw = raw_fp16(op, gathered_fp16(op, x, x, geometry(1, rows, op.k, n, c, h, w, kh, kw, sh, sw, ph, pw, dh, dw,
+                                                             hout, wout), rows))
+    else:  # fast_lowering.conv_forward's operand build, verbatim
+        q = F.pad(fl.storage(fl.quantize(op, x)), (pw, pw, ph, ph))
+        s = q.stride()
+        windows = q.as_strided((n, hout, wout, c, kh, kw), (s[0], s[2] * sh, s[3] * sw, s[1], s[2] * dh, s[3] * dw))
+        matrix, view = fl.buffer(op, rows, x.device)
+        view.view(n, hout, wout, c, kh, kw).copy_(windows)
+        raw = raw_fp16(op, matrix)
+    if op.n != self.out_channels:
+        raise ValueError("Convolution output channel mismatch at " + op.name)
+    return finish(op, raw, rows, 1, n, hout, wout)
 
 
 def deconv_forward(self, x):
     op = self.op
-    if not active(op):
+    k = kind(op)
+    if k is None:
         return fl.deconv_forward(self, x)
     n, c, h, w = x.shape
     kh, kw = self.kernel_size
-    x = x.float().contiguous()
-    output = fused_gemm(op, x, x, geometry(2, n * h * w, op.k, n, c, h, w), n * h * w)
-    output = output.reshape(n, h, w, self.out_channels, kh, kw).permute(0, 3, 1, 4, 2, 5)
-    output = output.reshape(n, self.out_channels, h * kh, w * kw)
-    return output if self.bias is None else output + self.bias[None, :, None, None]
+    rows = n * h * w
+    if k == "fp4":
+        x = x.float().contiguous()
+        raw = raw_fp4(op, x, x, geometry(2, rows, op.k, n, c, h, w), rows)
+    elif STATE["fp16_gather"]:
+        x = x.float().contiguous()
+        raw = raw_fp16(op, gathered_fp16(op, x, x, geometry(2, rows, op.k, n, c, h, w), rows))
+    else:
+        matrix, view = fl.buffer(op, rows, x.device)
+        view.view(n, h, w, c).copy_(fl.storage(fl.quantize(op, x)).permute(0, 2, 3, 1))
+        raw = raw_fp16(op, matrix)
+    if op.n != self.out_channels * kh * kw:
+        raise ValueError("Deconvolution output shape mismatch at " + op.name)
+    return finish(op, raw, rows, 2, n, h, w, kh, kw, self.bias)
 
 
 def sparse_forward(self, source):
     op = self.op
-    if not active(op):
+    k = kind(op)
+    if k is None:
         return fl.sparse_forward(self, source)
     if source.features.ndim != 2 or source.features.shape[1] != self.in_channels:
         raise ValueError("Sparse input channel mismatch")
     indices, shape, table = self.neighbours(source)
-    features = source.features.float().contiguous()
     rows = len(table)
-    output = source.replace_feature(fused_gemm(op, features, table.contiguous(), geometry(
-        3, rows, op.k, n=len(features), c=self.in_channels, volume=self.volume), rows))
+    if k == "fp4":
+        features = source.features.float().contiguous()
+        raw = raw_fp4(op, features, table.contiguous(), geometry(
+            3, rows, op.k, n=len(features), c=self.in_channels, volume=self.volume), rows)
+    elif STATE["fp16_gather"]:
+        features = source.features.float().contiguous()
+        raw = raw_fp16(op, gathered_fp16(op, features, table.contiguous(), geometry(
+            3, rows, op.k, n=len(features), c=self.in_channels, volume=self.volume), rows))
+    else:  # fast_lowering.sparse_forward's operand build, verbatim
+        q = fl.storage(fl.quantize(op, source.features))
+        q = torch.cat([q, q.new_zeros((1, self.in_channels))])
+        matrix, view = fl.buffer(op, rows, q.device)
+        if op.padded_k == op.k:
+            torch.index_select(q, 0, table.reshape(-1), out=view.view(rows * self.volume, self.in_channels))
+        else:
+            view.copy_(q[table].reshape(rows, -1))
+        raw = raw_fp16(op, matrix)
+    output = source.replace_feature(finish(op, raw, rows))
     output.indices, output.spatial_shape = indices, shape
     return output
 
 
-def use_fused(on, fast=False):
-    """Swap the lowered forwards between the pinned glue and quantize-on-gather for FP4 operators.
-    fast=True selects the F2 packer (one 8-byte store per block, coalesced reads); F1's kernel otherwise."""
+def configure(packer=None, epilogue=False, fp16_gather=False):
+    """packer: None (pinned unfused FP4), "f1", "f2" or "f3"; epilogue: fused GEMM epilogue for FP16 and FP4;
+    fp16_gather: one-pass FP16 operand gather (FP16* counterpart of quantize-on-gather)."""
     from src.pipeline.sparse_lowering import LoweredSparseConv
     if not fl.ORIGINAL:  # fl.installed() turns False once our forwards replace its own
         raise RuntimeError("fast_lowering must be installed first")
-    if on and "gather" not in STATE:
+    if packer not in (None, *PACKERS):
+        raise ValueError(packer)
+    if (packer or epilogue or fp16_gather) and "gather" not in STATE:
         STATE["gather"] = load_gather_fp4()
-    STATE["fast"] = bool(on and fast)
+    if packer == "f3" and "cvt_checked" not in STATE:
+        mismatches, first = STATE["gather"].selftest_cvt()
+        if mismatches:
+            raise RuntimeError(f"hardware e2m1 conversion differs from cutlass on {mismatches} inputs (first {first:#x})")
+        STATE["cvt_checked"] = True
+    STATE.update(packer=packer, epilogue=bool(epilogue), fp16_gather=bool(fp16_gather))
+    on = bool(packer or epilogue or fp16_gather)
     pick = (matrix_forward, conv_forward, deconv_forward, sparse_forward) if on else (
         fl.matrix_forward, fl.conv_forward, fl.deconv_forward, fl.sparse_forward)
     MatrixOp.forward, LoweredConv2d.forward, LoweredDeconv2d.forward, LoweredSparseConv.forward = pick
+
+
+def use_fused(on, fast=False):
+    """F1/F2 interface: quantize-on-gather with F1's kernel, or F2's (fast=True); fast_lowering's epilogue."""
+    configure(("f2" if fast else "f1") if on else None)

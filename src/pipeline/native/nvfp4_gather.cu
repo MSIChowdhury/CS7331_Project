@@ -140,3 +140,180 @@ int bmq_gather_pack_fast(const float* x,const long* table,GatherParams p,void* p
       BmqGatherConfig::tile_atom_to_shape_SFA(cute::make_shape(m,n,k,1)),row_fast);
   return cudaGetLastError()==cudaSuccess ? 0 : -1;
 }
+
+#include <cuda_bf16.h>
+#include <cuda_fp16.h>
+
+// ---- F3 (2026-11-20): hardware FP4 conversion, coalesced conv/deconv stores, fused GEMM epilogue ---------------
+// cutlass::float_e2m1_t(float) rounds in software; cvt.rn.satfinite.e2m1x2.f32 does two values per instruction.
+// bmq_selftest_cvt compares the two on all 2^32 inputs (after the packer's clamp) before F3 may be used.
+__device__ __forceinline__ unsigned cvt_pair(float lo,float hi) {  // lo -> low nibble, hi -> high nibble
+  unsigned out;
+  asm("{\n.reg .b8 b0, b1, b2, b3;\ncvt.rn.satfinite.e2m1x2.f32 b0, %2, %1;\nmov.b32 %0, {b0, b1, b2, b3};\n}"
+      : "=r"(out) : "f"(lo), "f"(hi));
+  return out&0xFF;
+}
+
+__global__ void selftest_cvt(unsigned long long* mismatches,unsigned* first,unsigned* ran) {
+  unsigned bits=blockIdx.x*blockDim.x+threadIdx.x;
+  if(threadIdx.x==0) atomicAdd(ran,1u);  // positive control: every block must have run
+  float x=fmaxf(-6.f,fminf(6.f,__uint_as_float(bits)));  // the packer clamps before converting
+  unsigned soft=cutlass::float_e2m1_t(x).raw()&0xF, hard=cvt_pair(x,0.f)&0xF;
+  if(soft!=hard) { if(atomicAdd(mismatches,1ull)==0) *first=bits; }
+}
+
+unsigned long long bmq_selftest_cvt(unsigned* first) {  // ~0 when the test did not run completely
+  unsigned long long* count; unsigned* where; unsigned* ran;
+  cudaMalloc(&count,sizeof(*count)); cudaMalloc(&where,sizeof(*where)); cudaMalloc(&ran,sizeof(*ran));
+  cudaMemset(count,0,sizeof(*count)); cudaMemset(where,0,sizeof(*where)); cudaMemset(ran,0,sizeof(*ran));
+  selftest_cvt<<<(1u<<24),256>>>(count,where,ran);  // 2^24 x 256 = every 32-bit pattern
+  unsigned long long host=~0ull; unsigned blocks=0;
+  if(cudaGetLastError()==cudaSuccess&&cudaDeviceSynchronize()==cudaSuccess) {
+    cudaMemcpy(&host,count,sizeof(host),cudaMemcpyDeviceToHost);
+    cudaMemcpy(first,where,sizeof(*first),cudaMemcpyDeviceToHost);
+    cudaMemcpy(&blocks,ran,sizeof(blocks),cudaMemcpyDeviceToHost);
+  }
+  cudaFree(count); cudaFree(where); cudaFree(ran);
+  return blocks==(1u<<24) ? host : ~0ull;
+}
+
+template<class Scale,class SFLayout>
+__device__ __forceinline__ unsigned long long quantize16(const float* v,float global,Scale* scales,SFLayout layout,
+                                                         int row,int column) {
+  float maximum=0.f;
+  for(int j=0;j<16;++j) maximum=fmaxf(maximum,fabsf(v[j]));
+  float desired=fmaxf(1.f/512.f,fminf(maximum/(6.f*global),448.f));  // pack_two_level's arithmetic, unchanged
+  Scale sf(desired);
+  scales[layout(row,column,0)]=sf;
+  float scale=float(sf)*global;
+  unsigned long long bits=0;
+  for(int j=0;j<16;j+=2)
+    bits|=(unsigned long long)cvt_pair(fmaxf(-6.f,fminf(6.f,v[j]/scale)),fmaxf(-6.f,fminf(6.f,v[j+1]/scale)))<<(4*j);
+  return bits;
+}
+
+// One CTA = 32 rows x 8 column blocks. Conv/deconv load row-fastest (coalesced input) and transpose through shared
+// memory so each warp stores 4 rows x 64 contiguous bytes; dense/sparse load and store row-major directly.
+template<class Scale,class SFLayout>
+__global__ void __launch_bounds__(256) gather_pack_tiled(const float* x,const long* table,GatherParams p,uint8_t* packed,
+    Scale* scales,int rows,int columns,float global,SFLayout layout,bool row_fast) {
+  __shared__ unsigned long long tile[8][33];
+  int blocks=columns/16, row0=blockIdx.x*32, cb0=blockIdx.y*8;
+  int r=row_fast ? threadIdx.x&31 : threadIdx.x>>3, cb=row_fast ? threadIdx.x>>5 : threadIdx.x&7;
+  int row=row0+r, block=cb0+cb;
+  unsigned long long bits=0;
+  if(row<rows&&block<blocks) {
+    float v[16];
+    load16(x,table,p,row,16*block,v);
+    bits=quantize16(v,global,scales,layout,row,16*block);
+  }
+  if(row_fast) {
+    tile[cb][r]=bits;
+    __syncthreads();
+    r=threadIdx.x>>3; cb=threadIdx.x&7; row=row0+r; block=cb0+cb;
+    bits=tile[cb][r];
+  }
+  if(row<rows&&block<blocks) *reinterpret_cast<unsigned long long*>(packed+((long)row*columns+16*block)/2)=bits;
+}
+
+int bmq_gather_pack_tiled(const float* x,const long* table,GatherParams p,void* packed,void* scales,int m,int n,int k,
+                          float global,cudaStream_t stream) {
+  dim3 grid((m+31)/32,(k/16+7)/8);
+  gather_pack_tiled<<<grid,256,0,stream>>>(x,table,p,static_cast<uint8_t*>(packed),
+      static_cast<ElementA::ScaleFactorType*>(scales),m,k,global,
+      BmqGatherConfig::tile_atom_to_shape_SFA(cute::make_shape(m,n,k,1)),p.mode==kConv||p.mode==kDeconv);
+  return cudaGetLastError()==cudaSuccess ? 0 : -1;
+}
+
+// Fused epilogue: GEMM output (BF16 for FP4, FP16 for FP16*) -> FP32 + per-column bias, written in the layout the
+// next module reads. Same operations as `output[:rows, :n].float() + bias` and the permute/contiguous that follows.
+__device__ __forceinline__ float widen(__nv_bfloat16 v) { return __bfloat162float(v); }
+__device__ __forceinline__ float widen(__half v) { return __half2float(v); }
+
+template<class T>
+__global__ void epilogue_rows(const T* raw,long ld,const float* bias,int rows,int n,float* y) {
+  long i=(long)blockIdx.x*blockDim.x+threadIdx.x;
+  if(i>=(long)rows*n) return;
+  int r=int(i/n), c=int(i%n);
+  float v=widen(raw[r*ld+c]);
+  y[i]=bias ? __fadd_rn(v,bias[c]) : v;
+}
+
+template<class T>  // y[b, c, pixel] from raw[b*pixels + pixel, c], through a 32x32 shared tile
+__global__ void epilogue_conv(const T* raw,long ld,const float* bias,int pixels,int n,float* y) {
+  __shared__ float tile[32][33];
+  int b=blockIdx.z, p0=blockIdx.x*32, c0=blockIdx.y*32;
+  for(int k=threadIdx.y;k<32;k+=8) {
+    int p=p0+k, c=c0+threadIdx.x;
+    if(p<pixels&&c<n) { float v=widen(raw[((long)b*pixels+p)*ld+c]); tile[k][threadIdx.x]=bias ? __fadd_rn(v,bias[c]) : v; }
+  }
+  __syncthreads();
+  for(int k=threadIdx.y;k<32;k+=8) {
+    int c=c0+k, p=p0+threadIdx.x;
+    if(p<pixels&&c<n) y[((long)b*n+c)*pixels+p]=tile[threadIdx.x][k];
+  }
+}
+
+template<class T>  // y[b, c, y*kh+i, x*kw+j] from raw[(b*h+y)*w+x, (c*kh+i)*kw+j]; GEMM bias per column, module bias per c
+__global__ void epilogue_deconv(const T* raw,long ld,const float* bias,const float* bias2,int nb,int cout,int h,int w,
+                                int kh,int kw,float* y) {
+  long i=(long)blockIdx.x*blockDim.x+threadIdx.x;
+  if(i>=(long)nb*cout*h*kh*w*kw) return;
+  int X=int(i%(w*kw)); long t=i/(w*kw); int Y=int(t%(h*kh)); t/=h*kh; int c=int(t%cout), b=int(t/cout);
+  int col=(c*kh+Y%kh)*kw+X%kw;
+  float v=widen(raw[((long)(b*h+Y/kh)*w+X/kw)*ld+col]);
+  if(bias) v=__fadd_rn(v,bias[col]);
+  y[i]=bias2 ? __fadd_rn(v,bias2[c]) : v;
+}
+
+template<class T>
+int bmq_epilogue_t(const void* raw,long ld,const float* bias,const float* bias2,int mode,int rows,int n,int nb,int h,
+                   int w,int kh,int kw,float* y,cudaStream_t stream) {
+  const T* in=static_cast<const T*>(raw);
+  if(mode==0) epilogue_rows<<<int(((long)rows*n+255)/256),256,0,stream>>>(in,ld,bias,rows,n,y);
+  else if(mode==1) { int pixels=h*w; dim3 grid((pixels+31)/32,(n+31)/32,nb);
+                     epilogue_conv<<<grid,dim3(32,8),0,stream>>>(in,ld,bias,pixels,n,y); }
+  else { long total=(long)nb*(n/(kh*kw))*h*kh*w*kw;
+         epilogue_deconv<<<int((total+255)/256),256,0,stream>>>(in,ld,bias,bias2,nb,n/(kh*kw),h,w,kh,kw,y); }
+  return cudaGetLastError()==cudaSuccess ? 0 : -1;
+}
+
+int bmq_epilogue(const void* raw,bool bf16,long ld,const float* bias,const float* bias2,int mode,int rows,int n,int nb,
+                 int h,int w,int kh,int kw,float* y,cudaStream_t stream) {
+  return bf16 ? bmq_epilogue_t<__nv_bfloat16>(raw,ld,bias,bias2,mode,rows,n,nb,h,w,kh,kw,y,stream)
+              : bmq_epilogue_t<__half>(raw,ld,bias,bias2,mode,rows,n,nb,h,w,kh,kw,y,stream);
+}
+
+// FP16* counterpart of the F3 packer (fairness: the matched baseline gets a one-pass gather too). Builds the padded
+// FP16 [m, k_padded] operand from FP32 input; __float2half_rn is the rounding of torch's x.half(), and casting
+// commutes with im2col/gather/zero padding, so the operand equals fast_lowering's. Same tiling as gather_pack_tiled.
+__global__ void __launch_bounds__(256) gather_half(const float* x,const long* table,GatherParams p,__half* out,
+                                                   int rows,int columns,bool row_fast) {
+  __shared__ uint4 tile[8][32][2];
+  int blocks=columns/16, row0=blockIdx.x*32, cb0=blockIdx.y*8;
+  int r=row_fast ? threadIdx.x&31 : threadIdx.x>>3, cb=row_fast ? threadIdx.x>>5 : threadIdx.x&7;
+  int row=row0+r, block=cb0+cb;
+  uint4 half16[2]={};
+  if(row<rows&&block<blocks) {
+    float v[16];
+    load16(x,table,p,row,16*block,v);
+    __half* h=reinterpret_cast<__half*>(half16);
+    for(int j=0;j<16;++j) h[j]=__float2half_rn(v[j]);
+  }
+  if(row_fast) {
+    tile[cb][r][0]=half16[0]; tile[cb][r][1]=half16[1];
+    __syncthreads();
+    r=threadIdx.x>>3; cb=threadIdx.x&7; row=row0+r; block=cb0+cb;
+    half16[0]=tile[cb][r][0]; half16[1]=tile[cb][r][1];
+  }
+  if(row<rows&&block<blocks) {
+    uint4* dst=reinterpret_cast<uint4*>(out+(long)row*columns+16*block);
+    dst[0]=half16[0]; dst[1]=half16[1];
+  }
+}
+
+int bmq_gather_half(const float* x,const long* table,GatherParams p,void* out,int m,int k,cudaStream_t stream) {
+  dim3 grid((m+31)/32,(k/16+7)/8);
+  gather_half<<<grid,256,0,stream>>>(x,table,p,static_cast<__half*>(out),m,k,p.mode==kConv||p.mode==kDeconv);
+  return cudaGetLastError()==cudaSuccess ? 0 : -1;
+}

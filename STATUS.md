@@ -1825,6 +1825,19 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-20 — F3 (fused glue for both tiers) pre-declared.** Sameer: "Fix ALL of these then and run it again and
+  show me". F3 = (i) FP4 packer using the hardware e2m1x2 conversion (exhaustive self-test against cutlass's software
+  rounding: 0 mismatches over all 2^32 inputs, positive control on) with coalesced conv/deconv stores; (ii) one fused
+  epilogue kernel (GEMM output -> FP32 + bias in the next module's layout) for FP16 and FP4; (iii) for fairness, a
+  one-pass FP16 gather kernel for FP16*, the counterpart of quantize-on-gather. Code: `nvfp4_gather.{cu,cpp}`,
+  `fused_lowering.configure`, `scripts/fused_e2e.py --f3`. Checked before timing: 20/20 FP4 and 20/20 FP16* frames
+  bitwise identical to the pinned glue (`experiments/phase_b/2026-11-20-fused-e2e-f3/check/`); kernel profile in
+  `kernel_profile.txt` (seen, so the claims below are informed by it). Measurement: F2's protocol (50 sweep frames,
+  shuffled order, 10/100, wall median, core 2), variants FP16* original glue, FP16* fused glue, FP4 F2, FP4 F3.
+  F3a: fused glue speeds up FP16* itself: backbone >= 10% faster than original-glue FP16* in every config.
+  F3b: FP4 F3 backbone faster than fused-glue FP16* in every config (paired 95% CI excludes 0); expected smallest
+  margin on PP nuScenes. F3c (descriptive): FP4's backbone speedup vs FP16* with original glue and with fused glue.
+  The Phase B / controller reruns on F3 are planned separately (GPU-hours to Sameer first).
 - **2026-11-20 — C2 measured: GPU co-tenancy slows frames ~4-5x but creates no controller headroom; replay not built.**
   PP KITTI, 100 controller_test frames, 4096^2 FP16 GEMM co-tenant (540-700 GEMM/s, pinned off the traced core).
   C2a falsified: per-frame hindsight headroom 0.53% (FP16, 35.70 ms frames) and 0.06% (FP4, 44.18 ms) vs idle 0.36% /
