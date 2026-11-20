@@ -1825,6 +1825,24 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — F3 trace reruns pre-declared (controller, transfer, items 5 and 6).** All FP4 traces re-measured on F3
+  glue (`calibrate_controller.py --glue f3`; detections bitwise identical, so only latency changes); FP16 controller
+  tiers are production engines (TensorRT/spconv/PyTorch), untouched by the glue, so their traces stand. Jobs:
+  `experiments/phase_c/2026-11-21-f3-traces/jobs.txt` (`scripts/run_trace_jobs.sh`, ~15 GPU-hours, every run < 4 h).
+  R1 (PP KITTI, all FP4 roles; controller evaluation re-run for FP4 with the 2026-11-17 protocol): 0 safety
+  violations; FP4 per-frame hindsight headroom stays < 1% (was 0.39% calibration ceiling).
+  R2 (transfer, FP4 on F3, same 100 test frames): T1 holds (0 accuracy violations); fixed and rule within 1% of the best
+  of the six statics on all three targets.
+  R3 (item 6, separately labeled "target-calibrated" condition; the zero-shot results stand): each target's quality
+  lookup comes from its own 100-frame calibration split, and its reference operating point (fixed policy, fallback,
+  hindsight start) is the most accurate of the six settings on that split, ties within 0.1 mAP to lower calibration
+  latency (`env.set_reference`). Prediction: on PP nuScenes the target-calibrated fixed policy's held-out mAP is >= 10
+  points above KITTI-calibrated cpu@0.5 at FP16 and FP4; 0 accuracy violations against the target reference.
+  R4 (item 5, FP4 only, labeled "target-tuned"): memories pretrained on each target's first 100 controller_train
+  frames, kernel/table hyperparameters chosen on its first 100 controller_validation frames (same grid and rule as
+  2026-11-17), target-calibrated lookup (R3). Prediction: target-tuned table Q and kernel Q mean latency within 1% of
+  the best accuracy-admissible static on all three targets, 0 accuracy violations.
+  R5 (C2 on F3, PP KITTI FP4, same co-tenant): per-frame headroom stays < 1%; 0 lookup and deadline violations.
 - **2026-11-20 — F3 measured: glue is the bigger lever; FP4 still wins on 3 of 4 against equally fused FP16*.** F3a
   holds: fused glue makes FP16* 30.2-47.5% faster (backbone). F3b falsified as stated: FP4 F3 beats fused-glue FP16*
   on PP KITTI (-0.42 [-0.44,-0.41] ms), SECOND (-1.23) and DSVT (-5.31 [-5.84,-4.76]); PP nuScenes -0.33

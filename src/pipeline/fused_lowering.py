@@ -214,6 +214,19 @@ def sparse_forward(self, source):
     return output
 
 
+# The F3 glue as timed in experiments/phase_b/2026-11-20-fused-e2e-f3 (fused_e2e --f3), by the cell's precision:
+# FP4 cells -> F3 packer + epilogue; FP16 cells (matched FP16*) -> one-pass FP16 gather + epilogue.
+F3_GLUE = {"fp4": ("f3", True, False), "fp16": (None, True, True)}
+
+
+def configure_f3(precision):
+    """Install the F3 glue for a cell of this backbone precision; returns the (packer, epilogue, fp16_gather) used."""
+    if precision not in F3_GLUE:
+        raise ValueError("F3 glue is defined for FP4 and FP16 cells only, not " + precision)
+    configure(*F3_GLUE[precision])
+    return F3_GLUE[precision]
+
+
 def configure(packer=None, epilogue=False, fp16_gather=False):
     """packer: None (pinned unfused FP4), "f1", "f2" or "f3"; epilogue: fused GEMM epilogue for FP16 and FP4;
     fp16_gather: one-pass FP16 operand gather (FP16* counterpart of quantize-on-gather)."""

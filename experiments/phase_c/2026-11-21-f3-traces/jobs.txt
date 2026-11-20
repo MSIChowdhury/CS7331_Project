@@ -1,0 +1,23 @@
+# F3 reruns (STATUS 2026-11-21). PP KITTI FP4 on F3 glue, every frozen role, as the 2026-11-15/16 runs.
+pointpillars_kitti fp4 calibration all f3
+pointpillars_kitti fp4 controller_train all f3
+pointpillars_kitti fp4 controller_validation all f3
+pointpillars_kitti fp4 controller_test all f3
+# Transfer targets, FP4 test traces on F3 (as 2026-11-19-transfer-traces, first 100 frames).
+second_kitti fp4 controller_test 100 f3
+pointpillars_nuscenes fp4 controller_test 100 f3
+dsvt_kitti fp4 controller_test 100 f3
+# Item 6: per-target calibration (100 calibration-role frames); FP16 is production (pinned glue), FP4 on F3.
+second_kitti fp4 calibration all f3
+pointpillars_nuscenes fp4 calibration all f3
+dsvt_kitti fp4 calibration all f3
+second_kitti fp16 calibration all pinned
+pointpillars_nuscenes fp16 calibration all pinned
+dsvt_kitti fp16 calibration all pinned
+# Item 5: target-tuned controllers, FP4 only (Sameer's trim), first 100 train + 100 validation frames.
+second_kitti fp4 controller_train 100 f3
+second_kitti fp4 controller_validation 100 f3
+pointpillars_nuscenes fp4 controller_train 100 f3
+pointpillars_nuscenes fp4 controller_validation 100 f3
+dsvt_kitti fp4 controller_train 100 f3
+dsvt_kitti fp4 controller_validation 100 f3

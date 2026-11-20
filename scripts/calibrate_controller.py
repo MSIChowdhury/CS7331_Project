@@ -44,6 +44,8 @@ def main():
     parser.add_argument("--no-default", action="store_true", help="skip the OpenPCDet default gpu@0.1 (not an action)")
     parser.add_argument("--core", type=int, default=2)
     parser.add_argument("--cotenant", default=None, help="C2 only: name of the deliberate GPU co-tenant; disables the refusal")
+    parser.add_argument("--glue", choices=["pinned", "f3"], default="pinned",
+                        help="f3: fused glue for the lowered FP4/FP16 GEMMs (src/pipeline/fused_lowering.F3_GLUE)")
     parser.add_argument("--seed", type=int, default=7331)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -58,8 +60,6 @@ def main():
     spec = next(s for s in CONFIGURATIONS if s["id"] == args.config)
     entry = next(e for e in json.loads(args.inventory.read_text())["configs"] if e["id"] == args.config)
     nuscenes = spec["dataset"] == "nuscenes"
-    if nuscenes and args.role == "calibration":
-        raise ValueError("Calibration-role accuracy is KITTI-only; nuScenes is scored on controller_test")
     manifest = Path(entry["precision"][args.tier]["data_manifest"]) if nuscenes else args.manifest
     frames = json.loads(manifest.read_text())["roles"][args.role][:args.frames]
     settings = SETTINGS[:-1] if args.no_default else SETTINGS
@@ -68,7 +68,7 @@ def main():
               "configuration": args.config, "backbone_precision": args.tier, "role": args.role,
               "frames": frames, "settings": [label(s) for s in settings], "warmup": 10, "repeats": 100,
               "order_seed": args.seed, "cpu_affinity": sorted(os.sched_getaffinity(0)), "torch_threads": 1, "tf32": False,
-              "gpu": torch.cuda.get_device_name(), "cotenant": args.cotenant, "status": "running"}
+              "gpu": torch.cuda.get_device_name(), "cotenant": args.cotenant, "glue": args.glue, "status": "running"}
     save = lambda: (args.output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
     save()
     from pcdet.datasets.kitti.kitti_dataset import KittiDataset
@@ -78,6 +78,9 @@ def main():
         harness = study_harness_from_spec(spec, args.tier, Path("data/kitti").resolve(), entry["precision"][args.tier])
         model, config = harness.model, harness.wrapper.config
         record["backend"] = harness.backend
+        if args.glue == "f3":  # detections are bitwise identical to the pinned glue (fused_e2e check); latency changes
+            from src.pipeline import fused_lowering
+            record["f3_glue"] = list(fused_lowering.configure_f3(args.tier))
         tick = time.perf_counter()
         for i in range(1000):
             configure(model, *SETTINGS[i % len(SETTINGS)])
@@ -118,6 +121,10 @@ def main():
             pickle.dump(predictions, stream)
         if args.role != "calibration":  # labels of controller roles are never read here
             record.update(status="passed", finished_utc=datetime.now(timezone.utc).isoformat())
+            save()
+            return
+        if nuscenes:  # nuScenes calibration accuracy: scripts/score_calibration_nuscenes.py on predictions.pkl
+            record.update(status="passed", accuracy_pending="nuscenes", finished_utc=datetime.now(timezone.utc).isoformat())
             save()
             return
         dataset.kitti_infos = dataset.get_infos(num_workers=4, has_label=True, count_inside_pts=False, sample_id_list=frames)
