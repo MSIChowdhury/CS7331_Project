@@ -19,6 +19,23 @@ FIXED = ("cpu", 0.5)
 DEADLINE_MS = 100.0
 
 
+def set_reference(setting):
+    """Rebind the reference operating point (fixed policy, fallback target, episode start, quality baseline) in every
+    module that imported it. Default cpu@0.5 everywhere; only the labelled target-calibrated condition (STATUS
+    2026-11-21 R3/R4) changes it, and Quality objects must be built after the call. Returns the previous setting."""
+    import sys
+    global FIXED
+    previous, FIXED = FIXED, (setting[0], float(setting[1]))
+    for name in ("src.autotuner.reference", "src.autotuner.learners", "scripts.run_controllers", "scripts.run_transfer"):
+        module = sys.modules.get(name)
+        if module is not None and hasattr(module, "FIXED"):
+            module.FIXED = FIXED
+    rule = sys.modules.get("src.autotuner.rule_based")
+    if rule is not None:
+        rule.FIXED = {"nms": FIXED[0], "threshold": FIXED[1]}
+    return previous
+
+
 def label(setting):
     return f"{setting[0]}@{setting[1]}"
 

@@ -5,6 +5,8 @@ predictions of the executed setting (saved by calibrate_controller.py on control
 dataset's native protocol: KITTI 3D AP_R40 moderate (mean over classes); nuScenes mAP and NDS (detection_cvpr_2019),
 ground truth restricted to the scored test samples. A group violates the constraint when it is >= 1.0 point below the
 fixed CPU@0.5 policy of the same config and tier (nuScenes: mAP points). Labels are read only here.
+Target-calibrated/tuned runs (run.json "references", STATUS 2026-11-21 R3/R4) are judged against their own reference
+setting's static sequence instead (drop_vs_reference); drop_vs_fixed (CPU@0.5) is kept for every run.
   python -m scripts.score_transfer_accuracy --transfer OUT --target-traces DIR
 """
 import argparse
@@ -54,13 +56,17 @@ def nuscenes_scorer(cfg, frames, manifest):
                               logger=common_utils.create_logger())
     wanted, original = set(frames), evaluate.load_gt
 
-    def load_subset(*args, **kwargs):  # the devkit requires predictions for the whole split; restrict GT instead
-        full, subset = original(*args, **kwargs), EvalBoxes()
-        missing = wanted - set(full.sample_tokens)
+    def load_subset(nusc, eval_split, box_cls, verbose=False):  # restrict GT to the scored samples
+        full, subset = original(nusc, eval_split, box_cls, verbose), EvalBoxes()
+        sources = [full]
+        if wanted - set(full.sample_tokens):  # calibration samples come from the training split
+            sources.append(original(nusc, "train", box_cls, verbose))
+        found = {t: src for src in sources for t in src.sample_tokens}
+        missing = wanted - set(found)
         if missing:
-            raise ValueError(f"{len(missing)} scored tokens are not in the evaluation split")
+            raise ValueError(f"{len(missing)} scored tokens are in neither the evaluation nor the training split")
         for token in frames:
-            subset.add_boxes(token, full[token])
+            subset.add_boxes(token, found[token][token])
         return subset
     evaluate.load_gt = load_subset
 
@@ -79,6 +85,7 @@ def main():
     args = parser.parse_args()
     inventory = json.loads(Path("experiments/phase_a_setup/2026-11-01-a5-review/inventory.json").read_text())
     settings = json.loads((args.transfer / "policy_settings.json").read_text())
+    references = json.loads((args.transfer / "run.json").read_text()).get("references", {})
     groups = {}
     for key, chosen in settings.items():
         config, policy, tier, seed = key.split("|")
@@ -109,10 +116,13 @@ def main():
         for policy, seed, chosen in members:
             rows.append({"config": config, "tier": tier, "policy": policy, "seed": int(seed), **evaluate_sequence(chosen)})
         print(f"{config} {tier}: {len(memo)} distinct sequences scored", flush=True)
-    fixed = {(r["config"], r["tier"]): r["map"] for r in rows if r["policy"] == "static_cpu@0.5"}
+    static = {(r["config"], r["tier"], r["policy"]): r["map"] for r in rows if r["policy"].startswith("static_")}
     for r in rows:
-        r["drop_vs_fixed"] = fixed[(r["config"], r["tier"])] - r["map"]
-        r["accuracy_violation"] = r["drop_vs_fixed"] >= 1.0
+        reference = references.get(f"{r['config']}|{r['tier']}", "cpu@0.5")
+        r["drop_vs_fixed"] = static[(r["config"], r["tier"], "static_cpu@0.5")] - r["map"]
+        r["reference_setting"] = reference
+        r["drop_vs_reference"] = static[(r["config"], r["tier"], "static_" + reference)] - r["map"]
+        r["accuracy_violation"] = r["drop_vs_reference"] >= 1.0
     fields = sorted({k for r in rows for k in r}, key=lambda k: (k not in ("config", "tier", "policy", "seed"), k))
     with (args.transfer / "accuracy.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fields); writer.writeheader(); writer.writerows(rows)

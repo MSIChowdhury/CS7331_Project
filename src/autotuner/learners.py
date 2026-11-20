@@ -8,13 +8,13 @@ the kernel learner stores real transitions and TD-updated values and averages sa
 import time
 import numpy as np
 from scipy.spatial import cKDTree
-from src.autotuner import rule_based
+from src.autotuner import env, rule_based
 from src.autotuner.env import ACTIONS, FIXED, apply
 
 
 class Fixed:
-    def __init__(self, setting=FIXED):
-        self.setting = setting
+    def __init__(self, setting=None):
+        self.setting = env.FIXED if setting is None else setting  # read at construction (env.set_reference)
 
     def act(self, state, choices):
         current = (("cpu", "gpu")[int(np.argmax(state[5:7]))], (0.3, 0.5, 0.7)[int(np.argmax(state[7:10]))])
