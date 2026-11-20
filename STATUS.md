@@ -1825,6 +1825,12 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-20 — C2 measured: GPU co-tenancy slows frames ~4-5x but creates no controller headroom; replay not built.**
+  PP KITTI, 100 controller_test frames, 4096^2 FP16 GEMM co-tenant (540-700 GEMM/s, pinned off the traced core).
+  C2a falsified: per-frame hindsight headroom 0.53% (FP16, 35.70 ms frames) and 0.06% (FP4, 44.18 ms) vs idle 0.36% /
+  0.44% on the same frames; the best static is still cpu@0.5. C2b holds: 0 lookup and 0 deadline violations in 40 policy
+  runs (worst p95 46.0 ms). Neither replay trigger fired, so real-time replay stays dropped. Batch-mode results stand.
+  `experiments/phase_c/2026-11-19-cotenant/`. All strengthening steps done; report untouched, awaiting Sameer.
 - **2026-11-19 — T measured: transferred controllers are safe; table Q misses the 1% latency bar on 3 of 6 cells.**
   T1 holds: 0 accuracy violations in 120 policy groups (3 targets x 2 tiers x 4 policies x 5 seeds). T2 partly
   falsified: fixed and rule within 0.74% of the best of the six statics everywhere; table Q +1.24-1.32% on SECOND FP16

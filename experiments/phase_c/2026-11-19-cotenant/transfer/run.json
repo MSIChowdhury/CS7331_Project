@@ -1,0 +1,26 @@
+{
+  "kind": "phase_c_zero_shot_transfer",
+  "timestamp_utc": "2026-11-20T00:15:22.349024+00:00",
+  "source": "pointpillars_kitti",
+  "source_evaluation": "experiments/phase_c/2026-11-17-controller-evaluation",
+  "kernel": {
+    "sigma": 1.0,
+    "k": 25,
+    "epsilon": 0.02
+  },
+  "table": {
+    "epsilon": 0.05
+  },
+  "switch_ms": 0.0008538320544175804,
+  "seeds": 5,
+  "faster_nms": "cpu",
+  "targets": {
+    "pointpillars_kitti": [
+      "fp16-controller_test",
+      "fp4-controller_test"
+    ],
+    "second_kitti": [],
+    "pointpillars_nuscenes": [],
+    "dsvt_kitti": []
+  }
+}

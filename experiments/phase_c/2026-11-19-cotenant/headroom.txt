@@ -1,0 +1,9 @@
+tier  condition   best static (ms)   per-frame oracle   headroom   static latency by setting
+fp16  idle       cpu@0.5    6.849     6.824    0.36%   cpu@0.3=6.92 cpu@0.5=6.85 gpu@0.3=7.03 gpu@0.5=6.95
+fp16  co-tenant  cpu@0.5   35.702    35.512    0.53%   cpu@0.3=35.85 cpu@0.5=35.70 gpu@0.3=36.29 gpu@0.5=36.01
+fp4   idle       cpu@0.5   11.597    11.546    0.44%   cpu@0.3=11.67 cpu@0.5=11.60 gpu@0.3=11.77 gpu@0.5=11.71
+fp4   co-tenant  cpu@0.5   44.183    44.155    0.06%   cpu@0.3=44.34 cpu@0.5=44.18 gpu@0.3=44.66 gpu@0.5=44.46
+C2b: lookup violations 0 | deadline misses 0 | 40 policy runs
+Contended: policy mean latency (seed mean) and max p95 / static p95
+fp16 fixed 35.70 p95 38.9 | rule 35.70 p95 38.9 | table_q 36.00 p95 39.4 | kernel_q 35.85 p95 39.0 | static_cpu@0.5 35.70 p95 38.9 | static_gpu@0.1 36.34 p95 39.4
+fp4 fixed 44.18 p95 45.6 | rule 44.19 p95 45.6 | table_q 44.43 p95 46.0 | kernel_q 44.33 p95 45.7 | static_cpu@0.5 44.18 p95 45.6 | static_gpu@0.1 44.81 p95 46.3
