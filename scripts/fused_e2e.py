@@ -89,7 +89,7 @@ def run_measure(args):
     rng = random.Random(args.seed)
     deadline = __import__("time").monotonic() + 3.9 * 3600
     args.output.mkdir(parents=True, exist_ok=False)
-    rows = []
+    rows, names = [], []
     with torch.inference_mode():
         for config in CONFIGS:
             spec, entry, root, fp4, frames = setup(config)
@@ -104,6 +104,7 @@ def run_measure(args):
                             "fp4_fused": (fp4, "f1", False)}
                 if args.fast:  # F2: the faster packer as a fourth variant, same frames and shuffled order
                     variants["fp4_fused_fast"] = (fp4, "f2", False)
+            names = list(variants)
             for frame in frames[:args.frames]:
                 prepared = {}
                 for name, (harness, *setting) in variants.items():
@@ -130,8 +131,8 @@ def run_measure(args):
                 writer = csv.DictWriter(stream, list(rows[0])); writer.writeheader(); writer.writerows(rows)
     (args.output / "run.json").write_text(json.dumps({
         "kind": "fused_e2e", "timestamp_utc": datetime.now(timezone.utc).isoformat(), "frames": args.frames,
-        "seed": args.seed, "variants": list(variants),
-        "complete": len(rows) == len(CONFIGS) * args.frames * 2 * len(variants)}, indent=2) + "\n")
+        "seed": args.seed, "variants": names,
+        "complete": len(rows) == len(CONFIGS) * args.frames * 2 * len(names)}, indent=2) + "\n")
 
 
 def summarize(directory):

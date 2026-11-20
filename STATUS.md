@@ -1825,6 +1825,13 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-20 — F3 measured: glue is the bigger lever; FP4 still wins on 3 of 4 against equally fused FP16*.** F3a
+  holds: fused glue makes FP16* 30.2-47.5% faster (backbone). F3b falsified as stated: FP4 F3 beats fused-glue FP16*
+  on PP KITTI (-0.42 [-0.44,-0.41] ms), SECOND (-1.23) and DSVT (-5.31 [-5.84,-4.76]); PP nuScenes -0.33
+  [-0.79,+0.14], not distinguishable. FP4 speedup vs fused FP16*: 1.17/1.21/1.12/1.23x. Sameer chose the trimmed full
+  rerun ("Everything, trim item 5", ~30 GPU-hours): Phase B FP4 + fused FP16* cells, PP KITTI FP4 controller traces,
+  transfer and C2 FP4 traces, per-target calibration (FP16, FP4), target-tuned controllers (FP4, 100+100 frames), all
+  on F3 glue. `experiments/phase_b/2026-11-20-fused-e2e-f3/`.
 - **2026-11-20 — F3 (fused glue for both tiers) pre-declared.** Sameer: "Fix ALL of these then and run it again and
   show me". F3 = (i) FP4 packer using the hardware e2m1x2 conversion (exhaustive self-test against cutlass's software
   rounding: 0 mismatches over all 2^32 inputs, positive control on) with coalesced conv/deconv stores; (ii) one fused
