@@ -1825,6 +1825,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — Phase B F3 rerun pre-declared (P1-P3).** FP4 cell and its matched FP16* baseline re-measured on the
+  F3 glue with the unchanged Phase B worker (`scripts/run_f3_study.py` wraps `run_active_study.py`;
+  `MODULE=scripts.run_f3_study scripts/run_phase_b_schedule.sh`), same 200 sweep frames, 8 shards of 25 per cell,
+  FP4/FP16* shards interleaved, energy included. `experiments/phase_b/2026-11-21-f3-rerun/<config>/`, summarized by
+  `scripts/summarize_f3_study.py` (self-test: reproduces the November PP KITTI FP4 summary exactly from its shards).
+  The November pinned-glue summaries stand as the "original glue" result; other tiers are not re-measured.
+  P1: FP4 backbone faster than F3 FP16* on PP KITTI, SECOND and DSVT (speedup > 1.0); no prediction for PP nuScenes.
+  P2 (E2): not confirmed in any config with both tiers on F3 glue (same dominant stage for FP16* and FP4); on PP KITTI
+  that stage becomes preprocess for both (was backbone with the original glue).
+  P3 (E1): Amdahl gap at FP4 stays < 15% (not confirmed) in all four.
 - **2026-11-21 — F3 trace reruns pre-declared (controller, transfer, items 5 and 6).** All FP4 traces re-measured on F3
   glue (`calibrate_controller.py --glue f3`; detections bitwise identical, so only latency changes); FP16 controller
   tiers are production engines (TensorRT/spconv/PyTorch), untouched by the glue, so their traces stand. Jobs:

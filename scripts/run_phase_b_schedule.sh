@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run a Phase B shard schedule (scripts/phase_b_schedule.py) one bounded Docker process at a time.
 # Usage: scripts/run_phase_b_schedule.sh SCHEDULE_DIR INVENTORY CONTRACT CONFIG [CORE]
+# MODULE=scripts.run_f3_study runs the shards on the F3 glue (default: scripts.run_active_study).
 # Resumable: a shard whose run.json is "passed" is skipped. Stops on the first failed shard (its directory is
 # kept for review; rerunning needs it moved aside). Touch SCHEDULE_DIR/PAUSE to stop cleanly between shards.
 set -u
@@ -18,7 +19,7 @@ while read -r SHARD PRECISION MATCHED START FRAMES; do
   echo "$(date -u +%FT%TZ) start $SHARD" >> "$LOG"
   docker run --gpus all --rm -v "$(pwd)":/workspace -v /sys/devices/virtual/powercap:/host-powercap:ro \
     -e PYTHONPATH=/workspace -e LD_PRELOAD=$NVRTC -w /workspace --shm-size 8g "$IMAGE" \
-    python -m scripts.run_active_study --inventory "$INVENTORY" --precision-contract "$CONTRACT" \
+    python -m "${MODULE:-scripts.run_active_study}" --inventory "$INVENTORY" --precision-contract "$CONTRACT" \
       --config "$CONFIG" --precision "$PRECISION" "${EXTRA[@]}" --run --start-frame "$START" --frames "$FRAMES" \
       --core "$CORE" --output "$OUT" < /dev/null > "$DIR/logs-$SHARD.txt" 2>&1
   STATUS=$?
