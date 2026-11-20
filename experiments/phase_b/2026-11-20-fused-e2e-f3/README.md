@@ -20,7 +20,7 @@ FP16 gather), `src/pipeline/fused_lowering.configure`, `scripts/fused_e2e.py --f
 | DSVT KITTI | 40.67 | 28.40 | 36.01 | 23.10 (1.23×) | −30.2% | −5.31 [−5.84, −4.76] |
 
 Verdicts: F3a holds (FP16* itself 30–48% faster with fused glue). F3b holds on 3 of 4; on PP nuScenes the difference is
-not distinguishable from 0, so F3b is falsified as stated. F3c: FP4's backbone speedup is 1.21/1.25/1.26/1.13x against
-original-glue FP16* (F2's ratio vs FP16* of that run, 1.22/1.25/1.21/1.13x) and 1.17/1.21/1.12/1.23x against fused-glue
-FP16*. Whole frames: FP4 F3 vs fused FP16* −0.41 / −1.24 / −0.37 [−0.77, +0.04] / −5.35 ms. Glue, not precision, is the
+not distinguishable from 0, so F3b is falsified as stated. F3c: FP4 F3's backbone speedup is 1.91/1.77/2.14/1.76x against
+original-glue FP16* (F2 in this run: 1.21/1.25/1.26/1.13x) and 1.17/1.21/1.12/1.23x against fused-glue FP16*; the
+like-for-like figure is the second. Whole frames: FP4 F3 vs fused FP16* −0.41 / −1.24 / −0.37 [−0.77, +0.04] / −5.35 ms. Glue, not precision, is the
 larger lever on every config: fusing it saves FP16* 1.9–12.3 ms; FP4 then adds 0.3–5.3 ms.
