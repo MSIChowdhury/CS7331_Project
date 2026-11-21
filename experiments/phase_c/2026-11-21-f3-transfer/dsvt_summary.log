@@ -1,0 +1,8 @@
+F3 rerun, 200 frames (pinned-glue November values in brackets)
+  frame ms: FP16* 36.12 [43.60] | FP4 30.90 [51.91]
+  backbone ms: FP16* 29.14 | FP4 23.89 (1.22x)
+  FP16* shares: preprocess 9.0%, encode 5.7%, backbone 80.7%, head_nms 9.0%
+  FP4 shares:   preprocess 10.5%, encode 6.9%, backbone 77.3%, head_nms 10.8%
+  E1 Amdahl gap 0.12% (confirmed False) [-0.04%]
+  E2 bottleneck FP16* backbone -> FP4 backbone [backbone -> backbone]
+  NMS share FP4 - FP16* +0.50 pp [-0.38]

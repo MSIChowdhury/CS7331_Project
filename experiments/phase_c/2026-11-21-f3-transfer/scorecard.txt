@@ -1,0 +1,64 @@
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+zero_shot: 0 accuracy violations, 0 lookup, 0 deadline
+  dsvt_kitti             fp4  ref cpu@0.5  static cpu@0.5 mAP 53.24 | best static cpu@0.7 29.53 ms | best admissible cpu@0.5 29.63 ms mAP 53.24
+      fixed     mAP  53.24    29.63 ms   +0.33% vs best  +0.00% vs best admissible
+      rule      mAP  53.24    29.64 ms   +0.34% vs best  +0.01% vs best admissible
+      table_q   mAP  53.91    29.80 ms   +0.90% vs best  +0.57% vs best admissible
+      kernel_q  mAP  53.24    29.87 ms   +1.15% vs best  +0.82% vs best admissible
+  pointpillars_nuscenes  fp4  ref cpu@0.5  static cpu@0.5 mAP 13.94 | best static cpu@0.7 30.48 ms | best admissible gpu@0.5 30.73 ms mAP 13.94
+      fixed     mAP  13.94    30.75 ms   +0.86% vs best  +0.04% vs best admissible
+      rule      mAP  13.94    30.75 ms   +0.87% vs best  +0.05% vs best admissible
+      table_q   mAP  20.12    31.00 ms   +1.70% vs best  +0.87% vs best admissible
+      kernel_q  mAP  13.94    30.97 ms   +1.58% vs best  +0.76% vs best admissible
+  second_kitti           fp4  ref cpu@0.5  static cpu@0.5 mAP 43.55 | best static cpu@0.7 9.78 ms | best admissible cpu@0.5 9.82 ms mAP 43.55
+      fixed     mAP  43.55     9.82 ms   +0.40% vs best  +0.00% vs best admissible
+      rule      mAP  43.55     9.82 ms   +0.44% vs best  +0.04% vs best admissible
+      table_q   mAP  45.61     9.91 ms   +1.39% vs best  +0.99% vs best admissible
+      kernel_q  mAP  45.83    10.28 ms   +5.12% vs best  +4.70% vs best admissible
+target_calibrated: 0 accuracy violations, 0 lookup, 0 deadline
+  dsvt_kitti             fp16 ref cpu@0.3  static cpu@0.5 mAP 55.24 | best static cpu@0.7 22.30 ms | best admissible cpu@0.5 22.37 ms mAP 55.24
+      fixed     mAP  55.42    22.49 ms   +0.87% vs best  +0.53% vs best admissible
+      rule      mAP  55.42    22.50 ms   +0.88% vs best  +0.54% vs best admissible
+      table_q   mAP  55.46    22.55 ms   +1.11% vs best  +0.76% vs best admissible
+      kernel_q  mAP  55.42    22.64 ms   +1.52% vs best  +1.17% vs best admissible
+  dsvt_kitti             fp4  ref cpu@0.3  static cpu@0.5 mAP 53.24 | best static cpu@0.7 29.53 ms | best admissible cpu@0.5 29.63 ms mAP 53.24
+      fixed     mAP  54.22    29.71 ms   +0.61% vs best  +0.28% vs best admissible
+      rule      mAP  54.22    29.72 ms   +0.61% vs best  +0.28% vs best admissible
+      table_q   mAP  54.22    29.81 ms   +0.95% vs best  +0.62% vs best admissible
+      kernel_q  mAP  54.22    29.82 ms   +0.97% vs best  +0.64% vs best admissible
+  pointpillars_nuscenes  fp16 ref gpu@0.3  static cpu@0.5 mAP 17.60 | best static gpu@0.7 27.40 ms | best admissible gpu@0.3 27.87 ms mAP 36.08
+      fixed     mAP  36.08    27.87 ms   +1.71% vs best  +0.00% vs best admissible
+      rule      mAP  36.08    27.87 ms   +1.72% vs best  +0.01% vs best admissible
+      table_q   mAP  36.08    27.99 ms   +2.14% vs best  +0.42% vs best admissible
+      kernel_q  mAP  36.08    27.98 ms   +2.10% vs best  +0.39% vs best admissible
+  pointpillars_nuscenes  fp4  ref gpu@0.3  static cpu@0.5 mAP 13.94 | best static cpu@0.7 30.48 ms | best admissible gpu@0.3 31.19 ms mAP 27.50
+      fixed     mAP  27.50    31.19 ms   +2.33% vs best  +0.00% vs best admissible
+      rule      mAP  27.50    31.21 ms   +2.39% vs best  +0.06% vs best admissible
+      table_q   mAP  27.50    31.25 ms   +2.50% vs best  +0.17% vs best admissible
+      kernel_q  mAP  27.50    31.30 ms   +2.68% vs best  +0.35% vs best admissible
+  second_kitti           fp16 ref cpu@0.3  static cpu@0.5 mAP 54.12 | best static cpu@0.7 8.74 ms | best admissible cpu@0.3 8.86 ms mAP 57.07
+      fixed     mAP  57.07     8.86 ms   +1.27% vs best  +0.00% vs best admissible
+      rule      mAP  57.07     8.86 ms   +1.29% vs best  +0.03% vs best admissible
+      table_q   mAP  57.07     8.90 ms   +1.76% vs best  +0.48% vs best admissible
+      kernel_q  mAP  57.07     9.08 ms   +3.89% vs best  +2.59% vs best admissible
+  second_kitti           fp4  ref cpu@0.3  static cpu@0.5 mAP 43.55 | best static cpu@0.7 9.78 ms | best admissible cpu@0.3 9.86 ms mAP 48.96
+      fixed     mAP  48.96     9.86 ms   +0.87% vs best  +0.00% vs best admissible
+      rule      mAP  48.96     9.87 ms   +0.90% vs best  +0.03% vs best admissible
+      table_q   mAP  48.96     9.91 ms   +1.36% vs best  +0.48% vs best admissible
+      kernel_q  mAP  48.96    10.08 ms   +3.07% vs best  +2.18% vs best admissible
+target_tuned: 0 accuracy violations, 0 lookup, 0 deadline
+  dsvt_kitti             fp4  ref cpu@0.3  static cpu@0.5 mAP 53.24 | best static cpu@0.7 29.53 ms | best admissible cpu@0.5 29.63 ms mAP 53.24
+      fixed     mAP  54.22    29.71 ms   +0.61% vs best  +0.28% vs best admissible
+      rule      mAP  54.22    29.72 ms   +0.61% vs best  +0.28% vs best admissible
+      table_q   mAP  54.22    29.78 ms   +0.81% vs best  +0.48% vs best admissible
+      kernel_q  mAP  54.22    29.94 ms   +1.37% vs best  +1.04% vs best admissible
+  pointpillars_nuscenes  fp4  ref gpu@0.3  static cpu@0.5 mAP 13.94 | best static cpu@0.7 30.48 ms | best admissible gpu@0.3 31.19 ms mAP 27.50
+      fixed     mAP  27.50    31.19 ms   +2.33% vs best  +0.00% vs best admissible
+      rule      mAP  27.50    31.21 ms   +2.39% vs best  +0.06% vs best admissible
+      table_q   mAP  27.50    31.24 ms   +2.49% vs best  +0.16% vs best admissible
+      kernel_q  mAP  27.50    31.38 ms   +2.93% vs best  +0.59% vs best admissible
+  second_kitti           fp4  ref cpu@0.3  static cpu@0.5 mAP 43.55 | best static cpu@0.7 9.78 ms | best admissible cpu@0.3 9.86 ms mAP 48.96
+      fixed     mAP  48.96     9.86 ms   +0.87% vs best  +0.00% vs best admissible
+      rule      mAP  48.96     9.87 ms   +0.90% vs best  +0.02% vs best admissible
+      table_q   mAP  48.96     9.93 ms   +1.53% vs best  +0.65% vs best admissible
+      kernel_q  mAP  48.96    10.11 ms   +3.43% vs best  +2.53% vs best admissible

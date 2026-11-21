@@ -1825,6 +1825,21 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — F3 reruns measured: P1-P3, R1, R2, R3, R5 hold; R4 falsified (kernel Q). Paper not yet updated
+  (awaiting Sameer's review).** Phase B (`experiments/phase_b/2026-11-21-f3-rerun/`): FP4 backbone vs F3 FP16*
+  1.15/1.18/1.09/1.22× (PP KITTI/SECOND/PP nuScenes/DSVT); frame 8.66→8.32, 11.81→10.63, 34.41→34.48, 36.12→30.90 ms
+  (pinned glue: FP4 frames were slower than FP16* in all four). P2: no bottleneck migration anywhere; PP KITTI is
+  preprocess-dominant for both. P3: gaps 0.84/−0.09/0.85/0.12%. R1 (`phase_c/2026-11-21-f3-controller-evaluation/`):
+  0 violations (175 accuracy groups), FP4 headroom 0.20%, fixed 7.68 ms (was 12.08); grid re-picks sigma 0.5/table
+  eps 0.02. R2 (`phase_c/2026-11-21-f3-transfer/zero_shot`): 0 violations, fixed/rule within 0.87% of the best static.
+  R3 (`target_calibrated`): PP nuScenes fixed mAP +18.5 (FP16, 36.08 vs 17.60) and +13.6 (FP4, 27.50 vs 13.94) over
+  KITTI-calibrated cpu@0.5; 0 violations in 120 groups. R4 (`target_tuned`, FP4): table Q within 1% of the best
+  admissible static on all three, kernel Q not on DSVT (+1.04%) or SECOND (+2.53%); 0 violations. R5
+  (`phase_c/2026-11-21-f3-cotenant/`): co-tenant FP4 headroom 0.29%, 0 violations. Fixes during the run: nuScenes
+  calibration/controller_train tokens now load from the training split (7224cab; the queue stopped once, no data lost).
+  Process slips: a few read-only Python commands ran on the host (CSV summaries, a syntax check, a no-op); all
+  analysis since runs in Docker.
+
 - **2026-11-20 — Phase B F3 rerun pre-declared (P1-P3; directory dated 2026-11-21).** FP4 cell and its matched FP16* baseline re-measured on the
   F3 glue with the unchanged Phase B worker (`scripts/run_f3_study.py` wraps `run_active_study.py`;
   `MODULE=scripts.run_f3_study scripts/run_phase_b_schedule.sh`), same 200 sweep frames, 8 shards of 25 per cell,

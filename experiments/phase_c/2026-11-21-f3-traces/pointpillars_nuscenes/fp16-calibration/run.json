@@ -130,6 +130,43 @@
   "backend": "TRT-level1-blocks/matched-float-GEMM-deblocks",
   "switch_cost_ms": 0.0008454220369458199,
   "completed_frames": 100,
-  "accuracy_pending": "nuscenes",
-  "finished_utc": "2026-11-21T05:32:43.352290+00:00"
+  "finished_utc": "2026-11-21T05:32:43.352290+00:00",
+  "accuracy": {
+    "cpu@0.3": {
+      "map_moderate": 53.50997560423028,
+      "nds": 68.11801185109776,
+      "metric": "nuScenes detection_cvpr_2019 mAP and NDS x 100, GT = calibration samples"
+    },
+    "cpu@0.5": {
+      "map_moderate": 32.95367147021362,
+      "nds": 46.24397785428716,
+      "metric": "nuScenes detection_cvpr_2019 mAP and NDS x 100, GT = calibration samples"
+    },
+    "cpu@0.7": {
+      "map_moderate": 21.689866166507855,
+      "nds": 33.85885876958152,
+      "metric": "nuScenes detection_cvpr_2019 mAP and NDS x 100, GT = calibration samples"
+    },
+    "gpu@0.3": {
+      "map_moderate": 53.50997560423028,
+      "nds": 68.11801185109776,
+      "metric": "nuScenes detection_cvpr_2019 mAP and NDS x 100, GT = calibration samples"
+    },
+    "gpu@0.5": {
+      "map_moderate": 32.95367147021362,
+      "nds": 46.24397785428716,
+      "metric": "nuScenes detection_cvpr_2019 mAP and NDS x 100, GT = calibration samples"
+    },
+    "gpu@0.7": {
+      "map_moderate": 21.689866166507855,
+      "nds": 33.85885876958152,
+      "metric": "nuScenes detection_cvpr_2019 mAP and NDS x 100, GT = calibration samples"
+    },
+    "gpu@0.1": {
+      "map_moderate": 63.83932525966255,
+      "nds": 72.23372202197432,
+      "metric": "nuScenes detection_cvpr_2019 mAP and NDS x 100, GT = calibration samples"
+    }
+  },
+  "accuracy_scored_by": "scripts/score_calibration_nuscenes.py"
 }
