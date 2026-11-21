@@ -87,12 +87,15 @@ def main():
         record["switch_cost_ms"] = (time.perf_counter() - tick) * 1000 / 1000
         dataset = harness.wrapper.dataset if nuscenes else KittiDataset(
             config.DATA_CONFIG, config.CLASS_NAMES, training=False, root_path=Path("data/kitti").resolve())
+        load = harness.load_frame  # nuScenes calibration/controller_train tokens are training-split
+        if nuscenes and args.role in ("calibration", "controller_train"):
+            load = getattr(harness.wrapper, "load_calibration_frame" if args.role == "calibration" else "load_training_frame")
         for index, frame in enumerate(frames):
             active = subprocess.check_output(["nvidia-smi", "--id=0", "--query-compute-apps=pid",
                                               "--format=csv,noheader,nounits"], text=True).split()
             if len(set(active)) > 1 and not args.cotenant:
                 raise RuntimeError("Competing GPU compute process detected; refusing timing")
-            raw = harness.load_frame(frame)  # disk I/O outside timing
+            raw = load(frame)  # disk I/O outside timing
             cached, head_batch, _ = harness.check_frame(raw)
             if index == 0:
                 harness.remove_diagnostics()
