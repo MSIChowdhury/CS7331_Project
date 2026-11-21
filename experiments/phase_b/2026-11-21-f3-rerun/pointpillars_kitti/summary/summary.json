@@ -1,0 +1,253 @@
+{
+  "kind": "phase_b_f3_rerun_summary",
+  "timestamp_utc": "2026-11-21T19:36:06.968098+00:00",
+  "frames": 200,
+  "fp4": {
+    "full_mean_frame_median_ms": 8.323234183335444,
+    "marginal_ms": {
+      "preprocess": 3.3422322673141025,
+      "encode": 0.7686743504018523,
+      "backbone": 2.7148717701493297,
+      "head_nms": 1.4960416861867998
+    },
+    "marginal_share_pct": {
+      "preprocess": 40.15545151914421,
+      "encode": 9.235284427547064,
+      "backbone": 32.61799091974335,
+      "head_nms": 17.974283232137505
+    },
+    "nonadditivity_residual_ms": 0.0014141092833597213,
+    "nms_isolated_ms": 0.9295477959676646,
+    "nms_share_pct": 11.16810815955149,
+    "bottleneck": "preprocess"
+  },
+  "fp16_matched": {
+    "full_mean_frame_median_ms": 8.659463307849364,
+    "marginal_ms": {
+      "preprocess": 3.310098992224084,
+      "encode": 0.7494700193637982,
+      "backbone": 3.1212889637390617,
+      "head_nms": 1.4422257758269552
+    },
+    "marginal_share_pct": {
+      "preprocess": 38.225221062183465,
+      "encode": 8.65492459197144,
+      "backbone": 36.04483156490509,
+      "head_nms": 16.65490948520621
+    },
+    "nonadditivity_residual_ms": 0.036379556695465,
+    "nms_isolated_ms": 0.9196579932176974,
+    "nms_share_pct": 10.62026548901794,
+    "bottleneck": "preprocess"
+  },
+  "versus_matched_fp16": {
+    "backbone_fraction": 0.36044831564905083,
+    "measured_speedup": 1.0403964513202222,
+    "amdahl_predicted_speedup": 1.0492445077808936,
+    "amdahl_gap_pct": 0.8432787967968203,
+    "amdahl_valid": true
+  },
+  "backbone_speedup_vs_matched": 1.1497003276760203,
+  "observations": {
+    "E1": {
+      "gap_at_fp4_pct": 0.8432787967968203,
+      "confirmed": false,
+      "threshold": "Amdahl gap >15% at FP4",
+      "reference": "matched FP16* on F3 glue"
+    },
+    "E2": {
+      "fp16_matched": "preprocess",
+      "fp4": "preprocess",
+      "confirmed": false
+    },
+    "nms_share_change_pp": 0.5478426705335497
+  },
+  "pinned_glue_summary": {
+    "path": "experiments/phase_b/2026-11-01-pointpillars_kitti/summary/summary.json",
+    "sha256": "6b96093f2431d2a30a63717e2546aa69b96e057962dfd8f7d4193b36036bcb9a",
+    "fp4": {
+      "full_mean_frame_median_ms": 12.158350862227962,
+      "marginal_ms": {
+        "preprocess": 3.228792119771242,
+        "encode": 0.779017352469964,
+        "backbone": 6.603397057260736,
+        "head_nms": 1.5139436980098253
+      },
+      "marginal_share_pct": {
+        "preprocess": 26.556168318863442,
+        "encode": 6.407261653306266,
+        "backbone": 54.311617850866114,
+        "head_nms": 12.451883607941891
+      },
+      "nonadditivity_residual_ms": 0.033200634716195054,
+      "nms_isolated_ms": 0.8722427573229652,
+      "nms_share_pct": 7.174021931154655,
+      "bottleneck": "backbone",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 10.32045139996626,
+        "marginal_ms": {
+          "preprocess": 3.1906124296801863,
+          "encode": 0.7367802685621427,
+          "backbone": 4.810394056112273,
+          "head_nms": 1.4748300602514064
+        },
+        "marginal_share_pct": {
+          "preprocess": 30.915434858698305,
+          "encode": 7.139031424192855,
+          "backbone": 46.61030675584596,
+          "head_nms": 14.290363891023487
+        },
+        "nonadditivity_residual_ms": 0.10783458536025137,
+        "nms_isolated_ms": 0.8441101700009312,
+        "nms_share_pct": 8.179004360252023,
+        "bottleneck": "backbone"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.46610306755845965,
+        "measured_speedup": 0.8488364513339175,
+        "amdahl_predicted_speedup": 0.8519825194551057,
+        "amdahl_gap_pct": 0.3692643979597526,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.22827507285805268,
+        "measured_speedup": 0.5921180497731173,
+        "amdahl_predicted_speedup": 0.5920775295682836,
+        "amdahl_gap_pct": -0.006843732925186236,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.433559493177361
+    },
+    "fp16_matched": {
+      "full_mean_frame_median_ms": 10.32045139996626,
+      "marginal_ms": {
+        "preprocess": 3.1906124296801863,
+        "encode": 0.7367802685621427,
+        "backbone": 4.810394056112273,
+        "head_nms": 1.4748300602514064
+      },
+      "marginal_share_pct": {
+        "preprocess": 30.915434858698305,
+        "encode": 7.139031424192855,
+        "backbone": 46.61030675584596,
+        "head_nms": 14.290363891023487
+      },
+      "nonadditivity_residual_ms": 0.10783458536025137,
+      "nms_isolated_ms": 0.8441101700009312,
+      "nms_share_pct": 8.179004360252023,
+      "bottleneck": "backbone"
+    },
+    "observations": {
+      "E1": {
+        "gap_at_fp4_pct": 0.3692643979597526,
+        "confirmed": false,
+        "threshold": "Amdahl gap >15% at FP4",
+        "reference": "matched FP16 (D1)",
+        "production_view_gap_at_fp4_pct": -0.006843732925186236
+      },
+      "E2": {
+        "fp16": "backbone",
+        "fp4": "backbone",
+        "confirmed": false,
+        "reference": "matched FP16 (D1)",
+        "production_fp16": "preprocess"
+      },
+      "E3": {
+        "nms_range_over_mean": 0.22217874838723353,
+        "absolute_latency_varies_less_than_10pct": false,
+        "fp4_minus_fp16_share_pp": -1.0049824290973675,
+        "production_view_fp4_minus_fp16_share_pp": -4.598122918420117,
+        "confirmed": null,
+        "scope": "NMS range over the five tier cells",
+        "limitation": "Existing methodology does not quantify 'share rises materially'; report the measured change without inventing a post-hoc cutoff."
+      }
+    }
+  },
+  "sources": [
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0000",
+      "run_sha256": "743951c22c451eeae8e872d807451a6b9e493ea6a1d2198a07a6f2a3cdd5164b",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0025",
+      "run_sha256": "0d34293f96d1d47ff54045b49fda333cfae79a078134fa1808cb8c1eb4500f1e",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0050",
+      "run_sha256": "8983baae13e6b5dbbd5c22f8ea96ef7e57e726ebe2be95e5da01f39c24809688",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0075",
+      "run_sha256": "d8bc6f5f273b4c1a5cf0f67be3e40750472043b25648b271f6bc2b5b245cad89",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0100",
+      "run_sha256": "c54b0c05c86f84a7fbde03121cdd68b21a6d8217dd58f876bf4ce8ae0a987867",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0125",
+      "run_sha256": "14bc12dbb888e2463e958799fa6efb8ac1e5df100dbb6f29b21bb82e3775cc92",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0150",
+      "run_sha256": "2aa5a33970495efa60b95dbea21f6fd5cfeed82157f28d290658e82dabd145a2",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp16-matched-fp4-f0175",
+      "run_sha256": "1244e5a652e9a72fdae7982ba17dc56e4c38c60c99691edfec0afa8373e8050b",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0000",
+      "run_sha256": "b3a8ed7e40807efc6621e90a408d8b286f1deba4e15539194d219fa618945ead",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0025",
+      "run_sha256": "92e7192b5883df0147cb7ed9f7bd0975bd2a515a9018648d3530801266f4d342",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0050",
+      "run_sha256": "62ed876e51d4ea0da1ff95066a9b6d2a391098e084fa51837011e4795253eb78",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0075",
+      "run_sha256": "41086811420cd2ef1a2166da0036fbe0667cc2e96688a21f7990fbd61a1f7b40",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0100",
+      "run_sha256": "32a712b00549c4f8b1cff071bc3ebb2f92bee8d43f01c56101ff26b71dab0d41",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0125",
+      "run_sha256": "057d79386c3f797b430e6bace83bb877e59184b56b0bed0bd889ebc4b89d1ad9",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0150",
+      "run_sha256": "b1a041d49476b9d7625c0f7a7a7ed580db20201813cc38a03929fb71ba5aa264",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_kitti/shards/fp4-f0175",
+      "run_sha256": "6f14886d446b9ae3093ce07122f2d40e52e92a6b1c7047cdad3e2340895d6b3e",
+      "glue": "f3"
+    }
+  ],
+  "implementation_sha256": {
+    "scripts/summarize_f3_study.py": "a393deb4b5dc4c9df06158996a95555a27b52d02eda2341f102edeb1755e6119",
+    "scripts/matched_characterization.py": "393b14442db0cc8e287c667f47c3007c1efee5e49188f265f90a3e65c0e2ac1e"
+  }
+}

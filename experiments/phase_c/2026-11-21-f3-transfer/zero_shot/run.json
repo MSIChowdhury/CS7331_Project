@@ -1,0 +1,43 @@
+{
+  "kind": "phase_c_zero_shot_transfer",
+  "condition": "zero_shot",
+  "references": {
+    "second_kitti|fp4": "cpu@0.5",
+    "pointpillars_nuscenes|fp4": "cpu@0.5",
+    "dsvt_kitti|fp4": "cpu@0.5"
+  },
+  "target_calibration": null,
+  "target_tuning": null,
+  "tuned": {},
+  "source_traces": "experiments/phase_c/2026-11-21-f3-controller-inputs/traces",
+  "source_calibration": "experiments/phase_c/2026-11-21-f3-controller-inputs/calibration",
+  "timestamp_utc": "2026-11-21T19:43:58.215288+00:00",
+  "source": "pointpillars_kitti",
+  "source_evaluation": "experiments/phase_c/2026-11-21-f3-controller-evaluation",
+  "kernel": {
+    "sigma": 0.5,
+    "k": 25,
+    "epsilon": 0.02
+  },
+  "table": {
+    "epsilon": 0.02
+  },
+  "switch_ms": 0.0008538320544175804,
+  "seeds": 5,
+  "faster_nms": "cpu",
+  "targets": {
+    "pointpillars_kitti": [],
+    "second_kitti": [
+      "fp16-controller_test",
+      "fp4-controller_test"
+    ],
+    "pointpillars_nuscenes": [
+      "fp16-controller_test",
+      "fp4-controller_test"
+    ],
+    "dsvt_kitti": [
+      "fp16-controller_test",
+      "fp4-controller_test"
+    ]
+  }
+}

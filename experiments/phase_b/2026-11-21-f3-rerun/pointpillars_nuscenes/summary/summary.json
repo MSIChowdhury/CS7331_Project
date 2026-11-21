@@ -1,0 +1,253 @@
+{
+  "kind": "phase_b_f3_rerun_summary",
+  "timestamp_utc": "2026-11-21T19:36:08.754042+00:00",
+  "frames": 200,
+  "fp4": {
+    "full_mean_frame_median_ms": 34.48122767644236,
+    "marginal_ms": {
+      "preprocess": 14.944446564186364,
+      "encode": 1.531622843904188,
+      "backbone": 2.5289866427192464,
+      "head_nms": 15.752749684324954
+    },
+    "marginal_share_pct": {
+      "preprocess": 43.340819255099895,
+      "encode": 4.441903456211902,
+      "backbone": 7.334386891470964,
+      "head_nms": 45.68500237909819
+    },
+    "nonadditivity_residual_ms": -0.2765780586923938,
+    "nms_isolated_ms": 4.9042441076016985,
+    "nms_share_pct": 14.22293937333411,
+    "bottleneck": "head_nms"
+  },
+  "fp16_matched": {
+    "full_mean_frame_median_ms": 34.40559350507101,
+    "marginal_ms": {
+      "preprocess": 14.685255638614763,
+      "encode": 1.2678068445529789,
+      "backbone": 2.745534791756654,
+      "head_nms": 15.367903804290108
+    },
+    "marginal_share_pct": {
+      "preprocess": 42.682756326962696,
+      "encode": 3.6848858438268706,
+      "backbone": 7.979908241815367,
+      "head_nms": 44.666876047422484
+    },
+    "nonadditivity_residual_ms": 0.33909242585650645,
+    "nms_isolated_ms": 4.649404060473898,
+    "nms_share_pct": 13.513512155483168,
+    "bottleneck": "head_nms"
+  },
+  "versus_matched_fp16": {
+    "backbone_fraction": 0.07979908241815367,
+    "measured_speedup": 0.9978065116450879,
+    "amdahl_predicted_speedup": 1.0063338460253086,
+    "amdahl_gap_pct": 0.8473663500339259,
+    "amdahl_valid": true
+  },
+  "backbone_speedup_vs_matched": 1.0856264502862571,
+  "observations": {
+    "E1": {
+      "gap_at_fp4_pct": 0.8473663500339259,
+      "confirmed": false,
+      "threshold": "Amdahl gap >15% at FP4",
+      "reference": "matched FP16* on F3 glue"
+    },
+    "E2": {
+      "fp16_matched": "head_nms",
+      "fp4": "head_nms",
+      "confirmed": false
+    },
+    "nms_share_change_pp": 0.7094272178509424
+  },
+  "pinned_glue_summary": {
+    "path": "experiments/phase_b/2026-11-02-pointpillars_nuscenes/summary/summary.json",
+    "sha256": "414528249ed32fb105d5614ef1051385c4bd03c06e385940b44d084c88c5a806",
+    "fp4": {
+      "full_mean_frame_median_ms": 38.470573970116675,
+      "marginal_ms": {
+        "preprocess": 14.229823427958763,
+        "encode": 1.7075728525378508,
+        "backbone": 7.230512498135795,
+        "head_nms": 15.312141433314537
+      },
+      "marginal_share_pct": {
+        "preprocess": 36.988851372512045,
+        "encode": 4.438646675415517,
+        "backbone": 18.79491713264362,
+        "head_nms": 39.80221726145485
+      },
+      "nonadditivity_residual_ms": -0.009476241830270737,
+      "nms_isolated_ms": 3.3666750295378733,
+      "nms_share_pct": 8.75129919338623,
+      "bottleneck": "head_nms",
+      "matched_fp16": "separate family baseline",
+      "matched_fp16_summary": {
+        "full_mean_frame_median_ms": 35.40265186180477,
+        "marginal_ms": {
+          "preprocess": 13.593989397049882,
+          "encode": 1.3913250344921835,
+          "backbone": 4.5205302484100685,
+          "head_nms": 14.624870036204811
+        },
+        "marginal_share_pct": {
+          "preprocess": 38.39822352888816,
+          "encode": 3.9300023058251656,
+          "backbone": 12.768902923024193,
+          "head_nms": 41.310097597472065
+        },
+        "nonadditivity_residual_ms": 1.2719371456478257,
+        "nms_isolated_ms": 3.0600117474386934,
+        "nms_share_pct": 8.64345348869213,
+        "bottleneck": "head_nms"
+      },
+      "versus_matched_fp16": {
+        "backbone_fraction": 0.12768902923024195,
+        "measured_speedup": 0.9202527596626185,
+        "amdahl_predicted_speedup": 0.9288954355189569,
+        "amdahl_gap_pct": 0.9304250538716311,
+        "amdahl_valid": true
+      },
+      "versus_production_fp16": {
+        "backbone_fraction": 0.03879548490944332,
+        "measured_speedup": 0.8378953519280645,
+        "amdahl_predicted_speedup": 0.8435148760597737,
+        "amdahl_gap_pct": 0.6662033226917236,
+        "amdahl_valid": true
+      },
+      "matched_over_production_fp16": 1.0982908039113035
+    },
+    "fp16_matched": {
+      "full_mean_frame_median_ms": 35.40265186180477,
+      "marginal_ms": {
+        "preprocess": 13.593989397049882,
+        "encode": 1.3913250344921835,
+        "backbone": 4.5205302484100685,
+        "head_nms": 14.624870036204811
+      },
+      "marginal_share_pct": {
+        "preprocess": 38.39822352888816,
+        "encode": 3.9300023058251656,
+        "backbone": 12.768902923024193,
+        "head_nms": 41.310097597472065
+      },
+      "nonadditivity_residual_ms": 1.2719371456478257,
+      "nms_isolated_ms": 3.0600117474386934,
+      "nms_share_pct": 8.64345348869213,
+      "bottleneck": "head_nms"
+    },
+    "observations": {
+      "E1": {
+        "gap_at_fp4_pct": 0.9304250538716311,
+        "confirmed": false,
+        "threshold": "Amdahl gap >15% at FP4",
+        "reference": "matched FP16 (D1)",
+        "production_view_gap_at_fp4_pct": 0.6662033226917236
+      },
+      "E2": {
+        "fp16": "head_nms",
+        "fp4": "head_nms",
+        "confirmed": false,
+        "reference": "matched FP16 (D1)",
+        "production_fp16": "head_nms"
+      },
+      "E3": {
+        "nms_range_over_mean": 0.8060526086322293,
+        "absolute_latency_varies_less_than_10pct": false,
+        "fp4_minus_fp16_share_pp": 0.10784570469409971,
+        "production_view_fp4_minus_fp16_share_pp": -0.8016424037339469,
+        "confirmed": null,
+        "scope": "NMS range over the five tier cells",
+        "limitation": "Existing methodology does not quantify 'share rises materially'; report the measured change without inventing a post-hoc cutoff."
+      }
+    }
+  },
+  "sources": [
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0000",
+      "run_sha256": "0bcf390e70c8b23bfc1d8c2155f8b3b1c8b26139f9bd8b2777ea8c86698e32ab",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0025",
+      "run_sha256": "c250b5667768ae222366b1475fbe281cd712a1f655f4ab187e238cc7abc38b2a",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0050",
+      "run_sha256": "3ad66a32bda53f2ee62f7e91f9682d050934d47f1bb6ed3f4f079056f3dcf486",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0075",
+      "run_sha256": "88c4d68abcd85a2159057c78079717be9abadb6830add890492306af4ef00a77",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0100",
+      "run_sha256": "7fe5920b7de844550a484456a8d2f49d5d9d60bc7c1520acd04f2926e35ad9ee",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0125",
+      "run_sha256": "1ff6fae8feacf0b8d0e9cf0268c73b41f9323624f4e31a0ca7b2734f0f4b03d7",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0150",
+      "run_sha256": "52ad662c0eda68224a3b44ca2835d7f6cfc96d633539fe47fe1b9dd67e792343",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp16-matched-fp4-f0175",
+      "run_sha256": "96329ba3640acedc85b53cb3c1584ac407d39e17cd9a5065b4ee018c42e4a33c",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0000",
+      "run_sha256": "22a5aa304f16b0d5b76a3f32f19820476194e2ab4d7a33f5e19ac9002efeee78",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0025",
+      "run_sha256": "76fc0dea0acda1c9525e1f1efcb14788889e3b394616d601412766aa7b8c3cb5",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0050",
+      "run_sha256": "a9893290a35742f0fbad1500d15d00bf9b59260f4b36a5e168213c3665ae90d6",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0075",
+      "run_sha256": "82d1eea605a0fe2409795af0778e70743bb75c2728c6a08a424ef659b45c7b62",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0100",
+      "run_sha256": "582c3adcd1b39c0c86531174888ee4fa08499b1e5bb892e78b3d669f773390ab",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0125",
+      "run_sha256": "0e3f3923a99a0336c107c06422c4a38dd50d491064908b8c0fc1d916486a2610",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0150",
+      "run_sha256": "586b73d5c3c8f6de049ef84e9d4ff715ecdd59f5dcbac7638ba3b698ec151233",
+      "glue": "f3"
+    },
+    {
+      "run": "experiments/phase_b/2026-11-21-f3-rerun/pointpillars_nuscenes/shards/fp4-f0175",
+      "run_sha256": "e97c3fec3885279aa94b3bee113c5011127149fec5b49eb5e07db4a029afc679",
+      "glue": "f3"
+    }
+  ],
+  "implementation_sha256": {
+    "scripts/summarize_f3_study.py": "a393deb4b5dc4c9df06158996a95555a27b52d02eda2341f102edeb1755e6119",
+    "scripts/matched_characterization.py": "393b14442db0cc8e287c667f47c3007c1efee5e49188f265f90a3e65c0e2ac1e"
+  }
+}
