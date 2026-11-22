@@ -1825,6 +1825,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — W2 done: report rewritten around the final thesis (not submitted).** Title "Layer Width Decides: Why
+  FP4 Trails Production FP16 in LiDAR 3D Detection on Blackwell GPUs"; abstract, contributions, discussion and
+  conclusion rewritten; INT8 diagnosis and fix added to §4 (PP INT8 latencies flagged as original-calibration); new
+  §5.7 "The Gap to Production FP16" (W4a/W4b/W4c); §6 condensed (controller-speed paragraph and repeated prose cut,
+  T3/T4/F4 kept). Body 10 pages. Figures/tables unchanged (FIGURES.md untouched). Open, needing Sameer: PP INT8
+  Phase B + controller re-measurement with the tuned engines (> 4 h, precision-contract change); FIGURES.md note to
+  re-render F1/F2/T2 with fused cells; review before submission.
+
 - **2026-11-22 — W4b fixed build and W4c profile: W4 ends with measured bounds; paper rewrite waits for Sameer.**
   W4b fixed: operands/detections still identical; SECOND backbone -0.125 [-0.154, -0.091] ms vs F3 (W4b-3 holds);
   W4b-1 still falsified (-21%). Step B not pursued (bound: no FP4 data prep at all would only bring PP KITTI's FP4

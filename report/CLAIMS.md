@@ -96,3 +96,13 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | Shared GPU (C2, R5) | frames 5.2x/3.8x; headroom 0.53/0.06%, F3 FP4 0.29%; 0 misses; worst p95 46.0 ms | `phase_c/2026-11-19-cotenant/README.md`, `2026-11-21-f3-cotenant/README.md` |
 | F3 energy FP4/FP16* | 0.88/0.81/0.95/0.82x, CIs within +-0.02; GPU W 29.5->26.7 (PP KITTI), 45.1->41.2 (DSVT) | `experiments/phase_b/2026-11-21-f3-rerun/energy.txt` |
 | Clock pilot and pipeline (idle-GPU rerun) | swap cost <= 6.6%; optima 1600 (FP16*, FP4), 2000 (production, 1600 within 8%); savings 18.6/20.7/17.8%; latency 1.10-1.33x, <= 16.4 ms; FP4/FP16* 1.37-1.45x | `experiments/phase_b/2026-11-19-clean-rerun/{clock-pilot,clock-pipeline-clean}/summary.txt` |
+
+## 2026-11-22 revision (W2: INT8 diagnosis and fix, gap to production)
+
+| Claim | Value | Source |
+|---|---|---|
+| FP16 block swap recovers INT8 loss (block 1 / block 0 / all) | KITTI 57% / -2% / 100%; nuScenes 35% / 4% / 76% | `experiments/phase_a_setup/2026-11-21-pp-int8-block-diagnostic/README.md` |
+| Tuned INT8 full validation | KITTI Car AP_R11 76.24 (FP16 77.33, was 45.27); nuScenes mAP 40.89, NDS 55.95 (44.67 / 58.27); block 1 alpha 5.6; 97% of KITTI loss recovered | `2026-11-21-pp-int8-scale-search/README.md` (W3b-ext) |
+| Backbone wall production FP16 vs fused FP4 | 1.65/2.60, 5.21/6.43, 1.12/2.46, 20.18/24.66 ms; FP4 operand prep 0.99/2.03/1.22/5.96 ms | `experiments/phase_b/2026-11-21-production-gap/README.md` |
+| Quantize-once sparse packer | byte-identical; SECOND backbone -0.125 [-0.154, -0.091] ms | `experiments/phase_b/2026-11-21-w4b/README.md` (fixed build) |
+| FP4 linears in production DSVT | Car AP_R11 77.16 vs 77.22; frame 27.33 -> 29.13 ms (+1.79); linears 0.82 ms FP16 vs 0.62 FP4 GEMM + 1.66 overhead; bound 0.19 ms; cuDNN conv 4.81 ms | `experiments/phase_b/2026-11-22-dsvt-production-fp4/README.md` |
