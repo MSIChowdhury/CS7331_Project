@@ -1,0 +1,101 @@
+{
+  "kind": "phase_c_controller_evaluation",
+  "timestamp_utc": "2026-11-22T16:10:06.494983+00:00",
+  "gamma": 0.9,
+  "alpha": 0.1,
+  "epochs": 10,
+  "offline_epsilon": 0.3,
+  "radius": 2.0,
+  "grid": {
+    "sigma": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "k": [
+      10,
+      25,
+      50
+    ],
+    "epsilon": [
+      0.02,
+      0.05,
+      0.1
+    ]
+  },
+  "chosen_kernel": {
+    "sigma": 1.0,
+    "k": 10,
+    "epsilon": 0.02
+  },
+  "chosen_table_epsilon": 0.02,
+  "switch_ms": 0.0008554219966754317,
+  "seeds": 5,
+  "grid_seeds": 3,
+  "frames": {
+    "train": 250,
+    "validation": 250,
+    "test": 500
+  },
+  "table_edges": [
+    [
+      -0.8062768526885793,
+      -0.2981538034554502,
+      0.6048708694143362
+    ],
+    [
+      -0.8044607841797605,
+      -0.5976005599600885,
+      -0.20130170839154932
+    ],
+    [
+      -0.6303981539128635,
+      0.3107535005408554,
+      0.6894059630032631
+    ]
+  ],
+  "deferred_after_pretraining": {
+    "table:{\"epsilon\": 0.02, \"tag\": \"validation\"}:seed0:features": 0,
+    "table:{\"epsilon\": 0.02, \"tag\": \"validation\"}:seed1:features": 0,
+    "table:{\"epsilon\": 0.02, \"tag\": \"validation\"}:seed2:features": 0,
+    "table:{\"epsilon\": 0.05, \"tag\": \"validation\"}:seed0:features": 0,
+    "table:{\"epsilon\": 0.05, \"tag\": \"validation\"}:seed1:features": 0,
+    "table:{\"epsilon\": 0.05, \"tag\": \"validation\"}:seed2:features": 0,
+    "table:{\"epsilon\": 0.1, \"tag\": \"validation\"}:seed0:features": 0,
+    "table:{\"epsilon\": 0.1, \"tag\": \"validation\"}:seed1:features": 0,
+    "table:{\"epsilon\": 0.1, \"tag\": \"validation\"}:seed2:features": 0,
+    "table:{\"epsilon\": 0.02}:seed0:features": 0,
+    "table:{\"epsilon\": 0.02}:seed1:features": 0,
+    "table:{\"epsilon\": 0.02}:seed2:features": 0,
+    "table:{\"epsilon\": 0.02}:seed3:features": 0,
+    "table:{\"epsilon\": 0.02}:seed4:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed0:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed1:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed2:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed3:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed4:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"gamma\": 0.0, \"k\": 10, \"sigma\": 1.0}:seed0:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"gamma\": 0.0, \"k\": 10, \"sigma\": 1.0}:seed1:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"gamma\": 0.0, \"k\": 10, \"sigma\": 1.0}:seed2:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"gamma\": 0.0, \"k\": 10, \"sigma\": 1.0}:seed3:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"gamma\": 0.0, \"k\": 10, \"sigma\": 1.0}:seed4:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0, \"uniform\": true}:seed0:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0, \"uniform\": true}:seed1:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0, \"uniform\": true}:seed2:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0, \"uniform\": true}:seed3:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0, \"uniform\": true}:seed4:features": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed0:features-ablated": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed1:features-ablated": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed2:features-ablated": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed3:features-ablated": 0,
+    "kernel:{\"epsilon\": 0.02, \"k\": 10, \"sigma\": 1.0}:seed4:features-ablated": 0
+  },
+  "faster_nms": "cpu",
+  "rule_bottleneck": {
+    "fp16": "preprocess",
+    "bf16": "preprocess",
+    "fp8": "preprocess",
+    "int8": "preprocess",
+    "fp4": "preprocess"
+  }
+}
