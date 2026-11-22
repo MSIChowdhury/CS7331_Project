@@ -1,0 +1,12 @@
+pointpillars_kitti     production_fp16  frame    7.38 | backbone wall   1.65 kernels   1.45 {'copy/pad/fill': 0.53, 'gemm/conv': 0.633, 'other': 0.288}
+pointpillars_kitti     fp16_star_fused  frame    8.78 | backbone wall   3.07 kernels   2.73 {'copy/pad/fill': 0.476, 'epilogue': 0.343, 'gather': 0.762, 'gemm/conv': 1.016, 'other': 0.136}
+pointpillars_kitti     fp4_fused        frame    8.22 | backbone wall   2.60 kernels   2.32 {'copy/pad/fill': 0.491, 'epilogue': 0.342, 'gather': 0.992, 'gemm/conv': 0.364, 'other': 0.133}
+second_kitti           production_fp16  frame    9.56 | backbone wall   5.21 kernels   3.10 {'copy/pad/fill': 0.846, 'gemm/conv': 1.527, 'other': 0.731}
+second_kitti           fp16_star_fused  frame   12.05 | backbone wall   7.72 kernels   5.71 {'copy/pad/fill': 0.677, 'epilogue': 0.416, 'gather': 1.647, 'gemm/conv': 2.392, 'other': 0.573}
+second_kitti           fp4_fused        frame   10.77 | backbone wall   6.43 kernels   4.50 {'copy/pad/fill': 0.706, 'epilogue': 0.402, 'gather': 2.029, 'gemm/conv': 0.796, 'other': 0.571}
+pointpillars_nuscenes  production_fp16  frame   31.07 | backbone wall   1.12 kernels   0.97 {'copy/pad/fill': 0.135, 'gemm/conv': 0.619, 'other': 0.218}
+pointpillars_nuscenes  fp16_star_fused  frame   32.71 | backbone wall   3.09 kernels   2.68 {'copy/pad/fill': 0.31, 'epilogue': 0.2, 'gather': 0.966, 'gemm/conv': 1.113, 'other': 0.088}
+pointpillars_nuscenes  fp4_fused        frame   32.46 | backbone wall   2.46 kernels   2.17 {'copy/pad/fill': 0.335, 'epilogue': 0.197, 'gather': 1.216, 'gemm/conv': 0.324, 'other': 0.096}
+dsvt_kitti             production_fp16  frame   27.96 | backbone wall  20.18 kernels  14.17 {'copy/pad/fill': 1.432, 'gemm/conv': 7.624, 'other': 3.73, 'pack': 1.385}
+dsvt_kitti             fp16_star_fused  frame   37.10 | backbone wall  29.95 kernels  23.59 {'copy/pad/fill': 2.182, 'epilogue': 2.633, 'gather': 6.67, 'gemm/conv': 7.926, 'other': 4.182}
+dsvt_kitti             fp4_fused        frame   31.76 | backbone wall  24.66 kernels  18.18 {'copy/pad/fill': 2.288, 'epilogue': 2.33, 'gather': 5.961, 'gemm/conv': 3.147, 'other': 4.449}

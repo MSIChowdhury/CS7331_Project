@@ -1,0 +1,159 @@
+{
+  "pointpillars_kitti": {
+    "production_fp16": {
+      "frame_wall_ms": 7.383,
+      "backbone_wall_ms": 1.653,
+      "frame_kernel_ms": 3.207,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.53,
+        "gemm/conv": 0.633,
+        "other": 0.288
+      },
+      "backbone_kernel_ms": 1.451
+    },
+    "fp16_star_fused": {
+      "frame_wall_ms": 8.783,
+      "backbone_wall_ms": 3.074,
+      "frame_kernel_ms": 4.489,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.476,
+        "epilogue": 0.343,
+        "gather": 0.762,
+        "gemm/conv": 1.016,
+        "other": 0.136
+      },
+      "backbone_kernel_ms": 2.733
+    },
+    "fp4_fused": {
+      "frame_wall_ms": 8.222,
+      "backbone_wall_ms": 2.595,
+      "frame_kernel_ms": 4.103,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.491,
+        "epilogue": 0.342,
+        "gather": 0.992,
+        "gemm/conv": 0.364,
+        "other": 0.133
+      },
+      "backbone_kernel_ms": 2.322
+    }
+  },
+  "second_kitti": {
+    "production_fp16": {
+      "frame_wall_ms": 9.561,
+      "backbone_wall_ms": 5.207,
+      "frame_kernel_ms": 4.118,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.846,
+        "gemm/conv": 1.527,
+        "other": 0.731
+      },
+      "backbone_kernel_ms": 3.104
+    },
+    "fp16_star_fused": {
+      "frame_wall_ms": 12.049,
+      "backbone_wall_ms": 7.723,
+      "frame_kernel_ms": 6.716,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.677,
+        "epilogue": 0.416,
+        "gather": 1.647,
+        "gemm/conv": 2.392,
+        "other": 0.573
+      },
+      "backbone_kernel_ms": 5.705
+    },
+    "fp4_fused": {
+      "frame_wall_ms": 10.766,
+      "backbone_wall_ms": 6.426,
+      "frame_kernel_ms": 5.547,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.706,
+        "epilogue": 0.402,
+        "gather": 2.029,
+        "gemm/conv": 0.796,
+        "other": 0.571
+      },
+      "backbone_kernel_ms": 4.504
+    }
+  },
+  "pointpillars_nuscenes": {
+    "production_fp16": {
+      "frame_wall_ms": 31.072,
+      "backbone_wall_ms": 1.119,
+      "frame_kernel_ms": 14.445,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.135,
+        "gemm/conv": 0.619,
+        "other": 0.218
+      },
+      "backbone_kernel_ms": 0.972
+    },
+    "fp16_star_fused": {
+      "frame_wall_ms": 32.712,
+      "backbone_wall_ms": 3.09,
+      "frame_kernel_ms": 16.134,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.31,
+        "epilogue": 0.2,
+        "gather": 0.966,
+        "gemm/conv": 1.113,
+        "other": 0.088
+      },
+      "backbone_kernel_ms": 2.677
+    },
+    "fp4_fused": {
+      "frame_wall_ms": 32.456,
+      "backbone_wall_ms": 2.463,
+      "frame_kernel_ms": 15.952,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 0.335,
+        "epilogue": 0.197,
+        "gather": 1.216,
+        "gemm/conv": 0.324,
+        "other": 0.096
+      },
+      "backbone_kernel_ms": 2.168
+    }
+  },
+  "dsvt_kitti": {
+    "production_fp16": {
+      "frame_wall_ms": 27.96,
+      "backbone_wall_ms": 20.175,
+      "frame_kernel_ms": 18.085,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 1.432,
+        "gemm/conv": 7.624,
+        "other": 3.73,
+        "pack": 1.385
+      },
+      "backbone_kernel_ms": 14.171
+    },
+    "fp16_star_fused": {
+      "frame_wall_ms": 37.102,
+      "backbone_wall_ms": 29.949,
+      "frame_kernel_ms": 26.922,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 2.182,
+        "epilogue": 2.633,
+        "gather": 6.67,
+        "gemm/conv": 7.926,
+        "other": 4.182
+      },
+      "backbone_kernel_ms": 23.593
+    },
+    "fp4_fused": {
+      "frame_wall_ms": 31.76,
+      "backbone_wall_ms": 24.656,
+      "frame_kernel_ms": 21.469,
+      "backbone_kernel_ms_by_bucket": {
+        "copy/pad/fill": 2.288,
+        "epilogue": 2.33,
+        "gather": 5.961,
+        "gemm/conv": 3.147,
+        "other": 4.449
+      },
+      "backbone_kernel_ms": 18.175
+    }
+  }
+}

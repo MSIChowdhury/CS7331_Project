@@ -1825,6 +1825,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — W4a measured: FP4 data prep is the whole gap to production; both gates pass.** Backbone wall
+  production FP16 vs fused FP4: 1.65/2.60, 5.21/6.43, 1.12/2.46, 20.18/24.66 ms (PP KITTI, SECOND, PP nuScenes, DSVT);
+  FP4 data prep 0.99/2.03/1.22/5.96 ms; FP4 GEMMs ~2x faster than production GEMM/conv. W4b and W4c go ahead.
+  `experiments/phase_b/2026-11-21-production-gap/`.
+
 - **2026-11-21 — W3b pre-declared: block-targeted INT8 scale search (training-only).** Under Sameer's goal ("Implement
   and run these until you get satisfactory results"; plan W3b, recipe change). Literature: LiDAR-PTQ's grid search
   over [alpha*s0, beta*s0] (arXiv 2401.15865 §3.2), applied per block to TensorRT's entropy scales; established.
