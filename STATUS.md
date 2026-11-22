@@ -1825,6 +1825,18 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — Strengthening plan started (report/STRENGTHENING_PLAN.md); W3a and W4a pre-declared.** Sameer set the
+  goal "Implement and run these until you get satisfactory results" (second device dropped). Gates first.
+  W3a (PointPillars INT8 collapse, diagnostic only, never a study tier): full validation of the frozen INT8 family
+  (`TRT-blocks/GEMM-deblocks`) with the FP16 engine of the same family swapped in for one block at a time (0, 1, 2)
+  and for all three blocks, plus the unmodified INT8 and FP16 tiers in the same run
+  (`scripts/diagnose_pp_int8_blocks.py`). Claims: W3a-1 KITTI: FP16 block 0 recovers >= 50% of the INT8 Car moderate
+  AP_R11 loss. W3a-2 nuScenes: FP16 block 0 recovers < 50% of the mAP loss, all three FP16 blocks recover >= 50%
+  (from the training drift diagnosis: 25% / 73% feature-error reduction). No recipe is chosen from these results.
+  W4a (descriptive, no claim): kernel-time breakdown of production FP16 vs fused FP16* vs fused FP4 per config,
+  10 sweep frames. Gates: W4b only where FP4 data prep >= 30% of the gap to production; W4c only if production
+  DSVT FP16 GEMM time could cover its gap at the measured 2-3x FP4 GEMM speedup.
+
 - **2026-11-21 — Report revised with the F1-F3, transfer, co-tenancy and F3-energy results (awaiting Sameer's review;
   not submitted).** Framing kept (title unchanged): unfused FP4 slows; new §5.6 shows fused gather + epilogue on both
   sides gives FP4 1.09-1.22x backbone, 5-20% less energy, no migration, still behind production FP16. New §6.1
