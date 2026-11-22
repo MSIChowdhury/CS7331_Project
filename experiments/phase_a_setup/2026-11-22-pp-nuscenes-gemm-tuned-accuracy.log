@@ -1,0 +1,186 @@
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+2026-11-22 08:31:27,294   INFO  Loading NuScenes dataset
+2026-11-22 08:31:27,461   INFO  Total samples for NuScenes dataset: 6019
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{"precision": "fp16", "inference_frames": 1, "total": 6019}
+{"precision": "fp16", "inference_frames": 250, "total": 6019}
+{"precision": "fp16", "inference_frames": 500, "total": 6019}
+{"precision": "fp16", "inference_frames": 750, "total": 6019}
+{"precision": "fp16", "inference_frames": 1000, "total": 6019}
+{"precision": "fp16", "inference_frames": 1250, "total": 6019}
+{"precision": "fp16", "inference_frames": 1500, "total": 6019}
+{"precision": "fp16", "inference_frames": 1750, "total": 6019}
+{"precision": "fp16", "inference_frames": 2000, "total": 6019}
+{"precision": "fp16", "inference_frames": 2250, "total": 6019}
+{"precision": "fp16", "inference_frames": 2500, "total": 6019}
+{"precision": "fp16", "inference_frames": 2750, "total": 6019}
+{"precision": "fp16", "inference_frames": 3000, "total": 6019}
+{"precision": "fp16", "inference_frames": 3250, "total": 6019}
+{"precision": "fp16", "inference_frames": 3500, "total": 6019}
+{"precision": "fp16", "inference_frames": 3750, "total": 6019}
+{"precision": "fp16", "inference_frames": 4000, "total": 6019}
+{"precision": "fp16", "inference_frames": 4250, "total": 6019}
+{"precision": "fp16", "inference_frames": 4500, "total": 6019}
+{"precision": "fp16", "inference_frames": 4750, "total": 6019}
+{"precision": "fp16", "inference_frames": 5000, "total": 6019}
+{"precision": "fp16", "inference_frames": 5250, "total": 6019}
+{"precision": "fp16", "inference_frames": 5500, "total": 6019}
+{"precision": "fp16", "inference_frames": 5750, "total": 6019}
+{"precision": "fp16", "inference_frames": 6000, "total": 6019}
+{"precision": "fp16", "inference_frames": 6019, "total": 6019}
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 16.376 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.5 seconds.
+======
+2026-11-22 08:37:09,542   INFO  The predictions of NuScenes have been saved to experiments/phase_a_setup/2026-11-22-pp-nuscenes-gemm-tuned-accuracy/fp16/cache/native_metrics/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from experiments/phase_a_setup/2026-11-22-pp-nuscenes-gemm-tuned-accuracy/fp16/cache/native_metrics/results_nusc.json. Found detections for 6019 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 275/6019 [00:00<00:02, 2732.55it/s]  9%|▉         | 549/6019 [00:00<00:02, 1972.54it/s] 13%|█▎        | 759/6019 [00:00<00:02, 1928.34it/s] 16%|█▌        | 958/6019 [00:00<00:03, 1617.39it/s] 19%|█▊        | 1128/6019 [00:00<00:03, 1362.62it/s] 22%|██▏       | 1325/6019 [00:00<00:03, 1514.54it/s] 26%|██▌       | 1538/6019 [00:00<00:02, 1677.15it/s] 29%|██▊       | 1717/6019 [00:01<00:02, 1493.92it/s] 31%|███       | 1877/6019 [00:01<00:02, 1505.89it/s] 34%|███▍      | 2035/6019 [00:01<00:02, 1412.10it/s] 36%|███▋      | 2182/6019 [00:01<00:02, 1346.08it/s] 39%|███▊      | 2331/6019 [00:01<00:02, 1381.04it/s] 42%|████▏     | 2509/6019 [00:01<00:02, 1487.35it/s] 44%|████▍     | 2667/6019 [00:01<00:02, 1512.40it/s] 47%|████▋     | 2821/6019 [00:01<00:02, 1514.18it/s] 50%|████▉     | 2991/6019 [00:01<00:01, 1566.42it/s] 53%|█████▎    | 3173/6019 [00:02<00:01, 1640.01it/s] 56%|█████▌    | 3367/6019 [00:02<00:01, 1727.86it/s] 60%|█████▉    | 3582/6019 [00:02<00:01, 1851.29it/s] 63%|██████▎   | 3769/6019 [00:02<00:01, 1832.28it/s] 67%|██████▋   | 4058/6019 [00:02<00:00, 2143.46it/s] 71%|███████   | 4274/6019 [00:02<00:00, 2103.42it/s] 75%|███████▍  | 4486/6019 [00:02<00:00, 1865.35it/s] 81%|████████  | 4867/6019 [00:02<00:00, 2390.57it/s] 85%|████████▌ | 5144/6019 [00:02<00:00, 2494.15it/s] 90%|████████▉ | 5401/6019 [00:03<00:00, 2122.19it/s]100%|██████████| 6019/6019 [00:03<00:00, 1921.02it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 561548
+=> After distance based filtering: 438713
+=> After LIDAR and RADAR points based filtering: 438713
+=> After bike rack filtering: 438395
+Filtering ground truth annotations
+=> Original number of boxes: 187528
+=> After distance based filtering: 134565
+=> After LIDAR and RADAR points based filtering: 121871
+=> After bike rack filtering: 121861
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: experiments/phase_a_setup/2026-11-22-pp-nuscenes-gemm-tuned-accuracy/fp16/cache/native_metrics
+mAP: 0.4467
+mATE: 0.3376
+mASE: 0.2599
+mAOE: 0.3188
+mAVE: 0.2876
+mAAE: 0.2023
+NDS: 0.5827
+Eval time: 27.8s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.812 	0.189 	0.154 	0.124 	0.277 	0.206 
+truck               	0.499 	0.353 	0.190 	0.095 	0.220 	0.239 
+bus                 	0.636 	0.367 	0.183 	0.048 	0.436 	0.289 
+trailer             	0.350 	0.609 	0.208 	0.402 	0.171 	0.162 
+construction_vehicle	0.121 	0.757 	0.454 	0.772 	0.124 	0.333 
+pedestrian          	0.723 	0.166 	0.277 	0.394 	0.254 	0.088 
+motorcycle          	0.294 	0.226 	0.244 	0.447 	0.568 	0.267 
+bicycle             	0.063 	0.189 	0.273 	0.517 	0.251 	0.034 
+traffic_cone        	0.470 	0.181 	0.328 	nan   	nan   	nan   
+barrier             	0.500 	0.339 	0.288 	0.070 	nan   	nan   
+{"precision": "fp16", "status": "passed", "Car_moderate_R11": null, "mAP": 44.669870186438, "NDS": 58.27317367054583}
+2026-11-22 08:37:54,690   INFO  Loading NuScenes dataset
+2026-11-22 08:37:54,690   INFO  Loading NuScenes dataset
+2026-11-22 08:37:54,858   INFO  Total samples for NuScenes dataset: 6019
+2026-11-22 08:37:54,858   INFO  Total samples for NuScenes dataset: 6019
+{"precision": "int8", "inference_frames": 1, "total": 6019}
+{"precision": "int8", "inference_frames": 250, "total": 6019}
+{"precision": "int8", "inference_frames": 500, "total": 6019}
+{"precision": "int8", "inference_frames": 750, "total": 6019}
+{"precision": "int8", "inference_frames": 1000, "total": 6019}
+{"precision": "int8", "inference_frames": 1250, "total": 6019}
+{"precision": "int8", "inference_frames": 1500, "total": 6019}
+{"precision": "int8", "inference_frames": 1750, "total": 6019}
+{"precision": "int8", "inference_frames": 2000, "total": 6019}
+{"precision": "int8", "inference_frames": 2250, "total": 6019}
+{"precision": "int8", "inference_frames": 2500, "total": 6019}
+{"precision": "int8", "inference_frames": 2750, "total": 6019}
+{"precision": "int8", "inference_frames": 3000, "total": 6019}
+{"precision": "int8", "inference_frames": 3250, "total": 6019}
+{"precision": "int8", "inference_frames": 3500, "total": 6019}
+{"precision": "int8", "inference_frames": 3750, "total": 6019}
+{"precision": "int8", "inference_frames": 4000, "total": 6019}
+{"precision": "int8", "inference_frames": 4250, "total": 6019}
+{"precision": "int8", "inference_frames": 4500, "total": 6019}
+{"precision": "int8", "inference_frames": 4750, "total": 6019}
+{"precision": "int8", "inference_frames": 5000, "total": 6019}
+{"precision": "int8", "inference_frames": 5250, "total": 6019}
+{"precision": "int8", "inference_frames": 5500, "total": 6019}
+{"precision": "int8", "inference_frames": 5750, "total": 6019}
+{"precision": "int8", "inference_frames": 6000, "total": 6019}
+{"precision": "int8", "inference_frames": 6019, "total": 6019}
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 17.623 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.6 seconds.
+======
+2026-11-22 08:43:47,495   INFO  The predictions of NuScenes have been saved to experiments/phase_a_setup/2026-11-22-pp-nuscenes-gemm-tuned-accuracy/int8/cache/native_metrics/results_nusc.json
+2026-11-22 08:43:47,495   INFO  The predictions of NuScenes have been saved to experiments/phase_a_setup/2026-11-22-pp-nuscenes-gemm-tuned-accuracy/int8/cache/native_metrics/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from experiments/phase_a_setup/2026-11-22-pp-nuscenes-gemm-tuned-accuracy/int8/cache/native_metrics/results_nusc.json. Found detections for 6019 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 275/6019 [00:00<00:02, 2739.95it/s]  9%|▉         | 549/6019 [00:00<00:02, 1974.10it/s] 13%|█▎        | 759/6019 [00:00<00:02, 1934.87it/s] 16%|█▌        | 959/6019 [00:00<00:03, 1617.27it/s] 19%|█▉        | 1129/6019 [00:00<00:03, 1365.66it/s] 22%|██▏       | 1325/6019 [00:00<00:03, 1516.30it/s] 26%|██▌       | 1539/6019 [00:00<00:02, 1677.51it/s] 29%|██▊       | 1718/6019 [00:01<00:02, 1492.78it/s] 31%|███       | 1877/6019 [00:01<00:02, 1502.90it/s] 34%|███▍      | 2035/6019 [00:01<00:02, 1411.82it/s] 36%|███▋      | 2182/6019 [00:01<00:02, 1346.19it/s] 39%|███▊      | 2332/6019 [00:01<00:02, 1384.44it/s] 42%|████▏     | 2512/6019 [00:01<00:02, 1496.12it/s] 44%|████▍     | 2669/6019 [00:01<00:02, 1515.01it/s] 47%|████▋     | 2824/6019 [00:01<00:02, 1520.96it/s] 50%|█████     | 3021/6019 [00:01<00:01, 1650.07it/s] 53%|█████▎    | 3188/6019 [00:02<00:01, 1647.83it/s] 56%|█████▌    | 3375/6019 [00:02<00:01, 1712.24it/s] 60%|█████▉    | 3590/6019 [00:02<00:01, 1839.61it/s] 63%|██████▎   | 3775/6019 [00:02<00:01, 1823.79it/s] 68%|██████▊   | 4063/6019 [00:02<00:00, 2135.51it/s] 71%|███████   | 4278/6019 [00:02<00:00, 2090.76it/s] 75%|███████▍  | 4488/6019 [00:02<00:00, 1854.15it/s] 81%|████████  | 4877/6019 [00:02<00:00, 2403.50it/s] 85%|████████▌ | 5146/6019 [00:02<00:00, 2482.40it/s] 90%|████████▉ | 5402/6019 [00:03<00:00, 2117.76it/s]100%|██████████| 6019/6019 [00:03<00:00, 1921.04it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 613416
+=> After distance based filtering: 470735
+=> After LIDAR and RADAR points based filtering: 470735
+=> After bike rack filtering: 470472
+Filtering ground truth annotations
+=> Original number of boxes: 187528
+=> After distance based filtering: 134565
+=> After LIDAR and RADAR points based filtering: 121871
+=> After bike rack filtering: 121861
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: experiments/phase_a_setup/2026-11-22-pp-nuscenes-gemm-tuned-accuracy/int8/cache/native_metrics
+mAP: 0.4089
+mATE: 0.3469
+mASE: 0.2615
+mAOE: 0.3214
+mAVE: 0.3191
+mAAE: 0.2010
+NDS: 0.5595
+Eval time: 28.4s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.794 	0.191 	0.155 	0.134 	0.293 	0.201 
+truck               	0.482 	0.354 	0.191 	0.103 	0.240 	0.237 
+bus                 	0.595 	0.380 	0.186 	0.091 	0.505 	0.292 
+trailer             	0.274 	0.597 	0.209 	0.315 	0.213 	0.165 
+construction_vehicle	0.074 	0.794 	0.458 	0.757 	0.136 	0.338 
+pedestrian          	0.687 	0.175 	0.279 	0.349 	0.279 	0.074 
+motorcycle          	0.250 	0.234 	0.237 	0.440 	0.623 	0.262 
+bicycle             	0.037 	0.194 	0.279 	0.627 	0.263 	0.038 
+traffic_cone        	0.433 	0.196 	0.338 	nan   	nan   	nan   
+barrier             	0.463 	0.353 	0.283 	0.076 	nan   	nan   
+{"precision": "int8", "status": "passed", "Car_moderate_R11": null, "mAP": 40.88976631174893, "NDS": 55.94628305362418}
+{"status": "passed", "elapsed_seconds": 866.3050923499977, "error": null}

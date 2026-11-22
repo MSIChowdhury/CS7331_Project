@@ -1,0 +1,45 @@
+{
+  "inventory": "experiments/phase_a_setup/2026-11-22-pp-int8-tuned-registration/inventory.json",
+  "contract": "experiments/phase_a_setup/2026-11-22-pp-int8-tuned-registration/contract.json",
+  "changes": [
+    {
+      "configuration": "pointpillars_kitti",
+      "precision": "int8",
+      "family": {
+        "path": "experiments/phase_a_setup/2026-11-22-pp-int8-tuned-registration/pointpillars_kitti-pointpillars_gemm/family.json",
+        "sha256": "f9511ae5dccf700a53a41a283b63ff60059062ba4979b1f7a1c91b7d2cae661f"
+      },
+      "a5_review_fields_carried": [
+        "acceptance",
+        "accumulator_policy",
+        "blockers",
+        "study_ready"
+      ],
+      "arithmetic_units": {
+        "tensor_core+simt": 13,
+        "tensor_core": 5,
+        "simt": 1
+      },
+      "claim_class": "native_backbone_all_weighted"
+    },
+    {
+      "configuration": "pointpillars_nuscenes",
+      "precision": "int8",
+      "family": {
+        "path": "experiments/phase_a_setup/2026-11-22-pp-int8-tuned-registration/pointpillars_nuscenes-pointpillars_gemm/family.json",
+        "sha256": "24b16e5fb43533be67a9cd69b2c7b8e724d0c2187f2aed9897b771fc55662e2e"
+      },
+      "a5_review_fields_carried": [
+        "acceptance",
+        "accumulator_policy",
+        "blockers",
+        "study_ready"
+      ],
+      "arithmetic_units": {
+        "tensor_core+simt": 13,
+        "tensor_core": 6
+      },
+      "claim_class": "native_backbone_all_weighted"
+    }
+  ]
+}

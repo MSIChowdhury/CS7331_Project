@@ -1,0 +1,499 @@
+{
+  "Layers": [
+    {
+      "Name": "Reformatting CopyNode for Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "LayerType": "Reformat",
+      "Inputs": [
+        {
+          "Name": "spatial_features",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "ParameterType": "Reformat",
+      "Origin": "REFORMAT",
+      "TacticValue": "0x00000000000003ea",
+      "StreamId": 0,
+      "Metadata": ""
+    },
+    {
+      "Name": "/block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to /block/block.0/Pad_51 + /block/block.1/Conv + /block/block.3/Relu",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            128,
+            124,
+            108
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.3/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        2,
+        2
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 256,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Int8",
+        "Count": 294912
+      },
+      "Bias": {
+        "Type": "Float",
+        "Count": 256
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x96x64_stage3_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+      "TacticValue": "0xd277f13d771603ee",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.0/Pad]\u001e[ONNX Layer: /block/block.1/Conv]\u001e[ONNX Layer: /block/block.3/Relu]"
+    },
+    {
+      "Name": "/block/block.4/Conv + /block/block.6/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.3/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.6/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 256,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Int8",
+        "Count": 589824
+      },
+      "Bias": {
+        "Type": "Float",
+        "Count": 256
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x96x64_stage3_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+      "TacticValue": "0xd277f13d771603ee",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.4/Conv]\u001e[ONNX Layer: /block/block.6/Relu]"
+    },
+    {
+      "Name": "/block/block.7/Conv + /block/block.9/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.6/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.9/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 256,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Int8",
+        "Count": 589824
+      },
+      "Bias": {
+        "Type": "Float",
+        "Count": 256
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x96x64_stage3_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+      "TacticValue": "0xd277f13d771603ee",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.7/Conv]\u001e[ONNX Layer: /block/block.9/Relu]"
+    },
+    {
+      "Name": "/block/block.10/Conv + /block/block.12/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.9/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.12/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 256,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Int8",
+        "Count": 589824
+      },
+      "Bias": {
+        "Type": "Float",
+        "Count": 256
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x96x64_stage3_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+      "TacticValue": "0xd277f13d771603ee",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.10/Conv]\u001e[ONNX Layer: /block/block.12/Relu]"
+    },
+    {
+      "Name": "/block/block.13/Conv + /block/block.15/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.12/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/block/block.15/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 256,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Int8",
+        "Count": 589824
+      },
+      "Bias": {
+        "Type": "Float",
+        "Count": 256
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x96x64_stage3_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+      "TacticValue": "0xd277f13d771603ee",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.13/Conv]\u001e[ONNX Layer: /block/block.15/Relu]"
+    },
+    {
+      "Name": "/block/block.16/Conv + /block/block.18/Relu",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "/block/block.15/Relu_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "spatial_features_2d",
+          "Location": "Device",
+          "Dimensions": [
+            1,
+            256,
+            62,
+            54
+          ],
+          "Format/Datatype": "Float"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        3,
+        3
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        1,
+        1
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 256,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Int8",
+        "Count": 589824
+      },
+      "Bias": {
+        "Type": "Float",
+        "Count": 256
+      },
+      "HasBias": 1,
+      "HasReLU": 1,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "RELU",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f32_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_tilesize128x32x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_alignc4",
+      "TacticValue": "0xa8b56a226b057463",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: /block/block.16/Conv]\u001e[ONNX Layer: /block/block.18/Relu]"
+    }
+  ],
+  "Bindings": [
+    "spatial_features",
+    "spatial_features_2d"
+  ]
+}
