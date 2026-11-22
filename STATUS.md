@@ -1825,6 +1825,12 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — W3a measured: block 1, not block 0, causes the PointPillars INT8 collapse.** FP16 block 1 alone
+  recovers 57% (KITTI Car AP_R11 63.62 vs 45.27/77.33) and 35% (nuScenes mAP 17.47 vs 3.03/44.67); block 0 -2% / 4%;
+  all blocks 100% / 76%. W3a-1 falsified, W3a-2 holds. Training feature drift pointed at block 0, so drift is not a
+  usable proxy; W3b will be judged on training-frame detection agreement instead (declared before running).
+  `experiments/phase_a_setup/2026-11-21-pp-int8-block-diagnostic/`.
+
 - **2026-11-21 — Strengthening plan started (report/STRENGTHENING_PLAN.md); W3a and W4a pre-declared.** Sameer set the
   goal "Implement and run these until you get satisfactory results" (second device dropped). Gates first.
   W3a (PointPillars INT8 collapse, diagnostic only, never a study tier): full validation of the frozen INT8 family

@@ -1,0 +1,72 @@
+{
+  "kind": "pp_int8_block_diagnostic",
+  "timestamp_utc": "2026-11-22T04:35:49.548930+00:00",
+  "dataset": "nuscenes",
+  "frames": 6019,
+  "setup": "experiments/phase_a_setup/2026-10-05-pp-nuscenes-gemm-int8/setup.json",
+  "setup_sha256": "36176575e97fb79ba66cb0d06ce3267f4998ee95b0c1a585d58c6068599c2417",
+  "script_sha256": "3d7ce2d96dc46889e260cff68af5aa2d5de063db260c83c87dd8c2b0f60b6466",
+  "variants": {
+    "fp16": {
+      "base": "fp16",
+      "fp16_blocks": [],
+      "detections": 561548,
+      "map": 44.669870186438,
+      "nds": 58.27317367054583
+    },
+    "int8": {
+      "base": "int8",
+      "fp16_blocks": [],
+      "detections": 68190,
+      "map": 3.0318421899047396,
+      "nds": 14.365545216485042
+    },
+    "int8_fp16_block0": {
+      "base": "int8",
+      "fp16_blocks": [
+        0
+      ],
+      "detections": 73312,
+      "map": 4.747927012886096,
+      "nds": 19.18768306731546
+    },
+    "int8_fp16_block1": {
+      "base": "int8",
+      "fp16_blocks": [
+        1
+      ],
+      "detections": 229962,
+      "map": 17.465396598773236,
+      "nds": 39.37201842623737
+    },
+    "int8_fp16_block2": {
+      "base": "int8",
+      "fp16_blocks": [
+        2
+      ],
+      "detections": 77332,
+      "map": 3.6438122336500665,
+      "nds": 14.816336947819847
+    },
+    "int8_fp16_blocks012": {
+      "base": "int8",
+      "fp16_blocks": [
+        0,
+        1,
+        2
+      ],
+      "detections": 314329,
+      "map": 34.664021765876456,
+      "nds": 51.88562405167942
+    }
+  },
+  "recovered_fraction": {
+    "fp16": 1.0,
+    "int8": 0.0,
+    "int8_fp16_block0": 0.04121436354104561,
+    "int8_fp16_block1": 0.3466435636690147,
+    "int8_fp16_block2": 0.014697382973955415,
+    "int8_fp16_blocks012": 0.7596944691666324
+  },
+  "elapsed_seconds": 2531.9994135729503
+}

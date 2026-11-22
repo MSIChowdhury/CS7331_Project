@@ -1,0 +1,72 @@
+{
+  "kind": "pp_int8_block_diagnostic",
+  "timestamp_utc": "2026-11-22T04:32:00.752310+00:00",
+  "dataset": "kitti",
+  "frames": 3769,
+  "setup": "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/setup.json",
+  "setup_sha256": "20ccd55745616e95874c1c5bc3d8bd4905a7a36be05a2f6de3bb48c39d7c8ed3",
+  "script_sha256": "3d7ce2d96dc46889e260cff68af5aa2d5de063db260c83c87dd8c2b0f60b6466",
+  "variants": {
+    "fp16": {
+      "base": "fp16",
+      "fp16_blocks": [],
+      "detections": 63768,
+      "car_moderate_ap_r11": 77.3253,
+      "map_moderate_r40": 64.27032626551484
+    },
+    "int8": {
+      "base": "int8",
+      "fp16_blocks": [],
+      "detections": 22159,
+      "car_moderate_ap_r11": 45.2737,
+      "map_moderate_r40": 26.038060335766172
+    },
+    "int8_fp16_block0": {
+      "base": "int8",
+      "fp16_blocks": [
+        0
+      ],
+      "detections": 25509,
+      "car_moderate_ap_r11": 44.6336,
+      "map_moderate_r40": 36.54115053409611
+    },
+    "int8_fp16_block1": {
+      "base": "int8",
+      "fp16_blocks": [
+        1
+      ],
+      "detections": 74437,
+      "car_moderate_ap_r11": 63.6168,
+      "map_moderate_r40": 40.584526978033104
+    },
+    "int8_fp16_block2": {
+      "base": "int8",
+      "fp16_blocks": [
+        2
+      ],
+      "detections": 21658,
+      "car_moderate_ap_r11": 48.9354,
+      "map_moderate_r40": 27.726804474947954
+    },
+    "int8_fp16_blocks012": {
+      "base": "int8",
+      "fp16_blocks": [
+        0,
+        1,
+        2
+      ],
+      "detections": 63743,
+      "car_moderate_ap_r11": 77.254,
+      "map_moderate_r40": 64.33368534733017
+    }
+  },
+  "recovered_fraction": {
+    "fp16": 1.0,
+    "int8": 0.0,
+    "int8_fp16_block0": -0.019970921888454767,
+    "int8_fp16_block1": 0.5722990427934954,
+    "int8_fp16_block2": 0.11424390670044564,
+    "int8_fp16_blocks012": 0.9977754620674165
+  },
+  "elapsed_seconds": 232.92339216702385
+}
