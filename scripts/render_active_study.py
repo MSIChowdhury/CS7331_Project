@@ -69,9 +69,13 @@ def load_e4(path, hashes):
     return e4
 
 
-def bar_groups(record):
-    """Bars per backend family: own-family tiers beside production FP16, then each separate matched FP16 and its tiers."""
-    tiers = record["tiers"]
+def bar_groups(record, fused=None, int8=None):
+    """Bars per backend family: own-family tiers beside production FP16, then each separate matched FP16 and its tiers.
+    2026-11-22 (FIGURES.md note): `int8` (R6 summary) replaces a re-registered INT8 tier and its matched FP16; `fused`
+    (F3 rerun summary) adds a last group, FP16* and FP4 both on the fused code."""
+    tiers = dict(record["tiers"])
+    if int8 is not None:
+        tiers["int8"] = {**tiers["int8"], **int8["int8"], "matched_fp16_summary": int8["fp16_matched"]}
     groups = [[("FP16" if t == "fp16" else t.upper(), tiers[t]) for t in PRECISIONS
                if tiers[t]["matched_fp16"] == "own FP16 cell"]]
     separate = {}
@@ -80,7 +84,10 @@ def bar_groups(record):
             baseline = tiers[tier]["matched_fp16_summary"]
             family = separate.setdefault(json.dumps(baseline, sort_keys=True), [("FP16*", baseline)])
             family.append((tier.upper(), tiers[tier]))
-    return groups + list(separate.values())
+    groups += list(separate.values())
+    if fused is not None:
+        groups.append([("FP16*\nfused", fused["fp16_matched"]), ("FP4\nfused", fused["fp4"])])
+    return groups
 
 
 def style_axis(ax):
@@ -94,12 +101,12 @@ def style_axis(ax):
     ax.set_axisbelow(True)
 
 
-def render_f1(records, root):
+def render_f1(records, root, fused=None, int8=None):
     fig, axes = plt.subplots(2, 2, figsize=(12, 7.6), sharey=True, facecolor=SURFACE)
     for ax, spec in zip(axes.flat, CONFIGURATIONS):
         style_axis(ax)
         x, ticks, labels = 0.0, [], []
-        for index, group in enumerate(bar_groups(records[spec["id"]])):
+        for index, group in enumerate(bar_groups(records[spec["id"]], (fused or {}).get(spec["id"]), (int8 or {}).get(spec["id"]))):
             if index:
                 ax.axvline(x - .15, color=AXIS, lw=.6)
                 x += .3
@@ -134,10 +141,10 @@ def render_f1(records, root):
     plt.close(fig)
 
 
-def render_f2(records, root):
+def render_f2(records, root, fused=None, int8=None):
     # Sized for a full-width ACM float (7 in), so the font sizes below are the printed sizes.
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.35), facecolor=SURFACE)
-    views = (("versus_matched_fp16", (.76, 1.11)), ("versus_production_fp16", (.38, 1.11)))
+    views = (("versus_matched_fp16", (.76, 1.22)), ("versus_production_fp16", (.38, 1.22)))
     for ax, (view, limits) in zip(axes, views):
         style_axis(ax)
         ax.tick_params(labelsize=7)
@@ -150,12 +157,20 @@ def render_f2(records, root):
             tiers = records[spec["id"]]["tiers"]
             for tier in PRECISIONS:
                 point = tiers[tier][view]
+                if tier == "int8" and int8 and spec["id"] in int8:  # re-registered INT8: same-day matched view only
+                    if view != "versus_matched_fp16":
+                        continue
+                    point = int8[spec["id"]]["versus_matched_fp16"]
                 if tier == "fp16" or not point["amdahl_valid"]:
                     continue
                 fp4 = tier == "fp4"
                 ax.plot(point["amdahl_predicted_speedup"], point["measured_speedup"], ls="", marker=marker,
                         ms=6 if fp4 else 4.5, color=color, mfc=color if fp4 else SURFACE, mew=1 if not fp4 else .6,
                         mec=SURFACE if fp4 else color, zorder=4 if fp4 else 3)
+            if fused and view == "versus_matched_fp16":  # fused FP4 against fused FP16* (F3 rerun)
+                point = fused[spec["id"]]["versus_matched_fp16"]
+                ax.plot(point["amdahl_predicted_speedup"], point["measured_speedup"], ls="", marker=marker, ms=7,
+                        color=color, mfc=color, mew=1.2, mec=INK, zorder=5)
         ax.set(xlim=limits, ylim=limits, aspect="equal")
         ax.set_xlabel("Predicted end-to-end speedup", color=INK_2, fontsize=8)
     axes[0].set_ylabel("Measured end-to-end speedup", color=INK_2, fontsize=8)
@@ -163,6 +178,8 @@ def render_f2(records, root):
                       label=CONFIG_STYLE[s["id"]][2]) for s in CONFIGURATIONS]
     handles += [Line2D([], [], ls="", marker="o", color=INK_2, ms=5, label="FP4 (filled)"),
                 Line2D([], [], ls="", marker="o", color=INK_2, mfc=SURFACE, ms=4.5, label="BF16, FP8, INT8 (hollow)"),
+                *([Line2D([], [], ls="", marker="o", color=INK_2, mec=INK, mew=1.2, ms=6, label="FP4 fused vs fused FP16*")]
+                  if fused else []),
                 Line2D([], [], color=MUTED, label="Measured equals predicted"),
                 Line2D([], [], color=INK_2, ls=(0, (4, 3)), label="15% below prediction (H1)")]
     fig.legend(handles=handles, ncol=4, loc="lower center", frameon=False, fontsize=7, labelcolor=INK_2,
@@ -178,11 +195,18 @@ T2_HEADERS = ["Configuration", "Amdahl gap at FP4 (%)", "Dominant stage", "NMS l
               "NMS share change (points)", "H1", "H2", "H3"]
 
 
-def t2_rows(records, e4):
+def t2_rows(records, e4, fused=None, int8=None):
     yes_no = lambda value: "Undetermined" if value is None else "Yes" if value else "No"
-    rows = []
+    rows, flat = [], {}
     for spec in CONFIGURATIONS:
-        o = records[spec["id"]]["observations"]
+        o = json.loads(json.dumps(records[spec["id"]]["observations"]))
+        if int8 and spec["id"] in int8:  # H3 range recomputed with the re-measured INT8 NMS latency (different day)
+            nms = [records[spec["id"]]["tiers"][t]["nms_isolated_ms"] if t != "int8" else int8[spec["id"]]["int8"]["nms_isolated_ms"]
+                   for t in PRECISIONS]
+            o["E3"]["nms_range_over_mean"] = (max(nms) - min(nms)) / (sum(nms) / len(nms))
+            o["E3"]["absolute_latency_varies_less_than_10pct"] = o["E3"]["nms_range_over_mean"] < .1
+            o["E3"]["confirmed"] = o["E3"]["absolute_latency_varies_less_than_10pct"] and o["E3"]["fp4_minus_fp16_share_pp"] > 0
+        flat[spec["id"]] = o["E3"]["absolute_latency_varies_less_than_10pct"]
         e2 = STAGE_NAME[o["E2"]["fp16"]] + ("" if o["E2"]["fp4"] == o["E2"]["fp16"] else " to " + STAGE_NAME[o["E2"]["fp4"]])
         # H3 needs flat NMS latency AND a rising share; either half failing means not supported.
         e3 = o["E3"]
@@ -192,9 +216,20 @@ def t2_rows(records, e4):
                      f"{100 * e3['nms_range_over_mean']:.1f}",
                      f"{e3['fp4_minus_fp16_share_pp']:+.2f} / {e3['production_view_fp4_minus_fp16_share_pp']:+.2f}",
                      yes_no(o["E1"]["confirmed"]), yes_no(o["E2"]["confirmed"]), h3])
+        if fused:  # FP4 against FP16*, both on the fused code (F3 rerun); same-day matched view only
+            f = fused[spec["id"]]
+            a, b = f["fp16_matched"]["bottleneck"], f["fp4"]["bottleneck"]
+            rows.append([CONFIG_STYLE[spec["id"]][2] + " (fused)", f"{f['versus_matched_fp16']['amdahl_gap_pct']:+.2f} / --",
+                         STAGE_NAME[a] + ("" if a == b else " to " + STAGE_NAME[b]), "--",
+                         f"{f['fp4']['nms_share_pct'] - f['fp16_matched']['nms_share_pct']:+.2f} / --",
+                         yes_no(f["versus_matched_fp16"]["amdahl_gap_pct"] > 15), yes_no(a != b), "--"])
     contrasts = (("CNN density", "cnn_density"), ("dataset", "dataset"), ("architecture", "architecture_class"))
     agree = lambda h: [n for n, k in contrasts if e4["contrasts"][k][h]["same_verdict"]]
-    differ = [n for n, k in contrasts if not e4["contrasts"][k]["E3_latency_flat"]["same_verdict"]]
+    # H3 latency-flat agreement per contrast (each contrast compares PP KITTI with one config), from these verdicts
+    other = {"cnn_density": "second_kitti", "dataset": "pointpillars_nuscenes", "architecture_class": "dsvt_kitti"}
+    differ = [n for n, k in contrasts if flat["pointpillars_kitti"] != flat[other[k]]]
+    if not int8 and differ != [n for n, k in contrasts if not e4["contrasts"][k]["E3_latency_flat"]["same_verdict"]]:
+        raise ValueError("H3 contrast recomputation does not reproduce the E4 synthesis")
     e4_text = ("H4: H1 and H2 agree across all 3 contrasts" if len(agree("E1")) == len(agree("E2")) == 3
                else "H4: H1 or H2 differs across contrasts")
     e4_text += "; NMS latency (H3) differs for the " + " and ".join(differ) + " contrasts" if differ else "; H3 agrees"
@@ -234,15 +269,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summaries", type=Path, nargs=4, required=True)
     parser.add_argument("--e4", type=Path, required=True)
+    parser.add_argument("--fused-root", type=Path, help="F3 rerun root (<config>/summary/summary.json); adds fused cells")
+    parser.add_argument("--int8-root", type=Path, help="R6 root (<config>/summary.json); re-registered PP INT8 cells")
     args = parser.parse_args()
     records, hashes = load_summaries(args.summaries)
     e4 = load_e4(args.e4, hashes)
+    fused = {s["id"]: json.loads((args.fused_root / s["id"] / "summary/summary.json").read_text())
+             for s in CONFIGURATIONS} if args.fused_root else None
+    int8 = {c: json.loads((args.int8_root / c / "summary.json").read_text())
+            for c in ("pointpillars_kitti", "pointpillars_nuscenes")} if args.int8_root else None
     figure_root, table_root, csv_root = Path("results/figures"), Path("results/tables"), Path("results/csvs")
     for root in (figure_root, table_root, csv_root):
         root.mkdir(parents=True, exist_ok=True)
-    render_f1(records, figure_root)
-    render_f2(records, figure_root)
-    render_t2(t2_rows(records, e4), figure_root, table_root)
+    render_f1(records, figure_root, fused, int8)
+    render_f2(records, figure_root, fused, int8)
+    render_t2(t2_rows(records, e4, fused, int8), figure_root, table_root)
     for path in args.summaries:
         record = json.loads(path.read_text())
         shutil.copyfile(path.parent / "results.csv",
@@ -273,6 +314,19 @@ def main():
         "five tiers and the FP4-minus-FP16 share change; it is not supported when NMS latency varies by 10% or more or the "
         "matched share change is zero or negative. H4 compares H1, H2 and H3's latency component for each named contrast; "
         "agreement of non-confirmed verdicts is consistency of a negative result.")
+    if fused:
+        captions["stage_share_by_precision"] += (" The last group of each panel is FP16* and FP4 both on the fused code "
+                                                 "(gather and epilogue fused; re-measured 2026-11-21).")
+        captions["amdahl_predicted_vs_measured"] += " Black-edged points: fused FP4 against fused FP16* (left panel only)."
+        captions["master_observations_table"] += " Rows marked (fused) compare fused FP4 with fused FP16*, same day."
+    if int8:
+        note = (" PointPillars INT8 uses the re-registered calibration and was re-measured with its matched FP16 on "
+                "2026-11-22; its production-FP16 view is omitted (different day).")
+        captions["amdahl_predicted_vs_measured"] = captions["amdahl_predicted_vs_measured"].replace(
+            " The one clear outlier, PointPillars/nuScenes INT8 (measured above prediction), comes from INT8's collapsed "
+            "detections leaving NMS fewer boxes, not from a faster backbone.", "")
+        for key in ("stage_share_by_precision", "amdahl_predicted_vs_measured", "master_observations_table"):
+            captions[key] += note
     caption_path.write_text(yaml.safe_dump(captions, sort_keys=False, allow_unicode=True))
     print("Saved F1/F2/T2 PDF/PNG/TeX, Phase B ResultRows and captions.")
 
