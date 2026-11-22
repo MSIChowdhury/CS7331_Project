@@ -35,7 +35,10 @@ stage_share_by_precision: 'F1: signed mean per-frame full-minus-ablated median w
   a negative residual is not drawn, so that bar sums above 100% (PointPillars/nuScenes
   INT8). For PointPillars, encoder includes BEV scatter; SECOND/DSVT BEV mapping is
   inside the adjustable-backbone stage. Disk reads are excluded. Batch-mode measurements,
-  not replay results.'
+  not replay results. The last group of each panel is FP16* and FP4 both on the fused
+  code (gather and epilogue fused; re-measured 2026-11-21). PointPillars INT8 uses
+  the re-registered calibration and was re-measured with its matched FP16 on 2026-11-22;
+  its production-FP16 view is omitted (different day).'
 amdahl_predicted_vs_measured: 'F2: end-to-end speedup predicted by Amdahl''s law from
   the reference FP16 marginal backbone fraction and each tier''s measured marginal
   backbone speedup, versus measured full-pipeline speedup. Left: against the matched
@@ -43,10 +46,11 @@ amdahl_predicted_vs_measured: 'F2: end-to-end speedup predicted by Amdahl''s law
   FP16 (A5 rule). Values below 1 are slower than the reference. The shaded region
   below the dashed line is measured more than 15% below prediction; H1''s cutoff applies
   at FP4 only. Each panel has its own axis range. FP16 reference points at (1, 1)
-  are omitted. Points sit on the diagonal because the stages are near-additive. The
-  one clear outlier, PointPillars/nuScenes INT8 (measured above prediction), comes
-  from INT8''s collapsed detections leaving NMS fewer boxes, not from a faster backbone.
-  Batch-mode measurements, not replay results.'
+  are omitted. Points sit on the diagonal because the stages are near-additive. Batch-mode
+  measurements, not replay results. Black-edged points: fused FP4 against fused FP16*
+  (left panel only). PointPillars INT8 uses the re-registered calibration and was
+  re-measured with its matched FP16 on 2026-11-22; its production-FP16 view is omitted
+  (different day).'
 master_observations_table: 'T2: per-configuration H1-H3 and cross-configuration H4
   (renamed from E1-E4; definitions unchanged). Paired values are matched FP16* / production
   FP16. Amdahl gap is 100 x (predicted - measured) / predicted; H1 needs a gap above
@@ -54,7 +58,10 @@ master_observations_table: 'T2: per-configuration H1-H3 and cross-configuration 
   over mean latency across the five tiers and the FP4-minus-FP16 share change; it
   is not supported when NMS latency varies by 10% or more or the matched share change
   is zero or negative. H4 compares H1, H2 and H3''s latency component for each named
-  contrast; agreement of non-confirmed verdicts is consistency of a negative result.'
+  contrast; agreement of non-confirmed verdicts is consistency of a negative result.
+  Rows marked (fused) compare fused FP4 with fused FP16*, same day. PointPillars INT8
+  uses the re-registered calibration and was re-measured with its matched FP16 on
+  2026-11-22; its production-FP16 view is omitted (different day).'
 hpc_counter_summary: 'T5: hardware counters per configuration and backbone tier. GPU
   columns: Nsight Compute 2025.1.1 on the first of 100 backbone passes (NVTX range
   bmq_backbone), every backbone kernel; SM and DRAM throughput are % of peak sustained

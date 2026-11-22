@@ -1,0 +1,59 @@
+{
+  "frames": 200,
+  "int8": {
+    "full_mean_frame_median_ms": 30.303012403164757,
+    "marginal_ms": {
+      "preprocess": 13.028721475566272,
+      "encode": 1.269817994470941,
+      "backbone": 0.9011526466929354,
+      "head_nms": 14.10529254906578
+    },
+    "marginal_share_pct": {
+      "preprocess": 42.99480626620999,
+      "encode": 4.190401857005889,
+      "backbone": 2.9738054907003955,
+      "head_nms": 46.547492907314606
+    },
+    "nonadditivity_residual_ms": 0.9980277373688295,
+    "nms_isolated_ms": 3.4675152468844317,
+    "nms_share_pct": 11.442807073933992,
+    "bottleneck": "head_nms"
+  },
+  "fp16_matched": {
+    "full_mean_frame_median_ms": 30.464250150689622,
+    "marginal_ms": {
+      "preprocess": 13.21913613282959,
+      "encode": 1.3301925922860391,
+      "backbone": 1.1558037401118781,
+      "head_nms": 13.862866327690426
+    },
+    "marginal_share_pct": {
+      "preprocess": 43.392291185379285,
+      "encode": 4.366405165747786,
+      "backbone": 3.793967468080661,
+      "head_nms": 45.505358770094695
+    },
+    "nonadditivity_residual_ms": 0.8962513577716891,
+    "nms_isolated_ms": 3.061503576609539,
+    "nms_share_pct": 10.049495922157911,
+    "bottleneck": "head_nms"
+  },
+  "versus_matched_fp16": {
+    "backbone_fraction": 0.03793967468080661,
+    "measured_speedup": 1.0053208488113223,
+    "amdahl_predicted_speedup": 1.0084294761057961,
+    "amdahl_gap_pct": 0.30826422354077215,
+    "amdahl_valid": true
+  },
+  "pinned_int8_november": {
+    "full_mean_frame_median_ms": 29.921367290517082,
+    "marginal_ms": {
+      "preprocess": 14.584677730308613,
+      "encode": 1.4669763202255126,
+      "backbone": 0.9646575252554612,
+      "head_nms": 13.069702863213024
+    },
+    "nms_isolated_ms": 1.1539879325573565,
+    "bottleneck": "preprocess"
+  }
+}

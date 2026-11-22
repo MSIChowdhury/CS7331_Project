@@ -106,3 +106,13 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | Backbone wall production FP16 vs fused FP4 | 1.65/2.60, 5.21/6.43, 1.12/2.46, 20.18/24.66 ms; FP4 operand prep 0.99/2.03/1.22/5.96 ms | `experiments/phase_b/2026-11-21-production-gap/README.md` |
 | Quantize-once sparse packer | byte-identical; SECOND backbone -0.125 [-0.154, -0.091] ms | `experiments/phase_b/2026-11-21-w4b/README.md` (fixed build) |
 | FP4 linears in production DSVT | Car AP_R11 77.16 vs 77.22; frame 27.33 -> 29.13 ms (+1.79); linears 0.82 ms FP16 vs 0.62 FP4 GEMM + 1.66 overhead; bound 0.19 ms; cuDNN conv 4.81 ms | `experiments/phase_b/2026-11-22-dsvt-production-fp4/README.md` |
+
+## 2026-11-22 R6 (tuned PP INT8 re-measured)
+
+| Claim | Value | Source |
+|---|---|---|
+| Tuned INT8 backbone speedup over same-day FP16* | KITTI 1.07x (Nov 1.07x); nuScenes 1.28x (Nov 1.31x) | `experiments/phase_b/2026-11-22-pp-int8-rerun/*/summary.json` |
+| Tuned INT8 NMS isolated vs November | KITTI 0.85 vs 0.69 ms; nuScenes 3.47 vs 1.15 ms | same |
+| nuScenes INT8 dominant stage | head + NMS (as FP16*); November preprocess | same |
+| INT8 end-to-end vs FP16* range (comment, §4) | 0.89-1.02 | same + DSVT `summary.json` |
+| Controller with tuned-INT8 traces | fixed INT8 6.76 ms (was 6.49); 0 violations; ranking unchanged | `experiments/phase_c/2026-11-22-int8-controller-evaluation/README.md` |

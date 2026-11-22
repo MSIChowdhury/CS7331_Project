@@ -1825,6 +1825,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — R6 done; F1/F2/T2 final; report updated; PDF ready for Sameer's review (not submitted).**
+  R6 (`experiments/phase_b/2026-11-22-pp-int8-rerun/README.md`): R6a holds on KITTI (backbone -1.0% vs Nov) but is
+  falsified as stated on nuScenes (-6.6%; the same-day matched FP16* backbone was also 8.7% faster, speedup over FP16*
+  1.28x vs 1.31x). R6b: E1 holds (gap -0.09% / +0.31%); E2 falsified on nuScenes: tuned INT8 keeps head_nms dominant
+  (as FP16*), so November's INT8 "shift" to preprocess came from the collapsed detections. R6c holds (NMS 0.69 -> 0.85,
+  1.15 -> 3.47 ms). Controller (`experiments/phase_c/2026-11-22-int8-controller-evaluation/`): 0 accuracy/lookup/
+  deadline violations; INT8 fixed 6.49 -> 6.76 ms; ranking unchanged; T3 left as the pinned evaluation (caption note).
+  F1/F2/T2 re-rendered with fused cells and the re-measured INT8 (F2 nuScenes INT8 outlier gone). Report: §4 INT8
+  paragraph and F2 text updated, controller sentence added, limitation 2 rewritten; conclusion/discussion trimmed so
+  the body ends on page 10 (it spilled onto page 11 before this change too).
+
 - **2026-11-22 — Tuned PP INT8 re-registered; R6 running.** Evidence chain rebuilt: tuned setups (engines rebuilt
   with detailed inspectors, outputs bitwise equal to the validated engines; stage checks pass), full validation
   reproduced (KITTI Car AP_R11 76.24, nuScenes mAP 40.89 / NDS 55.95), Nsight proofs 19/19 INT32 on both datasets,

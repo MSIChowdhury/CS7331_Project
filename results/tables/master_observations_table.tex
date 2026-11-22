@@ -3,11 +3,15 @@
 Configuration & Amdahl gap at & Dominant stage & NMS latency & NMS share change & \multicolumn{3}{c}{Confirmed} \\
  & FP4 (\%) & (FP16$^*$ and FP4) & range (\%) & at FP4 (points) & H1 & H2 & H3 \\
 \midrule
-PointPillars / KITTI & +0.37 / -0.01 & Backbone & 22.2 & -1.00 / -4.60 & No & No & No \\
+PointPillars / KITTI & +0.37 / -0.01 & Backbone & 4.2 & -1.00 / -4.60 & No & No & No \\
+PointPillars / KITTI (fused) & +0.84 / -- & Preprocess & -- & +0.55 / -- & No & No & -- \\
 SECOND / KITTI & -0.07 / -0.04 & Backbone & 9.4 & -1.20 / -3.65 & No & No & No \\
-PointPillars / nuScenes & +0.93 / +0.67 & Head + NMS & 80.6 & +0.11 / -0.80 & No & No & No \\
+SECOND / KITTI (fused) & -0.09 / -- & Backbone & -- & +0.65 / -- & No & No & -- \\
+PointPillars / nuScenes & +0.93 / +0.67 & Head + NMS & 13.7 & +0.11 / -0.80 & No & No & No \\
+PointPillars / nuScenes (fused) & +0.85 / -- & Head + NMS & -- & +0.71 / -- & No & No & -- \\
 DSVT / KITTI & -0.04 / -1.02 & Backbone & 4.0 & -0.38 / -2.15 & No & No & No \\
+DSVT / KITTI (fused) & +0.12 / -- & Backbone & -- & +0.50 / -- & No & No & -- \\
 \midrule
-\multicolumn{8}{l}{H4: H1 and H2 agree across all 3 contrasts; NMS latency (H3) differs for the CNN density and architecture contrasts} \\
+\multicolumn{8}{l}{H4: H1 and H2 agree across all 3 contrasts; NMS latency (H3) differs for the dataset contrasts} \\
 \bottomrule
 \end{tabular}
