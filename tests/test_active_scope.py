@@ -156,7 +156,7 @@ def test_renderer_shows_each_family_beside_its_matched_fp16_in_both_views(tmp_pa
     monkeypatch.setattr(sys,"argv",["render_active_study","--summaries",*summaries,"--e4",str(e4_path)])
     renderer.main()
     assert checked.count("F1")==2 and checked.count("F2")==2
-    assert "E4" in (tmp_path/"results/tables/master_observations_table.tex").read_text()
+    assert "H4" in (tmp_path/"results/tables/master_observations_table.tex").read_text()
     assert (tmp_path/"results/csvs/phase_b_dsvt_kitti_characterization.csv").exists()
 
 def test_renderer_refuses_e4_from_different_summaries(tmp_path,monkeypatch):
@@ -187,11 +187,11 @@ def test_t2_marks_e3_not_supported_when_either_half_fails():
                   "production_view_fp4_minus_fp16_share_pp":0,"confirmed":None}}}
     cases = [(False, 1.0), (True, -0.5), (True, 0.0), (True, 0.4)]
     records = {spec["id"]: record(*case) for spec, case in zip(CONFIGURATIONS, cases)}
-    verdict = {v:{"same_verdict":True} for v in ("E1","E2","E3_latency_flat")}
+    # PP KITTI is not flat and the other three are, so every H3 contrast differs (consistent synthetic E4)
+    verdict = {"E1":{"same_verdict":True},"E2":{"same_verdict":True},"E3_latency_flat":{"same_verdict":False}}
     e4 = {"contrasts":{k:verdict for k in ("cnn_density","dataset","architecture_class")}}
-    e3 = [row[-1] for row in t2_rows(records, e4) if row[1] == "E3"]
-    assert e3 == ["Not supported (NMS latency varies)", "Not supported (share fell)",
-                  "Not supported (share fell)", "Undetermined"]
+    rows, _ = t2_rows(records, e4)
+    assert [row[-1] for row in rows] == ["No", "No", "No", "Undetermined"]
 
 def test_t5_bound_follows_speed_of_light_rule():
     from scripts.render_hpc_counters import sol_bound
