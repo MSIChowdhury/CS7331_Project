@@ -17,7 +17,8 @@ from scripts.audit_w6_contract import audit_cell
 from src.data.kitti_manifest import sha256
 from src.pipeline.active_scope import validate_active_inventory
 from src.pipeline.configurations import CONFIGURATIONS
-from src.pipeline.precision_contract import checked_json, require_precision_contract
+from src.pipeline.active_precision_contract import require_active_precision_contract
+from src.pipeline.precision_contract import checked_json
 
 ROOT = Path("experiments/phase_a_setup")
 A5 = ROOT / "2026-11-01-a5-review"
@@ -90,7 +91,7 @@ def main():
                                              "scripts/register_pp_int8_tuned.py": sha256(Path(__file__))}
     contract_path = args.output / "contract.json"
     contract_path.write_text(json.dumps(new_contract, indent=2) + "\n")
-    require_precision_contract(contract_path, inventory_path)  # the Phase B gate accepts it
+    require_active_precision_contract(contract_path, inventory_path)  # the gate scripts/run_active_study.py applies
     print(json.dumps({"inventory": str(inventory_path), "contract": str(contract_path), "changes": changes}, indent=2))
 
 
