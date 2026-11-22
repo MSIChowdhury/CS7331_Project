@@ -1825,6 +1825,21 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — W3b pre-declared: block-targeted INT8 scale search (training-only).** Under Sameer's goal ("Implement
+  and run these until you get satisfactory results"; plan W3b, recipe change). Literature: LiDAR-PTQ's grid search
+  over [alpha*s0, beta*s0] (arXiv 2401.15865 §3.2), applied per block to TensorRT's entropy scales; established.
+  Method (`scripts/tune_pp_int8_scales.py`): per block, every activation scale of the October-reconstructed entropy
+  cache (`2026-10-07-pp-*-block*-quantization/cache/calibration.cache`, which rebuilds the native engine) is
+  multiplied by one alpha in {0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0}; the engine is rebuilt from that cache (weights
+  unchanged, per-channel). Selection uses only training-split frames: the 150 controller_train frames outside the
+  100 calibration frames, scored with labels (training split, never held-out). Stage 1: block 1 alone. Stage 2 (only
+  if stage 1 misses the bar on that dataset): one pass of coordinate descent over blocks 1, 0, 2 (+ nuScenes
+  downsample engine), starting from stage 1. Rule: highest selection-frame Car moderate AP_R11 (KITTI) / mAP
+  (nuScenes); ties within 0.5 go to the alpha nearest 1. Positive control: alpha=1 must reproduce the native engine's
+  outputs exactly on 3 calibration inputs. Full validation of the chosen engines runs once.
+  W3b claim: chosen INT8 within 3.0 Car AP_R11 of FP16 on KITTI (>= 74.33) and within 5.0 mAP on nuScenes (>= 39.67).
+  Expected: KITTI likely, nuScenes unlikely (W3a: all FP16 blocks only reach 34.66 mAP).
+
 - **2026-11-21 — W3a measured: block 1, not block 0, causes the PointPillars INT8 collapse.** FP16 block 1 alone
   recovers 57% (KITTI Car AP_R11 63.62 vs 45.27/77.33) and 35% (nuScenes mAP 17.47 vs 3.03/44.67); block 0 -2% / 4%;
   all blocks 100% / 76%. W3a-1 falsified, W3a-2 holds. Training feature drift pointed at block 0, so drift is not a
