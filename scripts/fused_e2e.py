@@ -91,12 +91,14 @@ def run_measure(args):
     args.output.mkdir(parents=True, exist_ok=False)
     rows, names = [], []
     with torch.inference_mode():
-        for config in CONFIGS:
+        for config in args.configs:
             spec, entry, root, fp4, frames = setup(config)
             matched = next(b for b in matched_baselines(entry) if "fp4" in b["for"])
             fp16 = study_harness_from_spec(spec, "fp16", root, baseline_evidence(matched))
             # (harness, packer, fused epilogue); F1/F2 runs keep their original variant set
-            if args.f3:
+            if args.f4:  # W4b (STATUS 2026-11-21): F3 vs F4 packer, both with the fused epilogue
+                variants = {"fp4_f3": (fp4, "f3", True, False), "fp4_f4": (fp4, "f4", True, False)}
+            elif args.f3:
                 variants = {"fp16_matched": (fp16, None, False, False), "fp16_matched_fused": (fp16, None, True, True),
                             "fp4_fused_fast": (fp4, "f2", False, False), "fp4_f3": (fp4, "f3", True, False)}
             else:
@@ -132,7 +134,7 @@ def run_measure(args):
     (args.output / "run.json").write_text(json.dumps({
         "kind": "fused_e2e", "timestamp_utc": datetime.now(timezone.utc).isoformat(), "frames": args.frames,
         "seed": args.seed, "variants": names,
-        "complete": len(rows) == len(CONFIGS) * args.frames * 2 * len(names)}, indent=2) + "\n")
+        "complete": len(rows) == len(args.configs) * args.frames * 2 * len(names)}, indent=2) + "\n")
 
 
 def summarize(directory):
@@ -168,12 +170,14 @@ if __name__ == "__main__":
     sub = parser.add_subparsers(dest="command", required=True)
     c = sub.add_parser("check"); c.add_argument("--output", type=Path, required=True); c.add_argument("--frames", type=int, default=5)
     c.add_argument("--fast", action="store_true")
-    c.add_argument("--packer", choices=("f1", "f2", "f3")); c.add_argument("--epilogue", action="store_true")
+    c.add_argument("--packer", choices=("f1", "f2", "f3", "f4")); c.add_argument("--epilogue", action="store_true")
     c.add_argument("--fp16-gather", action="store_true")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=50); m.add_argument("--seed", type=int, default=7331)
     m.add_argument("--fast", action="store_true", help="add the F2 packer as a fourth variant")
     m.add_argument("--f3", action="store_true", help="F3 variant set (see module docstring)")
+    m.add_argument("--f4", action="store_true", help="W4b: FP4 with the F3 vs the F4 packer")
+    m.add_argument("--configs", nargs="+", choices=CONFIGS, default=list(CONFIGS))
     s = sub.add_parser("summary"); s.add_argument("directory", type=Path)
     a = parser.parse_args()
     {"check": check, "measure": run_measure, "summary": lambda a: summarize(a.directory)}[a.command](a)
