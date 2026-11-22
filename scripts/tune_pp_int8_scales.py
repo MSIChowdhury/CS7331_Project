@@ -81,6 +81,8 @@ def main():
     p.add_argument("--dataset", choices=("kitti", "nuscenes"), required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--stage2", action="store_true", help="force stage 2 even if stage 1 meets the bar")
+    p.add_argument("--alphas", type=float, nargs="+", help="W3b-ext: alpha grid for a stage-2 pass")
+    p.add_argument("--init", type=Path, help="W3b-ext: start from the engines chosen in this search.json")
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     setup_path = Path(f"experiments/phase_a_setup/2026-10-05-pp-{args.dataset}-gemm-int8/setup.json")
@@ -136,7 +138,7 @@ def main():
         return engine
 
     record = {"kind": "pp_int8_scale_search", "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-              "dataset": args.dataset, "selection_frames": frames, "alphas": list(ALPHAS), "bar": BAR[args.dataset],
+              "dataset": args.dataset, "selection_frames": frames, "alphas": list(args.alphas or ALPHAS), "bar": BAR[args.dataset],
               "script_sha256": sha256(Path(__file__)), "setup_sha256": sha256(setup_path), "positive_control": {},
               "candidates": [], "chosen": {}}
     save = lambda: (args.output / "search.json").write_text(json.dumps(record, indent=2) + "\n")
@@ -167,7 +169,7 @@ def main():
 
     def search(name, stage):
         scores = {}
-        for alpha in ALPHAS:
+        for alpha in (args.alphas or ALPHAS):
             path = build_engine(engine_dir(name) / "cache" / "block.onnx", scaled_cache(caches[name], alpha),
                                 args.output / f"{stage}_{name}_alpha{alpha}.engine")
             install(name, path)
@@ -184,9 +186,17 @@ def main():
         record["chosen"][name] = best[0]
         return best
 
-    best = search("block_1", 1)
-    record["stage1"] = {"alpha": best[0], "score": best[1]}
-    if best[1] < BAR[args.dataset] or args.stage2:
+    if args.init:  # W3b-ext: no stage 1; install the earlier choice, then one pass over the wider grid
+        prior = json.loads(args.init.read_text())
+        for name, path in prior["chosen_engines"].items():
+            install(name, Path(path))
+        record["chosen"], record["chosen_engines"], record["init"] = dict(prior["chosen"]), dict(prior["chosen_engines"]), str(args.init)
+        record["init_selection_score"] = evaluate()
+        best = (None, record["init_selection_score"])
+    else:
+        best = search("block_1", 1)
+        record["stage1"] = {"alpha": best[0], "score": best[1]}
+    if args.init or best[1] < BAR[args.dataset] or args.stage2:
         for name in ("block_1", "block0", "block_2") + (("downsample",) if args.dataset == "nuscenes" else ()):
             best = search(name, 2)
         record["stage2"] = {"chosen": dict(record["chosen"]), "score": best[1]}

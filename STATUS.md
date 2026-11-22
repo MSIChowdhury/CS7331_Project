@@ -1825,6 +1825,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — W3b measured: tuned INT8 recovers 74% (KITTI) / 59% (nuScenes) of the loss but misses the bar;
+  grid extension W3b-ext pre-declared.** Full validation: KITTI Car moderate AP_R11 45.27 -> 68.99 (FP16 77.33, bar
+  74.33; 3-class mAP R40 26.04 -> 50.50 vs 64.27); nuScenes mAP 3.03 -> 27.45, NDS 14.37 -> 46.71 (FP16 44.67 / 58.27,
+  bar 39.67). Chosen alphas: KITTI block0 1.4, block1 2.0, block2 1.4; nuScenes 2.0 for all four engines. W3b falsified
+  as stated. Every nuScenes engine (and KITTI block 1) chose the largest grid value with scores still rising, so the
+  grid was too narrow: wider activation ranges (less clipping) are what PointPillars INT8 needs, the opposite of the
+  October rounding-to-zero reading. W3b-ext (same method, rule, frames and bar): starting from the W3b engines, one
+  coordinate-descent pass over the same engines with alpha in {2.0, 2.8, 4.0, 5.6, 8.0}; full validation once. Last
+  calibration change for W3 (the plan's no-third-recipe rule).
+
 - **2026-11-21 — W4b revised and pre-declared (step A, byte-identical).** Reading the gather geometry showed sparse
   operands are offset-major with channels innermost, so for c % 16 == 0 each 16-value block is 16 channels of one
   source row: quantizing each source row once and gathering packed blocks gives the same bytes as F3 with no
