@@ -25,11 +25,15 @@ existing FP32-first-block debug control (relabelled as a diagnostic, never as a 
 rate per block on the calibration frames. ~2 GPU-h. Outcome either way gives the paper one concrete sentence:
 "the collapse is first-block activation quantization of a sparse pseudo-image", backed by AP, not only feature error.
 
-**W3b — Fix (only if Sameer approves the recipe change).** Literature: LiDAR-PTQ (Zhou et al., ICLR 2024, already
-cited) targets exactly this with sparsity-based calibration; verify the claim in the paper before relying on it.
-Narrow extension only: its sparsity-based calibration step (scales from non-empty pillar locations only), not its
-full adaptive-rounding pipeline. Claim: "Sparsity-aware per-tensor calibration on the frozen 100 training frames
-brings PointPillars INT8 within 3 AP (KITTI) / 5 mAP (nuScenes) of matched FP16." Selection rule fixed in advance:
+**W3b — Fix (only if Sameer approves the recipe change).** Literature check done 2026-11-21 (arXiv 2401.15865,
+read verbatim through §4.4): LiDAR-PTQ's "sparsity-based calibration" is a per-tensor **max-min** calibrator plus an
+MSE grid search over [αs0, βs0]; it does **not** mask empty locations. On CenterPoint-Pillar/Waymo, entropy loses
+38.67 mAPH, max-min 7.41, +grid search 1.93, +TGPL and adaptive rounding 0.20. PointPillars is not evaluated.
+Our 2026-10-05/07 trials already ran max-min/absmax and histogram-MSE ranges on PointPillars and both failed, so
+the cheap half of LiDAR-PTQ is effectively tested here. What remains is its expensive half (TGPL: pseudo-label loss
+fine-tuning activation scales; AdaRound-style rounding), ~3-5 days. Decision after W3a: if one block explains the
+collapse, a block-local recipe (that block only) is tried first; the full LiDAR-PTQ pipeline only with Sameer's go.
+Claim (unchanged bar): "the recipe brings PointPillars INT8 within 3 AP (KITTI) / 5 mAP (nuScenes) of matched FP16." Selection rule fixed in advance:
 the recipe must first cut training feature drift below 0.2 (KITTI) on the 32 diagnostic frames; only then is held-out
 AP measured, once. ~1-2 days engineering (TRT calibration cache writer), ~2 GPU-h accuracy.
 - **If it passes:** INT8 kernels and latency are unchanged (same engine shapes), but detection counts change, so
