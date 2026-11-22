@@ -57,7 +57,7 @@ def scaled_cache(text, alpha):
     return ("\n".join(out) + "\n").encode()
 
 
-def build_engine(onnx_path, cache, path):
+def build_engine(onnx_path, cache, path, detailed=False):
     logger = trt.Logger(trt.Logger.WARNING)
     builder = trt.Builder(logger)
     network = builder.create_network(0)
@@ -68,6 +68,8 @@ def build_engine(onnx_path, cache, path):
     config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 2 << 30)
     config.clear_flag(trt.BuilderFlag.TF32)
     config.set_flag(trt.BuilderFlag.FP16); config.set_flag(trt.BuilderFlag.INT8)
+    if detailed:  # layer types in the inspector (convolution coverage); same scales and flags
+        config.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
     calibrator = CacheCalibrator(cache); config.int8_calibrator = calibrator
     serialized = builder.build_serialized_network(network, config)
     if serialized is None:

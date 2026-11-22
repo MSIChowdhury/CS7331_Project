@@ -12,10 +12,11 @@ import copy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-import shutil
+import numpy as np
 import tensorrt as trt
 import torch
 from scripts.check_backbone_precision import convolution_coverage
+from scripts.tune_pp_int8_scales import build_engine, scaled_cache
 from src.data.kitti_manifest import sha256
 from src.pipeline.pointpillars_gemm_backend import pointpillars_gemm_from_setup
 from src.pipeline.stage_harness import StageHarness, validate_predictions
@@ -56,8 +57,16 @@ def main():
         tier = args.output / name / "int8"
         tier.mkdir(parents=True)
         engine = tier / "backbone_int8.engine"
-        shutil.copyfile(search["chosen_engines"][name], engine)
-        adapter = TensorRTBackbone(engine)
+        # Rebuild with detailed profiling verbosity (the inspector needs layer types) from the same scaled cache, and
+        # require outputs bitwise equal to the engine that passed full validation, on 3 calibration inputs.
+        cache = Path(f"experiments/phase_a_setup/2026-10-07-pp-{args.dataset}-{name}-quantization/cache/calibration.cache")
+        onnx = Path(entry["engines"]["int8"]["engine_path"]).parents[2] / "cache" / "block.onnx"
+        build_engine(onnx, scaled_cache(cache.read_text(), search["chosen"][name]), engine, detailed=True)
+        adapter, validated = TensorRTBackbone(engine), TensorRTBackbone(Path(search["chosen_engines"][name]))
+        inputs = sorted(entry["calibration_input_sha256"])[:3]  # this engine's own frozen calibration inputs
+        if len(inputs) != 3 or not all(torch.equal(adapter(torch.from_numpy(np.load(x)).cuda()),
+                                                   validated(torch.from_numpy(np.load(x)).cuda())) for x in inputs):
+            raise ValueError(f"{name}: detailed rebuild differs from the validated engine")
         details = json.loads(adapter.engine.create_engine_inspector().get_engine_information(trt.LayerInformationFormat.JSON))
         inspector = tier / "layers.json"
         inspector.write_text(json.dumps(details, indent=2) + "\n")
@@ -66,7 +75,9 @@ def main():
             raise ValueError(f"{name}: INT8 coverage differs from the frozen engine")
         entry["engines"]["int8"] = {"engine_path": str(engine), "engine_sha256": sha256(engine),
                                     "inspector_path": str(inspector), "inspector_sha256": sha256(inspector),
-                                    "coverage": coverage, "alpha": search["chosen"][name]}
+                                    "coverage": coverage, "alpha": search["chosen"][name],
+                                    "bitwise_equal_to_validated": {"engine": search["chosen_engines"][name],
+                                                                   "inputs": inputs}}
         del adapter
     setup_path = args.output / "setup.json"
     save = lambda: setup_path.write_text(json.dumps(record, indent=2) + "\n")
@@ -75,6 +86,18 @@ def main():
     ids = record["calibration_ids"]
     torch.set_num_threads(1); torch.manual_seed(7331)
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+    try:
+        checks(args, record, setup_path, ids)
+    except Exception:
+        record["status"] = "blocked"  # never leave a passed record behind a failed check
+        save()
+        raise
+    record["finished_utc"] = datetime.now(timezone.utc).isoformat()
+    save()
+    print(json.dumps({"status": record["status"], "setup": str(setup_path), "sha256": sha256(setup_path)}), flush=True)
+
+
+def checks(args, record, setup_path, ids):
     with torch.inference_mode():
         for precision in ("fp16", "int8"):
             deployed = pointpillars_gemm_from_setup(setup_path, precision)
@@ -96,10 +119,8 @@ def main():
                     "diagnostic_hooks_removed": not deployed.validation_hooks, "detections": n,
                     "numerical_check": harness.validation})
             del deployed, harness
-    record["finished_utc"] = datetime.now(timezone.utc).isoformat()
-    save()
-    print(json.dumps({"status": record["status"], "setup": str(setup_path), "sha256": sha256(setup_path)}), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    main()  # on any failure the run exits non-zero; see guard in main
+
