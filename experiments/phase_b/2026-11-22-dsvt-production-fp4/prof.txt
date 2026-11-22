@@ -1,0 +1,26 @@
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+production_fp16 total 18.676 {'casts/copies': 2.272, 'fp16_gemm/conv': 9.335, 'other': 7.069}
+     4.807  sm80_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x32x32_stage4_war
+     1.385  void at::native::batch_norm_transform_input_kernel<c10::Half, c10::Half, float, true, int>
+     1.079  void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cud
+     0.905  void at_cuda_detail::cub::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::DeviceRadixSo
+     0.737  void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8>(cu
+     0.707  void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cud
+     0.620  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso
+     0.567  void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launc
+production_fp16_fp4_linears total 20.190 {'casts/copies': 2.944, 'fp16_gemm/conv': 8.52, 'fp4_data_prep': 0.389, 'fp4_epilogue': 0.6, 'fp4_gemm': 0.623, 'other': 7.115}
+     4.806  sm80_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x32x32_stage4_war
+     1.378  void at::native::batch_norm_transform_input_kernel<c10::Half, c10::Half, float, true, int>
+     1.076  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso
+     1.015  void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cud
+     0.906  void at_cuda_detail::cub::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::DeviceRadixSo
+     0.715  void cudnn::engines_precompiled::nhwcToNchwKernel<__half, __half, float, true, false, (cud
+     0.623  _ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalIN4cute5tupleIJiiiiEEENS1_10colle
+     0.600  void epilogue_rows<__nv_bfloat16>(__nv_bfloat16 const*, long, float const*, int, int, floa

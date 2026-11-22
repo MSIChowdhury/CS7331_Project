@@ -1825,6 +1825,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — W4b fixed build and W4c profile: W4 ends with measured bounds; paper rewrite waits for Sameer.**
+  W4b fixed: operands/detections still identical; SECOND backbone -0.125 [-0.154, -0.091] ms vs F3 (W4b-3 holds);
+  W4b-1 still falsified (-21%). Step B not pursued (bound: no FP4 data prep at all would only bring PP KITTI's FP4
+  backbone level with production FP16). W4c profile: FP4 linears save at most 0.19 ms per DSVT frame even with free
+  conversions; production DSVT time is in its cuDNN BEV convolution (4.81 ms). Plan status: W3 done (INT8 fixed),
+  W4 done (gap explained and bounded; FP4 does not beat production on any config), W2 (rewrite) and the PP INT8
+  Phase B/controller re-measurement (> 4 h) wait for Sameer.
+
 - **2026-11-22 — W4b step A and W4c measured; W4b re-run declared after an allocation defect.** W4b-0 holds: FP4
   operands byte-identical to F3 on all 710 gathered layers (60 sparse), detections bitwise identical on 5 frames x 4
   configs, FP4 and FP16*. W4b-1 falsified: SECOND data-prep kernels 2.21 -> 1.75 ms (-21%, bar -50%): the dense 2D
