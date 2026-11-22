@@ -361,19 +361,19 @@ __global__ void __launch_bounds__(256) gather_packed_f4(const unsigned long long
 }
 
 int bmq_gather_pack_f4(const float* x,const long* table,GatherParams p,void* packed,void* scales,int m,int n,int k,
-                       float global,cudaStream_t stream) {
+                       float global,void* scratch,cudaStream_t stream) {
+  // scratch: caller-allocated (PyTorch caching allocator), (n+1)*(c/16) 8-byte value blocks then as many scale bytes.
+  // The first version used cudaMallocAsync/cudaFreeAsync per call, which cost ~1.3 ms per SECOND frame in wall time.
   using Scale=ElementA::ScaleFactorType;
   if(p.mode!=kSparse||p.c%16!=0) return bmq_gather_pack_tiled(x,table,p,packed,scales,m,n,k,global,stream);
   int sb=p.c/16;
-  unsigned long long* bits; uint8_t* qs;
-  if(cudaMallocAsync(&bits,sizeof(*bits)*(long)(p.n+1)*sb,stream)!=cudaSuccess) return -1;
-  if(cudaMallocAsync(&qs,(long)(p.n+1)*sb,stream)!=cudaSuccess) return -1;
+  unsigned long long* bits=static_cast<unsigned long long*>(scratch);
+  uint8_t* qs=reinterpret_cast<uint8_t*>(bits+(long)(p.n+1)*sb);
   dim3 qb(32,8), qg((p.n+1+31)/32,(sb+7)/8);
   quantize_rows_f4<Scale><<<qg,qb,0,stream>>>(x,p.n,p.c,global,bits,qs);
   uint8_t zero=Scale(1.f/512.f).raw();  // what quantize16 stores for an all-zero (padding) block
   dim3 grid((m+31)/32,(k/16+7)/8);
   gather_packed_f4<<<grid,256,0,stream>>>(bits,qs,table,p,static_cast<uint8_t*>(packed),static_cast<Scale*>(scales),
       m,k,zero,BmqGatherConfig::tile_atom_to_shape_SFA(cute::make_shape(m,n,k,1)));
-  cudaFreeAsync(bits,stream); cudaFreeAsync(qs,stream);
   return cudaGetLastError()==cudaSuccess ? 0 : -1;
 }

@@ -12,7 +12,7 @@ size_t bmq_gather_scale_bytes(int m, int n, int k);
 int bmq_gather_pack(const float*, const long*, GatherParams, void*, void*, int, int, int, float, cudaStream_t);
 int bmq_gather_pack_fast(const float*, const long*, GatherParams, void*, void*, int, int, int, float, cudaStream_t);
 int bmq_gather_pack_tiled(const float*, const long*, GatherParams, void*, void*, int, int, int, float, cudaStream_t);
-int bmq_gather_pack_f4(const float*, const long*, GatherParams, void*, void*, int, int, int, float, cudaStream_t);
+int bmq_gather_pack_f4(const float*, const long*, GatherParams, void*, void*, int, int, int, float, void*, cudaStream_t);
 unsigned long long bmq_selftest_cvt(unsigned* first);
 int bmq_gather_half(const float*, const long*, GatherParams, void*, int, int, cudaStream_t);
 int bmq_epilogue(const void*, bool, long, const float*, const float*, int, int, int, int, int, int, int, int, float*,
@@ -42,7 +42,13 @@ std::vector<torch::Tensor> gather_pack(torch::Tensor x, torch::Tensor table, std
   auto packed = torch::empty({m * k / 2}, bytes);
   auto scales = torch::zeros({int64_t(bmq_gather_scale_bytes(m, n, k))}, bytes);
   TORCH_CHECK(packer >= 0 && packer <= 3, "packer: 0 = F1, 1 = F2, 2 = F3, 3 = F4");
-  auto launch = packer == 3 ? bmq_gather_pack_f4 : packer == 2 ? bmq_gather_pack_tiled : packer == 1 ? bmq_gather_pack_fast : bmq_gather_pack;  // same outputs
+  if (packer == 3 && p.mode == 3 && p.c % 16 == 0) {  // F4: quantize once into caching-allocator scratch, gather packed
+    auto scratch = torch::empty({(int64_t(p.n) + 1) * (p.c / 16) * 9}, bytes);
+    TORCH_CHECK(bmq_gather_pack_f4(x.data_ptr<float>(), indices, p, packed.data_ptr(), scales.data_ptr(), m, n, k,
+                float(global), scratch.data_ptr(), at::cuda::getCurrentCUDAStream().stream()) == 0, "F4 launch failed");
+    return {packed, scales};
+  }
+  auto launch = packer >= 2 ? bmq_gather_pack_tiled : packer == 1 ? bmq_gather_pack_fast : bmq_gather_pack;  // same outputs
   int result = launch(x.data_ptr<float>(), indices, p, packed.data_ptr(), scales.data_ptr(), m, n, k,
                       float(global), at::cuda::getCurrentCUDAStream().stream());
   TORCH_CHECK(result == 0, "NVFP4 gather-pack launch failed");

@@ -1,0 +1,46 @@
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+frame 10/200
+frame 20/200
+frame 30/200
+frame 40/200
+frame 50/200
+frame 60/200
+frame 70/200
+frame 80/200
+frame 90/200
+frame 100/200
+frame 110/200
+frame 120/200
+frame 130/200
+frame 140/200
+frame 150/200
+frame 160/200
+frame 170/200
+frame 180/200
+frame 190/200
+frame 200/200
+{
+  "frames": 200,
+  "frame_ms": {
+    "production_fp16": 27.33279715612298,
+    "production_fp16_fp4_linears": 29.12752713498776
+  },
+  "backbone_ms": {
+    "production_fp16": 19.853595027234405,
+    "production_fp16_fp4_linears": 21.631817169545684
+  },
+  "frame_diff_ms": 1.7947299788647797,
+  "frame_diff_ci95": [
+    1.7749937611406494,
+    1.8141612763065496
+  ],
+  "seed": 7331,
+  "fp4_operators": 64
+}

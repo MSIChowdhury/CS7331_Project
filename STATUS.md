@@ -1825,6 +1825,20 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — W4b step A and W4c measured; W4b re-run declared after an allocation defect.** W4b-0 holds: FP4
+  operands byte-identical to F3 on all 710 gathered layers (60 sparse), detections bitwise identical on 5 frames x 4
+  configs, FP4 and FP16*. W4b-1 falsified: SECOND data-prep kernels 2.21 -> 1.75 ms (-21%, bar -50%): the dense 2D
+  BEV convolutions, which F4 does not change, carry most of SECOND's data prep. W4b-3 falsified as built: SECOND
+  backbone 5.96 -> 7.24 ms (+1.29 [+1.26, +1.32]); cause found in code, not method: scratch buffers were taken with
+  cudaMallocAsync/cudaFreeAsync on every call (the default pool returns memory to the driver). Fixed by allocating
+  scratch from the PyTorch caching allocator; W4b-0 and W4b-3 re-run on the fixed build with the same claims; the
+  defective-build numbers stay recorded (`experiments/phase_b/2026-11-21-w4b/measure`, `paired.txt`).
+  W4c: W4c-2 holds (full validation Car moderate AP_R11 77.16 vs production FP16 77.22; 3-class mAP R40 67.68 vs
+  68.25). W4c-1 falsified: FP4 linears make production DSVT slower, frame 27.33 -> 29.13 ms (+1.79 [+1.77, +1.81],
+  200 frames). Consistent with the break-even of §5.4-5.5: every DSVT linear has N, K <= 384. A kernel profile of
+  the hybrid follows to separate GEMM/packing from the FP32/FP16 conversions around each FP4 linear.
+  `experiments/phase_b/2026-11-22-dsvt-production-fp4/`.
+
 - **2026-11-22 — W3b-ext holds: PointPillars INT8 within the bar on both datasets.** Full validation with the
   extended-grid scales: KITTI Car moderate AP_R11 76.24 (FP16 77.33, bar 74.33; was 45.27), 3-class mAP R40 59.87
   (64.27); nuScenes mAP 40.89, NDS 55.95 (FP16 44.67 / 58.27, bar 39.67; was 3.03 / 14.37). Chosen alphas KITTI
