@@ -1,0 +1,134 @@
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+2026-11-22 06:50:24,109   INFO  Loading NuScenes dataset
+2026-11-22 06:50:24,279   INFO  Total samples for NuScenes dataset: 6019
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 15.529 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.6 seconds.
+======
+2026-11-22 06:55:24,819   INFO  The predictions of NuScenes have been saved to experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/nuscenes-ext-fullval/int8/native_metrics/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/nuscenes-ext-fullval/int8/native_metrics/results_nusc.json. Found detections for 6019 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 274/6019 [00:00<00:02, 2739.68it/s]  9%|▉         | 548/6019 [00:00<00:02, 1963.65it/s] 13%|█▎        | 758/6019 [00:00<00:02, 1921.10it/s] 16%|█▌        | 957/6019 [00:00<00:03, 1612.09it/s] 19%|█▊        | 1126/6019 [00:00<00:03, 1357.94it/s] 22%|██▏       | 1321/6019 [00:00<00:03, 1506.48it/s] 25%|██▌       | 1534/6019 [00:00<00:02, 1671.40it/s] 28%|██▊       | 1712/6019 [00:01<00:02, 1479.09it/s] 31%|███       | 1870/6019 [00:01<00:02, 1493.69it/s] 34%|███▎      | 2027/6019 [00:01<00:02, 1393.83it/s] 36%|███▌      | 2172/6019 [00:01<00:02, 1340.91it/s] 38%|███▊      | 2317/6019 [00:01<00:02, 1367.57it/s] 41%|████▏     | 2490/6019 [00:01<00:02, 1463.76it/s] 44%|████▍     | 2655/6019 [00:01<00:02, 1514.42it/s] 47%|████▋     | 2810/6019 [00:01<00:02, 1485.04it/s] 49%|████▉     | 2978/6019 [00:01<00:01, 1536.95it/s] 52%|█████▏    | 3156/6019 [00:02<00:01, 1605.82it/s] 56%|█████▌    | 3349/6019 [00:02<00:01, 1697.25it/s] 59%|█████▉    | 3564/6019 [00:02<00:01, 1828.41it/s] 62%|██████▏   | 3748/6019 [00:02<00:01, 1784.49it/s] 67%|██████▋   | 4044/6019 [00:02<00:00, 2125.25it/s] 71%|███████   | 4259/6019 [00:02<00:00, 2085.73it/s] 74%|███████▍  | 4469/6019 [00:02<00:00, 1830.41it/s] 80%|███████▉  | 4807/6019 [00:02<00:00, 2242.89it/s] 85%|████████▍ | 5115/6019 [00:02<00:00, 2473.56it/s] 89%|████████▉ | 5371/6019 [00:03<00:00, 2103.58it/s]100%|██████████| 6019/6019 [00:03<00:00, 1900.94it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 68190
+=> After distance based filtering: 66760
+=> After LIDAR and RADAR points based filtering: 66760
+=> After bike rack filtering: 66756
+Filtering ground truth annotations
+=> Original number of boxes: 187528
+=> After distance based filtering: 134565
+=> After LIDAR and RADAR points based filtering: 121871
+=> After bike rack filtering: 121861
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/nuscenes-ext-fullval/int8/native_metrics
+mAP: 0.0303
+mATE: 0.7033
+mASE: 0.6185
+mAOE: 0.8905
+mAVE: 1.5749
+mAAE: 0.5027
+NDS: 0.1437
+Eval time: 7.2s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.287 	0.324 	0.176 	0.380 	1.988 	0.197 
+truck               	0.002 	0.463 	0.278 	0.484 	1.397 	0.213 
+bus                 	0.015 	0.730 	0.222 	1.054 	4.778 	0.277 
+trailer             	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+construction_vehicle	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+pedestrian          	0.000 	1.000 	1.000 	1.000 	1.000 	1.000 
+motorcycle          	0.000 	0.293 	0.234 	0.619 	1.141 	0.285 
+bicycle             	0.000 	0.224 	0.275 	1.476 	0.295 	0.050 
+traffic_cone        	0.000 	1.000 	1.000 	nan   	nan   	nan   
+barrier             	0.000 	1.000 	1.000 	1.000 	nan   	nan   
+int8 {"base": "int8", "fp16_blocks": [], "detections": 68190, "map": 3.0318421899047396, "nds": 14.365545216485042}
+2026-11-22 06:55:37,886   INFO  Loading NuScenes dataset
+2026-11-22 06:55:37,886   INFO  Loading NuScenes dataset
+2026-11-22 06:55:38,058   INFO  Total samples for NuScenes dataset: 6019
+2026-11-22 06:55:38,058   INFO  Total samples for NuScenes dataset: 6019
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 19.847 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.6 seconds.
+======
+2026-11-22 07:01:34,794   INFO  The predictions of NuScenes have been saved to experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/nuscenes-ext-fullval/int8_tuned/native_metrics/results_nusc.json
+2026-11-22 07:01:34,794   INFO  The predictions of NuScenes have been saved to experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/nuscenes-ext-fullval/int8_tuned/native_metrics/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/nuscenes-ext-fullval/int8_tuned/native_metrics/results_nusc.json. Found detections for 6019 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 274/6019 [00:00<00:02, 2735.16it/s]  9%|▉         | 548/6019 [00:00<00:02, 1955.88it/s] 13%|█▎        | 757/6019 [00:00<00:02, 1916.05it/s] 16%|█▌        | 956/6019 [00:00<00:03, 1602.06it/s] 19%|█▊        | 1125/6019 [00:00<00:03, 1351.18it/s] 22%|██▏       | 1319/6019 [00:00<00:03, 1498.99it/s] 25%|██▌       | 1534/6019 [00:00<00:02, 1666.24it/s] 28%|██▊       | 1712/6019 [00:01<00:02, 1473.92it/s] 31%|███       | 1870/6019 [00:01<00:02, 1488.76it/s] 34%|███▎      | 2027/6019 [00:01<00:02, 1387.86it/s] 36%|███▌      | 2172/6019 [00:01<00:02, 1338.26it/s] 38%|███▊      | 2317/6019 [00:01<00:02, 1366.09it/s] 41%|████▏     | 2490/6019 [00:01<00:02, 1462.46it/s] 44%|████▍     | 2656/6019 [00:01<00:02, 1514.08it/s] 47%|████▋     | 2811/6019 [00:01<00:02, 1491.76it/s] 50%|████▉     | 2983/6019 [00:01<00:01, 1555.32it/s] 53%|█████▎    | 3162/6019 [00:02<00:01, 1621.44it/s] 56%|█████▌    | 3358/6019 [00:02<00:01, 1718.10it/s] 59%|█████▉    | 3572/6019 [00:02<00:01, 1841.84it/s] 62%|██████▏   | 3758/6019 [00:02<00:01, 1808.71it/s] 67%|██████▋   | 4051/6019 [00:02<00:00, 2132.10it/s] 71%|███████   | 4266/6019 [00:02<00:00, 2104.51it/s] 74%|███████▍  | 4478/6019 [00:02<00:00, 1853.20it/s] 80%|████████  | 4838/6019 [00:02<00:00, 2322.38it/s] 85%|████████▌ | 5136/6019 [00:02<00:00, 2500.93it/s] 90%|████████▉ | 5395/6019 [00:03<00:00, 2115.77it/s]100%|██████████| 6019/6019 [00:03<00:00, 1906.13it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 613416
+=> After distance based filtering: 470735
+=> After LIDAR and RADAR points based filtering: 470735
+=> After bike rack filtering: 470472
+Filtering ground truth annotations
+=> Original number of boxes: 187528
+=> After distance based filtering: 134565
+=> After LIDAR and RADAR points based filtering: 121871
+=> After bike rack filtering: 121861
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/nuscenes-ext-fullval/int8_tuned/native_metrics
+mAP: 0.4089
+mATE: 0.3469
+mASE: 0.2615
+mAOE: 0.3214
+mAVE: 0.3191
+mAAE: 0.2010
+NDS: 0.5595
+Eval time: 28.4s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.794 	0.191 	0.155 	0.134 	0.293 	0.201 
+truck               	0.482 	0.354 	0.191 	0.103 	0.240 	0.237 
+bus                 	0.595 	0.380 	0.186 	0.091 	0.505 	0.292 
+trailer             	0.274 	0.597 	0.209 	0.315 	0.213 	0.165 
+construction_vehicle	0.074 	0.794 	0.458 	0.757 	0.136 	0.338 
+pedestrian          	0.687 	0.175 	0.279 	0.349 	0.279 	0.074 
+motorcycle          	0.250 	0.234 	0.237 	0.440 	0.623 	0.262 
+bicycle             	0.037 	0.194 	0.279 	0.627 	0.263 	0.038 
+traffic_cone        	0.433 	0.196 	0.338 	nan   	nan   	nan   
+barrier             	0.463 	0.353 	0.283 	0.076 	nan   	nan   
+int8_tuned {"base": "int8", "fp16_blocks": [], "detections": 613416, "map": 40.88976631174893, "nds": 55.94628305362418}
+null

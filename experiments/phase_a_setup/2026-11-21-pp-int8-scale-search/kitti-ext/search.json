@@ -1,0 +1,382 @@
+{
+  "kind": "pp_int8_scale_search",
+  "timestamp_utc": "2026-11-22T06:27:38.545454+00:00",
+  "dataset": "kitti",
+  "selection_frames": [
+    "000041",
+    "000091",
+    "000200",
+    "000208",
+    "000243",
+    "000256",
+    "000298",
+    "000330",
+    "000502",
+    "000513",
+    "000553",
+    "000577",
+    "000580",
+    "000633",
+    "000640",
+    "000654",
+    "000690",
+    "000701",
+    "000739",
+    "000755",
+    "000759",
+    "000799",
+    "000900",
+    "000908",
+    "000935",
+    "000946",
+    "000959",
+    "000972",
+    "001003",
+    "001024",
+    "001190",
+    "001196",
+    "001197",
+    "001202",
+    "001210",
+    "001366",
+    "001472",
+    "001500",
+    "001691",
+    "001725",
+    "001730",
+    "001738",
+    "001744",
+    "001757",
+    "001769",
+    "001911",
+    "001968",
+    "001988",
+    "002024",
+    "002026",
+    "002033",
+    "002162",
+    "002252",
+    "002335",
+    "002339",
+    "002373",
+    "002494",
+    "002515",
+    "002535",
+    "002573",
+    "002607",
+    "002622",
+    "002679",
+    "002698",
+    "002700",
+    "002733",
+    "002750",
+    "002756",
+    "002776",
+    "002909",
+    "002952",
+    "002968",
+    "003152",
+    "003286",
+    "003291",
+    "003317",
+    "003541",
+    "003556",
+    "003569",
+    "003589",
+    "003594",
+    "003612",
+    "003697",
+    "003773",
+    "003776",
+    "003818",
+    "003868",
+    "003889",
+    "003929",
+    "003954",
+    "004020",
+    "004080",
+    "004166",
+    "004167",
+    "004183",
+    "004297",
+    "004387",
+    "004394",
+    "004409",
+    "004575",
+    "004584",
+    "004600",
+    "004601",
+    "004628",
+    "004646",
+    "004656",
+    "004671",
+    "004702",
+    "004774",
+    "004793",
+    "004854",
+    "004969",
+    "005033",
+    "005132",
+    "005210",
+    "005253",
+    "005364",
+    "005373",
+    "005395",
+    "005414",
+    "005502",
+    "005604",
+    "005609",
+    "005651",
+    "005738",
+    "005837",
+    "005941",
+    "005942",
+    "005993",
+    "006022",
+    "006051",
+    "006111",
+    "006191",
+    "006248",
+    "006252",
+    "006307",
+    "006330",
+    "006367",
+    "006642",
+    "006672",
+    "006739",
+    "006763",
+    "006827",
+    "006875",
+    "007009",
+    "007017",
+    "007073",
+    "007312",
+    "007370",
+    "007452"
+  ],
+  "alphas": [
+    2.0,
+    2.8,
+    4.0,
+    5.6,
+    8.0
+  ],
+  "bar": 74.3253,
+  "script_sha256": "bb89d9126e93b54fb8af489907e051b23f8d8c064bafc7754a28ea81e08d21c7",
+  "setup_sha256": "20ccd55745616e95874c1c5bc3d8bd4905a7a36be05a2f6de3bb48c39d7c8ed3",
+  "positive_control": {
+    "block0": {
+      "inputs": [
+        "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000095.npy",
+        "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000131.npy",
+        "experiments/phase_a_setup/2026-10-04-pp-kitti-native-calibrated/cache/calibration_000142.npy"
+      ],
+      "bitwise_equal": true
+    },
+    "block_1": {
+      "inputs": [
+        "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/block_0/cache/output_000095.npy",
+        "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/block_0/cache/output_000131.npy",
+        "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/block_0/cache/output_000142.npy"
+      ],
+      "bitwise_equal": true
+    },
+    "block_2": {
+      "inputs": [
+        "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/block_1/cache/output_000095.npy",
+        "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/block_1/cache/output_000131.npy",
+        "experiments/phase_a_setup/2026-10-05-pp-kitti-gemm-int8/block_1/cache/output_000142.npy"
+      ],
+      "bitwise_equal": true
+    }
+  },
+  "candidates": [
+    {
+      "stage": 2,
+      "engine": "block_1",
+      "alpha": 2.0,
+      "score": 84.7791,
+      "context": {
+        "block_1": 2.0,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_1",
+      "alpha": 2.8,
+      "score": 85.5876,
+      "context": {
+        "block_1": 2.0,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_1",
+      "alpha": 4.0,
+      "score": 85.6495,
+      "context": {
+        "block_1": 2.0,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_1",
+      "alpha": 5.6,
+      "score": 87.0357,
+      "context": {
+        "block_1": 2.0,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_1",
+      "alpha": 8.0,
+      "score": 86.3127,
+      "context": {
+        "block_1": 2.0,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block0",
+      "alpha": 2.0,
+      "score": 86.7249,
+      "context": {
+        "block_1": 5.6,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block0",
+      "alpha": 2.8,
+      "score": 84.1149,
+      "context": {
+        "block_1": 5.6,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block0",
+      "alpha": 4.0,
+      "score": 86.1703,
+      "context": {
+        "block_1": 5.6,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block0",
+      "alpha": 5.6,
+      "score": 86.3428,
+      "context": {
+        "block_1": 5.6,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block0",
+      "alpha": 8.0,
+      "score": 79.2287,
+      "context": {
+        "block_1": 5.6,
+        "block0": 1.4,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_2",
+      "alpha": 2.0,
+      "score": 88.2623,
+      "context": {
+        "block_1": 5.6,
+        "block0": 2.0,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_2",
+      "alpha": 2.8,
+      "score": 86.7952,
+      "context": {
+        "block_1": 5.6,
+        "block0": 2.0,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_2",
+      "alpha": 4.0,
+      "score": 86.8324,
+      "context": {
+        "block_1": 5.6,
+        "block0": 2.0,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_2",
+      "alpha": 5.6,
+      "score": 88.3035,
+      "context": {
+        "block_1": 5.6,
+        "block0": 2.0,
+        "block_2": 1.4
+      }
+    },
+    {
+      "stage": 2,
+      "engine": "block_2",
+      "alpha": 8.0,
+      "score": 87.3766,
+      "context": {
+        "block_1": 5.6,
+        "block0": 2.0,
+        "block_2": 1.4
+      }
+    }
+  ],
+  "chosen": {
+    "block_1": 5.6,
+    "block0": 2.0,
+    "block_2": 2.0
+  },
+  "baseline_int8_selection_score": 53.5248,
+  "chosen_engines": {
+    "block_1": "experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/kitti-ext/2_block_1_alpha5.6.engine",
+    "block0": "experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/kitti-ext/2_block0_alpha2.0.engine",
+    "block_2": "experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/kitti-ext/2_block_2_alpha2.0.engine"
+  },
+  "init": "experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/kitti/search.json",
+  "init_selection_score": 84.7791,
+  "stage2": {
+    "chosen": {
+      "block_1": 5.6,
+      "block0": 2.0,
+      "block_2": 2.0
+    },
+    "score": 88.2623
+  },
+  "finished_utc": "2026-11-22T06:29:13.474140+00:00"
+}

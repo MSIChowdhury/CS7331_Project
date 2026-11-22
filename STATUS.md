@@ -1825,6 +1825,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — W3b-ext holds: PointPillars INT8 within the bar on both datasets.** Full validation with the
+  extended-grid scales: KITTI Car moderate AP_R11 76.24 (FP16 77.33, bar 74.33; was 45.27), 3-class mAP R40 59.87
+  (64.27); nuScenes mAP 40.89, NDS 55.95 (FP16 44.67 / 58.27, bar 39.67; was 3.03 / 14.37). Chosen alphas KITTI
+  block0/1/2 = 2.0/5.6/2.0; nuScenes 2.0/5.6/4.0, downsample 5.6. The collapse was entropy calibration clipping, not
+  INT8. Consequence: PP INT8 detection counts change (KITTI 22k -> 69k boxes), so PP INT8 NMS latency in Phase B and
+  the INT8 controller traces no longer describe a working INT8 detector; re-measuring them (~6-8 + ~3 GPU-hours)
+  needs Sameer's go (> 4 h). `experiments/phase_a_setup/2026-11-21-pp-int8-scale-search/`.
+
 - **2026-11-22 — W3b measured: tuned INT8 recovers 74% (KITTI) / 59% (nuScenes) of the loss but misses the bar;
   grid extension W3b-ext pre-declared.** Full validation: KITTI Car moderate AP_R11 45.27 -> 68.99 (FP16 77.33, bar
   74.33; 3-class mAP R40 26.04 -> 50.50 vs 64.27); nuScenes mAP 3.03 -> 27.45, NDS 14.37 -> 46.71 (FP16 44.67 / 58.27,
