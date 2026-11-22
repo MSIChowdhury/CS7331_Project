@@ -1825,6 +1825,18 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — Sameer approved re-registering PP INT8 with the tuned scales and re-measuring it; R6 pre-declared.**
+  Sameer: "Yes, register and rerun"; "Yes, add fused cells" (FIGURES.md note for F1/F2/T2); done = approved items
+  plus a PDF ready for his review, no submission. Precision-contract change: the PointPillars INT8 tier (KITTI and
+  nuScenes) moves from the entropy-calibrated engines to the W3b-ext engines (same ONNX, same 100 calibration frames,
+  activation scales x alpha chosen on training-split frames). The full Phase A evidence chain is rebuilt for them
+  (setup with stage checks, full-validation accuracy, Nsight instruction proofs, review, family, inventory, contract).
+  R6 (re-measurement, `experiments/phase_b/2026-11-22-pp-int8-rerun/`, INT8 + its matched FP16 interleaved, 200 sweep
+  frames, Phase B worker unchanged): R6a: the INT8 backbone latency stays within 5% of the November INT8 cell (same
+  kernels, only scales change). R6b: E1 and E2 outcomes for PP INT8 unchanged (gap < 15%, dominant stage unchanged).
+  R6c: INT8 NMS latency rises vs November on both datasets (more boxes survive). Controller: PP KITTI INT8 traces
+  re-measured on all roles; R1-style evaluation repeated (0 violations expected).
+
 - **2026-11-22 — W2 done: report rewritten around the final thesis (not submitted).** Title "Layer Width Decides: Why
   FP4 Trails Production FP16 in LiDAR 3D Detection on Blackwell GPUs"; abstract, contributions, discussion and
   conclusion rewritten; INT8 diagnosis and fix added to §4 (PP INT8 latencies flagged as original-calibration); new
