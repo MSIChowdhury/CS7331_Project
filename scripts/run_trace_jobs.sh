@@ -15,6 +15,7 @@ while read -r CONFIG TIER ROLE FRAMES GLUE; do
   if [ -e "$DIR/PAUSE" ]; then echo "$(date -u +%FT%TZ) paused before $CONFIG $TIER $ROLE" >> "$LOG"; exit 3; fi
   if [ -e "$OUT" ]; then echo "$(date -u +%FT%TZ) $OUT exists without passed run.json; review it" >> "$LOG"; exit 2; fi
   EXTRA=(--glue "$GLUE")
+  [ -n "${INVENTORY:-}" ] && EXTRA+=(--inventory "$INVENTORY")  # e.g. the tuned-INT8 re-registration
   [ "$FRAMES" != all ] && EXTRA+=(--frames "$FRAMES")
   case $ROLE in controller_train|controller_validation) EXTRA+=(--no-default);; esac
   mkdir -p "$DIR/$CONFIG"
