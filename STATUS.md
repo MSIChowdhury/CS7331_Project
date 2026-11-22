@@ -1825,6 +1825,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — Tuned PP INT8 re-registered; R6 running.** Evidence chain rebuilt: tuned setups (engines rebuilt
+  with detailed inspectors, outputs bitwise equal to the validated engines; stage checks pass), full validation
+  reproduced (KITTI Car AP_R11 76.24, nuScenes mAP 40.89 / NDS 55.95), Nsight proofs 19/19 INT32 on both datasets,
+  436/436 tests (two renderer tests stale since the H1-H4 rename were updated; suite now runs in bmq:sparse-int8 with
+  the NVRTC preload, which the sparse-INT8 tests need), review, family, inventory and contract
+  (`experiments/phase_a_setup/2026-11-22-pp-int8-tuned-registration/`; A5 review fields carried only because the new
+  cells audit identically; active 20-cell gate passes). R6 Phase B and the INT8 controller traces run on it.
+
 - **2026-11-22 — Sameer approved re-registering PP INT8 with the tuned scales and re-measuring it; R6 pre-declared.**
   Sameer: "Yes, register and rerun"; "Yes, add fused cells" (FIGURES.md note for F1/F2/T2); done = approved items
   plus a PDF ready for his review, no submission. Precision-contract change: the PointPillars INT8 tier (KITTI and
