@@ -1825,6 +1825,12 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — Report revised with the F1-F3, transfer, co-tenancy and F3-energy results (awaiting Sameer's review;
+  not submitted).** Framing kept (title unchanged): unfused FP4 slows; new §5.6 shows fused gather + epilogue on both
+  sides gives FP4 1.09-1.22x backbone, 5-20% less energy, no migration, still behind production FP16. New §6.1
+  (zero-shot, target-calibrated, target-tuned, shared GPU). §5.5 and clock numbers replaced with the idle-GPU R0
+  rerun. No new figures or tables (FIGURES.md unchanged); body 10 pages + references. Claims in report/CLAIMS.md.
+
 - **2026-11-21 — F3 reruns measured: P1-P3, R1, R2, R3, R5 hold; R4 falsified (kernel Q). Paper not yet updated
   (awaiting Sameer's review).** Phase B (`experiments/phase_b/2026-11-21-f3-rerun/`): FP4 backbone vs F3 FP16*
   1.15/1.18/1.09/1.22× (PP KITTI/SECOND/PP nuScenes/DSVT); frame 8.66→8.32, 11.81→10.63, 34.41→34.48, 36.12→30.90 ms
