@@ -75,3 +75,24 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | Fishman et al. | GB200 single-layer training; 3.3-3.6x over BF16 at largest; fixed costs at small widths | arXiv:2605.06067 Sec. 5.4 |
 | Neither learner recovers the headroom | table +0.062-0.116, kernel +0.350-0.376 ms vs fixed | T3 |
 | GEMM-only speedup on real shapes | 2.97-3.97x | prior draft Limitations; `experiments/phase_b/2026-11-16-fp4-breakeven/summary.txt` |
+
+## 2026-11-21 revision (F1-F3, Phase B F3 rerun, R0 numbers, transfer, co-tenancy, F3 energy)
+
+| Claim | Value | Source |
+|---|---|---|
+| Fused GEMM (79b) vs FP16*, idle-GPU rerun | lost or tied 49/118; K=32 0.43-0.55x; N=K=192 0.72-0.87x; median error 1.83x; call-weighted 2.37-3.15x (unfused 0.43-0.48x) | `experiments/phase_b/2026-11-19-clean-rerun/fp4-extensions/check.txt` |
+| DSVT Q+K grouping; FFN block LN-fed | 0.36-0.47 -> 0.55-0.64x; 0.84-0.95x | same; `clean-rerun/fp4-block/summary.txt` |
+| F1 gather-pack: FP4 backbone vs FP16*; kernel vs replaced work (PP KITTI) | 0.70-0.83x; 4.14 vs 1.84 + 2.05 ms | `experiments/phase_b/2026-11-19-fused-e2e/README.md` |
+| F2: kernel speedup; FP4 backbone vs FP16* | 1.88-2.31x; -0.84 to -4.54 ms, 1.13-1.25x | `2026-11-19-fused-e2e-f2/README.md` |
+| F3: fused glue speeds FP16*; FP4 vs fused FP16* (50 frames); PP nuScenes CI | 30-48%; 1.12-1.23x; -0.33 [-0.79, +0.14] ms | `2026-11-20-fused-e2e-f3/README.md` |
+| F3 vs original-glue FP16* (Discussion) | 1.76-2.14x ("about 1.8 to 2.1") | same |
+| Phase B F3 rerun: backbone speedup; frame FP16* -> FP4; Amdahl gaps; bottlenecks | 1.15/1.18/1.09/1.22x; 8.66->8.32, 11.81->10.63, 34.41->34.48, 36.12->30.90 ms; 0.84/-0.09/0.85/0.12%; preprocess (38-40%)/backbone/head_nms/backbone, same for both | `experiments/phase_b/2026-11-21-f3-rerun/*/summary/summary.txt` |
+| FP4 data prep vs FP4 GEMM per backbone pass | 1.02/2.20/1.22/6.19 vs 0.70/0.84/2.37/3.86 ms | `2026-11-20-fused-e2e-f3/kernel_profile.txt` |
+| Fused FP4 vs production FP16 frames (fixed CPU@0.5) | 7.68/9.82/30.75/29.63 vs 6.87/8.79/27.60/22.37 ms | `phase_c/2026-11-21-f3-controller-evaluation`, `2026-11-21-f3-transfer/zero_shot`, `2026-11-17-controller-evaluation`, `2026-11-19-transfer` |
+| R1 with F3 FP4 traces | fixed 7.68 (was 12.08) ms; rule +0.03%, table +1.19%, kernel +4.92%; headroom 0.20%; 0 violations | `phase_c/2026-11-21-f3-controller-evaluation/README.md` |
+| Transfer zero-shot (T, R2) | 0/120 violations; fixed/rule within 0.74% (0.87% F3 FP4); table Q +1.24-1.32% on 3/6; threshold 0.5 costs 25.0-28.2 mAP on nuScenes | `phase_c/2026-11-19-transfer/README.md`, `2026-11-21-f3-transfer/README.md` |
+| Target-calibrated (R3) | nuScenes 36.08 vs 17.60 (FP16), 27.50 vs 13.94 (FP4); SECOND +2.95/+5.41; DSVT +0.18/+0.98; 0/120 violations | `2026-11-21-f3-transfer/scorecard.txt` |
+| Target-tuned (R4) | table Q within 0.65%; kernel Q 1.04% DSVT, 2.53% SECOND (untuned 0.64/2.18%) | same |
+| Shared GPU (C2, R5) | frames 5.2x/3.8x; headroom 0.53/0.06%, F3 FP4 0.29%; 0 misses; worst p95 46.0 ms | `phase_c/2026-11-19-cotenant/README.md`, `2026-11-21-f3-cotenant/README.md` |
+| F3 energy FP4/FP16* | 0.88/0.81/0.95/0.82x, CIs within +-0.02; GPU W 29.5->26.7 (PP KITTI), 45.1->41.2 (DSVT) | `experiments/phase_b/2026-11-21-f3-rerun/energy.txt` |
+| Clock pilot and pipeline (idle-GPU rerun) | swap cost <= 6.6%; optima 1600 (FP16*, FP4), 2000 (production, 1600 within 8%); savings 18.6/20.7/17.8%; latency 1.10-1.33x, <= 16.4 ms; FP4/FP16* 1.37-1.45x | `experiments/phase_b/2026-11-19-clean-rerun/{clock-pilot,clock-pipeline-clean}/summary.txt` |

@@ -17,15 +17,18 @@ Quantizing the backbone of a LiDAR 3D object detector is expected to shorten the
 bottleneck to a later stage. NVIDIA's Blackwell GPUs add native 4-bit floating-point (NVFP4) matrix multiplication,
 which makes this expectation worth testing with real low-bit kernels. As such, we measured 4 detector and dataset
 configurations at 5 native backbone precisions on an RTX~5080, with stage-level ablation and hardware counters. No
-precision sped up the backbone by more than 1.31$\times$, NVFP4 made every pipeline slower, and the dominant stage
-never changed. We found that the FP4 matrix multiplications themselves are fast, but packing the activations to FP4
-before each call costs more than they save. Without fusion, the break-even is set by the layer output width, which must
-be about 436 to 859 channels, while LiDAR backbone layers are mostly 16 to 256 channels wide. A roofline model fitted
-on one sweep predicted this break-even on held-out shapes. When we fused the packing into the preceding matrix
-multiplication, FP4 became 2.4 to 3.1$\times$ faster than FP16 on these multiplications overall, but layers with
-shallow reductions still lost, and the multiplications take only about a fifth of backbone time. FP4 also raised the
-energy per frame, and control of the stages after the backbone recovered at most 0.09\,ms per frame. Thus, FP4 does
-not pay off for current LiDAR backbones.
+precision sped up the backbone by more than 1.31$\times$, unfused NVFP4 made every pipeline slower, and the dominant
+stage never changed. We found that the FP4 matrix multiplications themselves are fast, but packing the activations to
+FP4 before each call costs more than they save. Without fusion, the break-even is set by the layer output width, which
+must be about 436 to 859 channels, while LiDAR backbone layers are mostly 16 to 256 channels wide. A roofline model
+fitted on one sweep predicted this break-even on held-out shapes. We then packed the activations while gathering them
+and fused the work after each multiplication, and gave the FP16 baseline the same fused code. FP4 then sped up the
+backbone by 1.09 to 1.22$\times$ and the frame by up to 1.17$\times$, and lowered the energy per frame by 5 to 20\%.
+However, the dominant stage still did not change, and production FP16 engines stayed faster end to end. Control of
+the stages after the backbone recovered under 1\% of frame time in every configuration, idle or with a second process
+on the GPU, while calibrating the score threshold on each target dataset raised nuScenes accuracy by 13.6 to 18.5 mAP
+points. Thus, FP4 pays off for current LiDAR backbones only when the code around its kernels is fused, and the gain
+stays inside the backbone.
 \end{abstract}
 
 \keywords{LiDAR 3D object detection, quantization, NVFP4, Blackwell GPU, performance characterization, Amdahl's law}
@@ -62,17 +65,19 @@ end-to-end speedup matches Amdahl's law to within 1.02\%. FP4 slows the backbone
 dominant stage never changes, so the bottleneck does not migrate.
 \item \textbf{Mechanism (Section~\ref{sec:fp4}):} We show that the FP4 slowdown comes from packing the activations
 before every GEMM, and that the break-even is set by the layer output width rather than by the problem size. A
-roofline model fitted on one sweep predicts the break-even on held-out shapes. When the packing is fused into the
-preceding GEMM, the break-even moves to shallow reductions, and a measured transformer block still loses to FP16. Prior
-work has noted that FP4 gains grow with width~\cite{normfp4} and that unfused activation quantization costs
-time~\cite{nvfp4blog,mrgptq}. To our knowledge, this is the first work to locate and predict the break-even, and to
-measure FP4 latency on LiDAR detectors.
-\item \textbf{Control (Section~\ref{sec:control}):} We show that controlling NMS placement and the score threshold can
-recover at most 0.09\,ms per frame, that the score threshold is an accuracy setting rather than a latency one, and that
-the controller's own cost can be cut to 5\,$\mu$s per frame.
-\item \textbf{Energy (Section~\ref{sec:energy}):} FP4 uses 1.25 to 1.50$\times$ the energy per frame of matched FP16,
-more than its latency increase. A fixed GPU clock cap lowers the energy of every precision, while a clock controller
-that depends on precision does not pay off.
+roofline model fitted on one sweep predicts the break-even on held-out shapes. Prior work has noted that FP4 gains grow
+with width~\cite{normfp4} and that unfused activation quantization costs time~\cite{nvfp4blog,mrgptq}. To our
+knowledge, this is the first work to locate and predict the break-even, and to measure FP4 latency on LiDAR detectors.
+\item \textbf{Fused pipelines (Section~\ref{sec:fusedpipe}):} When the packing is moved into the gather that builds
+each GEMM operand, and matched FP16 receives the same fused code, FP4 backbones become 1.09 to 1.22$\times$ faster in
+all 4 configurations and use 5 to 20\% less energy per frame. The dominant stage still never changes.
+\item \textbf{Control (Section~\ref{sec:control}):} We show that controlling NMS placement and the score threshold
+recovers under 1\% of frame time on all 4 configurations, idle and with a second process on the GPU. The score
+threshold is an accuracy setting rather than a latency one, and calibrating it on each target dataset is worth up to
+18.5 mAP points, while retuning the learned controllers on the target is not.
+\item \textbf{Energy (Section~\ref{sec:energy}):} With the original code, FP4 uses 1.25 to 1.50$\times$ the energy
+per frame of matched FP16, more than its latency increase. A fixed GPU clock cap lowers the energy of every precision,
+while a clock controller that depends on precision does not pay off.
 \end{enumerate}
 
 In the next section, we cover the background on LiDAR pipelines, NVFP4 and the performance models we use, along with
@@ -147,6 +152,8 @@ without a stated crossover}
 \section{Methodology}\label{sec:method}
 In this section, we describe the platform, the detector configurations, the precisions and the measurement procedure
 used throughout the study. Every procedure, hypothesis and threshold below was fixed before the characterization sweep.
+For every later experiment in Sections~\ref{sec:fusedpipe} and~\ref{sec:control}, we committed the claims and their
+pass conditions to the project repository before measuring.
 
 \subsection{Experimental Platform}
 All experiments were run on one workstation, inside Docker containers. The GPU is an NVIDIA RTX~5080 (Blackwell,
@@ -177,7 +184,9 @@ precision can run on the production FP16 implementation of a detector. Precision
 implementation of the backbone are therefore compared with FP16 on that same implementation, which we call matched FP16
 (\fpstar). This separates the effect of arithmetic precision from the effect of the implementation. Since these
 implementations are slower than production, we also report each of them against production FP16. For FP4, our CUDA
-kernel packs the activations before each GEMM, while the weights are packed once at load time.
+kernel packs the activations before each GEMM, while the weights are packed once at load time. Sections~\ref{sec:char}
+to~\ref{sec:fused} use this original code, and Section~\ref{sec:fusedpipe} replaces it with fused code for both FP4
+and \fpstar.
 
 \subsection{Measurement Procedure}
 Each configuration is measured on 200 fixed frames from its validation split. For every frame and condition, the
@@ -221,7 +230,8 @@ FP8 and INT8 change end-to-end latency by at most 11\% against \fpstar, in eithe
 the backbone itself by more than 1.31$\times$. FP4 makes every pipeline 8 to 19\% slower end to end and its backbone 18
 to 37\% slower, with 95\% frame-bootstrap intervals below 1 in every configuration. Against production FP16, the FP4
 pipelines are slower still. For instance, PointPillars on KITTI takes 12.16\,ms per frame at FP4 against 7.20\,ms at
-production FP16.
+production FP16. Section~\ref{sec:fusedpipe} shows that most of this FP4 slowdown came from the code around the FP4
+GEMMs rather than from FP4 itself.
 % Sources: experiments/phase_b/*/summary/summary.json; experiments/phase_b/2026-11-15-speedup-evidence/output.txt.
 % End to end vs FP16*: BF16 0.97-1.00, FP8 0.98-1.09, INT8 0.89-1.08, FP4 0.81-0.92; FP4 backbone 0.63-0.82.
 
@@ -250,7 +260,8 @@ threshold, so the backbone speedup alone determines the end-to-end result.
 
 H2 is not confirmed either. The dominant stage at FP4 is the same as at \fpstar: the backbone for PointPillars on KITTI,
 SECOND and DSVT, and the head with NMS for PointPillars on nuScenes. The bottleneck does not migrate, since there is no
-backbone speedup for it to migrate from.
+backbone speedup for it to migrate from. Section~\ref{sec:fusedpipe} shows that it does not migrate either once FP4
+makes the backbone faster.
 
 H3 is not supported. On PointPillars, NMS latency varies by 22.2\% (KITTI) and 80.6\% (nuScenes) across the
 precisions, because it depends on how many boxes each precision detects. On SECOND and DSVT, NMS latency is stable
@@ -365,21 +376,21 @@ measuring, we predicted from the fitted model that fused FP4 would beat \fpstar\
 same shapes in 3 independent runs.
 % Source: experiments/phase_b/2026-11-17-fp4-extensions/{prediction.json,check.txt,README.md}.
 
-This prediction failed. Fused FP4 lost or tied on 51 of the 118 shapes, all with a shallow reduction depth $K$ or a
-very narrow output. It lost on every shape with $K=32$ (0.41 to 0.52$\times$) and on DSVT's attention projections with
-$N=K=192$ (0.57 to 0.90$\times$). It also lost on many shapes with $K$ and $N$ of 384 or less at the smaller row
-counts of the real layers (0.61 to 1.00$\times$), and on $N=32$ layers up to $K=864$ (0.69 to 0.89$\times$). The model's median error grew
-to 1.94$\times$, most likely due to the work of the final stage, which takes a block maximum, rounds and writes a scale
+This prediction failed. Fused FP4 lost or tied on 49 of the 118 shapes, all with a shallow reduction depth $K$ or a
+very narrow output. It lost on every shape with $K=32$ (0.43 to 0.55$\times$) and on every DSVT attention projection
+with $N=K=192$ (0.72 to 0.87$\times$). It also lost on most other shapes with $K$ and $N$ of 384 or less at the smaller
+row counts of the real layers, and on most $N=32$ layers. The model's median error grew to 1.83$\times$, most likely
+due to the work of the final stage, which takes a block maximum, rounds and writes a scale
 for every output and is not part of the model. When $K$ is small, this per-output work is comparable to the main loop.
 The break-even therefore moves rather than disappears. At $K=256$, it falls from $N$ of about 436 to 859 to about 100
 to 250, and at $K\ge1152$ no break-even is left in our grid.
 
-Weighted by the real calls, fused FP4 is 2.38 to 3.13$\times$ faster than \fpstar\ on the GEMMs, against 0.43 to
+Weighted by the real calls, fused FP4 is 2.37 to 3.15$\times$ faster than \fpstar\ on the GEMMs, against 0.43 to
 0.48$\times$ unfused. However, the GEMMs are only 18 to 27\% of the \fpstar\ backbone time. Keeping the part of the
 FP4 slowdown that the GEMMs do not explain, the projected fused backbone is 0.93 to 1.11$\times$ as fast as \fpstar,
 and at most 1.20$\times$ if that remainder also vanished. Two simpler remedies do not help. DSVT's query and key
-projections share an input, and grouping them into one GEMM with $N=384$ raises unfused FP4 from 0.37 to 0.46$\times$
-to only 0.56 to 0.63$\times$. Storing only the weights in FP4 can save less than 0.05\%, since LiDAR GEMMs move
+projections share an input, and grouping them into one GEMM with $N=384$ raises unfused FP4 from 0.36 to 0.47$\times$
+to only 0.55 to 0.64$\times$. Storing only the weights in FP4 can save less than 0.05\%, since LiDAR GEMMs move
 activations rather than weights.
 % Sources: experiments/phase_b/2026-11-17-fp4-extensions/{check.txt,projection.txt}; GEMM share from the fused
 % per-forward deltas and call-weighted speedups (PP KITTI 1.17 of 4.81 ms, DSVT 6.55 of 36.82 ms).
@@ -388,10 +399,58 @@ To check the projection on real code, we measured DSVT's feed-forward block end 
 192 to 384 linear layer with bias, GELU, a 384 to 192 linear layer with bias, a residual and a second LayerNorm. Our
 fused version packs the input once and lets the first GEMM apply the bias and GELU before writing NVFP4. It is 1.3 to
 1.5$\times$ faster than the unfused FP4 block and numerically identical to it. However, it remains at 0.69 to
-0.78$\times$ the speed of \fpstar\ with cuBLASLt's own fused bias and GELU at every recorded $M$, and reaches only 0.83
-to 0.95$\times$ even if the preceding LayerNorm wrote NVFP4. Thus, fusion removes most of the FP4 penalty, but it does
-not make FP4 pay off on these layers.
-% Source: experiments/phase_b/2026-11-17-fp4-block/{summary.txt,README.md}.
+0.78$\times$ the speed of \fpstar\ with cuBLASLt's own fused bias and GELU at every recorded $M$, and reaches only 0.84
+to 0.95$\times$ even if the preceding LayerNorm wrote NVFP4. Thus, fusing the packing into the GEMM before it removes
+most of the FP4 penalty, but it does not make FP4 pay off on these layers.
+% Sources: experiments/phase_b/2026-11-19-clean-rerun/{fp4-extensions/check.txt,fp4-block/summary.txt} (idle-GPU
+% rerun of the 2026-11-17 runs; the projection is from 2026-11-17-fp4-extensions/projection.txt).
+
+\subsection{Fusing the Code Around Every FP4 GEMM}\label{sec:fusedpipe}
+In the real backbones, most FP4 GEMMs do not read the output of another FP4 GEMM. They read operands built by an
+im2col, a sparse gather or a transposed-convolution gather, so the fused GEMM of Section~\ref{sec:fused} cannot remove
+their packing pass. We therefore moved the packing into the gather itself. Our CUDA kernel reads each 16-value block
+from the source tensor, computes its E4M3 scale and writes NVFP4 directly, with the same arithmetic as the original
+packer. We built it in 3 steps, and each step had to reproduce the detections of the original FP4 path bit for bit on
+5 frames of every configuration before it was timed. All 3 steps did. We timed the backbone as in
+Section~\ref{sec:char}, on 50 sweep frames per configuration. The steps are as follows:
+\begin{enumerate}
+\item \textbf{One-pass gather:} Our first kernel used one thread per 16-value block and sub-byte stores. The FP4
+backbone stayed at 0.70 to 0.83$\times$ the speed of \fpstar, since the kernel cost about as much as the copies and
+the packing pass it replaced, 4.14\,ms against 1.84 and 2.05\,ms per frame on PointPillars/KITTI.
+\item \textbf{Coalesced gather:} Writing each block with one 8-byte store and reading rows in coalesced order made the
+kernel 1.88 to 2.31$\times$ faster. The FP4 backbone then beat \fpstar\ in all 4 configurations, by 0.84 to
+4.54\,ms, or 1.13 to 1.25$\times$.
+\item \textbf{Hardware conversion and fused epilogue:} We replaced the software rounding with Blackwell's paired
+E2M1 conversion instruction, which matched the CUTLASS conversion on all $2^{32}$ FP32 inputs, and fused the bias,
+type conversion and layout change after each GEMM into one kernel.
+\end{enumerate}
+% Sources: experiments/phase_b/2026-11-19-fused-e2e/, 2026-11-19-fused-e2e-f2/, 2026-11-20-fused-e2e-f3/ (READMEs).
+
+As we profiled the second step, we noticed that \fpstar\ paid for the same generic copies that we had removed from
+FP4. Upon investigation, we learned that part of the FP4 gain came from the code around the GEMMs rather than from the
+format. This led us to give \fpstar\ a one-pass FP16 gather and the same fused epilogue, which kept its detections
+bit for bit. This fused code alone made the \fpstar\ backbone 30 to 48\% faster. Against this equally fused \fpstar,
+fused FP4 remained 1.12 to 1.23$\times$ faster, with paired 95\% intervals below zero on PointPillars/KITTI, SECOND and
+DSVT. On PointPillars/nuScenes, the difference was $-0.33$\,ms with an interval of $-0.79$ to $+0.14$\,ms.
+
+We then repeated the characterization of Section~\ref{sec:char} for FP4 and \fpstar, both with the fused code, on the
+same 200 sweep frames and with energy. The FP4 backbone was 1.15, 1.18, 1.09 and 1.22$\times$ faster than \fpstar\ on
+PointPillars/KITTI, SECOND, PointPillars/nuScenes and DSVT. The frame fell from 8.66 to 8.32\,ms, 11.81 to 10.63\,ms
+and 36.12 to 30.90\,ms on the first, second and fourth, while PointPillars/nuScenes stayed at 34.41 against 34.48\,ms,
+since its backbone is only 8\% of the frame. With the original code, FP4 had made all 4 frames slower. H1 and H2
+remain unconfirmed, with Amdahl gaps of 0.84, $-0.09$, 0.85 and 0.12\%, and the dominant stage is the same for both
+precisions in every configuration. On PointPillars/KITTI, the fused code moved the dominant stage of both precisions
+from the backbone to preprocessing, which takes 38 to 40\% of the frame. Thus, a faster backbone still does not move
+the bottleneck, because the stages around it were already large enough to stay in place.
+% Source: experiments/phase_b/2026-11-21-f3-rerun/{README.md,*/summary/summary.txt}.
+
+The fused code does not close the gap to production engines. FP4 data preparation still takes 1.02, 2.20, 1.22 and
+6.19\,ms per backbone pass, more than the FP4 GEMMs themselves (0.70, 0.84, 2.37 and 3.86\,ms) on 3 of the 4
+configurations. On the controller test frames of Section~\ref{sec:control}, fused FP4 frames take 7.68, 9.82, 30.75
+and 29.63\,ms, against 6.87, 8.79, 27.60 and 22.37\,ms for production FP16.
+% Sources: experiments/phase_b/2026-11-20-fused-e2e-f3/kernel_profile.txt; fixed CPU@0.5 means in
+% experiments/phase_c/2026-11-21-f3-controller-evaluation/ and 2026-11-21-f3-transfer/ (FP4), FP16 from
+% 2026-11-17-controller-evaluation/ and 2026-11-19-transfer/.
 
 \section{Downstream Control and Its Limits}\label{sec:control}
 With the backbone precision fixed, the remaining question is how much time the stages after it can recover. We
@@ -423,12 +482,16 @@ without the stage-timing features, were also 0.196 to 0.415\,ms slower. In retur
 more accurate than the fixed setting, because they sometimes choose the 0.3 threshold, which the reward does not count.
 The OpenPCDet default is 0.280 to 0.390\,ms slower but 3.03 to 4.21 points more accurate, and 26.19 points more
 accurate at INT8, where accuracy at the 0.5 threshold collapses. No policy caused a safety violation, an accuracy
-violation or a deadline miss.
+violation or a deadline miss. We repeated the evaluation with FP4 traces measured with the fused code of
+Section~\ref{sec:fusedpipe}. The fixed setting then takes 7.68 instead of 12.08\,ms at FP4, but the ranking does not
+change. The rule is 0.03\% slower than the fixed setting, binned TQL 1.19\% and kernel TQL 4.92\%, the per-frame
+hindsight headroom over the best fixed setting is 0.20\%, and there is again no violation.
+% Source: experiments/phase_c/2026-11-21-f3-controller-evaluation/README.md; headroom in 2026-11-21-f3-cotenant/headroom.txt.
 
 \begin{table*}[t]
 \caption{Latency and accuracy of each control policy on PointPillars/KITTI, over 500 held-out test frames and 5 seeds
 per precision. Latency changes include the controller's own time. mAP is KITTI 3D AP$_{R40}$ at moderate difficulty,
-averaged over 3 classes. Every policy met the 100\,ms deadline on every frame}
+averaged over 3 classes. Every policy met the 100\,ms deadline on every frame. FP4 uses the original, unfused code}
 \label{tab:t3}
 \small\centering
 \input{../results/tables/autotuner_effectiveness_table.tex}
@@ -473,6 +536,38 @@ one. The calibration had recorded the gain of the 0.3 threshold, such as 66.09 a
 rewarded latency and penalized only accuracy drops from the fixed setting, so it treated a 3 to 4-point accuracy lever
 as worth nothing.
 
+\subsection{Transfer to Other Configurations and a Shared GPU}\label{sec:transfer}
+We also tested whether the PointPillars/KITTI controllers hold on the other 3 configurations and when another process
+shares the GPU. For each target, we traced the first 100 controller test frames at FP16 and FP4 in the same way as
+above, and kept 5 seeds. A policy group violates accuracy when its mAP, in the native metric of the target, is 1 point
+or more below its reference setting. We evaluated 4 conditions, each declared before it was measured:
+\begin{enumerate}
+\item \textbf{Zero-shot:} The controllers, their quality lookup and their reference setting of CPU NMS at threshold 0.5
+were taken from PointPillars/KITTI unchanged. No policy violated accuracy in 120 groups, and the fixed setting and the
+rule stayed within 0.74\% of the fastest fixed setting on every target, or within 0.87\% at FP4 with the fused code.
+However, binned TQL missed this 1\% bar on 3 of 6 cells, by 1.24 to 1.32\%. The KITTI threshold of 0.5 was also a poor
+choice on nuScenes, where it cost 25.0 to 28.2 mAP points against the OpenPCDet default.
+\item \textbf{Target-calibrated:} Each target's quality lookup and reference setting came from its own 100 calibration
+frames. The most accurate setting there was threshold 0.3, with GPU NMS on nuScenes. On nuScenes, the fixed policy then
+reached 36.08 instead of 17.60 mAP at FP16 and 27.50 instead of 13.94 at FP4, gains of 18.5 and 13.6 points. SECOND
+gained 2.95 and 5.41 points and DSVT 0.18 and 0.98. No policy violated accuracy in 120 groups.
+\item \textbf{Target-tuned:} At FP4, the learners were also pretrained on 100 training frames of each target and their
+hyperparameters were chosen on 100 of its validation frames. Binned TQL then stayed within 0.65\% of the fastest
+accuracy-admissible fixed setting on all 3 targets, but kernel TQL did not, at 1.04\% on DSVT and 2.53\% on SECOND.
+Tuning on the target did not help kernel TQL, which was 0.64 and 2.18\% slower when only calibrated.
+\item \textbf{Shared GPU:} A second container ran 4,096-square FP16 GEMMs in a loop while we traced PointPillars/KITTI.
+Frames became 5.2$\times$ (FP16) and 3.8$\times$ (FP4) slower, but the ranking of the settings did not change. The
+per-frame headroom stayed at 0.53\% and 0.06\%, and at 0.29\% for FP4 with the fused code. No policy missed the
+100\,ms deadline, and the worst 95th-percentile frame took 46.0\,ms.
+\end{enumerate}
+% Sources: experiments/phase_c/2026-11-19-transfer/README.md (zero-shot, original code);
+% 2026-11-21-f3-transfer/{README.md,scorecard.txt}; 2026-11-19-cotenant/README.md; 2026-11-21-f3-cotenant/README.md.
+
+These results support the conclusion above. The latency headroom stays under 1\% whether the detector, the dataset or
+the GPU load changes, while the reference setting decides accuracy. Calibrating that setting on each target dataset is
+worth up to 18.5 mAP points, whereas retuning the learners on the target is worth nothing measurable. Since the shared
+GPU caused no deadline misses or new headroom, we did not build a real-time replay harness.
+
 \section{Energy Cost of FP4}\label{sec:energy}
 We compared the energy per frame of FP4 with \fpstar\ and production FP16, using the energy windows of the measurement
 procedure on the same 200 frames. FP4 uses 1.25 to 1.50$\times$ the combined GPU and CPU energy per frame of \fpstar,
@@ -482,31 +577,46 @@ Against production FP16, FP4 uses 1.53 to 3.97$\times$ the energy per frame. The
 ratios are within $\pm$0.02 against \fpstar\ and $\pm$0.06 against production FP16.
 % Source: experiments/phase_b/2026-11-17-energy/summary.csv (scripts/energy_summary.py).
 
-We also tested whether the GPU clock should depend on the precision. In a pilot on the backbone GEMM work of all 4
-configurations, FP4 and \fpstar\ had the same or nearby energy-optimal graphics clock, and using the other precision's
-optimum cost at most 8.4\% more energy. This was below the 10\% that we had required in advance before building a
-precision-aware clock controller, so we did not build one. The optimum itself was far below the maximum clock.
-We confirmed this on the full PointPillars/KITTI pipeline over 12 frames at 6 locked clocks. Production
-FP16, \fpstar\ and FP4 all used the least energy at 1,600\,MHz, which saved 16.6, 18.6 and 25.8\% of the combined GPU
-and CPU energy per frame against the 3,090\,MHz maximum. Their frame latency rose by 1.20 to 1.32$\times$, to at most
+The fused code of Section~\ref{sec:fusedpipe} reverses this result. In the repeated characterization, where FP4 and
+\fpstar\ both used the fused code, FP4 used 0.88, 0.81, 0.95 and 0.82$\times$ the combined energy per frame of \fpstar\
+on PointPillars/KITTI, SECOND, PointPillars/nuScenes and DSVT, with 95\% intervals within $\pm$0.02. Mean GPU power
+also fell, such as from 29.5 to 26.7\,W on PointPillars/KITTI and from 45.1 to 41.2\,W on DSVT. Thus, the extra
+energy of FP4 came from the same unfused code as its extra latency. We did not repeat the comparison with production
+FP16 on the same day.
+% Source: experiments/phase_b/2026-11-21-f3-rerun/energy.txt (energy.py, same method as scripts/energy_summary.py).
+
+We also tested whether the GPU clock should depend on the precision, with the original code. In a pilot on the
+backbone GEMM work of all 4 configurations, FP4 and \fpstar\ had the same or nearby energy-optimal graphics clock, and
+using the other precision's optimum cost at most 6.6\% more energy. This was below the 10\% that we had required in
+advance before building a precision-aware clock controller, so we did not build one. The optimum itself was far below
+the maximum clock. We confirmed this on the full PointPillars/KITTI pipeline over 12 frames at 6 locked clocks.
+\fpstar\ and FP4 used the least energy at 1,600\,MHz and production FP16 at 2,000\,MHz, within 8\% of its value at
+1,600\,MHz. These optima saved 18.6\% (production FP16), 20.7\% (\fpstar) and 17.8\% (FP4) of the combined GPU and CPU
+energy per frame against the 3,090\,MHz maximum. Their frame latency rose by 1.10 to 1.33$\times$, to at most
 16.4\,ms, which the 100\,ms deadline easily absorbs. Thus, a fixed clock cap lowers the energy of every precision, and
-FP4 still uses 1.31 to 1.46$\times$ the energy of \fpstar\ at every clock.
-% Sources: experiments/phase_b/2026-11-17-clock-pilot/summary.txt; 2026-11-17-clock-pipeline/summary.txt.
+FP4 with the original code still uses 1.37 to 1.45$\times$ the energy of \fpstar\ at every clock.
+% Sources: experiments/phase_b/2026-11-19-clean-rerun/{clock-pilot,clock-pipeline-clean}/summary.txt (idle-GPU rerun).
 
 \section{Discussion}\label{sec:discussion}
 In this section, we discuss when FP4 can pay off for LiDAR detection and what our results mean for practitioners.
 
-FP4 pays off only for layers that are both wide and deep. Without fusion, a layer needs an output width of several
-hundred channels. With fusion, the width requirement falls to about 100 to 250, but a layer with a reduction depth of
-256 or less still loses, because the per-output work of writing NVFP4 is not repaid. Most LiDAR backbone layers fail at
-least one of these conditions. Even where FP4 wins, Amdahl's law applies a second time inside the backbone. With the
-GEMMs at 18 to 27\% of \fpstar\ backbone time, an infinitely fast GEMM would speed up the backbone by at most
-1.22 to 1.37$\times$, and the backbone is itself only part of the frame.
+For a single GEMM, FP4 pays off only for layers that are both wide and deep. Without fusion, a layer needs an output
+width of several hundred channels. With the packing fused into the GEMM before it, the width requirement falls to
+about 100 to 250, but a layer with a reduction depth of 256 or less still loses, because the per-output work of writing
+NVFP4 is not repaid. Most LiDAR backbone layers fail at least one of these conditions. Even where FP4 wins, Amdahl's law
+applies a second time inside the backbone. With the GEMMs at 18 to 27\% of \fpstar\ backbone time, an infinitely fast
+GEMM would speed up the backbone by at most 1.22 to 1.37$\times$, and the backbone is itself only part of the frame.
 
-For practitioners, this means that unfused FP4 should not be applied to LiDAR backbones, and that fused FP4 is worth
-applying only to its deep layers, such as the dense 2D layers with $K$ of 1,152 or more. The NMS score threshold should
-be chosen for accuracy, since its latency effect is at most 0.09\,ms per frame, and energy is better saved with a fixed
-GPU clock cap than with a learned controller. Padding a narrow layer to a larger shape does not help either. Padding up
+The whole backbone behaves differently, because most of its FP4 cost sits in the code around the GEMMs. Once the
+packing moves into the operand gather and the work after each GEMM is fused, FP4 speeds up all 4 backbones by 1.09 to
+1.22$\times$ and lowers their energy per frame. However, the same fused code made \fpstar\ 30 to 48\% faster on its own, so a fair baseline matters more than the number format.
+A comparison against an unfused FP16 baseline would have credited FP4 with about 1.8 to 2.1$\times$.
+
+For practitioners, this means that unfused FP4 should not be applied to LiDAR backbones. Fused FP4 is worth applying
+when the gather and epilogue around each GEMM are fused as well, but it still trails production FP16 engines end to
+end, and its data preparation still costs more than its GEMMs on 3 of the 4 configurations. The NMS score threshold should be chosen for accuracy
+on each target dataset, since its latency effect is under 1\% of the frame, and energy is better saved with a fixed GPU
+clock cap than with a learned controller. Padding a narrow layer to a larger shape does not help either. Padding up
 to the 128-wide tile is free, since the kernel computes whole tiles, but it never turned a losing shape into a winning
 one in our measurements.
 
@@ -516,36 +626,36 @@ not measured this.
 
 \section{Conclusion}\label{sec:conclusion}
 We measured whether backbone quantization makes LiDAR 3D detection pipelines faster on a Blackwell GPU, across 4
-configurations and 5 native precisions. It does not. FP16, BF16, FP8 and INT8 change end-to-end latency by at most
-11\%, and NVFP4 makes every pipeline 8 to 19\% slower. The dominant stage never changes, so the bottleneck does not
-migrate. We found that the cause is not slow FP4 arithmetic but the per-call packing of activations, whose cost is
-repaid only above an output width of about 436 to 859 channels. Fusing the packing into the preceding GEMM removes most
-of the penalty, but shallow layers still lose, and a measured transformer block stays slower than FP16. Downstream
-control cannot make up the difference, since its latency headroom is at most 0.09\,ms per frame.
+configurations and 5 native precisions. With the original code, it does not. FP16, BF16, FP8 and INT8 change
+end-to-end latency by at most 11\%, and NVFP4 makes every pipeline 8 to 19\% slower. The dominant stage never changes,
+so the bottleneck does not migrate. We found that the cause is not slow FP4 arithmetic but the per-call packing of
+activations, whose cost is repaid only above an output width of about 436 to 859 channels. Fusing the packing into
+the preceding GEMM helps single deep layers, but shallow layers still lose, and a measured transformer block stays
+slower than FP16. When we instead fused the packing into the gather that builds each operand, and fused the work after
+each GEMM for both precisions, FP4 made all 4 backbones 1.09 to 1.22$\times$ faster and used 5 to 20\% less energy per
+frame. Even then, the dominant stage did not change, and production FP16 engines stayed faster end to end. Downstream
+control cannot add much on top, since its latency headroom stays under 1\% of the frame on every configuration, with
+or without a second process on the GPU. Its real lever is accuracy, where calibrating the score threshold on each
+target dataset gained up to 18.5 mAP points.
 
 \subsection{Limitations and Future Work}
 However, as with any measurement study, ours leaves room for future improvement. For instance:
 \begin{enumerate}
-\item Fused FP4 was measured on single GEMMs and on one transformer block, not in a full pipeline. The backbone gain is
-a projection, and the rearrangement of packed activations for 3$\times$3 convolutions was excluded on both sides.
-Integrating fused FP4 into a complete backbone is the next step.
+\item The fused pipelines still prepare FP4 operands in a separate kernel. A GEMM that quantizes its operand while
+loading it, without writing the gathered operand to memory, would remove the remaining data preparation, which costs
+more than the FP4 GEMMs on 3 of the 4 configurations. We have not built it.
 \item All results come from one GPU, the RTX~5080. The break-even should be measured again on datacenter and embedded
 Blackwell parts.
 \item The microbenchmarks use synthetic operands with the real shapes, and \fpstar\ excludes its own cheaper cast,
 which slightly favours FP16. The width break-even was formulated after the first sweep and confirmed on held-out shapes,
-but it was not declared before any data. Another process used the GPU during the fused and clock measurements.
+but it was not declared before any data.
 \item The GEMM-based implementations are slower than production FP16, so the absolute FP4 latencies are not the best
 achievable. The \fpstar\ baselines isolate precision, but production engines remain faster.
-\item The controller objective rewarded only latency, and the controllers were evaluated on PointPillars/KITTI alone. An
-objective that values accuracy, calibration of the other 3 configurations, real-time replay and a
-cross-configuration transfer test are left for future work.
+\item The controller objective rewarded only latency. The transfer targets were traced on 100 test frames each rather
+than 500, and the learners were tuned on 100 target frames. An objective that values accuracy is left for future work.
 \item We did not separately study LayerNorm at low precision, which also prevents fusing the packing pass into the layer
 before a transformer GEMM.
 \end{enumerate}
-
-FP4 can still pay off for LiDAR detection in two ways. Backbones whose layers are wide and deep would gain from fused
-FP4 directly. Narrow backbones would need the GEMMs to become a larger share of backbone time, which is a property of
-the network design rather than of the number format.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
