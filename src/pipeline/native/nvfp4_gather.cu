@@ -317,3 +317,63 @@ int bmq_gather_half(const float* x,const long* table,GatherParams p,void* out,in
   gather_half<<<grid,256,0,stream>>>(x,table,p,static_cast<__half*>(out),m,k,p.mode==kConv||p.mode==kDeconv);
   return cudaGetLastError()==cudaSuccess ? 0 : -1;
 }
+
+// ---- F4 / W4b (2026-11-21): quantize once, gather packed blocks (sparse convolutions) ----------------------------
+// Sparse operands are offset-major with channels innermost, so with c % 16 == 0 every 16-value block of the operand is
+// 16 channels of one source row. Its E4M3 scale and E2M1 values depend only on that source row, so the source is
+// quantized once (quantize_rows_f4) and the gather copies 8 packed bytes + 1 scale byte per block
+// (gather_packed_f4) instead of re-reading and re-quantizing each source row up to `volume` times. The output is
+// byte-identical to gather_pack_tiled; row index n is the zero row (scale of an all-zero block, values 0).
+template<class Scale>
+__global__ void quantize_rows_f4(const float* x,int n,int c,float global,unsigned long long* bits,uint8_t* scales) {
+  int cb=blockIdx.y*blockDim.y+threadIdx.y, row=blockIdx.x*blockDim.x+threadIdx.x, blocks=c/16;
+  if(row>n||cb>=blocks) return;
+  float v[16];
+  if(row==n) { for(int j=0;j<16;++j) v[j]=0.f; }
+  else { const float4* s4=reinterpret_cast<const float4*>(x+(long)row*c+16*cb);
+         for(int q=0;q<4;++q) { float4 f=__ldg(s4+q); v[4*q]=f.x; v[4*q+1]=f.y; v[4*q+2]=f.z; v[4*q+3]=f.w; } }
+  float maximum=0.f;
+  for(int j=0;j<16;++j) maximum=fmaxf(maximum,fabsf(v[j]));
+  float desired=fmaxf(1.f/512.f,fminf(maximum/(6.f*global),448.f));  // quantize16's arithmetic, unchanged
+  Scale sf(desired);
+  float scale=float(sf)*global;
+  unsigned long long b=0;
+  for(int j=0;j<16;j+=2)
+    b|=(unsigned long long)cvt_pair(fmaxf(-6.f,fminf(6.f,v[j]/scale)),fmaxf(-6.f,fminf(6.f,v[j+1]/scale)))<<(4*j);
+  bits[(long)row*blocks+cb]=b;
+  scales[(long)row*blocks+cb]=sf.raw();
+}
+
+template<class Scale,class SFLayout>
+__global__ void __launch_bounds__(256) gather_packed_f4(const unsigned long long* bits,const uint8_t* qscales,
+    const long* table,GatherParams p,uint8_t* packed,Scale* scales,int rows,int columns,uint8_t zero_scale,SFLayout layout) {
+  int blocks=columns/16, sb=p.c/16;
+  int row=blockIdx.x*32+(threadIdx.x>>3), block=blockIdx.y*8+(threadIdx.x&7);
+  if(row>=rows||block>=blocks) return;
+  unsigned long long b=0; uint8_t s=zero_scale;
+  if(row<p.rows&&16*block<p.k) {
+    int offset=block/sb, cb=block%sb;
+    long source=table[(long)row*p.volume+offset];  // == p.n: the zero row quantize_rows_f4 wrote
+    b=bits[source*sb+cb]; s=qscales[source*sb+cb];
+  }
+  reinterpret_cast<uint8_t*>(scales)[layout(row,16*block,0)]=s;
+  *reinterpret_cast<unsigned long long*>(packed+((long)row*columns+16*block)/2)=b;
+}
+
+int bmq_gather_pack_f4(const float* x,const long* table,GatherParams p,void* packed,void* scales,int m,int n,int k,
+                       float global,cudaStream_t stream) {
+  using Scale=ElementA::ScaleFactorType;
+  if(p.mode!=kSparse||p.c%16!=0) return bmq_gather_pack_tiled(x,table,p,packed,scales,m,n,k,global,stream);
+  int sb=p.c/16;
+  unsigned long long* bits; uint8_t* qs;
+  if(cudaMallocAsync(&bits,sizeof(*bits)*(long)(p.n+1)*sb,stream)!=cudaSuccess) return -1;
+  if(cudaMallocAsync(&qs,(long)(p.n+1)*sb,stream)!=cudaSuccess) return -1;
+  dim3 qb(32,8), qg((p.n+1+31)/32,(sb+7)/8);
+  quantize_rows_f4<Scale><<<qg,qb,0,stream>>>(x,p.n,p.c,global,bits,qs);
+  uint8_t zero=Scale(1.f/512.f).raw();  // what quantize16 stores for an all-zero (padding) block
+  dim3 grid((m+31)/32,(k/16+7)/8);
+  gather_packed_f4<<<grid,256,0,stream>>>(bits,qs,table,p,static_cast<uint8_t*>(packed),static_cast<Scale*>(scales),
+      m,k,zero,BmqGatherConfig::tile_atom_to_shape_SFA(cute::make_shape(m,n,k,1)));
+  cudaFreeAsync(bits,stream); cudaFreeAsync(qs,stream);
+  return cudaGetLastError()==cudaSuccess ? 0 : -1;
+}

@@ -25,7 +25,7 @@ from src.pipeline.matrix_lowering import LoweredConv2d, LoweredDeconv2d, MatrixO
 
 CACHE = Path("experiments/phase_b/2026-11-19-fused-e2e/cache/nvfp4_gather")
 STATE = {"packer": None, "epilogue": False, "fp16_gather": False}
-PACKERS = {"f1": 0, "f2": 1, "f3": 2}
+PACKERS = {"f1": 0, "f2": 1, "f3": 2, "f4": 3}  # f4 (W4b): quantize-once packed gather for sparse convs
 
 
 def load_gather_fp4(cache=CACHE):
@@ -217,6 +217,7 @@ def sparse_forward(self, source):
 # The F3 glue as timed in experiments/phase_b/2026-11-20-fused-e2e-f3 (fused_e2e --f3), by the cell's precision:
 # FP4 cells -> F3 packer + epilogue; FP16 cells (matched FP16*) -> one-pass FP16 gather + epilogue.
 F3_GLUE = {"fp4": ("f3", True, False), "fp16": (None, True, True)}
+F4_GLUE = {"fp4": ("f4", True, False), "fp16": (None, True, True)}  # W4b: byte-identical to F3 operands
 
 
 def configure_f3(precision):
@@ -237,7 +238,7 @@ def configure(packer=None, epilogue=False, fp16_gather=False):
         raise ValueError(packer)
     if (packer or epilogue or fp16_gather) and "gather" not in STATE:
         STATE["gather"] = load_gather_fp4()
-    if packer == "f3" and "cvt_checked" not in STATE:
+    if packer in ("f3", "f4") and "cvt_checked" not in STATE:
         mismatches, first = STATE["gather"].selftest_cvt()
         if mismatches:
             raise RuntimeError(f"hardware e2m1 conversion differs from cutlass on {mismatches} inputs (first {first:#x})")

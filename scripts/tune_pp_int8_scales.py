@@ -107,7 +107,7 @@ def main():
         dataset = pipeline.dataset
         scorer = nuscenes_scorer(cfg, frames, setup["manifest_path"])
         load = pipeline.load_training_frame
-        score = lambda preds: scorer(preds)["map"]
+        score = lambda preds: scorer(preds)["map"] if any(len(p["score"]) for p in preds) else 0.0  # no boxes: 0 mAP
     raws = [load(f) for f in frames]  # disk I/O once
 
     def evaluate():

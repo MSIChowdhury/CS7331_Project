@@ -1825,6 +1825,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — W4b revised and pre-declared (step A, byte-identical).** Reading the gather geometry showed sparse
+  operands are offset-major with channels innermost, so for c % 16 == 0 each 16-value block is 16 channels of one
+  source row: quantizing each source row once and gathering packed blocks gives the same bytes as F3 with no
+  numerics change (dense 3x3 convolutions order K as (channel, kh, kw) and need a K reorder, which changes numerics;
+  that is step B, declared separately if pursued). Step A: packer "f4" (`nvfp4_gather.cu` quantize_rows_f4 +
+  gather_packed_f4; other modes fall back to F3). Claims: W4b-0: FP4 operands (values and scales) byte-identical to
+  F3 on every gathered layer of 5 sweep frames per config, and detections bitwise identical to the pinned path
+  (fused_e2e check --packer f4 --epilogue). W4b-1: SECOND FP4 data-prep kernel time per frame falls >= 50% vs F3
+  (kernel profile). W4b-3: SECOND FP4 backbone faster than F3 FP4 (paired 95% CI below 0, 50 sweep frames).
+
 - **2026-11-21 — W4c pre-declared: FP4 linears inside the production DSVT FP16 path.** Production DSVT FP16 (native
   explicit-projection PyTorch path, fixed-order encoder) with its 64 weighted linears (32 attention projections, 16
   FFN, 16 position embedding) replaced by the frozen FP4 operators of the registered DSVT FP4 lowered family (same

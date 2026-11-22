@@ -25,8 +25,13 @@ VARIANTS = {"fp16": ("fp16", ()), "int8": ("int8", ()), "int8_fp16_block0": ("in
             "int8_fp16_blocks012": ("int8", (0, 1, 2))}
 
 
-def build(setup_path, setup, base, fp16_blocks):
+def build(setup_path, setup, base, fp16_blocks, tuned=None):
     pipeline = pointpillars_gemm_from_setup(setup_path, base)
+    for name, path in (tuned or {}).items():  # W3b: engines chosen by scripts/tune_pp_int8_scales.py
+        if name == "downsample":
+            pipeline.model.backbone_2d.downsample = TensorRTBackbone(Path(path))
+        else:
+            pipeline.model.backbone_2d.engines[int(name[-1])] = TensorRTBackbone(Path(path))
     for i in fp16_blocks:
         entry = setup["blocks"][i]["engines"]["fp16"]
         if sha256(Path(entry["engine_path"])) != entry["engine_sha256"]:
@@ -39,9 +44,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--setup", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS))
+    p.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS) + ["int8_tuned"])
     p.add_argument("--limit", type=int, help="smoke test only: first N validation frames")
+    p.add_argument("--tuned", type=Path, help="W3b search.json: adds variant int8_tuned with its chosen engines")
     args = p.parse_args()
+    tuned = None
+    if args.tuned:
+        tuned = json.loads(args.tuned.read_text())["chosen_engines"]
+        VARIANTS["int8_tuned"] = ("int8", ())
+        args.variants = [v for v in args.variants if v in ("fp16", "int8")] + ["int8_tuned"]
     args.output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     setup = json.loads(args.setup.read_text())
@@ -61,7 +72,7 @@ def main():
         if time.monotonic() - started > 3.8 * 3600:
             raise TimeoutError("Stopped before four hours")
         base, blocks = VARIANTS[name]
-        pipeline = build(args.setup, setup, base, blocks)
+        pipeline = build(args.setup, setup, base, blocks, tuned if name == "int8_tuned" else None)
         if dataset is None:
             if kitti:
                 from pcdet.datasets.kitti.kitti_dataset import KittiDataset
