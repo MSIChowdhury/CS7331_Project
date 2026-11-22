@@ -1825,6 +1825,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-21 — W4c pre-declared: FP4 linears inside the production DSVT FP16 path.** Production DSVT FP16 (native
+  explicit-projection PyTorch path, fixed-order encoder) with its 64 weighted linears (32 attention projections, 16
+  FFN, 16 position embedding) replaced by the frozen FP4 operators of the registered DSVT FP4 lowered family (same
+  packed weights and training-calibrated activation ranges) on the F3 glue; everything else (LayerNorm, attention
+  core, 2D BEV convolutions on cuDNN, head) stays production FP16. `scripts/dsvt_production_fp4.py`.
+  W4c-1: frame faster than production FP16 on the 200 sweep frames (paired 95% bootstrap CI of the per-frame wall
+  difference below 0; Phase B method, shuffled order, 10 warmups, 100 repeats, core 2).
+  W4c-2: full-validation Car moderate AP_R11 within 2.0 points of production FP16 (both measured in the same run).
+  Predicted from W4a: backbone saving ~2-4 ms if the dense-row quantization costs <= 1.5 ms per frame.
+
 - **2026-11-21 — W4a measured: FP4 data prep is the whole gap to production; both gates pass.** Backbone wall
   production FP16 vs fused FP4: 1.65/2.60, 5.21/6.43, 1.12/2.46, 20.18/24.66 ms (PP KITTI, SECOND, PP nuScenes, DSVT);
   FP4 data prep 0.99/2.03/1.22/5.96 ms; FP4 GEMMs ~2x faster than production GEMM/conv. W4b and W4c go ahead.
