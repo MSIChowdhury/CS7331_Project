@@ -43,8 +43,27 @@ def equalization(config, h, entry):
     return eq.load_factors(path)
 
 
-def install(config, h, entry, equalize, blocks=None):
-    return ic.install(h.model, equalization=equalization(config, h, entry) if equalize else None, blocks=blocks)
+def bias_correction(config, h, entry):
+    """A5 biases (registered 2026-11-23): cached JSON or computed now on the FP4 family's frozen calibration frames."""
+    from src.pipeline import implicit_biascorr as bc
+    path = Path(__file__).parent / "equalization" / f"{config}-bias.json"
+    if not path.exists():
+        ids = entry["precision"]["fp4"]["calibration"]["ids"]
+        load = h.wrapper.load_calibration_frame if hasattr(h.wrapper, "load_calibration_frame") else h.load_frame
+        eqz = equalization(config, h, entry); fu.configure_f3("fp4")
+        biases, shifts = bc.correct(h, ids, load, eqz)
+        bc.save(path, biases, shifts, ids)
+        ic.remove(h.model)
+    return bc.load_biases(path)
+
+
+def install(config, h, entry, equalize, blocks=None, bias_correct=False):
+    biases = bias_correction(config, h, entry) if bias_correct else None
+    swapped = ic.install(h.model, equalization=equalization(config, h, entry) if equalize or bias_correct else None, blocks=blocks)
+    if biases is not None:
+        from src.pipeline import implicit_biascorr as bc
+        bc.apply(h.model, biases)
+    return swapped
 
 
 def fp4_harness(config):
@@ -99,7 +118,7 @@ def accuracy(args):
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     args.output.mkdir(parents=True, exist_ok=False)
     spec, entry, root, h, _ = fp4_harness(args.config)
-    swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None)
+    swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None, args.bias_correct)
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -130,7 +149,7 @@ def accuracy(args):
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
     record = {"kind": "implicit_fp4_accuracy", "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
-              "equalized": args.equalize, "blocks": args.blocks,
+              "equalized": args.equalize or args.bias_correct, "bias_corrected": args.bias_correct, "blocks": args.blocks,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}
     if kitti:
@@ -212,6 +231,7 @@ if __name__ == "__main__":
     a = sub.add_parser("accuracy"); a.add_argument("--output", type=Path, required=True)
     a.add_argument("--config", choices=fe.CONFIGS, required=True); a.add_argument("--limit", type=int)
     a.add_argument("--blocks", type=int, nargs="+", help="diagnostic: swap only these backbone_2d blocks")
+    a.add_argument("--bias-correct", action="store_true", help="A5 bias correction on top of A4 (registered 2026-11-23)")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
     for s in (c, a, m):

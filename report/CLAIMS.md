@@ -131,3 +131,5 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | Zeroed nonzero activations, channel blocks vs pinned | 2-3.6x (6.5-27.5% vs 3-7.6%) | STATUS 2026-11-22 (`diag_recipe.py`) |
 | B1 selective tier | vs FP16* -0.025 to -0.19 ms; vs FP4 +0.39 to +5.18 ms; falsified | `experiments/phase_b/2026-11-22-selective-fp4/README.md` |
 | C1 hindsight headroom | 0.02-1.33% over 11 cells, below NMS share; DSVT FP4 1.33% [0.88, 1.67], NMS 1.5% | `experiments/phase_c/2026-11-22-headroom-bound/bound.txt` |
+| A5 bias correction accuracy | PP KITTI 75.60; SECOND 72.88; DSVT 75.45; nuScenes 33.30 mAP | `experiments/phase_b/2026-11-22-implicit-conv/accuracy-biascorr/` |
+| Implicit FP4 / production FP16 energy | 0.88 [0.87,0.90], 1.00 [0.97,1.03], 0.98 [0.95,1.02], 0.72 [0.71,0.74] | `experiments/phase_b/2026-11-22-implicit-conv/energy/summary.json` |

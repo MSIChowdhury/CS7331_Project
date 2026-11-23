@@ -1825,6 +1825,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — A5 and implicit energy scored; report updated (not submitted).** A5 HOLDS as registered: bias
+  correction brings PP KITTI to 75.60 (pinned FP4 76.38) and SECOND to 72.88 (72.85). It does not transfer: DSVT
+  75.45 (A4 76.79), PP nuScenes 33.30 mAP / 51.68 NDS (A4 38.35). No single recipe is within 1 point on all 4; the
+  per-config choice (A4 for DSVT/nuScenes, A5 for the KITTI CNNs) was not registered and the paper says so.
+  Energy vs production FP16 (50 frames): 0.88 / 1.00 / 0.98 / 0.72 (PP KITTI / SECOND / PP nuScenes / DSVT);
+  expectation (DSVT below 1) holds. Report: Section 5.8, abstract, energy, discussion, conclusion and limitations
+  updated; shared-GPU sentence, NMS-threshold aside and energy power detail cut to keep the body on 10 pages.
+  `experiments/phase_b/2026-11-22-implicit-conv/README.md`.
+
+
 - **2026-11-23 — Implicit FP4 energy registered (descriptive, before measuring).** GPU+CPU energy per frame of
   implicit FP4 (A5 biases; same kernels as A4) vs production FP16, same day, 50 sweep frames per config, study
   method (N=200 NVML+RAPL window, idle subtracted, 10 warmups, shuffled order, core 2), ratio of means with 95% frame

@@ -83,7 +83,7 @@ def chain_spec(block):
     return convs
 
 
-def chain_forward(self, x, reference=False, compare=None):
+def chain_forward(self, x, reference=False, compare=None, taps=None):
     """The block's output (FP32 NCHW) from one quantize pass and one implicit conv per layer.
     reference=True computes the same recipe with dequantized operands and F.conv2d (test oracle)."""
     ext = load()
@@ -100,6 +100,10 @@ def chain_forward(self, x, reference=False, compare=None):
             xa = dequantize(bits, scales, layer["ag"]).reshape(n, h, w, c).permute(0, 3, 1, 2)
             wa = dequantize(*layer["w"], layer["wg"]).reshape(cout, 3, 3, c).permute(0, 3, 1, 2)
             y = torch.nn.functional.conv2d(xa, wa, stride=s, padding=p).bfloat16().float()
+            if taps is not None:  # A5: pre-ReLU per-channel sum and count
+                pre = y if layer["bias"].numel() == 0 else y + layer["bias"][None, :, None, None]
+                acc = taps.setdefault(i, [torch.zeros(cout, device=y.device, dtype=torch.float64), 0])
+                acc[0] += pre.double().sum((0, 2, 3)); acc[1] += pre.numel() // cout
             y = torch.relu(y if layer["bias"].numel() == 0 else y + layer["bias"][None, :, None, None])
             out = y.contiguous()
             if not last:
@@ -122,10 +126,11 @@ def chain_forward(self, x, reference=False, compare=None):
     return out
 
 
-def install(model, reference=False, compare=None, equalization=None, blocks=None):
+def install(model, reference=False, compare=None, equalization=None, blocks=None, taps=None):
     """Swap every eligible backbone_2d block to the implicit chain; returns the number of blocks swapped.
     compare: a list that receives per-layer teacher-forced checks against the reference (test only).
-    equalization: (act_amax, s) from implicit_equalize ({block: {layer: tensor}}), or None."""
+    equalization: (act_amax, s) from implicit_equalize ({block: {layer: tensor}}), or None.
+    taps: {block: {}} receiving pre-ReLU channel sums per layer (reference mode only; A5 bias correction)."""
     import types
     swapped = 0
     for b, block in enumerate(model.backbone_2d.blocks):
@@ -149,7 +154,8 @@ def install(model, reference=False, compare=None, equalization=None, blocks=None
                     layer.update(ag=float((amax / factor).max()) / 2688.0, wg=wg, inv_s=(1.0 / factor).contiguous(),
                                  w=pack_weight(op, op.k // 9, 3, 3, factor, wg))
                 block._bmq_chain.append(layer)
-        block.forward = types.MethodType(lambda self, x, r=reference, c=compare: chain_forward(self, x, r, c), block)
+        t = None if taps is None else taps.setdefault(b, {})
+        block.forward = types.MethodType(lambda self, x, r=reference, c=compare, t=t: chain_forward(self, x, r, c, t), block)
         swapped += 1
     return swapped
 

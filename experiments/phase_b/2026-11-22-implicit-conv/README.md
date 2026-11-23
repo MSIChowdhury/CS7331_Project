@@ -12,6 +12,7 @@ equalization (A4): `src/pipeline/implicit_equalize.py`.
 | A2: fused FP4 backbone beats production FP16 end to end (CI < 0) on >= 1 config | HOLDS on 3/4 | `measure/summary.json` |
 | A3: dominant stage unchanged | HOLDS 4/4 | derived below |
 | A4: equalized implicit FP4 within 1.0 point of pinned FP4 | holds DSVT, PP nuScenes; FAILS PP KITTI, SECOND | `accuracy/`, `accuracy-unequalized/` |
+| A5: + bias correction, PP KITTI and SECOND within 1.0 point of pinned FP4 | HOLDS (-0.78, +0.03); lowers DSVT -1.34 and nuScenes -5.05 mAP vs A4 | `accuracy-biascorr/` |
 
 A2 (100 sweep frames, frame ms, mean of per-frame wall medians; backbone = full - backbone-ablated):
 
@@ -42,3 +43,32 @@ nonzero activations than the pinned (c, kh, kw) blocks; the loss is non-additive
 <= 1.1 points, all three -5.0) and not clipping (0 elements clipped). Equalization helps DSVT/nuScenes, not these two.
 So the measured trade-off: DSVT FP4 is 16% faster than production FP16 at 76.79 vs 77.26 FP16* AP; on PP KITTI and
 SECOND the latency win costs 3.6-5.0 points against the pinned FP4 recipe.
+
+## A5: bias correction (registered 2026-11-23, before measuring)
+
+Empirical bias correction (Nagel et al. 2019, Sec. 4.2) on top of A4: per chain conv in forward order, bias +=
+pinned-FP4 minus implicit mean pre-ReLU output per channel, over the FP4 family's 100 frozen calibration frames
+(`src/pipeline/implicit_biascorr.py`; biases cached in `equalization/<config>-bias.json`, log lines give the relative
+shift per layer, 2-36% on PP KITTI). Kernels unchanged, so latency is unchanged. Full validation (`accuracy-biascorr/`):
+
+| Config | Pinned FP4 | A4 (equalized) | A5 (equalized + bias corr.) | A5 vs pinned |
+|---|---|---|---|---|
+| PP KITTI | 76.38 | 71.35 | 75.60 | -0.78 |
+| SECOND | 72.85 | 69.26 | 72.88 | +0.03 |
+| DSVT | 75.67 | 76.79 | 75.45 | -0.22 |
+| PP nuScenes | 39.24 / 54.75 | 38.35 / 54.31 | 33.30 / 51.68 | -5.94 mAP |
+
+A5 HOLDS as registered (PP KITTI and SECOND within 1.0 point of pinned FP4). It does not transfer: it lowers DSVT by
+1.34 and PP nuScenes by 5.05 mAP against A4. Matching the pinned path's channel means pulls DSVT down to the pinned
+recipe; on nuScenes (10-sweep pillars, different statistics) a mean shift is not the error. No single recipe is
+within 1 point of pinned FP4 on all four configs; choosing A4 or A5 per config was not registered and is reported as
+such, not as a held claim.
+
+## Energy vs production FP16 (descriptive, registered 2026-11-23 before measuring)
+
+`energy.py`, 50 sweep frames, GPU+CPU idle-subtracted energy per frame, ratio of means [95% frame bootstrap]
+(`energy/summary.json`): PP KITTI 0.88 [0.87, 0.90], SECOND 1.00 [0.97, 1.03], PP nuScenes 0.98 [0.95, 1.02],
+DSVT 0.72 [0.71, 0.74] (1521 -> 1099 mJ). The stated expectation (below 1 on DSVT) holds. Caveat: the window-derived
+latency ratio is 0.95 on all four, including PP nuScenes where the paired wall-median A2 measurement is a tie; the
+energy window's mean per-iteration time includes per-call synchronization and is not used as a latency result. Idle
+GPU power read 69-73 W at meter start (GPU still at boost after model load), the study method's known idle bias.
