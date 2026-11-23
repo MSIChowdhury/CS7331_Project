@@ -1825,6 +1825,22 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — A results so far; A4 registered (accuracy fix) before its measurement.**
+  A1 HOLDS: implicit FP4 conv (quantize-on-store) faster than cuDNN FP16 NHWC on 20/20 backbone shapes (16/16 with
+  width >= 128), 1.31-2.24x (`experiments/phase_b/2026-11-22-implicit-conv/bench.json`). Correctness: quantizer bytes
+  identical to the pinned packer; every conv in the 4 pipelines within one BF16 ulp of its reference on >= 99.99% of
+  elements, teacher-forced (`e2e-check/`; first gate run failed on whole-chain compounding, second on a TF32 reference).
+  Accuracy of the channels-innermost recipe is worse (full val): PP KITTI Car AP_R11 71.35 vs pinned FP4 76.38; SECOND
+  69.51 vs 72.85. Diagnosis (`diag_recipe.py`): per-layer relative error equals the pinned recipe's, but 16 channels
+  sharing one scale zero 2-3.6x more nonzero activations (6.5-27.5% vs 3-7.6%; outlier channels set the scale), a
+  shrinkage that compounds through the ReLU chain (PP block 2 output mean 0.09 vs 0.14-0.15).
+  A4 (registered now): with per-input-channel equalization (Nagel et al. 2019 DFQ / SmoothQuant style, cited, not new):
+  s_c = sqrt(act_amax_c / w_amax_c), act_amax_c from the FP4 family's own 100 frozen training-split calibration frames;
+  activations quantized as x_c / s_c (one multiply in the quantize step), weights packed as w_c * s_c, global scales
+  recomputed from the equalized ranges; mathematically the same conv. Claim: implicit FP4 within 1.0 point of the
+  pinned FP4 recipe on each config (KITTI Car AP_R11 moderate; nuScenes mAP). If it fails, the paper reports the
+  latency/accuracy trade-off as measured.
+
 - **2026-11-22 — B0: FP4-selective layer sets fixed before any B timing; B measurement order registered.**
   The committed break-even model (`scripts/fp4_breakeven_model.py`, fitted as `predict` fits it) applied to every
   observed GEMM shape (`experiments/phase_b/2026-11-22-selective-fp4/selection.json`) selects one layer per backbone:
