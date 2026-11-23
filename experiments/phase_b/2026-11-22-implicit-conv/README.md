@@ -72,3 +72,11 @@ DSVT 0.72 [0.71, 0.74] (1521 -> 1099 mJ). The stated expectation (below 1 on DSV
 latency ratio is 0.95 on all four, including PP nuScenes where the paired wall-median A2 measurement is a tie; the
 energy window's mean per-iteration time includes per-call synchronization and is not used as a latency result. Idle
 GPU power read 69-73 W at meter start (GPU still at boost after model load), the study method's known idle bias.
+
+## A6: validation-free recipe choice (registered 2026-11-23; A4/A5 accuracies already known, disclosed)
+
+`select_recipe.py` (`select_recipe.json`; first run `select_recipe-run1.txt` ran out of GPU memory on DSVT, rerun
+with references on the CPU in `select_recipe-dsvt.txt`). Relative MSE of the backbone output vs matched FP16* on
+50 controller_train frames, A4 / A5: PP KITTI 0.497 / 0.593 -> A4 (wrong: A4 71.35, A5 75.60); SECOND 0.414 / 0.277
+-> A5 (right); PP nuScenes 0.791 / 0.808 -> A4 (right); DSVT 0.312 / 0.407 -> A4 (right). A6 FAILS: feature error
+against FP16* does not rank the recipes by detection accuracy on PP KITTI. No validation-free single recipe found.

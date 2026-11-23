@@ -517,8 +517,9 @@ at 71.35 and SECOND at 69.26, failing our declared bar of 1 point. Since the los
 channel means, we then declared empirical bias correction~\cite{dfq}, which adds to each bias the mean output
 difference from the original FP4 path on the calibration frames, layer by layer. It brought PointPillars/KITTI to
 75.60 and SECOND to 72.88, within 0.78 points of the original recipe, but lowered DSVT to 75.45 and nuScenes to
-33.30 mAP. No single recipe kept all 4 within 1 point; equalization alone suits DSVT and nuScenes, and bias correction
-the two CNN backbones on KITTI, a per-configuration choice we did not declare in advance.
+33.30 mAP. No single recipe kept all 4 within 1 point. Equalization alone suits DSVT and nuScenes and bias correction the KITTI
+CNNs, but a declared rule that picks the recipe closer to \fpstar\ on 50 training frames chose wrongly on
+PointPillars/KITTI, so this choice still needs validation data.
 % Sources: experiments/phase_b/2026-11-22-implicit-conv/{README.md,accuracy-unequalized,accuracy,accuracy-biascorr}/.
 
 A declared FP4-selective tier, with FP4 only on the one upsampling layer per backbone that the width model selects,

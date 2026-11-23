@@ -1825,6 +1825,12 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — A6 FAILS.** The registered rule (lower backbone-output relative MSE vs FP16* on 50 controller_train
+  frames) picks A4 on PP KITTI (0.497 vs 0.593), the worse recipe there (71.35 vs 75.60); right on the other three.
+  So no validation-free single implicit FP4 recipe is within 1 point of pinned FP4 on all 4 configs. Paper sentence
+  updated. Remaining routes need Sameer: quantization-aware fine-tuning (>4 h). B1 stays falsified as registered.
+
+
 - **2026-11-23 — A6 registered: a validation-free rule to choose between the A4 and A5 recipes per config.**
   Disclosure: the full-validation accuracies of A4 and A5 are already known (A4 better on DSVT/nuScenes, A5 on the
   KITTI CNNs), so this tests whether the choice can be made without validation data, not a new accuracy result.
