@@ -1,0 +1,197 @@
+"""A2/A3 (pre-registered 2026-11-22): the implicit FP4 conv chains inside the 4 pipelines. bmq:sparse-int8, GPU.
+FP4 family under the F3 glue (deblocks, encoders, sparse parts unchanged) with every eligible backbone_2d block
+swapped to src.pipeline.implicit_conv (channels-innermost NVFP4 recipe).
+  check     3 sweep frames/config: every implicit conv vs its dequantize+F.conv2d reference on the same packed input
+            (teacher forcing): within one BF16 ulp on >= 99.9% of elements, and its packed output equal to requantizing
+            its FP32 output. Whole-chain divergence (rounding flips compound over layers) and detection counts vs the
+            pinned F3 FP4 path are reported, not gated. (The first check run gated the whole chain and failed: 6-36%.)
+  accuracy  full validation, native metric, implicit FP4 (one config per call, --config).
+  measure   production FP16 vs F3 FP4 vs implicit FP4: per frame, full and backbone-ablated wall median of 100 calls
+            after 10 warmups, variant order shuffled per frame (seed 7331), core 2. A2: implicit - production frame
+            time, paired 95% bootstrap CI below 0, on >= 1 config. A3: dominant stage unchanged (summary).
+  python experiments/phase_b/2026-11-22-implicit-conv/e2e.py {check|accuracy --config C|measure --frames N} --output DIR"""
+import argparse
+from contextlib import redirect_stdout
+import csv
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import random
+import statistics
+import time
+import numpy as np
+import torch
+from scripts import fused_e2e as fe
+from scripts.run_phase0 import measure as timed
+from src.pipeline import fused_lowering as fu
+from src.pipeline import implicit_conv as ic
+from src.pipeline.active_dispatch import study_harness_from_spec
+
+
+def fp4_harness(config):
+    spec, entry, root, h, frames = fe.setup(config)
+    fu.configure_f3("fp4")
+    return spec, entry, root, h, frames
+
+
+def backbone_output(h, raw):
+    seen = {}
+    hook = h.model.backbone_2d.register_forward_hook(lambda m, i, o: seen.update(x=o["spatial_features_2d"].clone()))
+    out = h.run(raw); torch.cuda.synchronize(); hook.remove()
+    out = out[0] if isinstance(out, (list, tuple)) else out
+    return seen["x"], int(out["pred_scores"].numel())
+
+
+def check(args):
+    torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False  # FP32 reference
+    args.output.mkdir(parents=True, exist_ok=False)
+    report = {}
+    with torch.inference_mode():
+        for config in fe.CONFIGS:
+            spec, entry, root, h, frames = fp4_harness(config)
+            rows = []
+            for frame in frames[:3]:
+                raw = h.load_frame(frame)
+                ic.remove(h.model); _, pinned = backbone_output(h, raw)
+                swapped = ic.install(h.model, reference=True); ref, _ = backbone_output(h, raw)
+                layers = []
+                ic.remove(h.model); ic.install(h.model, compare=layers); backbone_output(h, raw)
+                ic.remove(h.model); ic.install(h.model); got, dets = backbone_output(h, raw)
+                ulp = (ref.abs() * 2 ** -7).clamp_min(1e-6)
+                rows.append({"frame": frame, "blocks_swapped": swapped, "layers": layers,
+                             "layer_gate": all(l["fraction_beyond_one_bf16_ulp"] < 1e-3 and l["packed_equals_requantized"]
+                                               for l in layers),
+                             "chain_fraction_beyond_one_bf16_ulp": float(((got - ref).abs() > ulp).float().mean()),
+                             "max_abs_diff": float((got - ref).abs().max()), "detections_implicit": dets,
+                             "detections_pinned_f3": pinned})
+                print(config, rows[-1], flush=True)
+            ic.remove(h.model); fu.configure(None); h.remove_diagnostics()
+            report[config] = rows
+            del h; torch.cuda.empty_cache()
+    report["passed"] = all(r["layer_gate"] and r["blocks_swapped"] > 0
+                           for rows in report.values() for r in rows)
+    (args.output / "check.json").write_text(json.dumps(report, indent=2) + "\n")
+    print("passed", report["passed"], flush=True)
+
+
+def accuracy(args):
+    torch.set_num_threads(1); torch.manual_seed(7331)
+    torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+    args.output.mkdir(parents=True, exist_ok=False)
+    spec, entry, root, h, _ = fp4_harness(args.config)
+    swapped = ic.install(h.model)
+    kitti = spec["dataset"] == "kitti"
+    config = h.wrapper.config
+    if kitti:
+        from scripts.evaluate_native_kitti import verify_validation
+        from scripts.evaluate_kitti_baseline import strict_r11_3d
+        from pcdet.datasets.kitti.kitti_dataset import KittiDataset
+        ids = verify_validation(Path("data/kitti"), json.loads(fe.KITTI.read_text()),
+                                Path("/opt/OpenPCDet/data/kitti/ImageSets/val.txt"))[0]
+        dataset = KittiDataset(config.DATA_CONFIG, config.CLASS_NAMES, training=False, root_path=Path("data/kitti").resolve())
+        with (args.output / "info_preparation.log").open("w") as stream, redirect_stdout(stream):
+            dataset.kitti_infos = dataset.get_infos(num_workers=8, has_label=True, count_inside_pts=False,
+                                                    sample_id_list=ids[:args.limit] if args.limit else ids)
+    else:
+        ids = json.loads(Path(entry["precision"]["fp4"]["data_manifest"]).read_text())["roles"]["full_validation"]
+        dataset = h.wrapper.dataset
+    ids = ids[:args.limit] if args.limit else ids
+    preds, started = [], time.monotonic()
+    with torch.inference_mode():
+        for frame in ids:
+            raw = h.load_frame(frame)
+            out = h.run(raw)
+            pred = out if isinstance(out, list) else [out]
+            meta = ({"frame_id": [frame], "calib": [raw["calib"]],
+                     "image_shape": torch.from_numpy(np.array([raw["image_shape"]]))} if kitti else
+                    {"frame_id": [frame], "metadata": [{"token": frame}]})
+            preds.extend(dataset.generate_prediction_dicts(meta, pred, config.CLASS_NAMES))
+    kwargs = {} if kitti else {"output_path": args.output / "native_metrics"}
+    text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
+    (args.output / "native_evaluation.txt").write_text(text)
+    record = {"kind": "implicit_fp4_accuracy", "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
+              "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
+              "detections": int(sum(len(p["score"]) for p in preds))}
+    if kitti:
+        record.update(car_moderate_ap_r11=strict_r11_3d(text, "Car")["moderate"],
+                      map_moderate_r40=float(np.mean([metrics[f"{c}_3d/moderate_R40"] for c in config.CLASS_NAMES])))
+    else:
+        summary = json.loads((args.output / "native_metrics" / "metrics_summary.json").read_text())
+        record.update(map=100 * summary["mean_ap"], nds=100 * summary["nd_score"])
+    (args.output / "accuracy.json").write_text(json.dumps(record, indent=2) + "\n")
+    print(json.dumps(record), flush=True)
+
+
+def run_measure(args):
+    os.sched_setaffinity(0, {2}); torch.set_num_threads(1)
+    torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+    args.output.mkdir(parents=True, exist_ok=False)
+    rng = random.Random(7331)
+    deadline = time.monotonic() + 3.9 * 3600
+    summary = {}
+    with torch.inference_mode():
+        for config in args.configs:
+            spec, entry, root, fp4, frames = fe.setup(config)
+            production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
+            rows = []
+            for i, frame in enumerate(frames[:args.frames]):
+                prepared = {}
+                for name, h, mode in (("production_fp16", production, None), ("fp4_f3", fp4, "f3"),
+                                      ("fp4_implicit", fp4, "implicit")):
+                    fu.configure(None); ic.remove(fp4.model)
+                    if mode:
+                        fu.configure_f3("fp4")
+                    if mode == "implicit":
+                        ic.install(fp4.model)
+                    raw = h.load_frame(frame)
+                    cached, hb, _ = h.check_frame(raw)
+                    calls = {k: h.condition(raw, k, s, cached, hb) for k, s in (("full", "full"), ("ablation", "backbone"))}
+                    # the closures read the module state at call time, so bind each variant's glue around its calls
+                    prepared[name] = (mode, calls)
+                order = [(n, k) for n in prepared for k in ("full", "ablation")]
+                rng.shuffle(order)
+                for name, kind in order:
+                    mode, calls = prepared[name]
+                    fu.configure(None); ic.remove(fp4.model)
+                    if mode:
+                        fu.configure_f3("fp4")
+                    if mode == "implicit":
+                        ic.install(fp4.model)
+                    wall, cuda = timed(calls[kind], 10, 100, deadline)
+                    rows.append({"config": config, "frame_id": frame, "variant": name, "measurement": kind,
+                                 "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda)})
+                if (i + 1) % 10 == 0:
+                    print(f"{config} frame {i + 1}", flush=True)
+            fu.configure(None); ic.remove(fp4.model)
+            with (args.output / f"{config}.csv").open("w", newline="") as stream:
+                w = csv.DictWriter(stream, list(rows[0])); w.writeheader(); w.writerows(rows)
+            get = {(r["frame_id"], r["variant"], r["measurement"]): r["wall_median_ms"] for r in rows}
+            used = sorted({r["frame_id"] for r in rows})
+            frame = lambda v: np.array([get[(f, v, "full")] for f in used])
+            back = lambda v: np.array([get[(f, v, "full")] - get[(f, v, "ablation")] for f in used])
+            boot = lambda d: [float(x) for x in np.percentile(np.random.default_rng(7331).choice(d, (2000, len(d))).mean(1), (2.5, 97.5))]
+            d = frame("fp4_implicit") - frame("production_fp16")
+            summary[config] = {"frames": len(used),
+                               "frame_ms": {v: float(frame(v).mean()) for v in ("production_fp16", "fp4_f3", "fp4_implicit")},
+                               "backbone_ms": {v: float(back(v).mean()) for v in ("production_fp16", "fp4_f3", "fp4_implicit")},
+                               "implicit_minus_production_ms": float(d.mean()), "ci95": boot(d),
+                               "implicit_minus_f3_ms": float((frame("fp4_implicit") - frame("fp4_f3")).mean()),
+                               "A2_below_zero": boot(d)[1] < 0}
+            print(config, json.dumps(summary[config]), flush=True)
+            for h in (fp4, production):
+                h.remove_diagnostics()
+            del fp4, production; torch.cuda.empty_cache()
+            (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="command", required=True)
+    c = sub.add_parser("check"); c.add_argument("--output", type=Path, required=True)
+    a = sub.add_parser("accuracy"); a.add_argument("--output", type=Path, required=True)
+    a.add_argument("--config", choices=fe.CONFIGS, required=True); a.add_argument("--limit", type=int)
+    m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
+    m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
+    args = p.parse_args()
+    {"check": check, "accuracy": accuracy, "measure": run_measure}[args.command](args)

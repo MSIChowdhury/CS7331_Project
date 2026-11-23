@@ -57,3 +57,87 @@ def pack_weight(op, cin, kh, kw):
 
 def geometry(n, h, w, c, cout, kh, kw, sh, sw, ph, pw, dh=1, dw=1):
     return [n, h, w, c, cout, kh, kw, sh, sw, ph, pw, dh, dw]
+
+
+def chain_spec(block):
+    """[(LoweredConv2d, stride, pad)] if block is ZeroPad2d + (FP4 LoweredConv2d, Identity, ReLU)*, else None."""
+    from src.pipeline.matrix_lowering import LoweredConv2d
+    mods = list(block)
+    if not mods or not isinstance(mods[0], torch.nn.ZeroPad2d) or len(set(mods[0].padding)) != 1 or (len(mods) - 1) % 3:
+        return None
+    convs, extra = [], mods[0].padding[0]
+    for i in range(1, len(mods), 3):
+        conv, bn, act = mods[i:i + 3]
+        if not (isinstance(conv, LoweredConv2d) and isinstance(bn, torch.nn.Identity) and isinstance(act, torch.nn.ReLU)):
+            return None
+        op = conv.op
+        if (op.precision != "fp4" or conv.kernel_size != (3, 3) or conv.dilation != (1, 1) or conv.stride[0] != conv.stride[1]
+                or conv.padding[0] != conv.padding[1] or (op.k // 9) % 64 or op.n % 64):
+            return None
+        convs.append((conv, conv.stride[0], conv.padding[0] + extra))
+        extra = 0
+    return convs
+
+
+def chain_forward(self, x, reference=False, compare=None):
+    """The block's output (FP32 NCHW) from one quantize pass and one implicit conv per layer.
+    reference=True computes the same recipe with dequantized operands and F.conv2d (test oracle)."""
+    ext = load()
+    x = x.float().contiguous()
+    n, c, h, w = x.shape
+    bits, scales = ext.quantize_nchw(x, self._bmq_chain[0]["ag"])
+    out = None
+    for i, layer in enumerate(self._bmq_chain):
+        last = i == len(self._bmq_chain) - 1
+        nxt = 0.0 if last else self._bmq_chain[i + 1]["ag"]
+        s, p, cout = layer["stride"], layer["pad"], layer["cout"]
+        if reference:
+            xa = dequantize(bits, scales, layer["ag"]).reshape(n, h, w, c).permute(0, 3, 1, 2)
+            wa = dequantize(*layer["w"], layer["wg"]).reshape(cout, 3, 3, c).permute(0, 3, 1, 2)
+            y = torch.nn.functional.conv2d(xa, wa, stride=s, padding=p).bfloat16().float()
+            y = torch.relu(y if layer["bias"].numel() == 0 else y + layer["bias"][None, :, None, None])
+            out = y.contiguous()
+            if not last:
+                bits, scales = ext.quantize_nchw(out, nxt)
+        else:
+            inputs = (bits, scales)
+            out, bits, scales = ext.conv(bits, scales, *layer["w"], layer["bias"],
+                                         geometry(n, h, w, c, cout, 3, 3, s, s, p, p), layer["ag"] * layer["wg"],
+                                         True, nxt, last or compare is not None)
+            if compare is not None:  # this layer alone, from the same packed input (teacher forcing)
+                xa = dequantize(*inputs, layer["ag"]).reshape(n, h, w, c).permute(0, 3, 1, 2)
+                wa = dequantize(*layer["w"], layer["wg"]).reshape(cout, 3, 3, c).permute(0, 3, 1, 2)
+                y = torch.nn.functional.conv2d(xa, wa, stride=s, padding=p).bfloat16().float()
+                ref = torch.relu(y if layer["bias"].numel() == 0 else y + layer["bias"][None, :, None, None])
+                ulp = (ref.abs() * 2 ** -7).clamp_min(1e-6)
+                same = True if last else bool(torch.equal(ext.quantize_nchw(out.contiguous(), nxt)[0], bits))
+                compare.append({"layer": i, "fraction_beyond_one_bf16_ulp": float(((out - ref).abs() > ulp).float().mean()),
+                                "max_abs_diff": float((out - ref).abs().max()), "packed_equals_requantized": same})
+        h, w, c = (h + 2 * p - 3) // s + 1, (w + 2 * p - 3) // s + 1, cout
+    return out
+
+
+def install(model, reference=False, compare=None):
+    """Swap every eligible backbone_2d block to the implicit chain; returns the number of blocks swapped.
+    compare: a list that receives per-layer teacher-forced checks against the reference (test only)."""
+    import types
+    swapped = 0
+    for block in model.backbone_2d.blocks:
+        spec = chain_spec(block)
+        if spec is None:
+            continue
+        if not hasattr(block, "_bmq_chain"):
+            block._bmq_chain = []
+            for conv, s, p in spec:
+                op = conv.op
+                block._bmq_chain.append({"stride": s, "pad": p, "cout": op.n, "ag": float(op.activation_global),
+                                         "wg": float(op.weight_global), "w": pack_weight(op, op.k // 9, 3, 3),
+                                         "bias": op.bias if op.bias is not None else torch.empty(0, device=op.weight.device)})
+        block.forward = types.MethodType(lambda self, x, r=reference, c=compare: chain_forward(self, x, r, c), block)
+        swapped += 1
+    return swapped
+
+
+def remove(model):
+    for block in model.backbone_2d.blocks:
+        block.__dict__.pop("forward", None)
