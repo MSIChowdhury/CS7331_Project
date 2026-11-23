@@ -1825,6 +1825,18 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — A5 registered (before measuring): bias correction for the implicit FP4 CNN accuracy loss.**
+  Diagnosis says the loss is a compounding shrinkage of activations (PP block 2 output mean 0.09 vs 0.14), i.e. a
+  per-channel mean shift, which empirical bias correction (Nagel et al. ICCV 2019, Sec. 4.2; already cited) targets.
+  Method: on top of A4 equalization, for each chain conv in forward order, add to its bias the per-output-channel
+  mean difference of the pre-ReLU conv output, pinned FP4 path minus implicit path (implicit evaluated with its
+  dequantize + F.conv2d reference, which matches the kernel within one BF16 ulp, with all earlier corrections
+  applied), over the FP4 family's 100 frozen training-split calibration frames. No validation data used; bias only,
+  so the kernel and its latency are unchanged.
+  A5 holds if implicit FP4 is within 1.0 point of pinned FP4 on both PP KITTI and SECOND (Car AP_R11 moderate, full
+  val); DSVT and PP nuScenes are re-measured and reported. If it fails, the paper keeps the A4 trade-off as stated.
+
+
 - **2026-11-23 — Report rewritten around the implicit FP4 conv (D); PDF ready for Sameer's review, not submitted.**
   New title ("When NVFP4 Pays Off in LiDAR 3D Detection: Layer Width, Fused Code and an Implicit-GEMM Convolution on
   Blackwell GPUs"); abstract, contributions, RQ2, new Section 5.8 (design, A1-A3, accuracy trade-off with A4
