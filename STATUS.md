@@ -1825,6 +1825,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — B0: FP4-selective layer sets fixed before any B timing; B measurement order registered.**
+  The committed break-even model (`scripts/fp4_breakeven_model.py`, fitted as `predict` fits it) applied to every
+  observed GEMM shape (`experiments/phase_b/2026-11-22-selective-fp4/selection.json`) selects one layer per backbone:
+  the widest deblock GEMM (PP KITTI M3360 N2048 K256, pred. 1.20x; DSVT M35200 N1024 K256, 1.36x; SECOND M8800 N1024
+  K256, 1.10x) and none on PP nuScenes (its selective tier is FP16* itself, so B1 cannot hold there).
+  Tier = matched FP16* family + that one operator from the FP4 family, glue configure("f3", epilogue, fp16_gather).
+  Order: latency first (selective vs fused FP16* vs fused FP4, 100 sweep frames, PP KITTI/SECOND/DSVT); full-validation
+  accuracy only if B1's latency part holds on all 3 (it needs 3 of 4 and nuScenes cannot count). Expected before
+  measuring: a one-layer change moves the frame by well under 1%, so B1 is likely falsified; recorded so it is not
+  read as a post-hoc excuse.
+
 - **2026-11-22 — Sameer: "Implement all of these" (plan A/B/C); claims A1-A3 and B1 pre-registered; A0 and C1 done.**
   A0 (stack): TensorRT 10.9 FP4 Q/DQ Conv2d dequantizes to FP16 tactics (2026-10-04 feasibility review); CUTLASS 3.9.2
   has sm_120 NVFP4 block-scaled GEMM (`sm120_blockscaled_mma_tma`) but implicit-GEMM conv only for sm_90/sm_100;
