@@ -8,7 +8,11 @@ from src.pipeline import fused_lowering as fu, implicit_conv as ic
 from src.pipeline.active_dispatch import study_harness_from_spec
 
 torch.backends.cudnn.allow_tf32 = False; torch.backends.cuda.matmul.allow_tf32 = False
-spec, entry, root, fp4, frames = fe.setup("pointpillars_kitti")
+import os, sys
+CONFIG = sys.argv[1] if len(sys.argv) > 1 else "pointpillars_kitti"
+spec, entry, root, fp4, frames = fe.setup(CONFIG)
+from src.pipeline import implicit_equalize as eq
+EQ = eq.load_factors(f"experiments/phase_b/2026-11-22-implicit-conv/equalization/{CONFIG}.json") if os.environ.get("EQ") else None
 matched = next(b for b in matched_baselines(entry) if "fp4" in b["for"])
 fp16 = study_harness_from_spec(spec, "fp16", root, baseline_evidence(matched))
 
@@ -16,7 +20,7 @@ fp16 = study_harness_from_spec(spec, "fp16", root, baseline_evidence(matched))
 def capture(h, raw, glue, implicit=False):
     fu.configure(None); ic.remove(fp4.model)
     fu.configure_f3(glue)
-    if implicit: ic.install(fp4.model)
+    if implicit: ic.install(fp4.model, equalization=EQ)
     outs = {}
     hooks = [b.register_forward_hook(lambda m, a, o, i=i: outs.__setitem__(i, o.detach().float().clone()))
              for i, b in enumerate(h.model.backbone_2d.blocks)]

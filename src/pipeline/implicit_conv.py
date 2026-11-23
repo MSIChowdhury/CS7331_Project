@@ -122,7 +122,7 @@ def chain_forward(self, x, reference=False, compare=None):
     return out
 
 
-def install(model, reference=False, compare=None, equalization=None):
+def install(model, reference=False, compare=None, equalization=None, blocks=None):
     """Swap every eligible backbone_2d block to the implicit chain; returns the number of blocks swapped.
     compare: a list that receives per-layer teacher-forced checks against the reference (test only).
     equalization: (act_amax, s) from implicit_equalize ({block: {layer: tensor}}), or None."""
@@ -130,7 +130,7 @@ def install(model, reference=False, compare=None, equalization=None):
     swapped = 0
     for b, block in enumerate(model.backbone_2d.blocks):
         spec = chain_spec(block)
-        if spec is None:
+        if spec is None or (blocks is not None and b not in blocks):  # blocks: diagnostic subset
             continue
         key = equalization is not None
         if getattr(block, "_bmq_key", None) != key:

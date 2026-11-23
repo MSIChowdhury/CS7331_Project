@@ -43,8 +43,8 @@ def equalization(config, h, entry):
     return eq.load_factors(path)
 
 
-def install(config, h, entry, equalize):
-    return ic.install(h.model, equalization=equalization(config, h, entry) if equalize else None)
+def install(config, h, entry, equalize, blocks=None):
+    return ic.install(h.model, equalization=equalization(config, h, entry) if equalize else None, blocks=blocks)
 
 
 def fp4_harness(config):
@@ -99,7 +99,7 @@ def accuracy(args):
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     args.output.mkdir(parents=True, exist_ok=False)
     spec, entry, root, h, _ = fp4_harness(args.config)
-    swapped = install(args.config, h, entry, args.equalize)
+    swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None)
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -130,7 +130,7 @@ def accuracy(args):
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
     record = {"kind": "implicit_fp4_accuracy", "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
-              "equalized": args.equalize,
+              "equalized": args.equalize, "blocks": args.blocks,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}
     if kitti:
@@ -211,6 +211,7 @@ if __name__ == "__main__":
     c = sub.add_parser("check"); c.add_argument("--output", type=Path, required=True)
     a = sub.add_parser("accuracy"); a.add_argument("--output", type=Path, required=True)
     a.add_argument("--config", choices=fe.CONFIGS, required=True); a.add_argument("--limit", type=int)
+    a.add_argument("--blocks", type=int, nargs="+", help="diagnostic: swap only these backbone_2d blocks")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
     for s in (c, a, m):
