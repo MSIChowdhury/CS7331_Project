@@ -47,15 +47,15 @@ with torch.inference_mode():
         xh = x.half().to(memory_format=torch.channels_last); wh = wt.half().to(memory_format=torch.channels_last)
         bh = bias.half()
         ag, wg = float(x.abs().max()) / 2688, float(wt.abs().max()) / 2688
-        ab, asc = ext.quantize_nchw(x.contiguous(), ag)
+        ab, asc = ext.quantize_nchw(x.contiguous(), ag, torch.empty(0, device="cuda"))
         wb, wsc = ext.quantize_rows(wt.permute(0, 2, 3, 1).reshape(cout, -1).contiguous(), wg)
         geo = geometry(1, h, w, cin, cout, 3, 3, s, s, 1, 1)
         row = {"cin": cin, "h": h, "w": w, "cout": cout, "stride": s, "configs": sorted(set(configs)),
                "calls_per_frame": len(configs),
                "cudnn_fp16_ms": timed(lambda: F.conv2d(xh, wh, bh, stride=s, padding=1)),
-               "fp4_chain_ms": timed(lambda: ext.conv(ab, asc, wb, wsc, bias, geo, ag * wg, True, 0.02, False)),
-               "fp4_to_nchw_ms": timed(lambda: ext.conv(ab, asc, wb, wsc, bias, geo, ag * wg, True, 0.0, True)),
-               "quantize_nchw_ms": timed(lambda: ext.quantize_nchw(x.contiguous(), ag))}
+               "fp4_chain_ms": timed(lambda: ext.conv(ab, asc, wb, wsc, bias, geo, ag * wg, True, 0.02, False, torch.empty(0, device="cuda"))),
+               "fp4_to_nchw_ms": timed(lambda: ext.conv(ab, asc, wb, wsc, bias, geo, ag * wg, True, 0.0, True, torch.empty(0, device="cuda"))),
+               "quantize_nchw_ms": timed(lambda: ext.quantize_nchw(x.contiguous(), ag, torch.empty(0, device="cuda")))}
         row["speedup_chain"] = row["cudnn_fp16_ms"] / row["fp4_chain_ms"]
         flops = 2 * cin * 9 * cout * ((h - 1) // s + 1) * ((w - 1) // s + 1)
         row["fp4_chain_tflops"] = flops / row["fp4_chain_ms"] / 1e9

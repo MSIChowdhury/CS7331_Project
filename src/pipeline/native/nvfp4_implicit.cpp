@@ -9,9 +9,9 @@ struct ConvP {
   int relu;
 };
 int bmq_quantize_rows(const float*, int, int, float, uint8_t*, uint8_t*, cudaStream_t);
-int bmq_quantize_nchw(const float*, int, int, int, float, uint8_t*, uint8_t*, cudaStream_t);
+int bmq_quantize_nchw(const float*, int, int, int, float, const float*, uint8_t*, uint8_t*, cudaStream_t);
 int bmq_implicit_conv(const uint8_t*, const uint8_t*, const uint8_t*, const uint8_t*, const float*, ConvP, float*,
-                      uint8_t*, uint8_t*, cudaStream_t);
+                      uint8_t*, uint8_t*, const float*, cudaStream_t);
 
 static void check_f32(const torch::Tensor& x) {
   TORCH_CHECK(x.is_cuda() && x.scalar_type() == torch::kFloat32 && x.is_contiguous(), "Contiguous CUDA FP32 required");
@@ -30,7 +30,15 @@ std::vector<torch::Tensor> quantize_rows(torch::Tensor x, double global) {
 }
 
 // x [n, c, h, w] FP32 -> packed NHWC pixel rows (bits [n*h*w, c/2], scales [n*h*w, c/16]).
-std::vector<torch::Tensor> quantize_nchw(torch::Tensor x, double global) {
+static const float* optional_scale(const torch::Tensor& s, int64_t c) {  // empty -> no equalization
+  if (!s.numel()) return nullptr;
+  check_f32(s);
+  TORCH_CHECK(s.numel() == c, "Equalization vector size");
+  return s.data_ptr<float>();
+}
+
+// inv_s: empty or [c] FP32, multiplied into x before quantization (A4 equalization).
+std::vector<torch::Tensor> quantize_nchw(torch::Tensor x, double global, torch::Tensor inv_s) {
   check_f32(x);
   TORCH_CHECK(x.dim() == 4 && x.size(1) % 16 == 0 && global > 0, "NCHW with c % 16 == 0 and positive global required");
   c10::cuda::CUDAGuard guard(x.device());
@@ -38,7 +46,7 @@ std::vector<torch::Tensor> quantize_nchw(torch::Tensor x, double global) {
   auto opts = x.options().dtype(torch::kUInt8);
   auto bits = torch::empty({pix, x.size(1) / 2}, opts), scales = torch::empty({pix, x.size(1) / 16}, opts);
   TORCH_CHECK(bmq_quantize_nchw(x.data_ptr<float>(), x.size(0), x.size(1), x.size(2) * x.size(3), float(global),
-                                bits.data_ptr<uint8_t>(), scales.data_ptr<uint8_t>(),
+                                optional_scale(inv_s, x.size(1)), bits.data_ptr<uint8_t>(), scales.data_ptr<uint8_t>(),
                                 at::cuda::getCurrentCUDAStream()) == 0, "quantize_nchw failed");
   return {bits, scales};
 }
@@ -47,7 +55,7 @@ std::vector<torch::Tensor> quantize_nchw(torch::Tensor x, double global) {
 // order. Returns [FP32 NCHW output or empty, packed bits or empty, packed scales or empty].
 std::vector<torch::Tensor> conv(torch::Tensor abits, torch::Tensor ascales, torch::Tensor wbits, torch::Tensor wscales,
                                 torch::Tensor bias, std::vector<int64_t> geometry, double alpha, bool relu,
-                                double out_global, bool want_nchw) {
+                                double out_global, bool want_nchw, torch::Tensor out_inv_s) {
   TORCH_CHECK(geometry.size() == 13, "Geometry has 13 entries");
   ConvP p;
   p.n = geometry[0]; p.h = geometry[1]; p.w = geometry[2]; p.c = geometry[3]; p.cout = geometry[4];
@@ -75,7 +83,7 @@ std::vector<torch::Tensor> conv(torch::Tensor abits, torch::Tensor ascales, torc
   TORCH_CHECK(bmq_implicit_conv(abits.data_ptr<uint8_t>(), ascales.data_ptr<uint8_t>(), wbits.data_ptr<uint8_t>(),
                                 wscales.data_ptr<uint8_t>(), b, p, want_nchw ? out.data_ptr<float>() : nullptr,
                                 out_global > 0 ? obits.data_ptr<uint8_t>() : nullptr,
-                                out_global > 0 ? oscales.data_ptr<uint8_t>() : nullptr,
+                                out_global > 0 ? oscales.data_ptr<uint8_t>() : nullptr, optional_scale(out_inv_s, p.cout),
                                 at::cuda::getCurrentCUDAStream()) == 0, "implicit_conv failed");
   return {out, obits, oscales};
 }

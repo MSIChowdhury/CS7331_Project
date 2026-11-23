@@ -29,6 +29,24 @@ from src.pipeline import implicit_conv as ic
 from src.pipeline.active_dispatch import study_harness_from_spec
 
 
+def equalization(config, h, entry):
+    """A4 factors for this config: cached JSON (committed evidence) or calibrated now on the FP4 family's own frozen
+    training-split calibration frames, observed on the pinned F3 FP4 path."""
+    from src.pipeline import implicit_equalize as eq
+    path = Path(__file__).parent / "equalization" / f"{config}.json"
+    if not path.exists():
+        ids = entry["precision"]["fp4"]["calibration"]["ids"]
+        load = h.wrapper.load_calibration_frame if hasattr(h.wrapper, "load_calibration_frame") else h.load_frame
+        ic.remove(h.model); fu.configure_f3("fp4")
+        stats = eq.observe(h, ids, load)
+        eq.save(path, stats, eq.factors(h, stats), ids)
+    return eq.load_factors(path)
+
+
+def install(config, h, entry, equalize):
+    return ic.install(h.model, equalization=equalization(config, h, entry) if equalize else None)
+
+
 def fp4_harness(config):
     spec, entry, root, h, frames = fe.setup(config)
     fu.configure_f3("fp4")
@@ -54,10 +72,11 @@ def check(args):
             for frame in frames[:3]:
                 raw = h.load_frame(frame)
                 ic.remove(h.model); _, pinned = backbone_output(h, raw)
-                swapped = ic.install(h.model, reference=True); ref, _ = backbone_output(h, raw)
+                eqz = equalization(config, h, entry) if args.equalize else None
+                swapped = ic.install(h.model, reference=True, equalization=eqz); ref, _ = backbone_output(h, raw)
                 layers = []
-                ic.remove(h.model); ic.install(h.model, compare=layers); backbone_output(h, raw)
-                ic.remove(h.model); ic.install(h.model); got, dets = backbone_output(h, raw)
+                ic.remove(h.model); ic.install(h.model, compare=layers, equalization=eqz); backbone_output(h, raw)
+                ic.remove(h.model); ic.install(h.model, equalization=eqz); got, dets = backbone_output(h, raw)
                 ulp = (ref.abs() * 2 ** -7).clamp_min(1e-6)
                 rows.append({"frame": frame, "blocks_swapped": swapped, "layers": layers,
                              "layer_gate": all(l["fraction_beyond_one_bf16_ulp"] < 1e-3 and l["packed_equals_requantized"]
@@ -80,7 +99,7 @@ def accuracy(args):
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     args.output.mkdir(parents=True, exist_ok=False)
     spec, entry, root, h, _ = fp4_harness(args.config)
-    swapped = ic.install(h.model)
+    swapped = install(args.config, h, entry, args.equalize)
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -111,6 +130,7 @@ def accuracy(args):
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
     record = {"kind": "implicit_fp4_accuracy", "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
+              "equalized": args.equalize,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}
     if kitti:
@@ -143,7 +163,7 @@ def run_measure(args):
                     if mode:
                         fu.configure_f3("fp4")
                     if mode == "implicit":
-                        ic.install(fp4.model)
+                        install(config, fp4, entry, args.equalize)
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
                     calls = {k: h.condition(raw, k, s, cached, hb) for k, s in (("full", "full"), ("ablation", "backbone"))}
@@ -157,7 +177,7 @@ def run_measure(args):
                     if mode:
                         fu.configure_f3("fp4")
                     if mode == "implicit":
-                        ic.install(fp4.model)
+                        install(config, fp4, entry, args.equalize)
                     wall, cuda = timed(calls[kind], 10, 100, deadline)
                     rows.append({"config": config, "frame_id": frame, "variant": name, "measurement": kind,
                                  "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda)})
@@ -193,5 +213,7 @@ if __name__ == "__main__":
     a.add_argument("--config", choices=fe.CONFIGS, required=True); a.add_argument("--limit", type=int)
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
+    for s in (c, a, m):
+        s.add_argument("--equalize", action="store_true", help="A4 per-channel equalization (registered 2026-11-22)")
     args = p.parse_args()
     {"check": check, "accuracy": accuracy, "measure": run_measure}[args.command](args)

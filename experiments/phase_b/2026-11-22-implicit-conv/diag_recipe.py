@@ -38,7 +38,7 @@ with torch.inference_mode():
             ho, wo = ref.shape[2:]
             y_pinned = (qa @ qw.t()).t().reshape(1, op.n, ho, wo)
             # implicit recipe
-            ab, asc = ext.quantize_nchw(x.contiguous(), op.activation_global)
+            ab, asc = ext.quantize_nchw(x.contiguous(), op.activation_global, torch.empty(0, device="cuda"))
             xa = ic.dequantize(ab, asc, op.activation_global).reshape(1, x.shape[2], x.shape[3], cin).permute(0, 3, 1, 2)
             wb, wsc = ic.pack_weight(op, cin, 3, 3)
             wa = ic.dequantize(wb, wsc, op.weight_global).reshape(op.n, 3, 3, cin).permute(0, 3, 1, 2)

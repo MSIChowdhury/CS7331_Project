@@ -45,14 +45,19 @@ __global__ void quantize_rows(const float* x, int rows, int c, float global, uin
 }
 
 // FP32 NCHW -> packed NHWC pixel rows (the first convolution of a chain).
-__global__ void quantize_nchw(const float* x, int n, int c, int hw, float global, uint8_t* bits, uint8_t* scales) {
+__global__ void quantize_nchw(const float* x, int n, int c, int hw, float global, const float* inv_s, uint8_t* bits,
+                              uint8_t* scales) {
   long pix = (long)blockIdx.x * blockDim.x + threadIdx.x;
   int cb = blockIdx.y, blocks = c / 16;
   if (pix >= (long)n * hw) return;
   long img = pix / hw, at = pix % hw;
   const float* base = x + (img * c + 16 * cb) * hw + at;
   float v[16], m = 0.f;
-  for (int j = 0; j < 16; ++j) { v[j] = base[(long)j * hw]; m = fmaxf(m, fabsf(v[j])); }
+  for (int j = 0; j < 16; ++j) {
+    v[j] = base[(long)j * hw];
+    if (inv_s) v[j] *= inv_s[16 * cb + j];  // A4 equalization: x_c / s_c
+    m = fmaxf(m, fabsf(v[j]));
+  }
   uint8_t s; float scale = block_scale(m, global, &s);
   unsigned long long b = 0;
   for (int j = 0; j < 16; j += 2) b |= (unsigned long long)q2(v[j], v[j + 1], scale) << (4 * j);
@@ -102,7 +107,7 @@ struct Smem {
 __global__ void __launch_bounds__(THREADS) implicit_conv(
     const uint8_t* __restrict__ abits, const uint8_t* __restrict__ ascales, const uint8_t* __restrict__ wbits,
     const uint8_t* __restrict__ wscales, const float* __restrict__ bias, ConvP p, float* out_nchw,
-    uint8_t* obits, uint8_t* oscales) {
+    uint8_t* obits, uint8_t* oscales, const float* __restrict__ out_inv_s) {
   __shared__ __align__(128) Smem s;
   const int t = threadIdx.x, lane = t & 31, warp = t >> 5, g = lane >> 2, q = lane & 3;
   const int chunks = p.c / 64, steps = p.kh * p.kw * chunks, K = p.kh * p.kw * p.c;
@@ -188,6 +193,9 @@ __global__ void __launch_bounds__(THREADS) implicit_conv(
           }
       }
       if (obits) {
+        if (out_inv_s)  // A4: the next conv's equalization, applied to the quantized copy only
+          for (int nt = 0; nt < 4; ++nt)
+            for (int e = 0; e < 2; ++e) v[nt][e] *= out_inv_s[blockIdx.y * BN + wn * 32 + nt * 8 + 2 * q + e];
         for (int j = 0; j < 2; ++j) {  // output block j of this warp: tiles 2j (cols 0-7) and 2j+1 (cols 8-15)
           float m = fmaxf(fmaxf(fabsf(v[2 * j][0]), fabsf(v[2 * j][1])), fmaxf(fabsf(v[2 * j + 1][0]), fabsf(v[2 * j + 1][1])));
           m = fmaxf(m, __shfl_xor_sync(0xffffffff, m, 1));
@@ -216,15 +224,17 @@ int bmq_quantize_rows(const float* x, int rows, int c, float global, uint8_t* bi
   return cudaGetLastError() == cudaSuccess ? 0 : -1;
 }
 
-int bmq_quantize_nchw(const float* x, int n, int c, int hw, float global, uint8_t* bits, uint8_t* scales,
-                      cudaStream_t st) {
-  quantize_nchw<<<dim3((unsigned)(((long)n * hw + 127) / 128), c / 16), 128, 0, st>>>(x, n, c, hw, global, bits, scales);
+int bmq_quantize_nchw(const float* x, int n, int c, int hw, float global, const float* inv_s, uint8_t* bits,
+                      uint8_t* scales, cudaStream_t st) {
+  quantize_nchw<<<dim3((unsigned)(((long)n * hw + 127) / 128), c / 16), 128, 0, st>>>(x, n, c, hw, global, inv_s, bits,
+                                                                                    scales);
   return cudaGetLastError() == cudaSuccess ? 0 : -1;
 }
 
 int bmq_implicit_conv(const uint8_t* abits, const uint8_t* ascales, const uint8_t* wbits, const uint8_t* wscales,
-                      const float* bias, ConvP p, float* out_nchw, uint8_t* obits, uint8_t* oscales, cudaStream_t st) {
+                      const float* bias, ConvP p, float* out_nchw, uint8_t* obits, uint8_t* oscales,
+                      const float* out_inv_s, cudaStream_t st) {
   dim3 grid((p.m + BM - 1) / BM, p.cout / BN);
-  implicit_conv<<<grid, THREADS, 0, st>>>(abits, ascales, wbits, wscales, bias, p, out_nchw, obits, oscales);
+  implicit_conv<<<grid, THREADS, 0, st>>>(abits, ascales, wbits, wscales, bias, p, out_nchw, obits, oscales, out_inv_s);
   return cudaGetLastError() == cudaSuccess ? 0 : -1;
 }
