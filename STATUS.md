@@ -1825,6 +1825,18 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — A6 registered: a validation-free rule to choose between the A4 and A5 recipes per config.**
+  Disclosure: the full-validation accuracies of A4 and A5 are already known (A4 better on DSVT/nuScenes, A5 on the
+  KITTI CNNs), so this tests whether the choice can be made without validation data, not a new accuracy result.
+  Rule (fixed now, not tuned): on the first 50 controller_train frames (training split, disjoint from calibration and
+  all held-out roles), compute the relative MSE of the backbone output (spatial_features_2d) of each recipe against
+  the matched FP16* family on the same frame; pick the recipe with the lower mean. A6 holds if the picked recipes are
+  within 1.0 point of pinned FP4 on all 4 configs (using the already-measured accuracies). If it picks the worse
+  recipe anywhere, A6 fails and the paper reports no validation-free single recipe.
+  Not pursued without Sameer: quantization-aware fine-tuning (>4 h, stop-and-ask rule). B1 stays falsified as
+  registered (its accuracy run was gated on latency).
+
+
 - **2026-11-23 — A5 and implicit energy scored; report updated (not submitted).** A5 HOLDS as registered: bias
   correction brings PP KITTI to 75.60 (pinned FP4 76.38) and SECOND to 72.88 (72.85). It does not transfer: DSVT
   75.45 (A4 76.79), PP nuScenes 33.30 mAP / 51.68 NDS (A4 38.35). No single recipe is within 1 point on all 4; the
