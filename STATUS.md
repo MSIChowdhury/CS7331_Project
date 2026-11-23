@@ -1825,6 +1825,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — A2/A3 and B scored; A closed.** A2 HOLDS on 3/4 (implicit FP4 minus production FP16, 100 frames,
+  paired 95% CI): PP KITTI -0.28 [-0.30, -0.26] ms, SECOND -0.55 [-0.58, -0.52], DSVT -4.36 [-4.45, -4.28] (22.94 vs
+  27.30 ms, -16%); PP nuScenes tie -0.00 [-0.09, +0.10]. A3 HOLDS 4/4: SECOND/DSVT backbone (4.46/16.03 ms) exceeds the
+  sum of all other stages; PP configs backbone was not dominant and only shrank (H2 still unconfirmed). Measured
+  trade-off with A4: DSVT and PP nuScenes keep accuracy; PP KITTI/SECOND lose 5.0/3.6 points vs pinned FP4.
+  B1 FALSIFIED as expected: the selected layer beats FP16* on all 3 (-0.055/-0.025/-0.19 ms, CIs < 0) but the tier is
+  0.39/1.22/5.18 ms slower than all-FP4; accuracy not run (gated). READMEs:
+  `experiments/phase_b/2026-11-22-implicit-conv/README.md`, `experiments/phase_b/2026-11-22-selective-fp4/README.md`.
+  Process slip: an empty `python3 -` heredoc ran on the host again (no-op, nothing read or written).
+
 - **2026-11-22 — A results so far; A4 registered (accuracy fix) before its measurement.**
   A1 HOLDS: implicit FP4 conv (quantize-on-store) faster than cuDNN FP16 NHWC on 20/20 backbone shapes (16/16 with
   width >= 128), 1.31-2.24x (`experiments/phase_b/2026-11-22-implicit-conv/bench.json`). Correctness: quantizer bytes
