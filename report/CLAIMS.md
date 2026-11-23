@@ -38,7 +38,7 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | PP KITTI FP4 vs production FP16 | 12.16 vs 7.20 ms | prior draft; `results/csvs/phase_b_pointpillars_kitti_characterization.csv` |
 | E1 gap within 1.02% | max abs gap 1.02% (DSVT production) | `results/tables/master_observations_table.tex` |
 | E2 dominant stages | backbone x3, head_nms PP nuScenes | same |
-| E3 NMS range and share | 22.2%, 80.6%, 9.4%, 4.0%; SECOND/DSVT shares -1.20, -0.38 pp | same |
+| E3 NMS range and share | 4.2%, 13.7%, 9.4%, 4.0% with re-registered INT8 (original INT8: 22.2%, 80.6%); PP KITTI/SECOND/DSVT shares -1.00, -1.20, -0.38 pp | same; `results/tables/master_observations_table.tex` |
 | PP nuScenes INT8 outlier cause | fewer boxes for NMS | `results/figures/captions.yaml` (amdahl_predicted_vs_measured) |
 | FP4 accuracy loss vs FP16* | 0.85, 5.77, 1.58 points; 5.46 mAP | `results/csvs/phase_a_lowered_operand_first_accuracy.csv` |
 | PP INT8 collapse | -32.05 KITTI, -41.64 nuScenes mAP | STATUS.md W1 findings |

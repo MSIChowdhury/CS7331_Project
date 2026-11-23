@@ -1825,6 +1825,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — Report text synced with the final T2.** H3 paragraph: PP NMS latency range is now 4.2% (KITTI) /
+  13.7% (nuScenes) with the re-registered INT8 (was 22.2% / 80.6% with the collapsed INT8); H4 latency part differs for
+  the dataset contrast only. F1/F2 captions name the fused group; fused paragraph points at the fused T2 rows. Body
+  still ends on page 10. Not submitted.
+
 - **2026-11-22 — R6 done; F1/F2/T2 final; report updated; PDF ready for Sameer's review (not submitted).**
   R6 (`experiments/phase_b/2026-11-22-pp-int8-rerun/README.md`): R6a holds on KITTI (backbone -1.0% vs Nov) but is
   falsified as stated on nuScenes (-6.6%; the same-day matched FP16* backbone was also 8.7% faster, speedup over FP16*
