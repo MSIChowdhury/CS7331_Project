@@ -1825,6 +1825,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — Report rewritten around the implicit FP4 conv (D); PDF ready for Sameer's review, not submitted.**
+  New title ("When NVFP4 Pays Off in LiDAR 3D Detection: Layer Width, Fused Code and an Implicit-GEMM Convolution on
+  Blackwell GPUs"); abstract, contributions, RQ2, new Section 5.8 (design, A1-A3, accuracy trade-off with A4
+  equalization, B1 falsified), control section cut to the C1 hindsight bound (T3/T4/F4 kept), discussion, conclusion
+  and limitations updated; energy clock text, INT8 diagnosis and older Section 5 detail shortened. Citations added
+  for equalization (Nagel et al. ICCV 2019 via DOI; SmoothQuant ICML 2023 via PMLR). No figure or table added, so
+  FIGURES.md is unchanged. Body ends on page 10; CLAIMS.md rows added.
+
 - **2026-11-23 — A2/A3 and B scored; A closed.** A2 HOLDS on 3/4 (implicit FP4 minus production FP16, 100 frames,
   paired 95% CI): PP KITTI -0.28 [-0.30, -0.26] ms, SECOND -0.55 [-0.58, -0.52], DSVT -4.36 [-4.45, -4.28] (22.94 vs
   27.30 ms, -16%); PP nuScenes tie -0.00 [-0.09, +0.10]. A3 HOLDS 4/4: SECOND/DSVT backbone (4.46/16.03 ms) exceeds the

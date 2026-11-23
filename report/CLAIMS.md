@@ -116,3 +116,18 @@ during W3 (the draft already carries a source comment beside each number). W1 ro
 | nuScenes INT8 dominant stage | head + NMS (as FP16*); November preprocess | same |
 | INT8 end-to-end vs FP16* range (comment, §4) | 0.89-1.02 | same + DSVT `summary.json` |
 | Controller with tuned-INT8 traces | fixed INT8 6.76 ms (was 6.49); 0 violations; ranking unchanged | `experiments/phase_c/2026-11-22-int8-controller-evaluation/README.md` |
+
+## Section 5.8 and control bound (2026-11-23)
+
+| Claim | Value | Source |
+|---|---|---|
+| Stack has no FP4 conv for sm_120 | TensorRT 10.9 FP4 conv -> FP16 tactics; CUTLASS 3.9.2 conv sm90/sm100 only | STATUS 2026-11-22 (A0) |
+| A1: implicit FP4 conv vs cuDNN FP16 NHWC | 20/20 shapes, 1.31-2.24x | `experiments/phase_b/2026-11-22-implicit-conv/bench.json` |
+| Correctness gate | bytes identical to pinned packer; >= 99.99% within 1 BF16 ulp | `check.json`, `e2e-check-equalized/` (same dir) |
+| A2 frame ms, implicit FP4 vs production FP16 | 6.67/6.95, 8.59/9.14, 31.96/31.96, 22.94/27.30; CIs [-0.30,-0.26], [-0.58,-0.52], [-0.09,+0.10], [-4.45,-4.28] | `measure/summary.json` (same dir) |
+| A3 dominant stage unchanged | 4/4 | `README.md` (same dir) |
+| Accuracy, unequalized / equalized | PP KITTI 71.35/71.35; SECOND 69.51/69.26; DSVT 77.20/76.79; nuScenes 35.53/38.35 mAP, 54.31 NDS | `accuracy-unequalized/`, `accuracy/` (same dir) |
+| Pinned FP4 reference / production DSVT | 76.38, 72.85, 75.67, 39.24 mAP; production DSVT 77.22 | same README; `results/tables/fp16_baseline_reproduction.tex` |
+| Zeroed nonzero activations, channel blocks vs pinned | 2-3.6x (6.5-27.5% vs 3-7.6%) | STATUS 2026-11-22 (`diag_recipe.py`) |
+| B1 selective tier | vs FP16* -0.025 to -0.19 ms; vs FP4 +0.39 to +5.18 ms; falsified | `experiments/phase_b/2026-11-22-selective-fp4/README.md` |
+| C1 hindsight headroom | 0.02-1.33% over 11 cells, below NMS share; DSVT FP4 1.33% [0.88, 1.67], NMS 1.5% | `experiments/phase_c/2026-11-22-headroom-bound/bound.txt` |
