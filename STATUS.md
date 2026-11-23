@@ -1825,6 +1825,28 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-22 — Sameer: "Implement all of these" (plan A/B/C); claims A1-A3 and B1 pre-registered; A0 and C1 done.**
+  A0 (stack): TensorRT 10.9 FP4 Q/DQ Conv2d dequantizes to FP16 tactics (2026-10-04 feasibility review); CUTLASS 3.9.2
+  has sm_120 NVFP4 block-scaled GEMM (`sm120_blockscaled_mma_tma`) but implicit-GEMM conv only for sm_90/sm_100;
+  cuDNN 9.7 FP4 conv not tested. No FP4 conv exists in this stack, so A builds one.
+  Design: dense 2D convs keep activations as packed NVFP4 NHWC (16 channels per scale block) between layers. The
+  producing GEMM's epilogue applies bias/ReLU and quantizes on store; the consuming conv is an implicit GEMM that
+  loads packed blocks with im2col addressing (sm_120 mma.sync block-scaled). No separate gather or epilogue pass.
+  Registered before any measurement of A/B:
+  A1: on the dense conv shapes of the 4 backbones, the implicit FP4 conv (incl. quantize-on-store) is faster than the
+  cuDNN FP16 NHWC conv of the same shape on >= half of the shapes with output width >= 128.
+  A2: with it, the fused FP4 backbone beats production FP16 end to end (paired 95% CI below 0) on >= 1 configuration.
+  A3: the dominant stage still does not change (H2 unconfirmed) with the new kernel.
+  Correctness gate before any timing: packed bytes and scales identical to the existing packer on the same FP32
+  values; conv output within FP32-accumulation tolerance of quantize-then-GEMM; detections checked on 3 frames.
+  Early stop: if after the kernel build no shape beats cuDNN FP16, report the achieved fraction of the
+  free-preparation bound instead.
+  B1 (FP4-selective tier, a study-chosen precision, never the autotuner's): FP4 only on layers the width break-even
+  model predicts to win, chosen and committed before timing; faster than all-FP4 and fused FP16* on >= 3 of 4
+  backbones, accuracy loss <= all-FP4's; per-layer prediction accuracy >= 80% or the method claim is dropped.
+  C1 (descriptive, measured before registration — slip): headroom < NMS share in all 11 config x tier cells; the plan's
+  "<= 1%" fails on DSVT FP4 (1.33% [0.88, 1.67]). `experiments/phase_c/2026-11-22-headroom-bound/`.
+
 - **2026-11-22 — Report text synced with the final T2.** H3 paragraph: PP NMS latency range is now 4.2% (KITTI) /
   13.7% (nuScenes) with the re-registered INT8 (was 22.2% / 80.6% with the collapsed INT8); H4 latency part differs for
   the dataset contrast only. F1/F2 captions name the fused group; fused paragraph points at the fused T2 rows. Body
