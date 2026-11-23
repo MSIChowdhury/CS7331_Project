@@ -1825,6 +1825,13 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — Implicit FP4 energy registered (descriptive, before measuring).** GPU+CPU energy per frame of
+  implicit FP4 (A5 biases; same kernels as A4) vs production FP16, same day, 50 sweep frames per config, study
+  method (N=200 NVML+RAPL window, idle subtracted, 10 warmups, shuffled order, core 2), ratio of means with 95% frame
+  bootstrap (`experiments/phase_b/2026-11-22-implicit-conv/energy.py`). Expectation stated now: below 1 on DSVT,
+  where FP4 is 16% faster; no pass/fail claim.
+
+
 - **2026-11-23 — A5 registered (before measuring): bias correction for the implicit FP4 CNN accuracy loss.**
   Diagnosis says the loss is a compounding shrinkage of activations (PP block 2 output mean 0.09 vs 0.14), i.e. a
   per-channel mean shift, which empirical bias correction (Nagel et al. ICCV 2019, Sec. 4.2; already cited) targets.
