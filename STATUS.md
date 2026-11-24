@@ -1825,6 +1825,23 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — A7 registered (Sameer: "run QAT"): distillation QAT of the implicit FP4 chains.** Claim: one
+  fixed procedure brings implicit FP4 within 1.0 point of pinned FP4 on all 4 configs (KITTI Car AP_R11 moderate,
+  nuScenes mAP), full validation, same kernels and scales as A4 (latency unchanged by construction, not remeasured).
+  Procedure (`experiments/phase_b/2026-11-22-implicit-conv/qat.py`, fixed now): start from A4; train each chain
+  conv's equalized weight and bias (ag, wg, inv_s and everything outside backbone_2d blocks frozen); forward is the
+  deployed recipe (the extension's packers, BF16 rounding, ReLU) with straight-through gradients; teacher is the same
+  blocks in FP32 with the folded weights on the same block-0 input from the FP4 pipeline; loss = sum over blocks of
+  relative output MSE. Adam, 2000 steps, batch 1, cosine; lr in {3e-5, 1e-4, 3e-4} picked per config by loss on the 50
+  A6 controller_train frames. Data: locally present training split minus those 50 and every held-out role (KITTI:
+  250 frames, all that is on disk; nuScenes: 1000 sampled train tokens), seed 7331. No validation data used before
+  scoring. Smoke (50 frames, 250 steps, PP KITTI): selection loss 2.11 -> 0.44; deployed kernels reproduce it (0.4146
+  vs 0.4145). Also reported: vs A4 and A5 per config. Not new as a method (STE QAT, Jacob et al. 2018; block
+  distillation/reconstruction, BRECQ 2021; LiDAR-PTQ 2024); new is only its use for the channels-innermost recipe.
+  Runtime ~15 min training + ~25 min accuracy (<4 h). Disclosure: one more host `python3` heredoc (a text edit of
+  qat.py, no experiment), against the Docker-only rule.
+
+
 - **2026-11-23 — A6 FAILS.** The registered rule (lower backbone-output relative MSE vs FP16* on 50 controller_train
   frames) picks A4 on PP KITTI (0.497 vs 0.593), the worse recipe there (71.35 vs 75.60); right on the other three.
   So no validation-free single implicit FP4 recipe is within 1 point of pinned FP4 on all 4 configs. Paper sentence

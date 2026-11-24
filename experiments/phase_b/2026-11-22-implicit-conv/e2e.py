@@ -11,6 +11,7 @@ swapped to src.pipeline.implicit_conv (channels-innermost NVFP4 recipe).
             time, paired 95% bootstrap CI below 0, on >= 1 config. A3: dominant stage unchanged (summary).
   python experiments/phase_b/2026-11-22-implicit-conv/e2e.py {check|accuracy --config C|measure --frames N} --output DIR"""
 import argparse
+import importlib.util
 from contextlib import redirect_stdout
 import csv
 from datetime import datetime, timezone
@@ -57,12 +58,18 @@ def bias_correction(config, h, entry):
     return bc.load_biases(path)
 
 
-def install(config, h, entry, equalize, blocks=None, bias_correct=False):
+def install(config, h, entry, equalize, blocks=None, bias_correct=False, qat=False):
     biases = bias_correction(config, h, entry) if bias_correct else None
-    swapped = ic.install(h.model, equalization=equalization(config, h, entry) if equalize or bias_correct else None, blocks=blocks)
+    swapped = ic.install(h.model, equalization=equalization(config, h, entry) if equalize or bias_correct or qat else None, blocks=blocks)
     if biases is not None:
         from src.pipeline import implicit_biascorr as bc
         bc.apply(h.model, biases)
+    if qat:  # A7: trained weights/biases from qat.py, same scales and kernels as A4
+        spec_ = importlib.util.spec_from_file_location("qat", Path(__file__).with_name("qat.py"))
+        q = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(q)
+        q.deploy(h.model, torch.load(Path(__file__).parent / "qat" / config / "chain.pt")["state"])
+        for block in h.model.backbone_2d.blocks:
+            block._bmq_key = "qat"  # the cached chain now holds trained weights; any other recipe rebuilds it
     return swapped
 
 
@@ -118,7 +125,7 @@ def accuracy(args):
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     args.output.mkdir(parents=True, exist_ok=False)
     spec, entry, root, h, _ = fp4_harness(args.config)
-    swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None, args.bias_correct)
+    swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None, args.bias_correct, args.qat)
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -149,7 +156,7 @@ def accuracy(args):
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
     record = {"kind": "implicit_fp4_accuracy", "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
-              "equalized": args.equalize or args.bias_correct, "bias_corrected": args.bias_correct, "blocks": args.blocks,
+              "equalized": args.equalize or args.bias_correct or args.qat, "bias_corrected": args.bias_correct, "qat": args.qat, "blocks": args.blocks,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}
     if kitti:
@@ -232,6 +239,7 @@ if __name__ == "__main__":
     a.add_argument("--config", choices=fe.CONFIGS, required=True); a.add_argument("--limit", type=int)
     a.add_argument("--blocks", type=int, nargs="+", help="diagnostic: swap only these backbone_2d blocks")
     a.add_argument("--bias-correct", action="store_true", help="A5 bias correction on top of A4 (registered 2026-11-23)")
+    a.add_argument("--qat", action="store_true", help="A7 distillation QAT weights from qat/<config>/chain.pt (registered 2026-11-23)")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
     for s in (c, a, m):
