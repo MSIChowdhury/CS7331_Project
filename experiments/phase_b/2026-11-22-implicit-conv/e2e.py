@@ -189,7 +189,7 @@ def run_measure(args):
                     if mode:
                         fu.configure_f3("fp4")
                     if mode == "implicit":
-                        install(config, fp4, entry, args.equalize)
+                        install(config, fp4, entry, args.equalize, qat=args.qat)
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
                     calls = {k: h.condition(raw, k, s, cached, hb) for k, s in (("full", "full"), ("ablation", "backbone"))}
@@ -203,7 +203,7 @@ def run_measure(args):
                     if mode:
                         fu.configure_f3("fp4")
                     if mode == "implicit":
-                        install(config, fp4, entry, args.equalize)
+                        install(config, fp4, entry, args.equalize, qat=args.qat)
                     wall, cuda = timed(calls[kind], 10, 100, deadline)
                     rows.append({"config": config, "frame_id": frame, "variant": name, "measurement": kind,
                                  "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda)})
@@ -242,6 +242,7 @@ if __name__ == "__main__":
     a.add_argument("--qat", action="store_true", help="A7 distillation QAT weights from qat/<config>/chain.pt (registered 2026-11-23)")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
+    m.add_argument("--qat", action="store_true", help="fine-tuned A7 weights (same kernels; replication 2026-11-24)")
     for s in (c, a, m):
         s.add_argument("--equalize", action="store_true", help="A4 per-channel equalization (registered 2026-11-22)")
     args = p.parse_args()

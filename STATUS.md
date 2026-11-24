@@ -1825,6 +1825,19 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — D-DSVT and E-QAT scored; latency replication registered.** D-DSVT: production FP16 DSVT, both frame
+  sets interleaved in one session: sweep 25.79 ms, controller_test 25.81 ms (100 frames each; 33 frames shared). Not a
+  frame-set effect: as registered, the paper calls the 22.37/22.69 vs 27.30 ms difference a day/session effect
+  (22.69 on 2026-11-19, 27.30 on 2026-11-22, 25.79 today). Disclosure: LaTeX builds ran on other cores during part of
+  this run; it compares two sets interleaved, so the comparison is unaffected. E-QAT (fine-tuned weights, 50 frames,
+  no other load): packed FP4 / production energy 0.88 [0.86, 0.90], 1.00 [0.97, 1.02], 0.98 [0.96, 1.00], 0.74
+  [0.72, 0.76] (PP KITTI / SECOND / PP nuScenes / DSVT); within the CIs of the A5-bias run; expectation holds.
+  R-A2 (registered now, before measuring): because production FP16 drifts by up to ~20% across sessions, the A2
+  comparison is replicated in a new session with the fine-tuned weights: `e2e.py measure --qat --frames 50`, same
+  method (paired, shuffled order, core 2). The paper's same-session claim stands if packed FP4 is again below
+  production FP16 (paired 95% CI below 0) on PP KITTI, SECOND and DSVT; nuScenes is expected to tie. Both sessions
+  are reported.
+
 - **2026-11-24 — Reader revision of the report: decisions and two registered measurements.** Sameer approved the
   restructuring brief (central story: FP4 multiplication can be faster while the detector is slower because preparing
   its inputs costs time; packed activations fix much of it, 3 of 4 configs, with configuration-dependent accuracy).
