@@ -111,3 +111,5 @@ PC = packed-convolution FP4; FT = fine-tuning; sweep = the 200 fixed sweep frame
 | P16: crossover 332-614, 1.25-1.52x above prediction | pack16 + FP4 GEMM vs FP16 GEMM | kernel | held-out shapes, 3 runs | `p16_check.txt` | OK |
 | M2: median error 1.19x, wrong winner on 3 of 24 | fused FP4 GEMM vs FP16 GEMM | kernel | 30 held-out shapes, 3 runs | `m2_check.txt` | OK |
 | T7b unequalized / equalized / FT columns | PC | accuracy | full val | `accuracy-unequalized/`, `accuracy/`, `accuracy-qat/` | OK |
+| FP32-out kernel 0.89x, + separate pack 1.13x, explicit unfold 12.7-13.5x (geomean, 20 shapes) | PC variants | kernel | CUDA events | `score.json` R3 | OK |
+| Shape 12 DRAM: PC 11.5 R / 2.0 W MB; FP32 out 65 MB W; separate pack +69 MB R; explicit 2.9 GB; TRT 47.5 MB | PC variants, TRT | kernel | Nsight Compute dram__bytes | `score.json` R4, `traffic/shape12-*.csv` | OK (17.7->86.4 R; 1575+1340 MB; 36.4+11.1 MB) |

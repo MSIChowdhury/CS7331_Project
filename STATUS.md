@@ -1825,6 +1825,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — Report uses the references allowance (not submitted).** Project description: "no more than 10 pages
+  plus references", so references do not count. Added the R3 kernel-ablation and R4 DRAM-traffic evidence to Sec. 5.1 as
+  text (no new table; FIGURES.md unchanged). Floats flushed before the references (`placeins`): content ends on page 10,
+  references on pages 10-11.
+
 - **2026-11-24 — Reviewer revision scored; report updated (not submitted).** `experiments/phase_b/2026-11-24-reviewer-revision/`
   (README, `score.json`, `p16_check.txt`, `m2_check.txt`). R1 **holds**: over 3 sessions with fine-tuned weights,
   packed FP4 minus production FP16 = -0.34 [-0.36, -0.32] ms (PP KITTI), -0.47 [-0.49, -0.45] (SECOND), -4.48

@@ -5,6 +5,7 @@
 \DocumentMetadata{lang=en-US, pdfversion=2.0, pdfstandard=ua-2, tagging=on}
 \documentclass[sigconf,nonacm]{acmart}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,calc}
@@ -495,7 +496,12 @@ Where does the gain over fused FP4 come from? A declared variant of the packed c
 it in a separate pass before the next convolution. Over 50 frames, it kept 93 to 99\% of the backbone saving of the
 packed convolution over fused FP4 on PointPillars/KITTI, SECOND and DSVT, and all of it on PointPillars/nuScenes.
 The gain therefore comes from convolving packed inputs in place, without unfolding them or packing each GEMM operand;
-writing the output already packed saves only 0.01 to 0.46\,ms more per frame. At the kernel level, a declared comparison
+writing the output already packed saves only 0.01 to 0.46\,ms more per frame. The kernels show the same trade. Over the 20 shapes, a variant
+that writes FP32 instead of packed output is 11\% faster on its own (0.89$\times$ the time, geometric mean), but with
+the separate packing pass the next layer then needs, the pair takes 1.13$\times$ the time; unfolding the input
+explicitly before packing takes 12.7 to 13.5$\times$. Nsight Compute measured the DRAM traffic on the largest DSVT
+layer: the packed convolution read 11.5\,MB and wrote 2.0\,MB, writing FP32 output raised writes to 65\,MB, packing it
+separately added 69\,MB of reads, explicit unfolding moved 2.9\,GB, and the TensorRT FP16 engine 47.5\,MB. At the kernel level, a declared comparison
 with a stronger FP16 baseline failed: TensorRT 10.9 FP16 convolution engines with bias and ReLU (best of two layouts)
 were faster than the packed convolution on 12 of the 16 shapes with 128 or more output channels and took 0.88$\times$
 its time on geometric mean over all 20; the packed convolution won only on three DSVT shapes and one SECOND
@@ -625,6 +631,7 @@ four configurations, by up to 17\% of DSVT frame latency with 0.74$\times$ the e
 fine-tuning recover the accuracy that the new layout costs relative to the original FP4 recipe, while losses against
 FP16 remain configuration-dependent.
 
+\FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 \end{document}
