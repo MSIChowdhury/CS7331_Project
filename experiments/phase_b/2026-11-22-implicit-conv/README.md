@@ -80,3 +80,24 @@ with references on the CPU in `select_recipe-dsvt.txt`). Relative MSE of the bac
 50 controller_train frames, A4 / A5: PP KITTI 0.497 / 0.593 -> A4 (wrong: A4 71.35, A5 75.60); SECOND 0.414 / 0.277
 -> A5 (right); PP nuScenes 0.791 / 0.808 -> A4 (right); DSVT 0.312 / 0.407 -> A4 (right). A6 FAILS: feature error
 against FP16* does not rank the recipes by detection accuracy on PP KITTI. No validation-free single recipe found.
+
+## A7: distillation QAT (registered 2026-11-23, before measuring)
+
+`qat.py`: from A4, train each chain conv's equalized weight and bias (all scales frozen) so each backbone block's
+fake-quantized output (the extension's own packers, BF16 rounding, straight-through gradients) matches the same block
+in FP32 on the same FP4-pipeline input. Adam, 2000 steps, cosine; lr from {3e-5, 1e-4, 3e-4} by loss on the 50 A6
+controller_train frames; 250 KITTI training frames (all on disk outside those 50 and the held-out roles) or 1000
+nuScenes train tokens. Weights in `qat/<config>/chain.pt`; `e2e.py accuracy --qat`; runner `run_qat.sh`, log `qat.log`.
+The deployed kernels reproduce the trained recipe on every config (`deploy_check` in `qat/<config>/summary.json`).
+
+| Config | Selection loss A4 -> QAT | lr | Pinned FP4 | A4 | A5 | **A7 (QAT)** | A7 vs pinned |
+|---|---|---|---|---|---|---|---|
+| PP KITTI | 2.108 -> 0.117 | 3e-4 | 76.38 | 71.35 | 75.60 | **76.51** | +0.13 |
+| SECOND | 0.887 -> 0.008 | 3e-4 | 72.85 | 69.26 | 72.88 | **72.86** | +0.01 |
+| DSVT | 0.533 -> 0.016 | 3e-4 | 75.67 | 76.79 | 75.45 | **76.82** | +1.15 |
+| PP nuScenes | 1.518 -> 0.183 | 3e-4 | 39.24 / 54.75 | 38.35 / 54.31 | 33.30 / 51.68 | **43.38 / 57.29** | +4.14 mAP |
+
+A7 HOLDS: one procedure, all 4 within 1.0 point of pinned FP4 (3 above it; nuScenes within 1.32 mAP of matched
+FP16 44.70). Kernels and scales unchanged, so A2 latency holds as measured. Caveats: lr picked at the grid edge
+(3e-4) everywhere; KITTI training used only the 250 training frames on disk; energy was measured with A5 biases
+(same kernels). Training time: 3 / 4 / 14 / 6 min (PP KITTI / SECOND / DSVT / nuScenes) for the 3-lr grid.

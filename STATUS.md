@@ -1825,6 +1825,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-23 — A7 HOLDS.** Distillation QAT of the implicit FP4 chains, full validation: PP KITTI 76.51 (pinned
+  FP4 76.38), SECOND 72.86 (72.85), DSVT 76.82 (75.67), PP nuScenes 43.38 mAP / 57.29 NDS (39.24 / 54.75; matched
+  FP16 44.70 / 58.28). One procedure, all 4 within 1.0 point of pinned FP4, so the implicit FP4 kernel no longer
+  trades accuracy for its latency win. lr 3e-4 (grid edge) picked everywhere; deployed kernels match the trained
+  recipe (deploy_check). First launch used an unregistered lr grid and was killed before any result (7233d93).
+  Report Section 5.8, abstract, contributions, discussion, conclusion and limitations updated; body on 10 pages; not
+  submitted. `experiments/phase_b/2026-11-22-implicit-conv/README.md` (A7).
+
 - **2026-11-23 — A7 registered (Sameer: "run QAT"): distillation QAT of the implicit FP4 chains.** Claim: one
   fixed procedure brings implicit FP4 within 1.0 point of pinned FP4 on all 4 configs (KITTI Car AP_R11 moderate,
   nuScenes mAP), full validation, same kernels and scales as A4 (latency unchanged by construction, not remeasured).

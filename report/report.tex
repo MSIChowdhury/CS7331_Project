@@ -28,9 +28,9 @@ backbone by 1.09 to 1.22$\times$ and lowered the energy per frame by 5 to 20\%, 
 faster, since preparing the FP4 operands alone cost as much as the remaining gap. We therefore built an NVFP4
 implicit-GEMM convolution that keeps activations packed between layers and quantizes each output as it is stored. It
 beats cuDNN FP16 on all 20 dense backbone convolution shapes, by 1.31 to 2.24$\times$, and makes FP4 faster than
-production FP16 end to end on 3 of 4 configurations. DSVT frames fall from 27.30 to 22.94\,ms (16\%) at 76.79 against
-77.22 Car AP and 0.72$\times$ the energy. Bias correction keeps PointPillars and SECOND within 0.78 points of the
-original FP4 recipe but costs 5.9 mAP on nuScenes. The dominant stage never changed. A hindsight bound shows that control after the backbone can recover at most 1.33\% of a
+production FP16 end to end on 3 of 4 configurations. DSVT frames fall from 27.30 to 22.94\,ms (16\%) at 0.72$\times$ the energy. Its scale blocks
+cost accuracy, but a few minutes of distillation fine-tuning per backbone bring all 4 configurations to within 1 point
+of the original FP4 recipe or above it, up to 43.38 against 39.24 mAP on nuScenes. The dominant stage never changed. A hindsight bound shows that control after the backbone can recover at most 1.33\% of a
 frame, and we traced the collapse of INT8 PointPillars to calibration ranges that clip activations. Thus, layer width
 and the code around the kernels decide whether low precision pays off on LiDAR backbones.
 \end{abstract}
@@ -81,8 +81,8 @@ dominant stage still never changes, and production FP16 stays faster, by an amou
 explains.
 \item \textbf{NVFP4 implicit-GEMM convolution (Section~\ref{sec:implicit}):} We built the NVFP4
 implicit-GEMM convolution that our software stack lacks for this GPU. It is faster than cuDNN FP16 on every dense backbone shape, and it
-makes FP4 beat production FP16 end to end on 3 of 4 configurations, by up to 16\% on DSVT with accuracy within 0.43
-points. Its channel-innermost scale blocks cost accuracy, which we diagnose and repair per backbone.
+makes FP4 beat production FP16 end to end on 3 of 4 configurations, by up to 16\% on DSVT. Its channel-innermost scale blocks
+cost accuracy; post-training fixes repair it only per backbone, and a short distillation fine-tuning repairs it on all 4.
 \item \textbf{Control (Section~\ref{sec:control}):} We bound the frame time that NMS placement and the score threshold
 can recover by a per-frame hindsight oracle, at 0.02 to 1.33\% in all 11 measured cells and always below the NMS
 share. The learned controllers stay inside this bound, and the score threshold is an accuracy setting rather than a
@@ -507,20 +507,20 @@ the backbone was not the dominant stage and only became shorter.
 
 The new block layout changes the FP4 recipe, since the original packer grouped the 16 values of a block along the
 kernel window of one channel. On the full validation splits, the kernel kept accuracy on DSVT, at 77.20 Car AP$_{R11}$
-against 75.67 with the original FP4 recipe, but lost 5.03 points on PointPillars/KITTI (71.35), 3.34 on SECOND (69.51)
-and 3.71 mAP on nuScenes (35.53). When 16 channels share one scale, a few outlier channels set it, and 2 to 3.6$\times$
-as many nonzero activations round to zero, a loss that compounds through the ReLU chain. We then declared and tested
-per-channel equalization~\cite{dfq,smoothquant}, with factors $s_c=\sqrt{a_c/w_c}$ from the activation and weight
-ranges of the 100 calibration frames. It is the same convolution in exact arithmetic. It brought nuScenes back to
-38.35 mAP and 54.31 NDS, within 0.89 points of the original recipe, and kept DSVT at 76.79, but left PointPillars/KITTI
-at 71.35 and SECOND at 69.26, failing our declared bar of 1 point. Since the loss is a compounding shrinkage of
-channel means, we then declared empirical bias correction~\cite{dfq}, which adds to each bias the mean output
-difference from the original FP4 path on the calibration frames, layer by layer. It brought PointPillars/KITTI to
-75.60 and SECOND to 72.88, within 0.78 points of the original recipe, but lowered DSVT to 75.45 and nuScenes to
-33.30 mAP. No single recipe kept all 4 within 1 point. Equalization alone suits DSVT and nuScenes and bias correction the KITTI
-CNNs, but a declared rule that picks the recipe closer to \fpstar\ on 50 training frames chose wrongly on
-PointPillars/KITTI, so this choice still needs validation data.
-% Sources: experiments/phase_b/2026-11-22-implicit-conv/{README.md,accuracy-unequalized,accuracy,accuracy-biascorr}/.
+against 75.67 with the original FP4 recipe, but lost 5.03 points on PointPillars/KITTI, 3.34 on SECOND and 3.71 mAP
+on nuScenes. When 16 channels share one scale, a few outlier channels set it, and 2 to 3.6$\times$ as many nonzero
+activations round to zero, a loss that compounds through the ReLU chain. Two declared post-training fixes each
+repaired only some backbones: per-channel equalization~\cite{dfq,smoothquant} ($s_c=\sqrt{a_c/w_c}$) DSVT and
+nuScenes, and empirical bias correction~\cite{dfq} the two KITTI CNNs (75.60, 72.88) at a cost of 5.05 mAP on
+nuScenes, and a declared rule that picks between them on 50 training frames chose wrongly on PointPillars/KITTI.
+We then declared a short quantization-aware fine-tuning~\cite{jacob2018}: with all scales frozen, it trains the
+equalized weights and biases so that each block matches its full-precision output on the same input, as in block
+reconstruction~\cite{brecq}, through the deployed packers with straight-through gradients. With 2000 steps on 250
+KITTI or 1000 nuScenes training frames, at most 14 minutes per configuration, and the learning rate chosen on 50 other
+training frames, it reached 76.51, 72.86 and 76.82 Car AP$_{R11}$ on PointPillars/KITTI, SECOND and DSVT and 43.38
+mAP on nuScenes, against 76.38, 72.85, 75.67 and 39.24 with the original recipe, so it holds on all 4. Kernels and
+scales are unchanged, so latency is too.
+% Sources: experiments/phase_b/2026-11-22-implicit-conv/{README.md,accuracy-unequalized,accuracy,accuracy-biascorr,qat,accuracy-qat}/.
 
 A declared FP4-selective tier, with FP4 only on the one upsampling layer per backbone that the width model selects,
 beat \fpstar\ but was 0.39 to 5.18\,ms slower than fused FP4 on every layer, so that claim failed.
@@ -636,24 +636,24 @@ nearly free. The implicit-GEMM convolution makes it free inside each convolution
 already packed by the layer before it, and FP4 then beats production FP16 wherever the backbone is a large share of
 the frame. The price moves from latency to accuracy. Blocks of 16 channels at one pixel are what an implicit GEMM must
 load, and they share a scale less well than blocks along the kernel window of one channel. Equalization repairs this
-on DSVT and nuScenes, and bias correction on the two CNN backbones on KITTI, but neither on all four.
+on DSVT and nuScenes, and bias correction on the two CNN backbones on KITTI, but only fine-tuning on all four.
 
 For practitioners, this means that unfused FP4 should not be applied to LiDAR backbones, that fused FP4 beats a fair
 FP16 baseline, and that FP4 beats a production FP16 engine only with convolutions that keep their operands packed,
-whose accuracy must then be checked per model. A poor INT8 result should be checked against its calibration
+after a few minutes of fine-tuning to their scale blocks. A poor INT8 result should be checked against its calibration
 ranges before it is blamed on the format, and the NMS score threshold should be chosen for accuracy, not latency.
 
 \section{Conclusion}\label{sec:conclusion}
 With the original code, backbone quantization changes LiDAR pipeline latency by at most 11\%, and NVFP4 makes every
 pipeline slower. Fused code makes FP4 backbones 1.09 to 1.22$\times$ faster than an
 equally fused FP16, and an NVFP4 implicit-GEMM convolution makes FP4 faster than production FP16 on 3 of 4
-configurations, by 16\% and with 28\% less energy on DSVT, at an accuracy cost that a per-configuration
-recipe keeps within 1 point of the original FP4 recipe. The dominant stage never
+configurations, by 16\% and with 28\% less energy on DSVT, within 1 point of the original FP4 recipe's
+accuracy or above it after short fine-tuning. The dominant stage never
 changes, and control after the backbone is bounded to about 1\% of the frame.
 
 \subsection{Limitations and Future Work}
-The implicit-GEMM kernel covers only dense 3$\times$3 chains with channels in multiples of 64, and a single accuracy
-recipe for all backbones, for example with quantization-aware fine-tuning, is left open. All results come from one
+The implicit-GEMM kernel covers only dense 3$\times$3 chains with channels in multiples of 64, and the fine-tuning
+picked the largest learning rate of its grid everywhere and used only the 250 KITTI training frames on our disk. All results come from one
 GPU, the microbenchmarks use synthetic operands, and the width break-even was not declared before any data.
 
 \bibliographystyle{ACM-Reference-Format}
