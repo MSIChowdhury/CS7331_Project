@@ -150,7 +150,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--config", choices=fe.CONFIGS, required=True)
     p.add_argument("--frames", type=int, default=1000); p.add_argument("--steps", type=int, default=2000)
-    p.add_argument("--lrs", type=float, nargs="+", default=[1e-5, 3e-5, 1e-4])
+    p.add_argument("--lrs", type=float, nargs="+", default=[3e-5, 1e-4, 3e-4])  # registered grid
     p.add_argument("--output", type=Path, default=None)
     args = p.parse_args()
     out = args.output or HERE / "qat" / args.config
