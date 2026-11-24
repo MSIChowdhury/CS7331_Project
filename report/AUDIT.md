@@ -1,6 +1,6 @@
 # Report claims audit (author-only, not part of the PDF)
 
-Every number in `report.tex` (2026-11-24 reader revision), with its implementation, baseline, scope, metric, frame
+Every number in `report.tex` (2026-11-24 reader revision; reviewer-revision rows updated the same day), with its implementation, baseline, scope, metric, frame
 set and source. Status: OK = checked against the source in this revision, or carried unchanged from the audited
 `report/CLAIMS.md` row for the same sentence; OPEN = unresolved, do not smooth over.
 Abbreviations: prod = production FP16; mFP16 = matched FP16 (FP16*); fFP4 / fmFP16 = fused FP4 / fused matched FP16;
@@ -17,8 +17,10 @@ PC = packed-convolution FP4; FT = fine-tuning; sweep = the 200 fixed sweep frame
 | Crossover 436-859 output channels | unfused FP4 pack+GEMM vs mFP16 GEMM | kernel | held-out shapes, K in {256,1152}, M in {16384,65536}, 3 runs | `2026-11-16-fp4-breakeven/confirmation.txt` | OK |
 | LiDAR layers mostly N=16-256 | -- | call-weighted | recorded shapes, 5 frames | `pipeline_link.txt`, `shapes-*.json` | OK |
 | PC kernel 1.31-2.24x vs cuDNN FP16, 20/20 shapes | PC conv (incl. output packing) vs cuDNN FP16 channels-last conv + bias | kernel | CUDA events | `2026-11-22-implicit-conv/bench.json` | OK |
-| 3 of 4 configs beat prod | PC vs prod | frame | first 100 sweep frames, one session, paired 95% CI | `implicit-conv/measure/summary.json` | OK |
-| DSVT 27.30 -> 22.94 ms (16.0%) | PC vs prod | frame | same | same | OK |
+| 4 of 4 configs beat prod in 3 sessions, 1.6-17% (claim registered for 3; PP nuScenes reported) | PC (FT weights) vs prod | frame | first 100 sweep frames x 3 sessions, two-level (session, frame) 95% CI | `2026-11-24-reviewer-revision/score.json` R1 | OK |
+| DSVT 25.81 -> 21.33 ms (17.4%) | PC (FT weights) vs prod | frame | same | same | OK (CI -5.14 to -3.73 ms) |
+| TensorRT FP16 convs faster on 16 of 20 shapes | PC chain conv vs TRT 10.9 FP16 conv+bias+ReLU engine, best of HWC8/linear | kernel | CUDA events | `2026-11-24-reviewer-revision/kernels/kernel_ablation.json`, `score.json` R3 | OK (12/16 wide; geomean 0.88x) |
+| Most of the gain from convolving packed inputs without unfolding | PC vs FP32-out + separate pack vs fused FP4 | backbone | 50 sweep frames, 1 session | `score.json` R2 | OK (93-99%, 110% on nuScenes; 0.01-0.46 ms from packed output) |
 | DSVT energy ratio | PC (FT weights) vs prod | frame energy GPU+CPU | 50 sweep frames | `implicit-conv/energy-qat/summary.json` | OK (0.74 [0.72, 0.76]; run with no other load) |
 | Losses vs FP16 0.78 and 0.40 Car AP (PP KITTI, DSVT), 1.29 mAP (nuScenes), 5.74 SECOND (abstract corrected 2026-11-24: it had said "0.40-0.78 Car AP on three configurations") | PC after FT vs prod | accuracy | Car AP_R11 moderate / nuScenes mAP, full val | T1 (`fp16_baseline_reproduction.tex`), `accuracy-qat/*/accuracy.json` | OK (76.51-77.29=-0.78; 72.86-78.60=-5.74; 43.38-44.67=-1.29 mAP; 76.82-77.22=-0.40) |
 | Fused FP4 backbone 1.09-1.22x | fFP4 vs fmFP16 | backbone | sweep (200), F3 rerun | `2026-11-21-f3-rerun/*/summary/summary.txt` | OK |
@@ -91,3 +93,21 @@ PC = packed-convolution FP4; FT = fine-tuning; sweep = the 200 fixed sweep frame
 | Old text "at least 99.99%" | The gate was 99.9%; the measured worst layer is 99.994%. Paper now states both. | OK |
 | Brief's accuracy losses (0.78, 5.74, 1.29, 0.40) | Match PC after FT vs prod exactly. | OK |
 | Same-session replication of the 3-of-4 claim | New session, FT weights, 50 sweep frames: -0.34, -0.48, -4.83 ms (CIs below 0); PP nuScenes -0.49 ms but its backbone was not faster, so not counted | OK |
+
+## Reviewer revision (2026-11-24), Sections 3.4, 5.1, 5.2, 6
+
+| Claim | Impl. vs baseline | Scope | Metric / set | Source | Status |
+|---|---|---|---|---|---|
+| Fused FP4 7.94/10.01/32.63/29.01 vs prod 7.06/9.08/31.16/25.81 ms | fFP4 vs prod | frame | 3 sessions x 100 sweep frames | `score.json` R1 | OK |
+| PC - prod: -0.34 (4.8%), -0.47 (5.1%), -0.50 (1.6%), -4.48 ms (17.4%); each session same sign | PC (FT) vs prod | frame | same, two-level CI | same | OK |
+| Backbone 1.64->1.32, 4.90->4.45, 1.25->1.05, 18.29->14.43 ms | PC vs prod | backbone (full - ablated) | same | same (`session_backbone_ms`) | OK |
+| PC saves 1.22-7.68 ms vs fused FP4 | PC vs fFP4 | frame | same | same | OK |
+| Prod DSVT 23.92/27.26/26.25 ms; 22.69 ms earlier day | prod | frame | sessions; controller_test traces | `score.json`; phase_c transfer traces | OK |
+| Clock 2707-2730 MHz p5-p95, no limiting reason, < 62 C, no other process | -- | GPU monitor | busy samples (> 60 W) | `session*/gpu_monitor.csv`, `score.json` monitor | OK (max temp 62 C; text says "below 62" -> "at most 62" fixed) |
+| Round-trip variant keeps 93-99% of the saving (all on nuScenes); packed output 0.01-0.46 ms | PC vs roundtrip vs fFP4 | backbone | 50 sweep frames, seed 404 | `score.json` R2 | OK |
+| TRT faster on 12/16 wide shapes, 0.88x geomean over 20; PC wins on 3 DSVT + 1 SECOND shape | see above | kernel | CUDA events | `score.json` R3 | OK |
+| 2/4-stage pipelines -2% / +2% | PC variants | kernel | geomean over 20 | `score.json` R3 | OK |
+| SECOND "about 5% lower frame latency" | PC vs prod | frame | sessions | R1 (5.1%) | OK |
+| P16: crossover 332-614, 1.25-1.52x above prediction | pack16 + FP4 GEMM vs FP16 GEMM | kernel | held-out shapes, 3 runs | `p16_check.txt` | OK |
+| M2: median error 1.19x, wrong winner on 3 of 24 | fused FP4 GEMM vs FP16 GEMM | kernel | 30 held-out shapes, 3 runs | `m2_check.txt` | OK |
+| T7b unequalized / equalized / FT columns | PC | accuracy | full val | `accuracy-unequalized/`, `accuracy/`, `accuracy-qat/` | OK |

@@ -1,11 +1,14 @@
 """Render T7 (results/tables/final_results_table.tex): production FP16 vs packed-convolution FP4, per configuration.
 
+Panel (a) performance, panel (b) accuracy; two files: final_results_table.tex (a), final_results_accuracy.tex (b).
 Reads committed records only:
-  latency   experiments/phase_b/2026-11-22-implicit-conv/measure/summary.json   (100 sweep frames, one session)
+  latency   experiments/phase_b/2026-11-24-reviewer-revision/score.json (R1: fine-tuned weights, 3 sessions x 100
+            sweep frames, mean of session means, two-level session/frame bootstrap 95% CI)
   energy    experiments/phase_b/2026-11-22-implicit-conv/energy-qat/summary.json (50 sweep frames, fine-tuned weights)
   accuracy  production FP16: results/tables/fp16_baseline_reproduction.tex (T1, full validation)
             original FP4 recipe: results/csvs/phase_a_*_lowered_family_accuracy.csv
-            packed FP4 before / after fine-tuning: .../implicit-conv/accuracy/, accuracy-qat/ (full validation)
+            packed FP4 unequalized / equalized (before fine-tuning) / fine-tuned: .../implicit-conv/
+            accuracy-unequalized/, accuracy/, accuracy-qat/ (full validation)
 KITTI: Car 3D AP_R11 at moderate difficulty; nuScenes: mAP. bmq:latest, CPU.
   python -m scripts.render_final_results"""
 import csv
@@ -49,34 +52,42 @@ def pct(x):
 
 
 def main():
-    latency = json.loads((ROOT / "measure/summary.json").read_text())
+    r1 = json.loads(Path("experiments/phase_b/2026-11-24-reviewer-revision/score.json").read_text())["R1"]
     energy = json.loads((ROOT / "energy-qat/summary.json").read_text())
-    rows, out = [], []
+    rows, perf, accu = [], [], []
+    mean = lambda xs: sum(xs) / len(xs)
     for config, name, backend, pipeline, dataset in CONFIGS:
-        lat, en = latency[config], energy[config]
-        prod, fused, pc = (lat["frame_ms"][k] for k in ("production_fp16", "fp4_f3", "fp4_implicit"))
-        lo, hi = lat["ci95"]
+        lat, en = r1[config], energy[config]
+        prod, fused, pc = (mean(lat["session_frame_ms"][k]) for k in ("production_fp16", "fp4_f3", "fp4_implicit"))
+        lo, hi = lat["frame_diff_ci95"]
         r, rlo, rhi = en["implicit_over_production_total"]
-        acc = (production_accuracy(config), original_fp4(pipeline, dataset), packed(config, "accuracy"), packed(config, "accuracy-qat"))
+        acc = (production_accuracy(config), original_fp4(pipeline, dataset), packed(config, "accuracy-unequalized"),
+               packed(config, "accuracy"), packed(config, "accuracy-qat"))
         rows.append({"config": config, "production_fp16_ms": prod, "fused_fp4_ms": fused, "packed_fp4_ms": pc,
                      "change_ms_ci95": [lo, hi], "change_pct": 100 * (pc - prod) / prod, "energy_ratio_ci95": [r, rlo, rhi],
-                     "accuracy": dict(zip(("production_fp16", "original_fp4", "packed_before_ft", "packed_after_ft"), acc))})
-        out.append(f"{name} & {backend} & {prod:.2f} & {fused:.2f} & {pc:.2f} & {pct(100 * (pc - prod) / prod)} "
-                   f"[{pct(100 * lo / prod)}, {pct(100 * hi / prod)}] & {r:.2f} [{rlo:.2f}, {rhi:.2f}] & "
-                   f"{'mAP' if dataset == 'nuscenes' else 'Car AP$_{R11}$'} & {acc[0]:.2f} & {acc[1]:.2f} & {acc[2]:.2f} & "
-                   f"{acc[3]:.2f} & {acc[3] - acc[0]:+.2f} \\\\")
-    table = "\n".join([
-        r"\begin{tabular}{llrrrrrlrrrrr}",
-        r"\toprule",
-        r" & & \multicolumn{5}{c}{Frame latency, 100 sweep frames} & \multicolumn{1}{c}{} & \multicolumn{5}{c}{Accuracy, full validation split} \\",
-        r"\cmidrule(lr){3-7}\cmidrule(lr){9-13}",
-        r"Configuration & Production & Prod. & Fused & Packed & Packed vs & Energy, packed / & Metric & Prod. & Original & \multicolumn{2}{c}{Packed FP4} & After FT \\",
-        r" & FP16 backend & FP16 (ms) & FP4 (ms) & FP4 (ms) & prod. (\%) [95\% CI] & prod. (50 fr.) [95\% CI] & & FP16 & FP4 recipe & before FT & after FT & vs FP16 \\",
-        r"\midrule", *out, r"\bottomrule", r"\end{tabular}", ""])
-    Path("results/tables/final_results_table.tex").write_text(table)
+                     "accuracy": dict(zip(("production_fp16", "original_fp4", "packed_unequalized", "packed_equalized",
+                                           "packed_fine_tuned"), acc))})
+        perf.append(f"{name} & {backend} & {prod:.2f} & {fused:.2f} & {pc:.2f} & {pct(100 * (pc - prod) / prod)} "
+                    f"[{pct(100 * lo / prod)}, {pct(100 * hi / prod)}] & {r:.2f} [{rlo:.2f}, {rhi:.2f}] \\\\")
+        accu.append(f"{name} & {'mAP' if dataset == 'nuscenes' else 'Car AP$_{R11}$'} & {acc[0]:.2f} & {acc[1]:.2f} & "
+                    f"{acc[2]:.2f} & {acc[3]:.2f} & {acc[4]:.2f} & {acc[4] - acc[0]:+.2f} \\\\")
+    a = "\n".join([
+        r"\begin{tabular}{llrrrrr}", r"\toprule",
+        r" & & \multicolumn{4}{c}{Frame latency, mean of 3 sessions $\times$ 100 sweep frames} & Energy, 50 frames \\",
+        r"\cmidrule(lr){3-6}\cmidrule(lr){7-7}",
+        r"Configuration & Production FP16 & Prod. FP16 & Fused FP4 & Packed FP4 & Packed vs prod. & Packed / prod. \\",
+        r" & backend & (ms) & (ms) & (ms) & (\%) [95\% CI] & [95\% CI] \\",
+        r"\midrule", *perf, r"\bottomrule", r"\end{tabular}", ""])
+    b = "\n".join([
+        r"\begin{tabular}{llrrrrrr}", r"\toprule",
+        r" & & & & \multicolumn{3}{c}{Packed FP4} & \\", r"\cmidrule(lr){5-7}",
+        r"Configuration & Metric & Prod. FP16 & Original FP4 recipe & unequalized & equalized & fine-tuned & Fine-tuned vs FP16 \\",
+        r"\midrule", *accu, r"\bottomrule", r"\end{tabular}", ""])
+    Path("results/tables/final_results_table.tex").write_text(a)
+    Path("results/tables/final_results_accuracy.tex").write_text(b)
     Path("results/csvs/final_results.json").write_text(json.dumps(rows, indent=2) + "\n")
-    assert len(rows) == 4 and all(re.match(r"^[A-Z]", line) for line in out)
-    print(table)
+    assert len(rows) == 4 and all(re.match(r"^[A-Z]", line) for line in perf + accu)
+    print(a); print(b)
 
 
 if __name__ == "__main__":

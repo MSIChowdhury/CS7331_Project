@@ -1,0 +1,61 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti frame 10
+pointpillars_kitti frame 20
+pointpillars_kitti frame 30
+pointpillars_kitti frame 40
+pointpillars_kitti frame 50
+pointpillars_kitti {"frames": 50, "seed": 404, "qat": true, "mean_detections": {"production_fp16": 15.94, "fp4_f3": 15.28, "fp4_implicit": 14.82, "fp4_roundtrip": 14.82}, "frame_ms": {"production_fp16": 7.182481117779389, "fp4_f3": 8.161638038000092, "fp4_implicit": 6.897283244179562, "fp4_roundtrip": 6.995738631812856}, "backbone_ms": {"production_fp16": 1.5953559894114733, "fp4_f3": 2.6064214075449854, "fp4_implicit": 1.3931013026740402, "fp4_roundtrip": 1.4049496676307172}, "implicit_minus_production_ms": -0.2851978735998273, "ci95": [-0.35990951614803635, -0.19948733266210203], "implicit_minus_f3_ms": -1.2643547938205302, "A2_below_zero": true}
+second_kitti frame 10
+second_kitti frame 20
+second_kitti frame 30
+second_kitti frame 40
+second_kitti frame 50
+second_kitti {"frames": 50, "seed": 404, "qat": true, "mean_detections": {"production_fp16": 13.52, "fp4_f3": 11.28, "fp4_implicit": 11.64, "fp4_roundtrip": 11.64}, "frame_ms": {"production_fp16": 9.843181112082675, "fp4_f3": 10.963618963724002, "fp4_implicit": 9.414385743439198, "fp4_roundtrip": 9.512130994116887}, "backbone_ms": {"production_fp16": 5.490632064174861, "fp4_f3": 6.634320260491222, "fp4_implicit": 5.019393193069845, "fp4_roundtrip": 5.140198889421299}, "implicit_minus_production_ms": -0.42879536864347756, "ci95": [-0.5419397189980373, -0.30578083425643854], "implicit_minus_f3_ms": -1.5492332202848047, "A2_below_zero": true}
+2026-11-24 14:22:30,263   INFO  Loading NuScenes dataset
+2026-11-24 14:22:30,263   INFO  Loading NuScenes dataset
+2026-11-24 14:22:30,263   INFO  Loading NuScenes dataset
+2026-11-24 14:22:30,424   INFO  Total samples for NuScenes dataset: 6019
+2026-11-24 14:22:30,424   INFO  Total samples for NuScenes dataset: 6019
+2026-11-24 14:22:30,424   INFO  Total samples for NuScenes dataset: 6019
+2026-11-24 14:22:31,076   INFO  Loading NuScenes dataset
+2026-11-24 14:22:31,076   INFO  Loading NuScenes dataset
+2026-11-24 14:22:31,076   INFO  Loading NuScenes dataset
+2026-11-24 14:22:31,076   INFO  Loading NuScenes dataset
+2026-11-24 14:22:31,231   INFO  Total samples for NuScenes dataset: 6019
+2026-11-24 14:22:31,231   INFO  Total samples for NuScenes dataset: 6019
+2026-11-24 14:22:31,231   INFO  Total samples for NuScenes dataset: 6019
+2026-11-24 14:22:31,231   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes frame 10
+pointpillars_nuscenes frame 20
+pointpillars_nuscenes frame 30
+pointpillars_nuscenes frame 40
+pointpillars_nuscenes frame 50
+pointpillars_nuscenes {"frames": 50, "seed": 404, "qat": true, "mean_detections": {"production_fp16": 94.2, "fp4_f3": 82.92, "fp4_implicit": 86.12, "fp4_roundtrip": 86.12}, "frame_ms": {"production_fp16": 30.244073043577373, "fp4_f3": 31.582489950815216, "fp4_implicit": 29.738158034160733, "fp4_roundtrip": 29.755582630168647}, "backbone_ms": {"production_fp16": 0.9771376999560744, "fp4_f3": 2.3635058442596346, "fp4_implicit": 1.1895371705759317, "fp4_roundtrip": 1.068588454509154}, "implicit_minus_production_ms": -0.5059150094166398, "ci95": [-0.7481145438796375, -0.2534943890350407], "implicit_minus_f3_ms": -1.8443319166544825, "A2_below_zero": true}
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti frame 10
+dsvt_kitti frame 20
+dsvt_kitti frame 30
+dsvt_kitti frame 40
+dsvt_kitti frame 50
+dsvt_kitti {"frames": 50, "seed": 404, "qat": true, "mean_detections": {"production_fp16": 14.24, "fp4_f3": 12.64, "fp4_implicit": 13.34, "fp4_roundtrip": 13.34}, "frame_ms": {"production_fp16": 25.654831795254722, "fp4_f3": 28.786547905765474, "fp4_implicit": 21.556776876095682, "fp4_roundtrip": 22.043077959679067}, "backbone_ms": {"production_fp16": 17.842073063366115, "fp4_f3": 21.768142270157114, "fp4_implicit": 14.559329107869416, "fp4_roundtrip": 15.017123613506556}, "implicit_minus_production_ms": -4.09805491915904, "ci95": [-4.264510545675876, -3.9376947032578755], "implicit_minus_f3_ms": -7.2297710296697915, "A2_below_zero": true}

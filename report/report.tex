@@ -26,9 +26,11 @@ yet the FP4 backbones were 18 to 37\% slower than that FP16 code, because a sepa
 input took 30 to 37\% of their GPU time. Under the tested conditions, this unfused FP4 pays off only for layers about
 436 to 859 output channels wide, while most LiDAR backbone layers have 16 to 256. We then introduce an NVFP4
 convolution that keeps intermediate activations packed between the layers of a convolution chain and packs each output
-as it is written. Its kernels are 1.31 to 2.24$\times$ faster than cuDNN FP16 on all 20 tested convolution shapes, and
-FP4 detectors built with it beat production FP16 engines end to end on three of the four configurations. DSVT frame
-latency falls by 16\%, from 27.30 to 22.94\,ms, with 0.74$\times$ the energy per frame. The new layout of the
+as it is written. Its kernels are 1.31 to 2.24$\times$ faster than cuDNN FP16 on all 20 tested convolution shapes,
+although TensorRT FP16 convolutions are faster on 16 of them. Most of its gain comes from convolving packed inputs
+without unfolding them. In three measurement sessions, FP4 detectors built with it beat production FP16 engines end to
+end on all four configurations, by 1.6 to 17\%. DSVT frame latency falls from 25.81 to 21.33\,ms, with 0.74$\times$
+the energy per frame. The new layout of the
 scale groups costs accuracy, and a few minutes of fine-tuning per backbone recover it relative to the original FP4
 recipe. Against FP16, the losses remain configuration-dependent: 0.78 and 0.40 Car AP points on PointPillars/KITTI and
 DSVT and 1.29 mAP on PointPillars/nuScenes,
@@ -61,10 +63,11 @@ because packing erased the gain. We then removed the packing passes in two steps
 builds each operand made the FP4 backbones 1.09 to 1.22$\times$ faster than fused matched FP16, but production FP16
 engines stayed faster.
 Our final design, a packed NVFP4 convolution, keeps activations packed across whole convolution chains, so only the
-input and output of a chain are converted. With it, FP4 detectors beat production FP16 engines on three of four
-configurations, by up to 16\% of DSVT frame latency, a result that a second measurement session replicated. Short
+input and output of a chain are converted; most of its gain comes from convolving packed inputs without unfolding them.
+With it, FP4 detectors beat production FP16 engines on all four configurations in three measurement sessions, by up to
+17\% of DSVT frame latency, although the gain on PointPillars/nuScenes is 1.6\% and was absent in an earlier session. Short
 fine-tuning recovers the accuracy that the new packing layout costs, relative to the original FP4 recipe; against FP16,
-SECOND keeps the 5.74-point loss of the FP4 format itself. Our contributions are:
+SECOND keeps a 5.74-point loss that is already present in our original FP4 recipe. Our contributions are:
 \begin{enumerate}
 \item \textbf{A performance explanation (Section~\ref{sec:loses}).} We show that FP4 slows these detectors because
 packing outweighs the arithmetic savings, and that the crossover is set by the output width of a layer rather than by
@@ -132,15 +135,19 @@ is the LION authors' DSVT-Pillar reproduction}
 \end{table}
 % Source: results/tables/fp16_baseline_reproduction.tex.
 
-We use three disjoint measurement sets. \emph{Latency} is timed on fixed frames from each validation split (the 200
-sweep frames, or the first 100 or 50 of them where stated): each frame is warmed up 10 times and timed over 100 runs
-with synchronized wall-clock time, cross-checked with CUDA events, and we report the mean over frames of the per-frame
-median. A stage's cost is the full-frame time minus the time with that stage replaced by its cached output.
-\emph{Energy} is read from the GPU's NVML total-energy counter and the CPU's RAPL package counter over 200 samples at
-10\,ms while the frame repeats, minus idle power, and compared as a ratio of means with a 95\% frame-bootstrap
-interval. \emph{Accuracy} is measured on the full validation split with each dataset's native metric: Car 3D average
-precision at moderate difficulty with 11 recall points (Car AP$_{R11}$) on KITTI, and mean average precision (mAP) on
-nuScenes. Every claim, hypothesis and pass condition was committed to the project repository before it was measured.
+Frames come from four sets. The \emph{sweep set} is 200 fixed validation frames per configuration; latency and energy
+use it or its first 100 or 50 frames, as stated. The \emph{controller test set} is 500 other validation frames, of which
+the first 100 share 33 frames with the sweep set. The \emph{full validation split} (3,769 KITTI or 6,019 nuScenes
+frames) contains both and is used only for accuracy. Calibration and fine-tuning use training-split frames only.
+\emph{Latency}: each frame is warmed up 10 times and timed over 100 runs with synchronized wall-clock time,
+cross-checked with CUDA events, and we report the mean over frames of the per-frame median; the implementations being
+compared run interleaved, frame by frame, in a shuffled order within one process. A stage's cost is the full-frame time
+minus the time with that stage replaced by its cached output. \emph{Energy} is read from the GPU's NVML total-energy
+counter and the CPU's RAPL package counter over 200 samples at 10\,ms while the frame repeats, minus idle power, and
+compared as a ratio of means with a 95\% frame-bootstrap interval. \emph{Accuracy} uses each dataset's native metric:
+Car 3D average precision at moderate difficulty with 11 recall points (Car AP$_{R11}$) on KITTI, and mean average
+precision (mAP) on nuScenes. Every claim, hypothesis and pass condition was committed to the project repository before
+it was measured.
 
 \subsection{Related Work}
 LiDAR-PTQ~\cite{lidarptq} quantizes 3D detectors to INT8 after training and runs about 3$\times$ faster on a Jetson
@@ -163,7 +170,7 @@ without a stated crossover}
 \end{table}
 
 \section{Why Straightforward FP4 Loses}\label{sec:loses}
-\subsection{No Precision Shortens the Pipeline}\label{sec:char}
+\subsection{Unfused FP4 Slows Every Pipeline}\label{sec:char}
 We first ran every configuration at five native backbone precisions (FP16, BF16, FP8, INT8 and FP4) on the original,
 unfused code, over the 200 sweep frames. We declared four hypotheses beforehand: at FP4 the measured end-to-end speedup
 falls more than 15\% below Amdahl's law~\cite{amdahl} (H1), the dominant stage changes (H2), NMS latency stays within
@@ -304,23 +311,24 @@ change the dominant stage of PointPillars/KITTI, for both precisions, from the b
 38 to 40\% of the frame; FP4 against FP16 still did not (fused rows of Table~\ref{tab:t2}).
 % Sources: experiments/phase_b/2026-11-19-fused-e2e*/; 2026-11-20-fused-e2e-f3/; 2026-11-21-f3-rerun/{README.md,*/summary/summary.txt}.
 
-Fused FP4 still lost to production FP16. In one session over the first 100 sweep frames, fused FP4 frames took 7.82,
-10.07, 33.61 and 30.48\,ms against 6.95, 9.14, 31.96 and 27.30\,ms for production FP16 (Table~\ref{tab:t7}).
+Fused FP4 still lost to production FP16. Over three sessions on the first 100 sweep frames, fused FP4 frames took 7.94,
+10.01, 32.63 and 29.01\,ms against 7.06, 9.08, 31.16 and 25.81\,ms for production FP16 (Table~\ref{tab:t7}a).
 Profiling 10 frames showed why: the fused FP4 GEMMs were already about twice as fast as production's GEMM and
 convolution kernels, but preparing their operands alone took 0.99, 2.03, 1.22 and 5.96\,ms per frame, at least the whole
 gap in every configuration. Two declared attempts to shrink this preparation failed: quantizing each sparse-convolution
 input row once saved SECOND only 0.125\,ms, and FP4 linear layers inside production DSVT made frames 1.79\,ms slower,
 because they added 1.66\,ms of packing and conversion to layers that took 0.82\,ms. Production DSVT spends 4.81\,ms per
 frame in one cuDNN implicit-GEMM convolution, and our software stack had no FP4 equivalent for this GPU: TensorRT 10.9
-runs FP4 convolutions with FP16 kernels, and CUTLASS 3.9.2 provides FP4 implicit-GEMM convolutions only for data-centre
-Blackwell and Hopper parts.
+runs FP4 convolutions with FP16 kernels, and the CUTLASS 3.9.2 release we use offers block-scaled NVFP4 GEMMs for this
+GPU but implicit-GEMM convolutions only for Hopper (SM90) and data-centre Blackwell (SM100), without block-scaled FP4
+operands.
 % Sources: experiments/phase_b/2026-11-22-implicit-conv/measure/summary.json; 2026-11-21-production-gap/README.md;
 % 2026-11-21-w4b/README.md; 2026-11-22-dsvt-production-fp4/README.md.
 
 \section{A Packed NVFP4 Convolution}\label{sec:packed}
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[alt={Three-part diagram. Part a is a row of boxes: FP32 activation, build operand, pack to FP4 as a separate pass, packed operand, FP4 GEMM, epilogue, FP32 activation, and a note that the next layer repeats all steps; a brace marks that fused FP4 merges building and packing into one gather kernel. Part b is a row: FP32 block input, pack once, packed activation, implicit convolution that loads packed groups and packs its output, packed activation looping back to the next convolution, last convolution writing FP32, FP32 block output; the conversion boundaries are labelled at the start and end. Part c shows two strips of cells: in the original order one 16-value group covers the 9 window positions of channel 0 and 7 of channel 1; in the packed order one group covers channels 0 to 15 at one pixel.}, font=\scriptsize, >=Latex,
+\begin{tikzpicture}[alt={Three-part diagram. Part a is a row of boxes: FP32 activation, build operand, pack to FP4 as a separate pass, packed operand, FP4 GEMM, epilogue, FP32 activation, and a note that the next layer repeats all steps; a brace marks that fused FP4 merges building and packing into one gather kernel. Part b is a row: FP32 block input, pack once, packed activation, implicit convolution that loads packed groups and packs its output, packed activation looping back to the next convolution, last convolution writing FP32, FP32 block output; the conversion boundaries are labelled at the start and end. Part c shows two strips of cells numbered by channel: in the original order the first 16-value group covers the 9 window positions of channel 0 and 7 of channel 1 and the second covers 2 of channel 1, all 9 of channel 2 and 5 of channel 3; in the packed order each group covers 16 channels at one pixel, channels 0 to 15 and then 16 to 31.}, font=\scriptsize, >=Latex,
   op/.style={draw, rounded corners=1pt, fill=black!6, align=center, minimum height=7mm, inner sep=2pt},
   mem/.style={draw, align=center, minimum height=7mm, inner sep=2pt},
   full/.style={mem, line width=1.1pt, fill=white},
@@ -351,34 +359,37 @@ Blackwell and Hopper parts.
 \draw[->] (b4.north) -- ++(0,0.32) -| node[pos=0.25, above] {next convolution of the chain} (b3.north);
 \node[below=1mm of b1, align=center, text width=20mm] {conversion\\boundary};
 \node[below=1mm of b6, align=center, text width=22mm] {conversion boundary\\(to upsampling)};
-\node[anchor=west, font=\small\bfseries] at (0,-4.45) {(c) Which 16 values share one scale};
-\node[anchor=west] at (0,-5.15) {original, $K$ = (channel, window):};
-\foreach \i in {0,...,17} {
-  \pgfmathtruncatemacro{\ch}{\i/9}\pgfmathtruncatemacro{\w}{mod(\i,9)}
-  \ifnum\ch=0 \def\shade{white}\else \def\shade{black!25}\fi
-  \node[draw, fill=\shade, minimum size=4.6mm, inner sep=0pt, font=\tiny] at (4.2+\i*0.46,-5.15) {c\ch};}
-\draw[decorate, decoration={brace, amplitude=3pt}] (3.97,-4.85) -- node[above=1pt] {one scale group} (11.33,-4.85);
-\node[anchor=west, align=left, text width=50mm] at (12.6,-5.15) {9 window positions of channel 0, then 7 of
-  channel 1: values of one or two channels share a scale};
-\node[anchor=west] at (0,-6.0) {packed, $K$ = (window, channel):};
-\foreach \i in {0,...,15} {
-  \node[draw, fill=black!6, minimum size=4.6mm, inner sep=0pt, font=\tiny] at (4.2+\i*0.46,-6.0) {c\i};}
-\draw[decorate, decoration={brace, mirror, amplitude=3pt}] (3.97,-6.3) -- node[below=1pt] {one scale group} (11.33,-6.3);
-\node[anchor=west, align=left, text width=50mm] at (12.6,-6.0) {channels 0 to 15 at one pixel of the window:
-  channels of different magnitude share a scale};
+\node[anchor=west, font=\small\bfseries] at (0,-4.45) {(c) Which 16 values share one scale (first groups shown)};
+\node[anchor=west] at (0,-5.25) {original, $K$ = (channel, window):};
+\foreach \i in {0,...,31} {
+  \pgfmathtruncatemacro{\ch}{\i/9}
+  \ifodd\ch \def\shade{black!25}\else \def\shade{white}\fi
+  \node[draw, fill=\shade, minimum width=3mm, minimum height=4.6mm, inner sep=0pt, font=\tiny] at (4.2+\i*0.3,-5.25) {\ch};}
+\draw[decorate, decoration={brace, amplitude=3pt}] (4.05,-4.95) -- node[above=1pt] {group 1: 9 + 7} (8.85,-4.95);
+\draw[decorate, decoration={brace, amplitude=3pt}] (8.85,-4.95) -- node[above=1pt] {group 2: 2 + 9 + 5} (13.65,-4.95);
+\node[anchor=west, align=left, text width=24mm] at (13.85,-5.25) {cell = one value,\\number = its channel};
+\node[anchor=west] at (0,-6.1) {packed, $K$ = (window, channel):};
+\foreach \i in {0,...,31} {
+  \node[draw, fill=black!6, minimum width=3mm, minimum height=4.6mm, inner sep=0pt, font=\tiny] at (4.2+\i*0.3,-6.1) {\i};}
+\draw[decorate, decoration={brace, mirror, amplitude=3pt}] (4.05,-6.4) -- node[below=1pt] {group 1: channels 0--15} (8.85,-6.4);
+\draw[decorate, decoration={brace, mirror, amplitude=3pt}] (8.85,-6.4) -- node[below=1pt] {group 2: channels 16--31} (13.65,-6.4);
+\node[anchor=west, align=left, text width=24mm] at (13.85,-6.1) {all at one pixel of\\the window};
 \end{tikzpicture}
 \caption{What does the packed convolution change? (a) On the unfused and fused FP4 paths, every layer writes FP32
 activations and packs them again for the next layer. (b) The packed convolution packs a chain's input once, keeps the
 activations packed between its convolutions, and converts back to FP32 only at the chain's end. (c) The original
-packer forms each 16-value scale group along the kernel window of one or two channels; the packed convolution must
+packer's 16-value scale groups run along the kernel window and cross channel boundaries (9 + 7 values, then 2 + 9 + 5,
+and so on); the packed convolution must
 group 16 channels of one pixel, so channels of different magnitude share a scale}
 \Description{Three-part diagram. Part a is a row of boxes: FP32 activation, build operand, pack to FP4 as a separate
 pass, packed operand, FP4 GEMM, epilogue, FP32 activation, and a note that the next layer repeats all steps; a brace
 marks that fused FP4 merges building and packing into one gather kernel. Part b is a row: FP32 block input, pack once,
 packed activation, implicit convolution that loads packed groups and packs its output, packed activation looping back
 to the next convolution, last convolution writing FP32, FP32 block output; the conversion boundaries are labelled at
-the start and end. Part c shows two strips of cells: in the original order one 16-value group covers the 9 window
-positions of channel 0 and 7 of channel 1; in the packed order one group covers channels 0 to 15 at one pixel.}
+the start and end. Part c shows two strips of cells numbered by channel: in the original order the first 16-value
+group covers the 9 window positions of channel 0 and 7 of channel 1 and the second covers 2 of channel 1, all 9 of
+channel 2 and 5 of channel 3; in the packed order each group covers 16 channels at one pixel, channels 0 to 15 and then
+16 to 31.}
 \label{fig:f8}
 \end{figure*}
 
@@ -401,14 +412,16 @@ expanded operand, each thread block computes the address of each 16-value group 
 window position and loads it with its scale directly. The weights are packed once in the same order.
 
 \textbf{How does the layout change quantization?} A scale group must be 16 consecutive values along $K$. The original
-packer orders $K$ by channel and then window position, so a group spans the 9 window positions of one channel and part
-of the next. To load groups straight from the feature map, the packed convolution orders $K$ by window position and
-then channel, so a group is 16 channels of one pixel (Figure~\ref{fig:f8}c).
+packer orders $K$ by channel and then window position, so its groups run across channel boundaries along the kernel
+window: the first group holds all 9 window positions of channel 0 and 7 of channel 1, the next the remaining 2 of
+channel 1, all 9 of channel 2 and 5 of channel 3, and so on. To load groups straight from the feature map, the packed
+convolution orders $K$ by window position and then channel, so every group is 16 channels of one pixel
+(Figure~\ref{fig:f8}c).
 
 \textbf{Why can accuracy fall?} Channels of one pixel can differ in magnitude by much more than one channel does across
 its window. A few large channels then set the shared scale, and small channels round to zero: 2 to 3.6$\times$ as many
 nonzero activations became zero as with the original groups, and the loss compounds through the ReLU chain. On the
-full validation splits, the packed convolution lost 5.03 Car AP$_{R11}$ points against the original FP4 recipe on
+full validation splits and before any correction, the packed convolution lost 5.03 Car AP$_{R11}$ points against the original FP4 recipe on
 PointPillars/KITTI, 3.34 on SECOND and 3.71 mAP on nuScenes, while DSVT gained 1.53.
 % Sources: experiments/phase_b/2026-11-22-implicit-conv/{README.md,accuracy-unequalized/}; STATUS 2026-11-22 (diag_recipe.py).
 
@@ -424,8 +437,9 @@ reconstruction~\cite{brecq}, through the deployed packers with straight-through 
 KITTI or 1000 nuScenes training frames, at most 14 minutes per configuration, with the learning rate chosen on 50 other
 training frames, so no validation data was used. Relative to the original FP4 recipe, it reached $+0.13$, $+0.01$ and
 $+1.15$ Car AP$_{R11}$ on PointPillars/KITTI, SECOND and DSVT and $+4.14$ mAP on nuScenes, so it recovers the layout's
-loss on all four. Relative to FP16, losses remain configuration-dependent (Section~\ref{sec:accuracy}). Only weight
-values change, so the kernels and their latency are the same before and after fine-tuning.
+loss on all four. Relative to FP16, losses remain configuration-dependent (Section~\ref{sec:accuracy}). Fine-tuning
+changes only weight values, not kernels or scales; Section~\ref{sec:eval} measures latency and energy with the
+fine-tuned weights.
 % Sources: experiments/phase_b/2026-11-22-implicit-conv/{accuracy,accuracy-biascorr,select_recipe.json,qat,accuracy-qat}/.
 
 \textbf{Implementation details.} The kernel uses Blackwell's block-scaled FP4 tensor-core instruction with
@@ -445,38 +459,60 @@ shapes of the four backbones, the packed convolution, including the packing of i
 faster than cuDNN's FP16 channels-last convolution with bias, timed with CUDA events.
 
 \begin{table*}[t]
-\caption{Does the complete detector improve, and at what accuracy? Production FP16 against packed-convolution FP4.
-Latency: mean of per-frame medians over the first 100 sweep frames, all three implementations in one session, with
-the paired 95\% interval of the change. Energy: packed FP4 over production FP16 combined GPU and CPU energy per frame,
-fine-tuned weights, 50 sweep frames, 95\% frame-bootstrap interval. Accuracy: full validation split, Car AP$_{R11}$
-at moderate difficulty (KITTI) or mAP (nuScenes); before and after fine-tuning use the same kernels. FT: fine-tuning}
+\caption{Does the complete detector improve, and at what accuracy? (a) Production FP16 against fused and
+packed-convolution FP4, all with the fine-tuned FP4 weights. Latency: mean over three sessions on one day of the mean
+per-frame median, first 100 sweep frames, implementations interleaved per frame; 95\% interval of the change from a
+two-level bootstrap over sessions and then frames. Energy: packed FP4 over production FP16 combined GPU and CPU energy
+per frame, 50 sweep frames, one session, 95\% frame-bootstrap interval. (b) Full validation split, Car AP$_{R11}$ at
+moderate difficulty (KITTI) or mAP (nuScenes). Packed FP4 uses the same kernels in all three columns: original
+weights (unequalized), after per-channel equalization, and after fine-tuning from the equalized weights}
 \label{tab:t7}
-\resizebox{\textwidth}{!}{\InputIfFileExists{../results/tables/final_results_table.tex}{}{T7 pending}}
+\centering
+\textbf{(a) Latency and energy}\\[2pt]
+\resizebox{\textwidth}{!}{\InputIfFileExists{../results/tables/final_results_table.tex}{}{T7a pending}}\\[6pt]
+\textbf{(b) Accuracy}\\[2pt]
+\resizebox{0.86\textwidth}{!}{\InputIfFileExists{../results/tables/final_results_accuracy.tex}{}{T7b pending}}
 \end{table*}
 
-Table~\ref{tab:t7} gives the end-to-end result. Over the first 100 sweep frames, packed-convolution FP4 reduced frame
-latency relative to production FP16 by 0.28\,ms (4.0\%) on PointPillars/KITTI, 0.55\,ms (6.0\%) on SECOND and 4.36\,ms
-(16.0\%) on DSVT, where frame latency fell from 27.30 to 22.94\,ms, each with a paired 95\% interval below zero. On
-PointPillars/nuScenes the two tie at 31.96\,ms (interval $-0.09$ to $+0.10$\,ms), since the backbone is 4\% of its
-frame. The backbone alone (full frame minus the backbone-ablated frame) fell from 1.62 to 1.32\,ms, 4.98 to 4.46\,ms,
-1.26 to 1.10\,ms and 19.76 to 16.03\,ms. Relative to fused FP4 in the same session, the packed convolution saved 1.16
-to 7.54\,ms per frame. A3 held: on SECOND and DSVT the FP4 backbone still takes longer than all other stages together,
+Table~\ref{tab:t7}a gives the end-to-end result with the fine-tuned weights. Over three sessions, packed-convolution
+FP4 reduced frame latency relative to production FP16 by 0.34\,ms (4.8\%) on PointPillars/KITTI, 0.47\,ms (5.1\%) on
+SECOND, 0.50\,ms (1.6\%) on PointPillars/nuScenes and 4.48\,ms (17.4\%) on DSVT, where frame latency fell from 25.81 to
+21.33\,ms; every two-level 95\% interval lies below zero, and each session alone gave the same sign. Our declared claim
+covered the first three; PointPillars/nuScenes, whose backbone is 4\% of the frame, had tied in an earlier session with
+the equalized weights. The backbone alone (full frame minus the backbone-ablated frame) fell from 1.64 to 1.32\,ms,
+4.90 to 4.45\,ms, 1.25 to 1.05\,ms and 18.29 to 14.43\,ms. Relative to fused FP4, the packed convolution saved 1.22
+to 7.68\,ms per frame. A3 held: on SECOND and DSVT the FP4 backbone still takes longer than all other stages together,
 and on the two PointPillars configurations the backbone was not the dominant stage and only became shorter.
-Production FP16 latency drifts between sessions: production DSVT took 22.69\,ms per frame on one day, 27.30\,ms in
-the session of Table~\ref{tab:t7} and 25.79\,ms in a later one, the same on both frame sets we tested, so we compare
-implementations only within one session. A declared replication in a new session, with the fine-tuned weights over 50
-sweep frames, again reduced frame latency relative to production FP16, by 0.34\,ms on PointPillars/KITTI, 0.48\,ms on
-SECOND and 4.83\,ms on DSVT (from 26.16 to 21.32\,ms, 18.5\%), with paired 95\% intervals below zero. PointPillars/nuScenes
-was 0.49\,ms faster there, but its backbone was not, so we do not count that gain.
-% Sources: experiments/phase_b/2026-11-22-implicit-conv/{README.md,bench.json,measure/summary.json,dsvt_frames.txt,measure-replication/summary.json};
+
+Production FP16 latency drifts between sessions: production DSVT took 23.92, 27.26 and 26.25\,ms per frame in three
+sessions 15 minutes apart, and 22.69\,ms on an earlier day. The drift is not explained by what we logged once per
+second: the graphics clock stayed between 2707 and 2730\,MHz (5th to 95th percentile), the driver reported no
+clock-limiting reason, the GPU reached at most 62\,$^\circ$C and no other process used it. We therefore compare
+implementations within a session, interleaved frame by frame in shuffled order, and pool sessions only through the
+two-level bootstrap. Clocks were logged, not locked.
+
+Where does the gain over fused FP4 come from? A declared variant of the packed convolution writes FP32 output and packs
+it in a separate pass before the next convolution. Over 50 frames, it kept 93 to 99\% of the backbone saving of the
+packed convolution over fused FP4 on PointPillars/KITTI, SECOND and DSVT, and all of it on PointPillars/nuScenes.
+The gain therefore comes from convolving packed inputs in place, without unfolding them or packing each GEMM operand;
+writing the output already packed saves only 0.01 to 0.46\,ms more per frame. At the kernel level, a declared comparison
+with a stronger FP16 baseline failed: TensorRT 10.9 FP16 convolution engines with bias and ReLU (best of two layouts)
+were faster than the packed convolution on 12 of the 16 shapes with 128 or more output channels and took 0.88$\times$
+its time on geometric mean over all 20; the packed convolution won only on three DSVT shapes and one SECOND
+shape. These are single-layer engines; we did not determine why the production TensorRT engines are nonetheless slower
+end to end. Two- and four-stage pipelines changed kernel time by $-2$ and $+2$\% on geometric mean; we did not vary the
+tile shape.
+% Sources: experiments/phase_b/2026-11-24-reviewer-revision/{score.json,session*/,attribution/,kernels/}; 2026-11-22-implicit-conv/{bench.json,measure/,measure-replication/};
 % 22.69 ms: experiments/phase_c/2026-11-19-transfer-traces/dsvt_kitti/fp16-controller_test (gpu@0.1 mean).
 
 \subsection{Accuracy}\label{sec:accuracy}
 After fine-tuning, packed-convolution FP4 is within 0.78 Car AP$_{R11}$ of production FP16 on PointPillars/KITTI
 (76.51 against 77.29) and 0.40 on DSVT (76.82 against 77.22), and within 1.29 mAP on PointPillars/nuScenes (43.38
-against 44.67). On SECOND it remains 5.74 points below (72.86 against 78.60). That loss is the FP4 format's own on this
-backbone rather than the packed layout's: the original FP4 recipe loses nearly the same, 5.77 points against matched FP16, and
-BF16 and FP8 do not (78.64 and 78.54). The other original-recipe losses against matched FP16 were 0.85, 1.58 and 5.46
+against 44.67). On SECOND it remains 5.74 points below (72.86 against 78.60). That loss is already present in our original
+FP4 quantization recipe and is not introduced by the packed layout: that recipe loses 5.77 points against matched FP16,
+while BF16 and FP8 lose at most 0.08 (78.64 and 78.54); whether another FP4 calibration or training method would
+reduce it is untested. SECOND therefore trades 5.74 points for about 5\% lower frame latency and no measurable energy saving, a
+negative trade-off. The other original-recipe losses against matched FP16 were 0.85, 1.58 and 5.46
 mAP points on PointPillars/KITTI, DSVT and nuScenes.
 % Sources: Table T7 inputs; results/csvs/phase_a_*_lowered_family_accuracy.csv.
 
@@ -564,24 +600,28 @@ For a single GEMM, unfused FP4 pays off only for wide layers, and once packing i
 deep; most LiDAR backbone layers fail one of these conditions. For a whole backbone, most of the FP4 cost sits in the
 code around the GEMMs, which is why a fair comparison matters: the same fusion made matched FP16 30 to 48\% faster on
 its own, so an unfused FP16 baseline would have credited FP4 with about 1.8 to 2.1$\times$ instead of 1.09 to
-1.22$\times$. Against production engines, the gain appears only when operands are already packed, which the packed
-convolution achieves inside each chain. It helps most where the backbone is a large share of the frame (DSVT, 72\% of
+1.22$\times$. Against production engines, the gain appears only when the convolution reads packed activations in
+place instead of unfolding and packing each GEMM operand. It helps most where the backbone is a large share of the frame (DSVT, 72\% of
 production FP16 latency) and not at all where it is small (PointPillars/nuScenes, 4\%).
 
 These findings have limits. The packed convolution covers only dense 3$\times$3 chains whose channels are multiples of
 64; SECOND's sparse 3D layers and DSVT's attention layers still use the fused path. All results come from one RTX~5080,
 and the shape microbenchmarks use synthetic operands. The width crossover was found after the first sweep and only
-then tested on held-out shapes, and the model does not describe fused kernels. Fine-tuning picked the largest
+then tested on held-out shapes, and two later declared tests failed: with a packer that reads FP16 instead of FP32,
+the measured crossover was 332 to 614 channels, 1.25 to 1.52$\times$ above the prediction (bound 1.5$\times$), and an
+extension for fused kernels with a per-output cost reached a median error of 1.19$\times$ but chose the faster kernel
+wrongly on 3 of 24 held-out shapes. All latency sessions ran on one day, and single-layer TensorRT FP16 convolutions
+beat our kernel on most shapes. Fine-tuning picked the largest
 learning rate of its grid on every configuration and used only the 250 KITTI training frames on our disk; on SECOND,
-FP4 itself costs 5.74 points against FP16. The dominant stage never changed under a precision change, so the
+our FP4 recipe itself costs 5.74 points against FP16. The dominant stage never changed under a precision change, so the
 downstream settings we tested can recover at most 1.33\% of a frame; recovering more needs controls that act on
 larger stages, such as a per-frame point budget.
 
 \section{Conclusion}\label{sec:conclusion}
 NVFP4 makes multiplication faster but made every tested LiDAR detector slower, because packing each layer's input costs
 more than narrow layers save, and the crossover is set by output width. Keeping activations packed across convolution
-chains removes most of that overhead: FP4 detectors with our packed convolution beat production FP16 engines on three
-of four configurations, by 16\% of DSVT frame latency with 0.74$\times$ the energy, and a few minutes of
+chains removes most of that overhead: FP4 detectors with our packed convolution beat production FP16 engines on all
+four configurations, by up to 17\% of DSVT frame latency with 0.74$\times$ the energy, and a few minutes of
 fine-tuning recover the accuracy that the new layout costs relative to the original FP4 recipe, while losses against
 FP16 remain configuration-dependent.
 

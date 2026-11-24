@@ -1825,6 +1825,22 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — Reviewer revision scored; report updated (not submitted).** `experiments/phase_b/2026-11-24-reviewer-revision/`
+  (README, `score.json`, `p16_check.txt`, `m2_check.txt`). R1 **holds**: over 3 sessions with fine-tuned weights,
+  packed FP4 minus production FP16 = -0.34 [-0.36, -0.32] ms (PP KITTI), -0.47 [-0.49, -0.45] (SECOND), -4.48
+  [-5.14, -3.73] (DSVT, 25.81 -> 21.33 ms, 17.4%), two-level CI; PP nuScenes (reported only) -0.50 [-0.57, -0.42],
+  but its backbone difference flips sign in the R2 run. Clocks 2707-2730 MHz, no throttle reason, <= 62 C, no other
+  process: the production drift (DSVT 23.92 / 27.26 / 26.25 ms) is not explained by what was logged. R2: 93-99% of the
+  fused -> packed backbone gain comes from the implicit conv itself; packed output adds 0.01-0.46 ms. R3 **fails**:
+  TensorRT FP16 single-layer engines beat the packed conv on 12/16 wide shapes (16/20 overall, 0.88x geomean time);
+  cuDNN comparison unchanged. R4 descriptive. R5 P16 **fails** (median error 1.34; crossover 332-614 vs predicted
+  219-491). R6 M2 **fails** sign (21/24; median error 1.19 passes). Report: T7 split into (a) latency/energy from the
+  3 sessions and (b) accuracy with unequalized / equalized / fine-tuned columns; abstract, intro, 3.4, 5.1, 5.2,
+  discussion, limitations and conclusion updated (DSVT 17%, all four configs faster in the sessions, TensorRT result,
+  attribution, P16/M2 failures, one-day sessions). Figure 4c strips trimmed to the two groups shown. Body ends on
+  page 9 of 10; tag check 5/5 figures with alt text. The title's "packed" framing is kept, but R2 shows the gain is
+  from implicit addressing rather than inter-layer packed storage.
+
 - **2026-11-24 — Reviewer revision: six measurements registered before measuring (Sameer: venue-agnostic; run all
   experiments now; add evidence to the paper only if it fits).** Code: `experiments/phase_b/2026-11-24-reviewer-revision/`,
   `e2e.py measure --monitor --roundtrip --seed`, `src/metrics/gpu_monitor.py`, `src/pipeline/native/nvfp4_pack16.*`
