@@ -58,9 +58,10 @@ def bias_correction(config, h, entry):
     return bc.load_biases(path)
 
 
-def install(config, h, entry, equalize, blocks=None, bias_correct=False, qat=False):
+def install(config, h, entry, equalize, blocks=None, bias_correct=False, qat=False, roundtrip=False):
     biases = bias_correction(config, h, entry) if bias_correct else None
-    swapped = ic.install(h.model, equalization=equalization(config, h, entry) if equalize or bias_correct or qat else None, blocks=blocks)
+    swapped = ic.install(h.model, equalization=equalization(config, h, entry) if equalize or bias_correct or qat else None, blocks=blocks,
+                         roundtrip=roundtrip)
     if biases is not None:
         from src.pipeline import implicit_biascorr as bc
         bc.apply(h.model, biases)
@@ -173,40 +174,54 @@ def run_measure(args):
     os.sched_setaffinity(0, {2}); torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     args.output.mkdir(parents=True, exist_ok=False)
-    rng = random.Random(7331)
+    rng = random.Random(args.seed)
     deadline = time.monotonic() + 3.9 * 3600
     summary = {}
-    with torch.inference_mode():
+    variants = [("production_fp16", None), ("fp4_f3", "f3"), ("fp4_implicit", "implicit")]
+    if args.roundtrip:  # ablation: packed-chain kernel with an FP32 round trip and separate packing between convs
+        variants.append(("fp4_roundtrip", "roundtrip"))
+    from contextlib import nullcontext
+    from src.metrics.gpu_monitor import GpuMonitor
+    monitor = GpuMonitor(args.output / "gpu_monitor.csv") if args.monitor else None
+
+    def bind(config, fp4, entry, mode):
+        fu.configure(None); ic.remove(fp4.model)
+        if mode:
+            fu.configure_f3("fp4")
+        if mode in ("implicit", "roundtrip"):
+            install(config, fp4, entry, args.equalize, qat=args.qat, roundtrip=mode == "roundtrip")
+
+    def count(out):
+        out = out[0] if isinstance(out, (list, tuple)) else out
+        return int(out["pred_scores"].numel())
+
+    with torch.inference_mode(), (monitor or nullcontext()):
         for config in args.configs:
             spec, entry, root, fp4, frames = fe.setup(config)
             production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
             rows = []
             for i, frame in enumerate(frames[:args.frames]):
+                if monitor and monitor.others():
+                    raise RuntimeError("Another compute process is on the GPU; refusing to time")
                 prepared = {}
-                for name, h, mode in (("production_fp16", production, None), ("fp4_f3", fp4, "f3"),
-                                      ("fp4_implicit", fp4, "implicit")):
-                    fu.configure(None); ic.remove(fp4.model)
-                    if mode:
-                        fu.configure_f3("fp4")
-                    if mode == "implicit":
-                        install(config, fp4, entry, args.equalize, qat=args.qat)
+                for name, mode in variants:
+                    h = production if mode is None else fp4
+                    bind(config, fp4, entry, mode)
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
+                    detections = count(h.run(raw))  # outside timing; NMS work depends on the detections
                     calls = {k: h.condition(raw, k, s, cached, hb) for k, s in (("full", "full"), ("ablation", "backbone"))}
                     # the closures read the module state at call time, so bind each variant's glue around its calls
-                    prepared[name] = (mode, calls)
+                    prepared[name] = (mode, calls, detections)
                 order = [(n, k) for n in prepared for k in ("full", "ablation")]
                 rng.shuffle(order)
                 for name, kind in order:
-                    mode, calls = prepared[name]
-                    fu.configure(None); ic.remove(fp4.model)
-                    if mode:
-                        fu.configure_f3("fp4")
-                    if mode == "implicit":
-                        install(config, fp4, entry, args.equalize, qat=args.qat)
+                    mode, calls, detections = prepared[name]
+                    bind(config, fp4, entry, mode)
                     wall, cuda = timed(calls[kind], 10, 100, deadline)
                     rows.append({"config": config, "frame_id": frame, "variant": name, "measurement": kind,
-                                 "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda)})
+                                 "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda),
+                                 "detections": detections, "t_monotonic": time.monotonic()})
                 if (i + 1) % 10 == 0:
                     print(f"{config} frame {i + 1}", flush=True)
             fu.configure(None); ic.remove(fp4.model)
@@ -218,9 +233,12 @@ def run_measure(args):
             back = lambda v: np.array([get[(f, v, "full")] - get[(f, v, "ablation")] for f in used])
             boot = lambda d: [float(x) for x in np.percentile(np.random.default_rng(7331).choice(d, (2000, len(d))).mean(1), (2.5, 97.5))]
             d = frame("fp4_implicit") - frame("production_fp16")
-            summary[config] = {"frames": len(used),
-                               "frame_ms": {v: float(frame(v).mean()) for v in ("production_fp16", "fp4_f3", "fp4_implicit")},
-                               "backbone_ms": {v: float(back(v).mean()) for v in ("production_fp16", "fp4_f3", "fp4_implicit")},
+            names = [n for n, _ in variants]
+            dets = {v: float(np.mean([r["detections"] for r in rows if r["variant"] == v and r["measurement"] == "full"]))
+                    for v in names}
+            summary[config] = {"frames": len(used), "seed": args.seed, "qat": args.qat, "mean_detections": dets,
+                               "frame_ms": {v: float(frame(v).mean()) for v in names},
+                               "backbone_ms": {v: float(back(v).mean()) for v in names},
                                "implicit_minus_production_ms": float(d.mean()), "ci95": boot(d),
                                "implicit_minus_f3_ms": float((frame("fp4_implicit") - frame("fp4_f3")).mean()),
                                "A2_below_zero": boot(d)[1] < 0}
@@ -243,6 +261,9 @@ if __name__ == "__main__":
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
     m.add_argument("--qat", action="store_true", help="fine-tuned A7 weights (same kernels; replication 2026-11-24)")
+    m.add_argument("--seed", type=int, default=7331, help="variant-order seed (sessions use different seeds)")
+    m.add_argument("--monitor", action="store_true", help="log GPU clocks/temp/power/processes; refuse to time if shared")
+    m.add_argument("--roundtrip", action="store_true", help="add the FP32-round-trip ablation variant (2026-11-24)")
     for s in (c, a, m):
         s.add_argument("--equalize", action="store_true", help="A4 per-channel equalization (registered 2026-11-22)")
     args = p.parse_args()

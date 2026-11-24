@@ -1825,6 +1825,37 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — Reviewer revision: six measurements registered before measuring (Sameer: venue-agnostic; run all
+  experiments now; add evidence to the paper only if it fits).** Code: `experiments/phase_b/2026-11-24-reviewer-revision/`,
+  `e2e.py measure --monitor --roundtrip --seed`, `src/metrics/gpu_monitor.py`, `src/pipeline/native/nvfp4_pack16.*`
+  (FP16/BF16-input copy of the pinned packer; bytes identical to it on representable inputs; pinned sources untouched),
+  `-DBMQ_STAGES` in `nvfp4_implicit.cu` (default 3 unchanged; 2- and 4-stage builds give bit-identical output).
+  R1 sessions: 3 independent sessions (fresh container, >= 15 min idle GPU between), fine-tuned weights only, 100 sweep
+  frames, production FP16 / fused FP4 / packed FP4 interleaved per frame in shuffled order (seeds 101, 202, 303), GPU
+  clocks/temp/power/throttle/process count logged each second and timing refused if another compute process appears,
+  detections per frame per variant recorded. Clocks are not locked (no host commands); they are logged. Claim: packed FP4
+  is below production FP16 on PP KITTI, SECOND and DSVT with a two-level (session, then frame) bootstrap 95% CI of the
+  mean frame difference below 0; PP nuScenes reported. All sessions are on one day (stated as such).
+  R2 in-pipeline attribution (descriptive; a 2-frame PP KITTI smoke was already seen: backbone 2.47 fused / 1.36
+  round-trip / 1.33 ms packed): `measure --roundtrip`, 50 sweep frames, seed 404. Expectation: most of the fused->packed
+  backbone gain comes from implicit addressing (fused -> round-trip), little from keeping activations packed
+  (round-trip -> packed).
+  R3 kernel ablation, 20 shapes (`kernel_ablation.py`): packed chain vs 2/4-stage builds, + FP32 store, FP32 out +
+  separate pack, FP32 out only, explicit im2col + pinned packer + CUTLASS GEMM (FP32 and FP16 inputs; no bias/ReLU, which
+  favours it), cuDNN FP16 with cudnn.benchmark exhaustive search, TensorRT 10.9 FP16 conv+bias+ReLU engines (best of HWC8
+  and linear). Claim: the packed chain conv beats the best TensorRT FP16 engine on at least half of the shapes with
+  >= 128 output channels (A1's bar). Rest descriptive.
+  R4 DRAM traffic (descriptive): Nsight Compute dram__bytes_read/write per variant on shapes 0, 7, 12, 19.
+  R5 P16: no refit; packer bytes 2.5625 MK. Predicted FP16-input crossover N = 491 / 349 / 242 / 219 for (M, K) =
+  (16384, 256) / (65536, 256) / (16384, 1152) / (65536, 1152), vs 698 / 555 / 388 / 365 for the FP32 packer
+  (`p16_prediction.json`). Holds if, over 3 runs of the 36 held-out shapes: sign right on decided points (|S-1| >= 0.15),
+  median ratio error <= 1.25, measured crossover within 1.5x of predicted for every (M, K).
+  R6 M2 fused model: t = c + max(bytes/B, flops/P) + e*M*N fitted on the 2026-11-19 fused sweep (118 shapes; in-sample
+  median error 1.07; fitted P = 1084 TFLOP/s is not a physical peak, the epilogue term carries the time). Predictions for
+  30 shapes with unseen (N, K) in `m2_prediction.json`. Holds if sign right on decided points and median ratio error
+  <= 1.25 over 3 runs.
+  Total ~7 GPU-hours, run sequentially by `run_all.sh`; no single run over 4 h.
+
 - **2026-11-24 — Reader revision of the report done (not submitted).** Restructured around one story (FP4 multiplies
   faster but packing makes detectors slower; packed activations fix most of it on 3 of 4 configs): Intro with 3
   contributions; Background with term definitions and the six named implementations; Sec. 3 why straightforward FP4

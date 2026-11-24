@@ -71,7 +71,10 @@ struct ConvP {
   int relu;
 };
 
-constexpr int BM = 128, BN = 64, STAGES = 3, THREADS = 256;
+#ifndef BMQ_STAGES  // pipeline depth; -DBMQ_STAGES=2|4 builds the 2026-11-24 ablation variants
+#define BMQ_STAGES 3
+#endif
+constexpr int BM = 128, BN = 64, STAGES = BMQ_STAGES, THREADS = 256;
 
 __device__ __forceinline__ void cp16(void* dst, const void* src, bool ok) {
   unsigned d = static_cast<unsigned>(__cvta_generic_to_shared(dst));

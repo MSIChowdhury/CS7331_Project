@@ -83,9 +83,10 @@ def chain_spec(block):
     return convs
 
 
-def chain_forward(self, x, reference=False, compare=None, taps=None):
+def chain_forward(self, x, reference=False, compare=None, taps=None, roundtrip=False):
     """The block's output (FP32 NCHW) from one quantize pass and one implicit conv per layer.
-    reference=True computes the same recipe with dequantized operands and F.conv2d (test oracle)."""
+    reference=True computes the same recipe with dequantized operands and F.conv2d (test oracle).
+    roundtrip=True (ablation, 2026-11-24): each conv writes FP32 only and a separate pass packs it for the next conv."""
     ext = load()
     x = x.float().contiguous()
     n, c, h, w = x.shape
@@ -108,6 +109,10 @@ def chain_forward(self, x, reference=False, compare=None, taps=None):
             out = y.contiguous()
             if not last:
                 bits, scales = ext.quantize_nchw(out, nxt, nxt_inv)
+        elif roundtrip and not last:  # ablation: FP32 round trip between convs, packing in a separate pass
+            out = ext.conv(bits, scales, *layer["w"], layer["bias"], geometry(n, h, w, c, cout, 3, 3, s, s, p, p),
+                           layer["ag"] * layer["wg"], True, 0.0, True, nxt_inv)[0]
+            bits, scales = ext.quantize_nchw(out, nxt, nxt_inv)
         else:
             inputs = (bits, scales)
             out, bits, scales = ext.conv(bits, scales, *layer["w"], layer["bias"],
@@ -126,7 +131,7 @@ def chain_forward(self, x, reference=False, compare=None, taps=None):
     return out
 
 
-def install(model, reference=False, compare=None, equalization=None, blocks=None, taps=None):
+def install(model, reference=False, compare=None, equalization=None, blocks=None, taps=None, roundtrip=False):
     """Swap every eligible backbone_2d block to the implicit chain; returns the number of blocks swapped.
     compare: a list that receives per-layer teacher-forced checks against the reference (test only).
     equalization: (act_amax, s) from implicit_equalize ({block: {layer: tensor}}), or None.
@@ -155,7 +160,8 @@ def install(model, reference=False, compare=None, equalization=None, blocks=None
                                  w=pack_weight(op, op.k // 9, 3, 3, factor, wg))
                 block._bmq_chain.append(layer)
         t = None if taps is None else taps.setdefault(b, {})
-        block.forward = types.MethodType(lambda self, x, r=reference, c=compare, t=t: chain_forward(self, x, r, c, t), block)
+        block.forward = types.MethodType(lambda self, x, r=reference, c=compare, t=t, rt=roundtrip: chain_forward(self, x, r, c, t, rt),
+                                         block)
         swapped += 1
     return swapped
 
