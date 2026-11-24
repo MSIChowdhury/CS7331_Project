@@ -1825,6 +1825,27 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — Reader revision of the report done (not submitted).** Restructured around one story (FP4 multiplies
+  faster but packing makes detectors slower; packed activations fix most of it on 3 of 4 configs): Intro with 3
+  contributions; Background with term definitions and the six named implementations; Sec. 3 why straightforward FP4
+  loses (sweep, packing, width crossover with the model stated in words and its fitted parameters, fusion and where the
+  model failed, gap to production); Sec. 4 packed NVFP4 convolution (F8 TikZ dataflow + scale-group figure, six-step
+  explanation, fine-tuning); Sec. 5 evaluation (T7, replication, accuracy, energy, control, INT8 note); Sec. 6
+  discussion and limitations. New title. Brief's precise wordings applied (dominant stage vs fusion on PP KITTI, FT
+  relative to the original recipe, crossover "under the tested conditions", headroom "on the measured traces", DSVT
+  27.30 -> 22.94 ms). Body ends on page 9 of 10. F1 re-rendered sweep-only with hatches; F4 dashed binned curve.
+  Accessibility: tagged PDF/UA-2 via \DocumentMetadata (LuaLaTeX), \Description and alt text on all 5 figures, title
+  and language set; `scripts/pdf_tag_check.py` finds the structure tree, 5 Figure elements with Alt, 7 tagged tables
+  with 34 TH cells and tagged formulas. No external PDF/UA validator (veraPDF) was run. Numerical audit:
+  `report/AUDIT.md` (no open items). The reader acceptance test with a person new to the project is still to do.
+
+- **2026-11-24 — R-A2 replication HOLDS.** New session, fine-tuned weights, 50 sweep frames: packed FP4 minus
+  production FP16 frame latency -0.34 [-0.39, -0.31] ms (7.16 -> 6.82) PP KITTI, -0.48 [-0.51, -0.44] (9.09 -> 8.61)
+  SECOND, -4.83 [-5.13, -4.52] (26.16 -> 21.32, -18.5%) DSVT. PP nuScenes was not the expected tie: -0.49 [-0.80,
+  -0.19] ms (30.47 -> 29.97), but its backbone was not faster (0.98 vs 0.91 ms), so the gain lies outside the backbone
+  and the paper keeps "3 of 4" and reports it as such. T7 stays on the registered 100-frame session (2026-11-22); the
+  text gives both sessions. `experiments/phase_b/2026-11-22-implicit-conv/measure-replication/`.
+
 - **2026-11-24 — D-DSVT and E-QAT scored; latency replication registered.** D-DSVT: production FP16 DSVT, both frame
   sets interleaved in one session: sweep 25.79 ms, controller_test 25.81 ms (100 frames each; 33 frames shared). Not a
   frame-set effect: as registered, the paper calls the 22.37/22.69 vs 27.30 ms difference a day/session effect

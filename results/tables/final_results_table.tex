@@ -1,0 +1,13 @@
+\begin{tabular}{llrrrrrlrrrrr}
+\toprule
+ & & \multicolumn{5}{c}{Frame latency, 100 sweep frames} & \multicolumn{1}{c}{} & \multicolumn{5}{c}{Accuracy, full validation split} \\
+\cmidrule(lr){3-7}\cmidrule(lr){9-13}
+Configuration & Production & Prod. & Fused & Packed & Packed vs & Energy, packed / & Metric & Prod. & Original & \multicolumn{2}{c}{Packed FP4} & After FT \\
+ & FP16 backend & FP16 (ms) & FP4 (ms) & FP4 (ms) & prod. (\%) [95\% CI] & prod. (50 fr.) [95\% CI] & & FP16 & FP4 recipe & before FT & after FT & vs FP16 \\
+\midrule
+PointPillars / KITTI & TensorRT & 6.95 & 7.82 & 6.67 & -4.0 [-4.3, -3.8] & 0.88 [0.86, 0.90] & Car AP$_{R11}$ & 77.29 & 76.38 & 71.35 & 76.51 & -0.78 \\
+SECOND / KITTI & spconv + TensorRT & 9.14 & 10.07 & 8.59 & -6.0 [-6.3, -5.7] & 1.00 [0.97, 1.02] & Car AP$_{R11}$ & 78.60 & 72.85 & 69.26 & 72.86 & -5.74 \\
+PointPillars / nuScenes & TensorRT & 31.96 & 33.61 & 31.96 & 0.0 [-0.3, +0.3] & 0.98 [0.96, 1.00] & mAP & 44.67 & 39.24 & 38.35 & 43.38 & -1.29 \\
+DSVT / KITTI & PyTorch (cuDNN) & 27.30 & 30.48 & 22.94 & -16.0 [-16.3, -15.7] & 0.74 [0.72, 0.76] & Car AP$_{R11}$ & 77.22 & 75.67 & 76.79 & 76.82 & -0.40 \\
+\bottomrule
+\end{tabular}

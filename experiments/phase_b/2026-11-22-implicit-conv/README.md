@@ -101,3 +101,19 @@ A7 HOLDS: one procedure, all 4 within 1.0 point of pinned FP4 (3 above it; nuSce
 FP16 44.70). Kernels and scales unchanged, so A2 latency holds as measured. Caveats: lr picked at the grid edge
 (3e-4) everywhere; KITTI training used only the 250 training frames on disk; energy was measured with A5 biases
 (same kernels). Training time: 3 / 4 / 14 / 6 min (PP KITTI / SECOND / DSVT / nuScenes) for the 3-lr grid.
+
+## Reader revision (2026-11-24): energy with fine-tuned weights, DSVT baseline drift, latency replication
+
+E-QAT (`energy.py --qat`, `energy-qat/`, 50 sweep frames, no other load): packed FP4 / production FP16 energy per
+frame 0.88 [0.86, 0.90], 1.00 [0.97, 1.02], 0.98 [0.96, 1.00], 0.74 [0.72, 0.76] (PP KITTI / SECOND / PP nuScenes /
+DSVT), within the CIs of the A5-bias run (same kernels; only weights differ).
+
+D-DSVT (`dsvt_frames.py`, `dsvt_frames.txt`): production FP16 DSVT on the 100 sweep frames and the first 100
+controller_test frames, interleaved in one session: 25.79 vs 25.81 ms (33 frames shared). The earlier 22.37 ms
+(controller traces, cpu@0.5, 2026-11-19; 22.69 ms at the default NMS) vs 27.30 ms (sweep, 2026-11-22) is therefore a
+day/session effect, not a frame-set effect. Every production comparison in the report is within one session.
+
+R-A2 (`e2e.py measure --qat --frames 50`, `measure-replication/`, new session, fine-tuned weights): packed FP4 minus
+production FP16 frame latency -0.34 [-0.39, -0.31] ms (PP KITTI, 7.16 -> 6.82), -0.48 [-0.51, -0.44] (SECOND, 9.09 ->
+8.61), -4.83 [-5.13, -4.52] (DSVT, 26.16 -> 21.32), -0.49 [-0.80, -0.19] (PP nuScenes, 30.47 -> 29.97; backbone 0.98
+vs 0.91 ms, so this gain is outside the backbone and is not counted). Holds as registered.

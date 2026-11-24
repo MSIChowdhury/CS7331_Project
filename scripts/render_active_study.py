@@ -22,6 +22,7 @@ SURFACE, INK, INK_2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#8987
 STAGE_STYLE = dict(zip((*STAGES, "residual"), (("#2a78d6", "Preprocess + transfer"), ("#eb6834", "Encoder"),
                                                ("#1baf7a", "Adjustable backbone"), ("#eda100", "Head + NMS"),
                                                (AXIS, "Signed residual"))))
+STAGE_HATCH = dict(zip((*STAGES, "residual"), ("", "////", "", "....", "xxxx")))  # grayscale-safe (2026-11-24)
 CONFIG_STYLE = {"pointpillars_kitti": ("#2a78d6", "o", "PointPillars / KITTI"),
                 "second_kitti": ("#eb6834", "s", "SECOND / KITTI"),
                 "pointpillars_nuscenes": ("#1baf7a", "^", "PointPillars / nuScenes"),
@@ -102,7 +103,7 @@ def style_axis(ax):
 
 
 def render_f1(records, root, fused=None, int8=None):
-    fig, axes = plt.subplots(2, 2, figsize=(12, 7.6), sharey=True, facecolor=SURFACE)
+    fig, axes = plt.subplots(2, 2, figsize=(9, 5.8), sharey=True, facecolor=SURFACE)
     for ax, spec in zip(axes.flat, CONFIGURATIONS):
         style_axis(ax)
         x, ticks, labels = 0.0, [], []
@@ -117,24 +118,26 @@ def render_f1(records, root, fused=None, int8=None):
                     value = cell["marginal_share_pct"][stage] if stage != "residual" else (
                         100 * cell["nonadditivity_residual_ms"] / full)
                     start = top if value >= 0 else bottom
-                    ax.bar(x, value, bottom=start, width=.74, color=STAGE_STYLE[stage][0], edgecolor=SURFACE, lw=1.2)
+                    ax.bar(x, value, bottom=start, width=.74, color=STAGE_STYLE[stage][0], edgecolor=SURFACE, lw=1.2,
+                           hatch=STAGE_HATCH[stage])
                     if stage == "backbone" and value >= 10:
-                        ax.text(x, start + value / 2, f"{value:.0f}", ha="center", va="center", color="#ffffff", fontsize=7.5)
+                        ax.text(x, start + value / 2, f"{value:.0f}", ha="center", va="center", color="#ffffff", fontsize=8.5)
                     if value >= 0:
                         top += value
                     else:
                         bottom += value
-                ax.text(x, max(top, 100) + 1.5, f"{full:.1f}", ha="center", va="bottom", color=INK_2, fontsize=7.5)
+                ax.text(x, max(top, 100) + 1.5, f"{full:.1f}", ha="center", va="bottom", color=INK_2, fontsize=8.5)
                 ticks.append(x)
                 labels.append(label)
                 x += 1
-        ax.set_xticks(ticks, labels)
-        ax.set_title(CONFIG_STYLE[spec["id"]][2], color=INK, fontsize=10, loc="left", weight="bold")
+        ax.set_xticks(ticks, labels, fontsize=9)
+        ax.tick_params(axis="y", labelsize=9)
+        ax.set_title(CONFIG_STYLE[spec["id"]][2], color=INK, fontsize=11, loc="left", weight="bold")
     axes[0, 0].set_ylim(-3, 116)
     for ax in axes[:, 0]:
-        ax.set_ylabel("Signed marginal share of full latency (%)", color=INK_2, fontsize=8)
-    fig.legend(handles=[Patch(color=c, label=l) for c, l in STAGE_STYLE.values()], ncol=5, loc="lower center",
-               frameon=False, fontsize=8.5, labelcolor=INK_2)
+        ax.set_ylabel("Share of frame latency (%)", color=INK_2, fontsize=9.5)
+    fig.legend(handles=[Patch(facecolor=c, edgecolor=SURFACE, hatch=STAGE_HATCH[s], label=l) for s, (c, l) in STAGE_STYLE.items()], ncol=5, loc="lower center",
+               frameon=False, fontsize=9.5, labelcolor=INK_2)
     fig.tight_layout(rect=(0, .05, 1, 1))
     for ext in ("pdf", "png"):
         fig.savefig(root / ("stage_share_by_precision." + ext), dpi=180, facecolor=SURFACE)
@@ -271,6 +274,7 @@ def main():
     parser.add_argument("--e4", type=Path, required=True)
     parser.add_argument("--fused-root", type=Path, help="F3 rerun root (<config>/summary/summary.json); adds fused cells")
     parser.add_argument("--int8-root", type=Path, help="R6 root (<config>/summary.json); re-registered PP INT8 cells")
+    parser.add_argument("--f1-sweep-only", action="store_true", help="F1 without the fused group (2026-11-24 revision)")
     args = parser.parse_args()
     records, hashes = load_summaries(args.summaries)
     e4 = load_e4(args.e4, hashes)
@@ -281,7 +285,7 @@ def main():
     figure_root, table_root, csv_root = Path("results/figures"), Path("results/tables"), Path("results/csvs")
     for root in (figure_root, table_root, csv_root):
         root.mkdir(parents=True, exist_ok=True)
-    render_f1(records, figure_root, fused, int8)
+    render_f1(records, figure_root, None if args.f1_sweep_only else fused, int8)
     render_f2(records, figure_root, fused, int8)
     render_t2(t2_rows(records, e4, fused, int8), figure_root, table_root)
     for path in args.summaries:
@@ -315,8 +319,9 @@ def main():
         "matched share change is zero or negative. H4 compares H1, H2 and H3's latency component for each named contrast; "
         "agreement of non-confirmed verdicts is consistency of a negative result.")
     if fused:
-        captions["stage_share_by_precision"] += (" The last group of each panel is FP16* and FP4 both on the fused code "
-                                                 "(gather and epilogue fused; re-measured 2026-11-21).")
+        if not args.f1_sweep_only:
+            captions["stage_share_by_precision"] += (" The last group of each panel is FP16* and FP4 both on the fused code "
+                                                     "(gather and epilogue fused; re-measured 2026-11-21).")
         captions["amdahl_predicted_vs_measured"] += " Black-edged points: fused FP4 against fused FP16* (left panel only)."
         captions["master_observations_table"] += " Rows marked (fused) compare fused FP4 with fused FP16*, same day."
     if int8:

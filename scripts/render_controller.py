@@ -120,14 +120,14 @@ def f4():
     runs, _ = stabilization()
     sens = list(csv.DictReader((EVAL / "sensitivity.csv").open()))
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.6, 1]})
-    for learner, label, color in (("table_q", "Binned TQL", "#c05a2a"), ("kernel_q", "Kernel TQL", "#2a6fc0")):
+    for learner, label, color, style in (("table_q", "Binned TQL", "#c05a2a", "--"), ("kernel_q", "Kernel TQL", "#2a6fc0", "-")):  # line style for grayscale (2026-11-24)
         seeds = [runs[(learner, s)] for s in range(5)]
         x = [u for u, _ in seeds[0]]
         y = np.array([[c if c is not None else np.inf for _, c in s] for s in seeds])
         y = np.maximum.accumulate(y[:, ::-1], axis=1)[:, ::-1]  # largest change from this checkpoint onward
         y[~np.isfinite(y)] = np.nan
         m, sd = np.nanmean(y, 0), np.nanstd(y, 0)
-        a.plot(x, m, color=color, lw=1, label=label)
+        a.plot(x, m, color=color, lw=1.2, ls=style, label=label)
         a.fill_between(x, np.clip(m - sd, 1e-3, None), m + sd, color=color, alpha=.2, lw=0)
     a.axhline(TOL, color="k", ls="--", lw=.8, label=f"Tolerance ({TOL} Q-units)")
     a.set_yscale("log"); a.set_xlabel("Pretraining updates"); a.set_ylabel("Largest later |change in Q|")

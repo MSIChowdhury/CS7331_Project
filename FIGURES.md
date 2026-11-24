@@ -38,6 +38,9 @@ proposal's literature-gap table; it summarizes literature and adds no experiment
 FP16/FP4 endpoints, as below.
 
 **2026-11-24 reader-revision items (Sameer: "1. Yes, add that"):** two items are added for the restructured report.
+F1 is re-rendered without its fused group (`--f1-sweep-only`; the fused comparison is in T2's fused rows, F2 and T7),
+at a smaller canvas so labels print larger, with hatch patterns per stage; F4's binned-TQL curve is dashed. Data
+unchanged.
 F8 is a TikZ figure drawn in `report/report.tex` (no data): (a) original FP4 dataflow vs (b) packed-convolution
 dataflow, marking where full-precision activations are written and where conversion remains, and (c) the 16-value
 scale group along the kernel window of one channel vs across 16 channels of one pixel. T7 is the definitive results
@@ -101,6 +104,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 4/5   Tables: 6/7   Total: 10/12 (F8, T7 added 2026-11-24; pending)
+Committed — Figures: 5/5   Tables: 7/7   Total: 12/12 (F8, T7 added and placed 2026-11-24)
 Stretch — F6: 0/1
 ```

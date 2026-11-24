@@ -1,0 +1,93 @@
+# Report claims audit (author-only, not part of the PDF)
+
+Every number in `report.tex` (2026-11-24 reader revision), with its implementation, baseline, scope, metric, frame
+set and source. Status: OK = checked against the source in this revision, or carried unchanged from the audited
+`report/CLAIMS.md` row for the same sentence; OPEN = unresolved, do not smooth over.
+Abbreviations: prod = production FP16; mFP16 = matched FP16 (FP16*); fFP4 / fmFP16 = fused FP4 / fused matched FP16;
+PC = packed-convolution FP4; FT = fine-tuning; sweep = the 200 fixed sweep frames (validation split).
+
+## Abstract and introduction
+
+| Claim | Impl. vs baseline | Scope | Metric / set | Source | Status |
+|---|---|---|---|---|---|
+| FP4 GEMMs 2.7-3.4x faster | unfused FP4 GEMM kernels vs mFP16 GEMM kernels | kernel (summed per backbone) | GPU time, Nsight split | `experiments/phase_b/2026-11-15-speedup-evidence/output.txt` | OK |
+| FP4 backbones 18-37% slower | unfused FP4 vs mFP16 | backbone | marginal backbone latency, sweep | `experiments/phase_b/*/summary/summary.json` | OK |
+| Frames 8-19% slower | unfused FP4 vs mFP16 | frame | sweep | same | OK |
+| Packing 30-37% of FP4 backbone GPU time | unfused FP4 | kernel share | Nsight, 1 pass | speedup-evidence `output.txt` | OK |
+| Crossover 436-859 output channels | unfused FP4 pack+GEMM vs mFP16 GEMM | kernel | held-out shapes, K in {256,1152}, M in {16384,65536}, 3 runs | `2026-11-16-fp4-breakeven/confirmation.txt` | OK |
+| LiDAR layers mostly N=16-256 | -- | call-weighted | recorded shapes, 5 frames | `pipeline_link.txt`, `shapes-*.json` | OK |
+| PC kernel 1.31-2.24x vs cuDNN FP16, 20/20 shapes | PC conv (incl. output packing) vs cuDNN FP16 channels-last conv + bias | kernel | CUDA events | `2026-11-22-implicit-conv/bench.json` | OK |
+| 3 of 4 configs beat prod | PC vs prod | frame | first 100 sweep frames, one session, paired 95% CI | `implicit-conv/measure/summary.json` | OK |
+| DSVT 27.30 -> 22.94 ms (16.0%) | PC vs prod | frame | same | same | OK |
+| DSVT energy ratio | PC (FT weights) vs prod | frame energy GPU+CPU | 50 sweep frames | `implicit-conv/energy-qat/summary.json` | OK (0.74 [0.72, 0.76]; run with no other load) |
+| Losses vs FP16 0.40-0.78 (3 configs), 5.74 SECOND | PC after FT vs prod | accuracy | Car AP_R11 moderate / nuScenes mAP, full val | T1 (`fp16_baseline_reproduction.tex`), `accuracy-qat/*/accuracy.json` | OK (76.51-77.29=-0.78; 72.86-78.60=-5.74; 43.38-44.67=-1.29 mAP; 76.82-77.22=-0.40) |
+| Fused FP4 backbone 1.09-1.22x | fFP4 vs fmFP16 | backbone | sweep (200), F3 rerun | `2026-11-21-f3-rerun/*/summary/summary.txt` | OK |
+
+## Section 3
+
+| Claim | Impl. vs baseline | Scope | Metric / set | Source | Status |
+|---|---|---|---|---|---|
+| BF16/FP8/INT8 change latency <= 11% | each vs its mFP16 | frame | sweep | phase_b summaries | OK |
+| No precision > 1.31x backbone | vs mFP16 | backbone | sweep | same | OK |
+| PP KITTI FP4 12.16 vs prod 7.20 ms | unfused FP4 vs prod | frame | sweep (different families, same sweep) | `speedup-evidence/output.txt` | OK |
+| Amdahl within 1.02% (H1 fails) | all tiers | frame | sweep | T2 | OK |
+| Dominant stage unchanged under precision change; fusion moved PP KITTI to preprocessing (38-40%) | mFP16/FP4 and fmFP16/fFP4 | stage | sweep | T2 fused rows; f3-rerun README | OK |
+| NMS latency range up to 13.7% | across 5 tiers | NMS stage | sweep | T2 | OK |
+| 199 vs 180 kernels, 7.46 vs 5.80 ms (PP KITTI) | unfused FP4 vs mFP16 | backbone kernels | Nsight 1 pass | T5 | OK |
+| Packer >= 4.56 B/elem, 1.34-1.39x of bound, ideal packer 0.54-0.61x | unfused FP4 | kernel | real shapes, 779 GB/s copy | `2026-11-16-fp4-breakeven/summary.txt` | OK |
+| 0.28-0.80x for N<=512; 1.16x N=1024; 1.52x N=2048 | pack+FP4 GEMM vs mFP16 GEMM | kernel | largest M that fits | breakeven `summary.txt` | OK |
+| Fit: c 5.0/6.5/10.7 us; B 1089/942/629 GB/s; P 84/600 TFLOP/s | FP16 GEMM / FP4 GEMM / pack | model | first sweep only, least squares in log time | `prediction.json` (`parameters_log`, exp of ms, bytes/ms, flops/ms); `scripts/fp4_breakeven_model.py` | OK (pack P is unused: flops = 0) |
+| Held-out: 30/30 signs, median error 16%, crossover 436-859 vs predicted 365-698 | model vs measurement | kernel | 36 shapes, 3 runs | `confirmation.txt` | OK |
+| Real calls: 0.41-0.46x, packing 85-88%, FP4 wins 0-5% of calls | pack+GEMM vs mFP16 | kernel, call-weighted | recorded shapes | `pipeline_link.txt` | OK |
+| Explains 72/89/62/97% of backbone slowdown | per-GEMM delta vs measured | backbone | -- | `pipeline_link.txt` | OK |
+| Fused GEMM lost/tied 49 of 118 shapes; model median error 1.83x | fused-epilogue FP4 GEMM vs mFP16 | kernel | 3 runs | `2026-11-17-fp4-extensions/check.txt`, clean rerun | OK |
+| fmFP16 30-48% faster than mFP16 | fmFP16 vs mFP16 | backbone | 50 sweep frames | `2026-11-20-fused-e2e-f3/README.md` | OK |
+| Frames 8.66->8.32, 11.81->10.63, 36.12->30.90; nuScenes 34.48 vs 34.41 | fFP4 vs fmFP16 | frame | sweep (200) | f3-rerun summaries | OK (nuScenes: FP4 34.48, FP16* 34.41) |
+| nuScenes backbone 8% of frame (fused) | fmFP16 | share | sweep | f3-rerun | OK |
+| fFP4 7.82/10.07/33.61/30.48 vs prod 6.95/9.14/31.96/27.30 | fFP4 vs prod | frame | first 100 sweep frames, one session (2026-11-22) | `implicit-conv/measure/summary.json` | OK (replaces the older controller-test-frame numbers 7.68/.../29.63 vs 6.87/.../22.37) |
+| Operand preparation 0.99/2.03/1.22/5.96 ms >= gap; FP4 GEMMs ~2x prod kernels | fFP4 vs prod | kernel groups | 10 sweep frames | `2026-11-21-production-gap/README.md` | OK |
+| Quantize-once: SECOND -0.125 ms | -- | backbone | 95% CI [-0.154,-0.091] | `2026-11-21-w4b/README.md` | OK |
+| FP4 linears in prod DSVT: +1.79 ms; 0.82 vs 0.62 + 1.66 ms | FP4-in-prod vs prod | frame / layer | 200 frames | `2026-11-22-dsvt-production-fp4/README.md` | OK |
+| cuDNN implicit GEMM 4.81 ms in prod DSVT | prod | kernel | profile | production-gap README | OK |
+
+## Section 4
+
+| Claim | Source | Status |
+|---|---|---|
+| Zeroed nonzero activations 2-3.6x | STATUS 2026-11-22 (`diag_recipe.py`) | OK |
+| Before equalization: -5.03 PP KITTI, -3.34 SECOND, -3.71 mAP nuScenes, +1.53 DSVT vs original FP4 recipe | `accuracy-unequalized/`, Phase A lowered-family CSVs | OK |
+| Bias correction cost nuScenes 5.05 mAP (vs equalized 38.35) | `accuracy-biascorr/` | OK |
+| Recipe rule chose wrongly on PP KITTI | `select_recipe.json` | OK |
+| FT: 2000 steps, 250 KITTI / 1000 nuScenes frames, <= 14 min, lr on 50 other training frames | `qat/*/summary.json`, `qat.log` | OK |
+| FT vs original recipe: +0.13, +0.01, +1.15, +4.14 mAP | `accuracy-qat/` vs lowered-family CSVs | OK |
+| Packer bytes identical; per-layer gate 99.9%, worst of 168 layers 99.994% | `check.json`, `e2e-check-equalized/check.json` | OK |
+
+## Section 5
+
+| Claim | Impl. vs baseline | Scope | Set | Source | Status |
+|---|---|---|---|---|---|
+| Frame -0.28 (4.0%), -0.55 (6.0%), -4.36 ms (16.0%); nuScenes tie [-0.09,+0.10] | PC vs prod | frame | first 100 sweep, one session | `measure/summary.json` | OK |
+| Backbone 1.62->1.32, 4.98->4.46, 1.26->1.10, 19.76->16.03 ms | PC vs prod | backbone (full minus backbone-ablated) | same | same | OK |
+| PC saves 1.16-7.54 ms vs fFP4 | PC vs fFP4 | frame | same | same | OK |
+| DSVT backbone 72% of prod frame; PP nuScenes 4% | prod | share | same | same | OK |
+| Accuracy rows of T7 | -- | -- | full val | `scripts/render_final_results.py` | OK |
+| SECOND original recipe -5.77 vs mFP16; BF16 78.64, FP8 78.54 | vs mFP16 78.62 | accuracy | full val | `phase_a_second_lowered_family_accuracy.csv` | OK |
+| Other original-recipe losses 0.85, 1.58, 5.46 mAP | vs mFP16 | accuracy | full val | lowered-family CSVs | OK |
+| Unfused FP4 energy 1.25-1.50x mFP16, latency 1.09-1.24x; 1.53-3.97x prod | -- | frame energy | sweep | `2026-11-17-energy/summary.csv` | OK |
+| Fused energy 0.88/0.81/0.95/0.82 (+-0.02) | fFP4 vs fmFP16 | frame energy | sweep | `f3-rerun/energy.txt` | OK |
+| PC energy vs prod | PC (FT weights) vs prod | frame energy | 50 sweep | `energy-qat/summary.json` | OK (0.88, 1.00, 0.98, 0.74) |
+| Clock 1600-2000 MHz saves 17.8-20.7% | all tiers, PP KITTI, original code | frame energy | -- | clock-pipeline-clean | OK |
+| Controller: oracle 0.006-0.089 ms; NMS <= 9.6%; learners 0.06-0.38 ms slower, 1.10-4.25 AP_R40 points more accurate | vs fixed cpu@0.5 | frame | 500 controller-test frames x 5 seeds | T3; controller-evaluation | OK |
+| Kernel TQL: 0.075 ms over 27 settings; 3,190 vs 11,745 updates | -- | -- | -- | T4 | OK |
+| Headroom 0.02-1.33% over 11 cells, below NMS share | hindsight oracle vs best fixed | frame | controller traces | `2026-11-22-headroom-bound/bound.txt` | OK |
+| nuScenes threshold 0.3: 17.60 -> 36.08 mAP (FP16, target's own 100 frames) | -- | accuracy | 100 controller-test frames, not full val | `2026-11-21-f3-transfer/scorecard.txt` | OK (stated as "on those frames") |
+| INT8: -32.05 / -41.64; tuned 76.24 vs 77.33, 40.89 vs 44.67 mAP | INT8 vs its matched FP16 (TensorRT INT8 family) | accuracy | full val | int8 block-diagnostic / scale-search READMEs | OK |
+
+## Resolved discrepancies
+
+| Item | Finding | Status |
+|---|---|---|
+| DSVT prod 22.37 ms (old Sec. 5.7) vs 27.30 ms (old Sec. 5.8) | 22.37 ms is the controller traces (first 100 controller-test frames, cpu@0.5, 2026-11-19); at the default gpu@0.1 on the same frames it is 22.69 ms, so the NMS setting explains ~0.3 ms. In one session, both frame sets interleaved (`dsvt_frames.txt`): 25.79 vs 25.81 ms, so not a frame-set effect but day/session drift (22.69, 27.30, 25.79 ms on three days). The paper compares only within one session and reports a registered replication (`measure-replication/`: DSVT 26.16 -> 21.32 ms). | OK |
+| Old text "at least 99.99%" | The gate was 99.9%; the measured worst layer is 99.994%. Paper now states both. | OK |
+| Brief's accuracy losses (0.78, 5.74, 1.29, 0.40) | Match PC after FT vs prod exactly. | OK |
+| Same-session replication of the 3-of-4 claim | New session, FT weights, 50 sweep frames: -0.34, -0.48, -4.83 ms (CIs below 0); PP nuScenes -0.49 ms but its backbone was not faster, so not counted | OK |

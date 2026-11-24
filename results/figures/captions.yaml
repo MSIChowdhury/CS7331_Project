@@ -35,10 +35,9 @@ stage_share_by_precision: 'F1: signed mean per-frame full-minus-ablated median w
   a negative residual is not drawn, so that bar sums above 100% (PointPillars/nuScenes
   INT8). For PointPillars, encoder includes BEV scatter; SECOND/DSVT BEV mapping is
   inside the adjustable-backbone stage. Disk reads are excluded. Batch-mode measurements,
-  not replay results. The last group of each panel is FP16* and FP4 both on the fused
-  code (gather and epilogue fused; re-measured 2026-11-21). PointPillars INT8 uses
-  the re-registered calibration and was re-measured with its matched FP16 on 2026-11-22;
-  its production-FP16 view is omitted (different day).'
+  not replay results. PointPillars INT8 uses the re-registered calibration and was
+  re-measured with its matched FP16 on 2026-11-22; its production-FP16 view is omitted
+  (different day).'
 amdahl_predicted_vs_measured: 'F2: end-to-end speedup predicted by Amdahl''s law from
   the reference FP16 marginal backbone fraction and each tier''s measured marginal
   backbone speedup, versus measured full-pipeline speedup. Left: against the matched
