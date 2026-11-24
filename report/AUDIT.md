@@ -20,7 +20,7 @@ PC = packed-convolution FP4; FT = fine-tuning; sweep = the 200 fixed sweep frame
 | 3 of 4 configs beat prod | PC vs prod | frame | first 100 sweep frames, one session, paired 95% CI | `implicit-conv/measure/summary.json` | OK |
 | DSVT 27.30 -> 22.94 ms (16.0%) | PC vs prod | frame | same | same | OK |
 | DSVT energy ratio | PC (FT weights) vs prod | frame energy GPU+CPU | 50 sweep frames | `implicit-conv/energy-qat/summary.json` | OK (0.74 [0.72, 0.76]; run with no other load) |
-| Losses vs FP16 0.40-0.78 (3 configs), 5.74 SECOND | PC after FT vs prod | accuracy | Car AP_R11 moderate / nuScenes mAP, full val | T1 (`fp16_baseline_reproduction.tex`), `accuracy-qat/*/accuracy.json` | OK (76.51-77.29=-0.78; 72.86-78.60=-5.74; 43.38-44.67=-1.29 mAP; 76.82-77.22=-0.40) |
+| Losses vs FP16 0.78 and 0.40 Car AP (PP KITTI, DSVT), 1.29 mAP (nuScenes), 5.74 SECOND (abstract corrected 2026-11-24: it had said "0.40-0.78 Car AP on three configurations") | PC after FT vs prod | accuracy | Car AP_R11 moderate / nuScenes mAP, full val | T1 (`fp16_baseline_reproduction.tex`), `accuracy-qat/*/accuracy.json` | OK (76.51-77.29=-0.78; 72.86-78.60=-5.74; 43.38-44.67=-1.29 mAP; 76.82-77.22=-0.40) |
 | Fused FP4 backbone 1.09-1.22x | fFP4 vs fmFP16 | backbone | sweep (200), F3 rerun | `2026-11-21-f3-rerun/*/summary/summary.txt` | OK |
 
 ## Section 3
