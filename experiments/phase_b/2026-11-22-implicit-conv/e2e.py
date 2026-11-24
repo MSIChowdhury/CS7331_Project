@@ -177,7 +177,12 @@ def run_measure(args):
     rng = random.Random(args.seed)
     deadline = time.monotonic() + 3.9 * 3600
     summary = {}
-    variants = [("production_fp16", None), ("fp4_f3", "f3"), ("fp4_implicit", "implicit")]
+    modes = {"production_fp16": None, "fp4_f3": "f3", "fp4_implicit": "implicit", "fp4_trt_chain": "trt"}
+    variants = [(n, modes[n]) for n in args.variants]
+    conditions = [("full", "full", "full"), ("ablation", "ablation", "backbone")]
+    if args.stages:  # E2 (2026-11-24): every stage ablation and the isolated NMS call
+        conditions += [(f"ablation_{s}", "ablation", s) for s in ("preprocess", "encode", "head_nms")]
+        conditions.append(("isolated_nms", "isolated", "nms"))
     if args.roundtrip:  # ablation: packed-chain kernel with an FP32 round trip and separate packing between convs
         variants.append(("fp4_roundtrip", "roundtrip"))
     from contextlib import nullcontext
@@ -190,6 +195,22 @@ def run_measure(args):
             fu.configure_f3("fp4")
         if mode in ("implicit", "roundtrip"):
             install(config, fp4, entry, args.equalize, qat=args.qat, roundtrip=mode == "roundtrip")
+        if mode == "trt":  # E1: TensorRT FP16 chains from the folded FP32 weights, same FP4 glue elsewhere
+            from src.pipeline import trt_chain
+            trt_chain.install(fp4.model)
+
+    def trt_check(fp4, raw):
+        """Each TensorRT chain vs the FP32 F.conv2d chain on the same block input: relative L2 error."""
+        from src.pipeline import trt_chain
+        errs, hooks = [], []
+        for block in fp4.model.backbone_2d.blocks:
+            if hasattr(block, "_bmq_trt_spec"):
+                hooks.append(block.register_forward_hook(lambda m, i, o: errs.append(
+                    float((o - trt_chain.reference(m, i[0])).norm() / trt_chain.reference(m, i[0]).norm().clamp_min(1e-12)))))
+        fp4.run(raw); torch.cuda.synchronize()
+        for hk in hooks:
+            hk.remove()
+        return errs
 
     def count(out):
         out = out[0] if isinstance(out, (list, tuple)) else out
@@ -199,7 +220,7 @@ def run_measure(args):
         for config in args.configs:
             spec, entry, root, fp4, frames = fe.setup(config)
             production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
-            rows = []
+            rows, trt_errors = [], None
             for i, frame in enumerate(frames[:args.frames]):
                 if monitor and monitor.others():
                     raise RuntimeError("Another compute process is on the GPU; refusing to time")
@@ -210,10 +231,12 @@ def run_measure(args):
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
                     detections = count(h.run(raw))  # outside timing; NMS work depends on the detections
-                    calls = {k: h.condition(raw, k, s, cached, hb) for k, s in (("full", "full"), ("ablation", "backbone"))}
+                    if mode == "trt" and trt_errors is None:
+                        trt_errors = trt_check(fp4, raw)
+                    calls = {key: h.condition(raw, k, s, cached, hb) for key, k, s in conditions}
                     # the closures read the module state at call time, so bind each variant's glue around its calls
                     prepared[name] = (mode, calls, detections)
-                order = [(n, k) for n in prepared for k in ("full", "ablation")]
+                order = [(n, k) for n in prepared for k, _, _ in conditions]
                 rng.shuffle(order)
                 for name, kind in order:
                     mode, calls, detections = prepared[name]
@@ -234,14 +257,16 @@ def run_measure(args):
             boot = lambda d: [float(x) for x in np.percentile(np.random.default_rng(7331).choice(d, (2000, len(d))).mean(1), (2.5, 97.5))]
             d = frame("fp4_implicit") - frame("production_fp16")
             names = [n for n, _ in variants]
+            kinds = [k for k, _, _ in conditions]
+            mean_of = lambda v, k: float(np.mean([get[(f, v, k)] for f in used]))
             dets = {v: float(np.mean([r["detections"] for r in rows if r["variant"] == v and r["measurement"] == "full"]))
                     for v in names}
             summary[config] = {"frames": len(used), "seed": args.seed, "qat": args.qat, "mean_detections": dets,
                                "frame_ms": {v: float(frame(v).mean()) for v in names},
                                "backbone_ms": {v: float(back(v).mean()) for v in names},
                                "implicit_minus_production_ms": float(d.mean()), "ci95": boot(d),
-                               "implicit_minus_f3_ms": float((frame("fp4_implicit") - frame("fp4_f3")).mean()),
-                               "A2_below_zero": boot(d)[1] < 0}
+                               "condition_ms": {v: {k: mean_of(v, k) for k in kinds} for v in names},
+                               "trt_chain_rel_l2_error": trt_errors, "A2_below_zero": boot(d)[1] < 0}
             print(config, json.dumps(summary[config]), flush=True)
             for h in (fp4, production):
                 h.remove_diagnostics()
@@ -264,6 +289,10 @@ if __name__ == "__main__":
     m.add_argument("--seed", type=int, default=7331, help="variant-order seed (sessions use different seeds)")
     m.add_argument("--monitor", action="store_true", help="log GPU clocks/temp/power/processes; refuse to time if shared")
     m.add_argument("--roundtrip", action="store_true", help="add the FP32-round-trip ablation variant (2026-11-24)")
+    m.add_argument("--variants", nargs="+", default=["production_fp16", "fp4_f3", "fp4_implicit"],
+                   choices=["production_fp16", "fp4_f3", "fp4_implicit", "fp4_trt_chain"],
+                   help="fp4_trt_chain: E1 TensorRT FP16 chains in the FP4 path (2026-11-24)")
+    m.add_argument("--stages", action="store_true", help="E2: time every stage ablation and isolated NMS (2026-11-24)")
     for s in (c, a, m):
         s.add_argument("--equalize", action="store_true", help="A4 per-channel equalization (registered 2026-11-22)")
     args = p.parse_args()

@@ -1825,6 +1825,28 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — Second review registered (E1, E2, E1b, E4), before measuring.** Sameer: "Do ALL your recommendations
+  and decisions and run it" (plan: TRT-in-path experiment, stage breakdown, recipe-selection rule, drop T4/F4 from the
+  report, retitle, commit the fine-tuned checkpoints). Code: `src/pipeline/trt_chain.py` (each dense 3x3 chain as one
+  TensorRT 10.9 FP16 engine built from the folded FP32 weights, FP32 NCHW in/out like the packed chain; deblocks,
+  encoders, heads unchanged on the F3 FP4 glue), `e2e.py measure --variants ... --stages`, `profile_kernels.py`,
+  `e4_select.py`; runner `run_e.sh` in `experiments/phase_b/2026-11-24-reviewer-revision/`.
+  Disclosure: a 2-frame smoke run (PP KITTI, DSVT) was seen before this entry: packed 7.30/21.61 ms, TRT chains
+  7.40/22.53 ms, TRT chain relative L2 error vs FP32 0.2-0.6%.
+  **E1** (3 sessions x 50 sweep frames, seeds 505/606/707, fine-tuned weights, monitored; production FP16, packed FP4,
+  TRT-chain FP16 in the FP4 path). Claim: packed FP4 frame latency below the TRT-chain variant, two-level 95% CI < 0,
+  on DSVT. Prior from workload-weighted single-layer times (TRT/packed 0.86 / 0.96 / 0.83 / 1.08 for PP KITTI / SECOND /
+  PP nuScenes / DSVT): TRT chains tie or win on the three CNN configs; those three are reported, not claimed.
+  **E2** (descriptive, 1 session x 50 frames, seed 808; production vs packed; every stage ablation + isolated NMS):
+  locate the non-backbone part of the frame difference (nuScenes -0.31 ms, DSVT -0.62 ms in R1). Expectation: one
+  stage carries > 50% of it on each of the two configs.
+  **E1b** (descriptive): CUDA kernel time per frame by kernel name (torch.profiler, 5 frames x 20 calls) for the three
+  E1 variants, to explain why the production engines are slower than their own convolutions.
+  **E4**: the A6 validation-free rule extended to three weight sets (unequalized, equalized, fine-tuned): lowest mean
+  backbone relative MSE vs the matched FP16 family on the 50 training-split selection frames. Claim: it picks the
+  validation-best weight set (Table 7b: fine-tuned, fine-tuned, fine-tuned, unequalized) on >= 3 of 4 configs.
+  Caveat: the same 50 frames chose the fine-tuning learning rate.
+
 - **2026-11-24 — Report uses the references allowance (not submitted).** Project description: "no more than 10 pages
   plus references", so references do not count. Added the R3 kernel-ablation and R4 DRAM-traffic evidence to Sec. 5.1 as
   text (no new table; FIGURES.md unchanged). Floats flushed before the references (`placeins`): content ends on page 10,
