@@ -29,6 +29,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--frames", type=int, default=50); p.add_argument("--output", type=Path, required=True)
     p.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
+    p.add_argument("--qat", action="store_true", help="fine-tuned A7 weights instead of A5 biases (same kernels)")
     args = p.parse_args()
     os.sched_setaffinity(0, {2}); torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
@@ -42,7 +43,7 @@ def main():
             def bind(mode):
                 fu.configure(None); ic.remove(fp4.model)
                 if mode == "implicit":
-                    fu.configure_f3("fp4"); e2e.install(config, fp4, entry, True, bias_correct=True)
+                    fu.configure_f3("fp4"); e2e.install(config, fp4, entry, True, bias_correct=not args.qat, qat=args.qat)
 
             bind("implicit"); fu.configure(None); ic.remove(fp4.model)  # builds/caches A4 + A5 state first
             meter, rows = EnergyMeter(), []

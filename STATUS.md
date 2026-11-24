@@ -1825,6 +1825,20 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — Reader revision of the report: decisions and two registered measurements.** Sameer approved the
+  restructuring brief (central story: FP4 multiplication can be faster while the detector is slower because preparing
+  its inputs costs time; packed activations fix much of it, 3 of 4 configs, with configuration-dependent accuracy).
+  Decisions: (1) add F8 (TikZ dataflow + scale-group figure) and T7 (definitive results table), FIGURES.md amended;
+  (2) no appendix, so T3/T4/F4/T5 stay in the body, compressed prose; (3) new title; (4) re-run energy with the
+  fine-tuned (A7) weights, so T7's energy column matches its accuracy column.
+  E-QAT (descriptive, before measuring): `energy.py --qat`, same method as the 2026-11-23 run (50 sweep frames per
+  config, N=200 NVML+RAPL windows, idle subtracted, shuffled order, ratio of means with 95% frame bootstrap) vs
+  production FP16. Expectation: within the CIs of the A5-bias run (same kernels; weights only), DSVT below 1.
+  D-DSVT (diagnostic, before measuring): production FP16 DSVT is 27.30 ms on the 100 sweep frames (2026-11-22) but
+  22.69 ms on the first 100 controller_test frames at the same default NMS (2026-11-19 traces; the NMS setting
+  explains only ~0.3 ms: 22.37 at cpu@0.5). `dsvt_frames.py` times both sets interleaved in one session. If the sets
+  differ by >2 ms there, the paper calls it a frame-set effect; if not, a day/session effect.
+
 - **2026-11-23 — A7 HOLDS.** Distillation QAT of the implicit FP4 chains, full validation: PP KITTI 76.51 (pinned
   FP4 76.38), SECOND 72.86 (72.85), DSVT 76.82 (75.67), PP nuScenes 43.38 mAP / 57.29 NDS (39.24 / 54.75; matched
   FP16 44.70 / 58.28). One procedure, all 4 within 1.0 point of pinned FP4, so the implicit FP4 kernel no longer

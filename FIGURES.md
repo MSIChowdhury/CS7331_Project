@@ -37,11 +37,19 @@ evidences that the bottleneck does not migrate. A new T6 compares related work i
 proposal's literature-gap table; it summarizes literature and adds no experiment. Energy stays in prose at the
 FP16/FP4 endpoints, as below.
 
+**2026-11-24 reader-revision items (Sameer: "1. Yes, add that"):** two items are added for the restructured report.
+F8 is a TikZ figure drawn in `report/report.tex` (no data): (a) original FP4 dataflow vs (b) packed-convolution
+dataflow, marking where full-precision activations are written and where conversion remains, and (c) the 16-value
+scale group along the kernel window of one channel vs across 16 channels of one pixel. T7 is the definitive results
+table (production FP16 vs packed-convolution FP4 per configuration: frame latency, change, energy ratio with 95% CI,
+accuracy before/after fine-tuning vs FP16, each column labelled with its frame set). No packing-cost figure is added
+(F7 and the text carry it). T3, T4, F4 and T5 stay in the body (no appendix is accepted for now).
+
 **2026-11-22 fused cells and re-registered INT8 (Sameer: "Yes, add fused cells"; "Yes, register and rerun"):** F1 gains a last group per panel, FP16* and FP4 both on the fused code (F3 rerun, 2026-11-21); F2's matched panel gains the fused FP4 points (black edge); T2 gains one "(fused)" row per configuration. PointPillars INT8 uses the re-registered tuned calibration, re-measured with its matched FP16 (R6, 2026-11-22); its production-FP16 view is omitted (different day) and H3's NMS range uses its re-measured NMS latency. No item is added.
 
 **2026-11-05 matched-baseline rendering:** under decision D1 and the A5 latency rule, F1 also shows each separately measured matched FP16 (FP16*) beside its backend family, and F2 has a matched panel and a production panel. No figure or table is added.
 
-## Figures (4 committed)
+## Figures (5 committed)
 
 | ID | File | Shows | Evidence for |
 |---|---|---|---|
@@ -49,8 +57,9 @@ FP16/FP4 endpoints, as below.
 | F2 | `amdahl_predicted_vs_measured.pdf` | Line/scatter: Amdahl-predicted vs. measured end-to-end speedup, across precision tiers, all 4 configs overlaid (color=config) | **E1 — most important figure in the paper** |
 | F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), PointPillars/KITTI. Panel (c), safety count over time, dropped 2026-11-17: every count is 0 and per-frame counts were not stored; the count is in T4 | §6 — the robustness evidence, covering points 1/3/4/7 |
 | F7 | `fp4_breakeven_by_width.pdf` | Log-log scatter: FP4 (pack+GEMM) speedup over FP16* vs. GEMM output width N; every LiDAR backbone GEMM shape (color=config), held-out shapes, pre-declared roofline model lines | **Headline (added 2026-11-16, Sameer: "Make idea 1 the headline")** — FP4 break-even is set by layer width; LiDAR layers sit below it |
+| F8 | TikZ in `report/report.tex` | (a) original FP4 dataflow, (b) packed-convolution dataflow, (c) 16-value scale groups in the two layouts | What the packed NVFP4 convolution changes (added 2026-11-24) |
 
-## Tables (6 committed)
+## Tables (7 committed)
 
 | ID | File | Content |
 |---|---|---|
@@ -60,6 +69,7 @@ FP16/FP4 endpoints, as below.
 | T4 | `qlearning_robustness_table.tex` | Multi-seed mean±std for key metrics; oracle-gap %; safety-violation raw count; hyperparameter sensitivity (sigma/k/epsilon) numeric backing for F4; convergence checkpoint; explicit plain-EMA vs. kernel-weighted comparison (oracle-gap and convergence speed side by side) |
 | T5 | `hpc_counter_summary.tex` | perf (cache-miss rate, IPC) for CPU stages + Nsight Compute (SM/DRAM throughput %, roofline bound) for GPU backbone, per precision tier — explains E1's gap mechanistically |
 | T6 | `related_work_comparison.tex` | Related-work comparison: LiDAR detector, real low-bit kernels timed, 4-bit, pipeline stage breakdown, shape/break-even analysis, Blackwell; one row per work, "Our study" last; unverified cells marked |
+| T7 | `final_results_table.tex` | Production FP16 vs packed-convolution FP4 per configuration: frame latency, change, energy ratio [95% CI], accuracy before/after fine-tuning vs FP16, frame set per column (added 2026-11-24) |
 
 ## Explicitly Not Separate Figures (kept in CSVs / prose only)
 
@@ -91,6 +101,6 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 4/4   Tables: 6/6   Total: 10/10 (all placed in report/report.tex, 2026-11-17)
+Committed — Figures: 4/5   Tables: 6/7   Total: 10/12 (F8, T7 added 2026-11-24; pending)
 Stretch — F6: 0/1
 ```
