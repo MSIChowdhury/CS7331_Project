@@ -1,0 +1,34 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti production_fp16 3.327
+pointpillars_kitti fp4_implicit 3.128
+pointpillars_kitti fp4_trt_chain 3.107
+pointpillars_kitti fp16_best 3.117
+pointpillars_kitti int8_best 2.877
+Traceback (most recent call last):
+  File "/workspace/experiments/phase_b/2026-11-24-reviewer-revision/profile_kernels.py", line 82, in <module>
+    main()
+  File "/workspace/experiments/phase_b/2026-11-24-reviewer-revision/profile_kernels.py", line 76, in main
+    ic.remove(h.model); h.remove_diagnostics()
+  File "/workspace/src/pipeline/implicit_conv.py", line 171, in remove
+    for block in model.backbone_2d.blocks:
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1940, in __getattr__
+    raise AttributeError(
+AttributeError: 'VisiblePointPillars' object has no attribute 'blocks'. Did you mean: 'deblocks'?

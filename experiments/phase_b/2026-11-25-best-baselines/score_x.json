@@ -1,0 +1,234 @@
+{
+  "X3": {
+    "pending": "[Errno 2] No such file or directory: '/w/experiments/phase_b/2026-11-25-best-baselines/x3-dayB-s1/pointpillars_kitti.csv'"
+  },
+  "X1_X2": {
+    "pointpillars_kitti": {
+      "matched_fp16": 77.2286,
+      "fp16_best": 77.3253,
+      "x1_gate": true,
+      "int8_ptq": 0.0,
+      "int8_ptq_pick": "p99",
+      "int8_best": 76.9281,
+      "int8_ft_calibrator": "p99.999",
+      "int8_ft_lr": 0.0003,
+      "int8_best_minus_matched": -0.30049999999999955,
+      "x2b_within_1p5": true
+    },
+    "second_kitti": {
+      "matched_fp16": 78.6193,
+      "fp16_best": 78.6207,
+      "x1_gate": true,
+      "int8_ptq": 78.3988,
+      "int8_ptq_pick": "p99.999",
+      "int8_best": 78.5018,
+      "int8_ft_calibrator": "p99.999",
+      "int8_ft_lr": 0.0001,
+      "int8_best_minus_matched": -0.11749999999999261,
+      "x2b_within_1p5": true
+    },
+    "pointpillars_nuscenes": {
+      "matched_fp16": 44.698509358075,
+      "fp16_best": 44.66926733388289,
+      "x1_gate": true,
+      "int8_ptq": 28.50000780624951,
+      "int8_ptq_pick": "p99.9",
+      "int8_best": 44.616089180456484,
+      "int8_ft_calibrator": "p99.999",
+      "int8_ft_lr": 0.0003,
+      "int8_best_minus_matched": -0.08242017761851628,
+      "x2b_within_1p5": true
+    },
+    "dsvt_kitti": {
+      "matched_fp16": 77.2565,
+      "fp16_best": 77.2282,
+      "x1_gate": true,
+      "int8_ptq": 77.129,
+      "int8_ptq_pick": "p99.999",
+      "int8_best": 77.5001,
+      "int8_ft_calibrator": "p99.999",
+      "int8_ft_lr": 0.0001,
+      "int8_best_minus_matched": 0.2436000000000007,
+      "x2b_within_1p5": true
+    },
+    "x1_gate_all": true,
+    "x2b_claim_holds": true
+  },
+  "X4": {
+    "pointpillars_kitti": {
+      "seeds": {
+        "7331": 76.5103,
+        "7332": 76.5688,
+        "7333": 76.5604,
+        "7334": 76.3457
+      },
+      "mean": 76.49629999999999,
+      "sd": 0.10366841370446693,
+      "unequalized": 71.3536,
+      "original_fp4": 76.3793,
+      "production_fp16": 77.29
+    },
+    "second_kitti": {
+      "seeds": {
+        "7331": 72.8606,
+        "7332": 72.8441,
+        "7333": 72.7591,
+        "7334": 72.6957
+      },
+      "mean": 72.789875,
+      "sd": 0.07693808658048756,
+      "unequalized": 69.5142,
+      "original_fp4": 72.8509,
+      "production_fp16": 78.6
+    },
+    "pointpillars_nuscenes": {
+      "seeds": {
+        "7331": 43.38070918307995,
+        "7332": 43.31368527474304,
+        "7333": 43.29084560539026,
+        "7334": 43.3908639312827
+      },
+      "mean": 43.34402599862399,
+      "sd": 0.049288814510956784,
+      "unequalized": 35.52575805097795,
+      "original_fp4": 39.2415791058397,
+      "production_fp16": 44.67
+    },
+    "dsvt_kitti": {
+      "seeds": {
+        "7331": 76.8235,
+        "7332": 76.92,
+        "7333": 76.8531,
+        "7334": 76.8113
+      },
+      "mean": 76.851975,
+      "sd": 0.048627658453464,
+      "unequalized": 77.2014,
+      "original_fp4": 75.6743,
+      "production_fp16": 77.22
+    },
+    "claim_a_dsvt_cost": true,
+    "claim_b_cnn_recover": true,
+    "e4_rule": {
+      "cases": [
+        {
+          "seed": 7331,
+          "config": "pointpillars_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7331,
+          "config": "second_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7331,
+          "config": "pointpillars_nuscenes",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7331,
+          "config": "dsvt_kitti",
+          "pick": "fine_tuned",
+          "best": "unequalized",
+          "right": false
+        },
+        {
+          "seed": 7332,
+          "config": "pointpillars_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7332,
+          "config": "second_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7332,
+          "config": "pointpillars_nuscenes",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7332,
+          "config": "dsvt_kitti",
+          "pick": "fine_tuned",
+          "best": "unequalized",
+          "right": false
+        },
+        {
+          "seed": 7333,
+          "config": "pointpillars_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7333,
+          "config": "second_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7333,
+          "config": "pointpillars_nuscenes",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7333,
+          "config": "dsvt_kitti",
+          "pick": "fine_tuned",
+          "best": "unequalized",
+          "right": false
+        },
+        {
+          "seed": 7334,
+          "config": "pointpillars_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7334,
+          "config": "second_kitti",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7334,
+          "config": "pointpillars_nuscenes",
+          "pick": "fine_tuned",
+          "best": "fine_tuned",
+          "right": true
+        },
+        {
+          "seed": 7334,
+          "config": "dsvt_kitti",
+          "pick": "fine_tuned",
+          "best": "unequalized",
+          "right": false
+        }
+      ],
+      "right": 12,
+      "of": 16
+    }
+  },
+  "X7": {
+    "pending": "[Errno 2] No such file or directory: '/w/experiments/phase_b/2026-11-25-best-baselines/x7/kernels.json'"
+  }
+}

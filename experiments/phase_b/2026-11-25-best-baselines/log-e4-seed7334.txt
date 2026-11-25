@@ -1,0 +1,41 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti {"frames": 50, "rel_mse": {"unequalized": 0.606099191904068, "equalized": 0.4969609290361404, "fine_tuned": 0.08084568291902543}, "pick": "fine_tuned"}
+second_kitti {"frames": 50, "rel_mse": {"unequalized": 0.062082861624658106, "equalized": 0.4138591367006302, "fine_tuned": 0.04992798944935203}, "pick": "fine_tuned"}
+2026-11-25 19:24:53,241   INFO  Loading NuScenes dataset
+2026-11-25 19:24:53,241   INFO  Loading NuScenes dataset
+2026-11-25 19:24:53,241   INFO  Loading NuScenes dataset
+2026-11-25 19:24:53,407   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 19:24:53,407   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 19:24:53,407   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 19:24:56,686   INFO  Loading NuScenes dataset
+2026-11-25 19:24:56,686   INFO  Loading NuScenes dataset
+2026-11-25 19:24:56,686   INFO  Loading NuScenes dataset
+2026-11-25 19:24:56,686   INFO  Loading NuScenes dataset
+2026-11-25 19:24:56,841   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 19:24:56,841   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 19:24:56,841   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 19:24:56,841   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes {"frames": 50, "rel_mse": {"unequalized": 0.8284724235534668, "equalized": 0.7909731113910675, "fine_tuned": 0.06775235496461392}, "pick": "fine_tuned"}
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti {"frames": 50, "rel_mse": {"unequalized": 0.5819548243284225, "equalized": 0.3115046325325966, "fine_tuned": 0.014735009502619505}, "pick": "fine_tuned"}

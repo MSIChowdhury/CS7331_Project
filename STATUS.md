@@ -1825,6 +1825,20 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-25 — X1, X2/X2b and X4 accuracy scored (full validation; `score_x.json`).** **X1 gate holds on all 4**
+  (`fp16_best` vs matched FP16: PP KITTI 77.33/77.23, SECOND 78.62/78.62, PP nuScenes 44.67/44.70, DSVT 77.23/77.26).
+  **X2 PTQ (E4-rule calibrator)**: PP KITTI 0.00 (p99), SECOND 78.40 (p99.999), PP nuScenes 28.50 (p99.9), DSVT 77.13
+  (p99.999); within 1.5 on 2 of 4, so the original X2 claim fails. **X2b claim holds on 4 of 4**: fine-tuned INT8
+  76.93 / 78.50 / 44.62 / 77.50 (-0.30 / -0.12 / -0.08 / +0.24 vs matched FP16); p99.999 picked everywhere.
+  **X4**: fine-tuned packed FP4 over 4 seeds, mean +- sd: PP KITTI 76.50 +- 0.10, SECOND 72.79 +- 0.08, PP nuScenes
+  43.34 +- 0.05, DSVT 76.85 +- 0.05. Claim (a) holds (DSVT below unequalized 77.20 on 4/4 seeds); claim (b) holds
+  (CNN configs >= original FP4 - 0.5 on every seed). E4 rule right on 12/16 (config, seed) cases: always picks
+  fine-tuning; wrong on DSVT for every seed. Consequence for the paper: fine-tuned INT8 is within 0.3 points of FP16
+  on every config while fine-tuned FP4 stays 0.4-5.8 points below production FP16; with day A's latency (INT8 0.2-1.2
+  ms faster than packed FP4), INT8 is the better operating point on all four configs, and the paper says so.
+  X7's first run crashed in cleanup after PP KITTI (`implicit_conv.remove` on a production model without
+  `backbone_2d.blocks`); `remove` now skips such models, and X7 reruns after the X6 sweeps (never during timing).
+
 - **2026-11-25 — Campaign runner incidents (training phase; no timing or accuracy result affected).** (1) The
   runner's `step()` set a global `s`, overwriting the X4 seed loop variable after the first step: three X4 runs
   trained with seed 0 (SECOND, PP nuScenes, DSVT). Seed 0 is not registered; its outputs were deleted unused and the

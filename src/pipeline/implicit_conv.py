@@ -168,5 +168,5 @@ def install(model, reference=False, compare=None, equalization=None, blocks=None
 
 
 def remove(model):
-    for block in model.backbone_2d.blocks:
+    for block in getattr(model.backbone_2d, "blocks", ()):  # production harnesses wrap backbone_2d
         block.__dict__.pop("forward", None)
