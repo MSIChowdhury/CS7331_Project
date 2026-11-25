@@ -1,0 +1,48 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+2026-11-25 07:57:00,446   INFO  Loading NuScenes dataset
+2026-11-25 07:57:00,614   INFO  Total samples for NuScenes dataset: 6019
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+2026-11-25 07:57:04,284   INFO  Loading NuScenes dataset
+2026-11-25 07:57:04,284   INFO  Loading NuScenes dataset
+2026-11-25 07:57:04,443   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 07:57:04,443   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes: train 1000, selection 50
+pointpillars_nuscenes absmax lr 3e-05 {"selection_loss": 0.1805889678001404, "seconds": 106.80674610496499, "train_loss_first_250": 0.7299599022269249, "train_loss_last_250": 0.18734900784492492}
+pointpillars_nuscenes absmax lr 0.0001 {"selection_loss": 0.12573415905237198, "seconds": 97.4390854119556, "train_loss_first_250": 0.6756357799768448, "train_loss_last_250": 0.13533269181847574}
+pointpillars_nuscenes absmax lr 0.0003 {"selection_loss": 0.12250827327370643, "seconds": 97.39735236600973, "train_loss_first_250": 0.6920193612575531, "train_loss_last_250": 0.1237360600233078}
+pointpillars_nuscenes p99.999 lr 3e-05 {"selection_loss": 0.0704911007732153, "seconds": 96.95533091400284, "train_loss_first_250": 0.36767685747146606, "train_loss_last_250": 0.06622688898444176}
+pointpillars_nuscenes p99.999 lr 0.0001 {"selection_loss": 0.05523435518145561, "seconds": 96.38523867190816, "train_loss_first_250": 0.4843688255548477, "train_loss_last_250": 0.050250105552375315}
+pointpillars_nuscenes p99.999 lr 0.0003 {"selection_loss": 0.05059838570654392, "seconds": 86.81237651896663, "train_loss_first_250": 0.6205236887931824, "train_loss_last_250": 0.05089430608600378}
+pointpillars_nuscenes p99.99 lr 3e-05 {"selection_loss": 0.06360847242176533, "seconds": 86.39132330706343, "train_loss_first_250": 0.3727613540291786, "train_loss_last_250": 0.06716151279211044}
+pointpillars_nuscenes p99.99 lr 0.0001 {"selection_loss": 0.05834330156445503, "seconds": 85.44062055298127, "train_loss_first_250": 0.44045775270462034, "train_loss_last_250": 0.05658798611164093}
+pointpillars_nuscenes p99.99 lr 0.0003 {"selection_loss": 0.10544335886836052, "seconds": 85.247761234059, "train_loss_first_250": 0.6561992095112801, "train_loss_last_250": 0.10161939001083374}
+pointpillars_nuscenes p99.9 lr 3e-05 {"selection_loss": 14.386961212158203, "seconds": 84.13592447794508, "train_loss_first_250": 1.609472793340683, "train_loss_last_250": 13.281198939323426}
+pointpillars_nuscenes p99.9 lr 0.0001 {"selection_loss": 0.9609878432750701, "seconds": 84.2879042060813, "train_loss_first_250": 1.3744148626327515, "train_loss_last_250": 0.9206104040145874}
+pointpillars_nuscenes p99.9 lr 0.0003 {"selection_loss": 1.4543728351593017, "seconds": 84.15840078401379, "train_loss_first_250": 1.2371110863685608, "train_loss_last_250": 1.4537206645011902}
+pointpillars_nuscenes p99 lr 3e-05 {"selection_loss": 34.047007942199706, "seconds": 84.09667293797247, "train_loss_first_250": 2.8684653325080873, "train_loss_last_250": 33.94855088043213}
+pointpillars_nuscenes p99 lr 0.0001 {"selection_loss": 207.36295318603516, "seconds": 84.51026182703208, "train_loss_first_250": 7.388796387195587, "train_loss_last_250": 203.84959448242188}
+pointpillars_nuscenes p99 lr 0.0003 {"selection_loss": 148044.56703125, "seconds": 84.2136235050857, "train_loss_first_250": 69.19214905023574, "train_loss_last_250": 149184.068875}
+{"picked_calibrator": "p99.999", "picked_lr": 0.0003, "picked_selection_loss": 0.05059838570654392, "deploy_check_rel_mse": 0.0018883702578023076, "seconds": 1350.9691919470206}
+Traceback (most recent call last):
+  File "/workspace/experiments/phase_b/2026-11-25-best-baselines/int8_qat.py", line 154, in <module>
+    main()
+  File "/workspace/experiments/phase_b/2026-11-25-best-baselines/int8_qat.py", line 149, in main
+    assert summary["deploy_check_rel_mse"] < 1e-3, summary["deploy_check_rel_mse"]
+AssertionError: 0.0018883702578023076

@@ -1,0 +1,36 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti: train 250, selection 50
+pointpillars_kitti absmax lr 3e-05 {"selection_loss": 0.2071320915222168, "seconds": 62.684412527945824, "train_loss_first_250": 1.0690847388505935, "train_loss_last_250": 0.20742370998859405}
+pointpillars_kitti absmax lr 0.0001 {"selection_loss": 0.14417678087949753, "seconds": 62.63863431708887, "train_loss_first_250": 0.8318437032699585, "train_loss_last_250": 0.15054948332905768}
+pointpillars_kitti absmax lr 0.0003 {"selection_loss": 0.11047675520181656, "seconds": 62.731960884993896, "train_loss_first_250": 0.7992761467695236, "train_loss_last_250": 0.11667831715941429}
+pointpillars_kitti p99.999 lr 3e-05 {"selection_loss": 0.0517694491893053, "seconds": 62.65986682509538, "train_loss_first_250": 0.4006886987090111, "train_loss_last_250": 0.06056082671880722}
+pointpillars_kitti p99.999 lr 0.0001 {"selection_loss": 0.05727903038263321, "seconds": 62.170169578981586, "train_loss_first_250": 0.4809946230649948, "train_loss_last_250": 0.056366939842700955}
+pointpillars_kitti p99.999 lr 0.0003 {"selection_loss": 0.03070956710726023, "seconds": 61.70313342590816, "train_loss_first_250": 0.531166408777237, "train_loss_last_250": 0.03344616323709488}
+pointpillars_kitti p99.99 lr 3e-05 {"selection_loss": 0.04783396765589714, "seconds": 49.74230641196482, "train_loss_first_250": 0.4566113547086716, "train_loss_last_250": 0.050382507279515265}
+pointpillars_kitti p99.99 lr 0.0001 {"selection_loss": 0.04386543676257133, "seconds": 72.67946963501163, "train_loss_first_250": 0.5516460683345795, "train_loss_last_250": 0.04462137025594711}
+pointpillars_kitti p99.99 lr 0.0003 {"selection_loss": 0.0441116551682353, "seconds": 72.43544516002294, "train_loss_first_250": 0.504181874871254, "train_loss_last_250": 0.04399170163273811}
+pointpillars_kitti p99.9 lr 3e-05 {"selection_loss": 0.13313029125332831, "seconds": 72.72950735106133, "train_loss_first_250": 0.6007294874191285, "train_loss_last_250": 0.13435061693191527}
+pointpillars_kitti p99.9 lr 0.0001 {"selection_loss": 0.218422329723835, "seconds": 72.57215879892465, "train_loss_first_250": 0.49356191432476043, "train_loss_last_250": 0.21773277461528778}
+pointpillars_kitti p99.9 lr 0.0003 {"selection_loss": 0.5852500081062317, "seconds": 72.76912163104862, "train_loss_first_250": 0.7628642984628677, "train_loss_last_250": 0.5878622817993164}
+pointpillars_kitti p99 lr 3e-05 {"selection_loss": 2.6634525203704835, "seconds": 69.59552839992102, "train_loss_first_250": 0.9987816659212112, "train_loss_last_250": 2.6700095233917236}
+pointpillars_kitti p99 lr 0.0001 {"selection_loss": 75.18872413635253, "seconds": 47.196700218948536, "train_loss_first_250": 1.5331740822792053, "train_loss_last_250": 74.4384259185791}
+pointpillars_kitti p99 lr 0.0003 {"selection_loss": 1444.284130859375, "seconds": 59.0098247040296, "train_loss_first_250": 13.413466037273407, "train_loss_last_250": 1413.9723271484374}
+{"picked_calibrator": "p99.999", "picked_lr": 0.0003, "picked_selection_loss": 0.03070956710726023, "deploy_check_rel_mse": 4.447254104888998e-05, "seconds": 968.8297113049775}
