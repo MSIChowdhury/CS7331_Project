@@ -63,8 +63,9 @@ def geometry(n, h, w, c, cout, kh, kw, sh, sw, ph, pw, dh=1, dw=1):
     return [n, h, w, c, cout, kh, kw, sh, sw, ph, pw, dh, dw]
 
 
-def chain_spec(block):
-    """[(LoweredConv2d, stride, pad)] if block is ZeroPad2d + (FP4 LoweredConv2d, Identity, ReLU)*, else None."""
+def chain_spec(block, precision="fp4"):
+    """[(LoweredConv2d, stride, pad)] if block is ZeroPad2d + (LoweredConv2d of this precision, Identity, ReLU)*,
+    else None. The matched FP16 family has the same blocks (precision "fp16"); trt_chain uses them for X1/X2."""
     from src.pipeline.matrix_lowering import LoweredConv2d
     mods = list(block)
     if not mods or not isinstance(mods[0], torch.nn.ZeroPad2d) or len(set(mods[0].padding)) != 1 or (len(mods) - 1) % 3:
@@ -75,7 +76,7 @@ def chain_spec(block):
         if not (isinstance(conv, LoweredConv2d) and isinstance(bn, torch.nn.Identity) and isinstance(act, torch.nn.ReLU)):
             return None
         op = conv.op
-        if (op.precision != "fp4" or conv.kernel_size != (3, 3) or conv.dilation != (1, 1) or conv.stride[0] != conv.stride[1]
+        if (op.precision != precision or conv.kernel_size != (3, 3) or conv.dilation != (1, 1) or conv.stride[0] != conv.stride[1]
                 or conv.padding[0] != conv.padding[1] or (op.k // 9) % 64 or op.n % 64):
             return None
         convs.append((conv, conv.stride[0], conv.padding[0] + extra))

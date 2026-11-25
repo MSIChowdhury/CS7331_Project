@@ -58,7 +58,7 @@ def bias_correction(config, h, entry):
     return bc.load_biases(path)
 
 
-def install(config, h, entry, equalize, blocks=None, bias_correct=False, qat=False, roundtrip=False):
+def install(config, h, entry, equalize, blocks=None, bias_correct=False, qat=False, roundtrip=False, qat_dir="qat"):
     biases = bias_correction(config, h, entry) if bias_correct else None
     swapped = ic.install(h.model, equalization=equalization(config, h, entry) if equalize or bias_correct or qat else None, blocks=blocks,
                          roundtrip=roundtrip)
@@ -68,10 +68,34 @@ def install(config, h, entry, equalize, blocks=None, bias_correct=False, qat=Fal
     if qat:  # A7: trained weights/biases from qat.py, same scales and kernels as A4
         spec_ = importlib.util.spec_from_file_location("qat", Path(__file__).with_name("qat.py"))
         q = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(q)
-        q.deploy(h.model, torch.load(Path(__file__).parent / "qat" / config / "chain.pt")["state"])
+        q.deploy(h.model, torch.load(Path(__file__).parent / qat_dir / config / "chain.pt")["state"])
         for block in h.model.backbone_2d.blocks:
             block._bmq_key = "qat"  # the cached chain now holds trained weights; any other recipe rebuilds it
     return swapped
+
+
+BEST = Path(__file__).parent.parent / "2026-11-25-best-baselines"
+
+
+def best_harness(spec, entry, root):
+    """X1/X2 (STATUS 2026-11-25): the matched FP16 family (same lowered model as FP16*), run under the fused FP16 glue
+    with its backbone_2d chains as TensorRT FP16 or INT8 engines."""
+    from scripts.run_active_study import baseline_evidence, matched_baselines
+    matched = next(b for b in matched_baselines(entry) if "fp4" in b["for"])
+    return study_harness_from_spec(spec, "fp16", root, baseline_evidence(matched))
+
+
+def int8_scales(config):
+    """X2 activation scales chosen by int8_select.py (validation-free rule), {block index: [scale per conv]}."""
+    rec = json.loads((BEST / "int8" / f"{config}.json").read_text())
+    return {int(k): v for k, v in rec["scales"][rec["pick"]].items()}
+
+
+def bind_best(h, precision):
+    """precision "fp16" or "int8": fused FP16 glue plus TensorRT chains on the matched FP16 family."""
+    from src.pipeline import trt_chain
+    fu.configure(None, True, True); ic.remove(h.model)
+    return trt_chain.install(h.model, "fp16", int8_scales(h._bmq_config) if precision == "int8" else None)
 
 
 def fp4_harness(config):
@@ -125,8 +149,14 @@ def accuracy(args):
     torch.set_num_threads(1); torch.manual_seed(7331)
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     args.output.mkdir(parents=True, exist_ok=False)
-    spec, entry, root, h, _ = fp4_harness(args.config)
-    swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None, args.bias_correct, args.qat)
+    if args.variant == "fp4_implicit":
+        spec, entry, root, h, _ = fp4_harness(args.config)
+        swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None, args.bias_correct,
+                          args.qat, qat_dir=args.qat_dir)
+    else:  # X1/X2
+        spec, entry, root, fp4, _ = fe.setup(args.config); fp4.remove_diagnostics(); del fp4
+        h = best_harness(spec, entry, root); h._bmq_config = args.config
+        swapped = bind_best(h, args.variant.split("_")[0])
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -156,7 +186,8 @@ def accuracy(args):
     kwargs = {} if kitti else {"output_path": args.output / "native_metrics"}
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
-    record = {"kind": "implicit_fp4_accuracy", "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
+    record = {"kind": "implicit_fp4_accuracy" if args.variant == "fp4_implicit" else args.variant + "_accuracy",
+              "variant": args.variant, "qat_dir": args.qat_dir if args.qat else None, "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
               "equalized": args.equalize or args.bias_correct or args.qat, "bias_corrected": args.bias_correct, "qat": args.qat, "blocks": args.blocks,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}
@@ -177,7 +208,8 @@ def run_measure(args):
     rng = random.Random(args.seed)
     deadline = time.monotonic() + 3.9 * 3600
     summary = {}
-    modes = {"production_fp16": None, "fp4_f3": "f3", "fp4_implicit": "implicit", "fp4_trt_chain": "trt"}
+    modes = {"production_fp16": None, "fp4_f3": "f3", "fp4_implicit": "implicit", "fp4_trt_chain": "trt",
+             "fp16_best": "fp16_best", "int8_best": "int8_best"}
     variants = [(n, modes[n]) for n in args.variants]
     conditions = [("full", "full", "full"), ("ablation", "ablation", "backbone")]
     if args.stages:  # E2 (2026-11-24): every stage ablation and the isolated NMS call
@@ -189,12 +221,16 @@ def run_measure(args):
     from src.metrics.gpu_monitor import GpuMonitor
     monitor = GpuMonitor(args.output / "gpu_monitor.csv") if args.monitor else None
 
-    def bind(config, fp4, entry, mode):
+    def bind(config, fp4, entry, mode, best=None):
+        if mode in ("fp16_best", "int8_best"):  # X1/X2
+            ic.remove(fp4.model); bind_best(best, mode.split("_")[0]); return
         fu.configure(None); ic.remove(fp4.model)
+        if best is not None:
+            ic.remove(best.model)
         if mode:
             fu.configure_f3("fp4")
         if mode in ("implicit", "roundtrip"):
-            install(config, fp4, entry, args.equalize, qat=args.qat, roundtrip=mode == "roundtrip")
+            install(config, fp4, entry, args.equalize, qat=args.qat, roundtrip=mode == "roundtrip", qat_dir=args.qat_dir)
         if mode == "trt":  # E1: TensorRT FP16 chains from the folded FP32 weights, same FP4 glue elsewhere
             from src.pipeline import trt_chain
             trt_chain.install(fp4.model)
@@ -204,7 +240,7 @@ def run_measure(args):
         from src.pipeline import trt_chain
         errs, hooks = [], []
         for block in fp4.model.backbone_2d.blocks:
-            if hasattr(block, "_bmq_trt_spec"):
+            if "forward" in block.__dict__ and hasattr(block, "_bmq_trt_spec"):
                 hooks.append(block.register_forward_hook(lambda m, i, o: errs.append(
                     float((o - trt_chain.reference(m, i[0])).norm() / trt_chain.reference(m, i[0]).norm().clamp_min(1e-12)))))
         fp4.run(raw); torch.cuda.synchronize()
@@ -220,19 +256,22 @@ def run_measure(args):
         for config in args.configs:
             spec, entry, root, fp4, frames = fe.setup(config)
             production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
-            rows, trt_errors = [], None
+            best = None
+            if {"fp16_best", "int8_best"} & set(args.variants):
+                best = best_harness(spec, entry, root); best._bmq_config = config
+            rows, trt_errors = [], {}
             for i, frame in enumerate(frames[:args.frames]):
                 if monitor and monitor.others():
                     raise RuntimeError("Another compute process is on the GPU; refusing to time")
                 prepared = {}
                 for name, mode in variants:
-                    h = production if mode is None else fp4
-                    bind(config, fp4, entry, mode)
+                    h = production if mode is None else best if mode in ("fp16_best", "int8_best") else fp4
+                    bind(config, fp4, entry, mode, best)
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
                     detections = count(h.run(raw))  # outside timing; NMS work depends on the detections
-                    if mode == "trt" and trt_errors is None:
-                        trt_errors = trt_check(fp4, raw)
+                    if mode in ("trt", "fp16_best", "int8_best") and name not in trt_errors:
+                        trt_errors[name] = trt_check(h, raw)
                     calls = {key: h.condition(raw, k, s, cached, hb) for key, k, s in conditions}
                     # the closures read the module state at call time, so bind each variant's glue around its calls
                     prepared[name] = (mode, calls, detections)
@@ -240,7 +279,7 @@ def run_measure(args):
                 rng.shuffle(order)
                 for name, kind in order:
                     mode, calls, detections = prepared[name]
-                    bind(config, fp4, entry, mode)
+                    bind(config, fp4, entry, mode, best)
                     wall, cuda = timed(calls[kind], 10, 100, deadline)
                     rows.append({"config": config, "frame_id": frame, "variant": name, "measurement": kind,
                                  "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda),
@@ -248,6 +287,8 @@ def run_measure(args):
                 if (i + 1) % 10 == 0:
                     print(f"{config} frame {i + 1}", flush=True)
             fu.configure(None); ic.remove(fp4.model)
+            if best is not None:
+                ic.remove(best.model)
             with (args.output / f"{config}.csv").open("w", newline="") as stream:
                 w = csv.DictWriter(stream, list(rows[0])); w.writeheader(); w.writerows(rows)
             get = {(r["frame_id"], r["variant"], r["measurement"]): r["wall_median_ms"] for r in rows}
@@ -266,11 +307,12 @@ def run_measure(args):
                                "backbone_ms": {v: float(back(v).mean()) for v in names},
                                "implicit_minus_production_ms": float(d.mean()), "ci95": boot(d),
                                "condition_ms": {v: {k: mean_of(v, k) for k in kinds} for v in names},
-                               "trt_chain_rel_l2_error": trt_errors, "A2_below_zero": boot(d)[1] < 0}
+                               "trt_chain_rel_l2_error": trt_errors.get("fp4_trt_chain"), "trt_rel_l2_error": trt_errors, "A2_below_zero": boot(d)[1] < 0}
             print(config, json.dumps(summary[config]), flush=True)
-            for h in (fp4, production):
-                h.remove_diagnostics()
-            del fp4, production; torch.cuda.empty_cache()
+            for h in (fp4, production, best):
+                if h is not None:
+                    h.remove_diagnostics()
+            del fp4, production, best; torch.cuda.empty_cache()
             (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
@@ -283,15 +325,19 @@ if __name__ == "__main__":
     a.add_argument("--blocks", type=int, nargs="+", help="diagnostic: swap only these backbone_2d blocks")
     a.add_argument("--bias-correct", action="store_true", help="A5 bias correction on top of A4 (registered 2026-11-23)")
     a.add_argument("--qat", action="store_true", help="A7 distillation QAT weights from qat/<config>/chain.pt (registered 2026-11-23)")
+    a.add_argument("--qat-dir", default="qat", help="X4: fine-tuning output directory (qat-seed<N> for other seeds)")
+    a.add_argument("--variant", default="fp4_implicit", choices=["fp4_implicit", "fp16_best", "int8_best"])
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
     m.add_argument("--qat", action="store_true", help="fine-tuned A7 weights (same kernels; replication 2026-11-24)")
+    m.add_argument("--qat-dir", default="qat")
     m.add_argument("--seed", type=int, default=7331, help="variant-order seed (sessions use different seeds)")
     m.add_argument("--monitor", action="store_true", help="log GPU clocks/temp/power/processes; refuse to time if shared")
     m.add_argument("--roundtrip", action="store_true", help="add the FP32-round-trip ablation variant (2026-11-24)")
     m.add_argument("--variants", nargs="+", default=["production_fp16", "fp4_f3", "fp4_implicit"],
-                   choices=["production_fp16", "fp4_f3", "fp4_implicit", "fp4_trt_chain"],
-                   help="fp4_trt_chain: E1 TensorRT FP16 chains in the FP4 path (2026-11-24)")
+                   choices=["production_fp16", "fp4_f3", "fp4_implicit", "fp4_trt_chain", "fp16_best", "int8_best"],
+                   help="fp4_trt_chain: E1 TensorRT FP16 chains in the FP4 path (2026-11-24); fp16_best / int8_best: "
+                        "X1/X2 matched FP16 family, fused FP16 glue, TensorRT FP16 / INT8 chains (2026-11-25)")
     m.add_argument("--stages", action="store_true", help="E2: time every stage ablation and isolated NMS (2026-11-24)")
     for s in (c, a, m):
         s.add_argument("--equalize", action="store_true", help="A4 per-channel equalization (registered 2026-11-22)")

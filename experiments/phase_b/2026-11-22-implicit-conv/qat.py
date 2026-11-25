@@ -152,14 +152,15 @@ def main():
     p.add_argument("--frames", type=int, default=1000); p.add_argument("--steps", type=int, default=2000)
     p.add_argument("--lrs", type=float, nargs="+", default=[3e-5, 1e-4, 3e-4])  # registered grid
     p.add_argument("--output", type=Path, default=None)
+    p.add_argument("--seed", type=int, default=7331, help="X4 (2026-11-25): fine-tuning seed; 7331 reproduces A7")
     args = p.parse_args()
-    out = args.output or HERE / "qat" / args.config
+    out = args.output or HERE / ("qat" if args.seed == 7331 else f"qat-seed{args.seed}") / args.config
     out.mkdir(parents=True, exist_ok=False)
-    torch.manual_seed(7331); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+    torch.manual_seed(args.seed); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     spec, entry, root, h, _ = fe.setup(args.config)
     fu.configure_f3("fp4"); e2e.install(args.config, h, entry, True)  # A4 chains installed (builds _bmq_chain)
     pool, load, sel_ids, sel_load = frames_for(args.config, h, spec, entry)
-    train = random.Random(7331).sample(pool, min(args.frames, len(pool)))
+    train = random.Random(args.seed).sample(pool, min(args.frames, len(pool)))
     started = time.monotonic()
     print(f"{args.config}: pool {len(pool)}, train {len(train)}, selection {len(sel_ids)}", flush=True)
     sel = [block_input(h, sel_load(f)).cpu() for f in sel_ids]  # block input does not depend on the chain weights
@@ -170,7 +171,7 @@ def main():
     def evaluate():
         with torch.no_grad():
             return float(sum(float(chains.loss(x.cuda())) for x in sel) / len(sel))
-    summary = {"config": args.config, "train_frames": len(train), "selection_frames": len(sel_ids), "steps": args.steps,
+    summary = {"config": args.config, "seed": args.seed, "train_frames": len(train), "selection_frames": len(sel_ids), "steps": args.steps,
                "init_selection_loss": evaluate(), "runs": {}}
     print("init selection loss", summary["init_selection_loss"], flush=True)
     best = None
@@ -178,7 +179,7 @@ def main():
         chains.load_state(init)
         opt = torch.optim.Adam(chains.params(), lr=lr)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: 0.5 * (1 + math.cos(math.pi * i / args.steps)))
-        order, t0, curve = random.Random(lr.hex()).choices(train, k=args.steps), time.monotonic(), []
+        order, t0, curve = random.Random(lr.hex() if args.seed == 7331 else f"{args.seed}-{lr.hex()}").choices(train, k=args.steps), time.monotonic(), []
         for i, f in enumerate(order):  # online capture: 1000 full-size inputs do not fit in memory
             loss = chains.loss(block_input(h, load(f)))
             opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()

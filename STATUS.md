@@ -1825,6 +1825,35 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-25 — Top-venue rigor campaign registered (X1, X2, X3, X4, X7), before measuring.** Sameer approved
+  `PLAN_TOP_PAPER.md` ("Do ALL of it"; X3's ~16 GPU-hours approved; venue-agnostic report held to top-venue rigor;
+  title "Data Movement, Not Bit Width: Where Low-Bit LiDAR Detectors Spend Their Time on Blackwell GPUs").
+  Pre-registration smoke runs (2 frames) only validate code and are not scored.
+  - **X1 best FP16** (`fp16_best`): the matched FP16 family (the same lowered model as FP16*) under the fused FP16
+    glue (one-pass FP16 gather + fused epilogue, F3) with every backbone_2d chain as a TensorRT 10.9 FP16 engine
+    (`src/pipeline/trt_chain.py`). Correctness gates: backbone output rel. MSE vs matched FP16 < 1e-4 on the 50 E4
+    selection frames; full-validation accuracy within 0.3 points of matched FP16. Claim: on DSVT, packed FP4 frame
+    latency is below `fp16_best` (pooled CI upper < 0, X3). CNN configs reported only.
+  - **X2 best INT8** (`int8_best`): as X1 but INT8 chains with explicit Q/DQ (per-tensor activation scale, weights
+    per output channel). Calibration: the FP4 family's 100 frozen calibration frames; absmax vs p99.99, chosen per
+    config by the E4 rule (backbone rel. MSE vs matched FP16, 50 training-split selection frames). No other tuning.
+    Claim: `int8_best` full-validation accuracy within 1.5 points (Car AP_R11 moderate / nuScenes mAP) of matched FP16
+    on >= 3 of 4 configs. Latency reported only.
+  - **X3 final campaign**: variants production_fp16, fp16_best, int8_best, fp4_f3, fp4_implicit (fine-tuned A7
+    weights), fp4_trt_chain; first 100 sweep frames; full and backbone-ablated frame, 10 warmups + 100 calls, order
+    shuffled per frame; graphics clock locked at 2715 MHz from a privileged container (logged by the monitor).
+    Day A: 3 sessions (seeds 1101, 1202, 1303), 10 min idle between; day B starts >= 24 h after day A's first
+    session: 3 sessions (1404, 1505, 1606). Three-level bootstrap (day, session, frame). Claims: A2' packed FP4
+    below production FP16 on all 4 configs; E1' packed below fp4_trt_chain on DSVT; X1 as above. A claim holds only
+    if the pooled CI upper < 0 and each day's mean has the same sign. Everything else reported.
+  - **X4 fine-tuning seeds**: seeds 7332, 7333, 7334 (7331 = A7), same lr grid, frames, steps and selection; full
+    validation and the E4 rule per seed. Claims: (a) DSVT fine-tuned AP below unequalized (77.20) on >= 3 of 4 seeds;
+    (b) on the three CNN configs the fine-tuned AP/mAP is >= the original FP4 recipe - 0.5 on every seed. Rule hit
+    rate over 16 (config, seed) cases reported. Table 5b reports mean +- sd over the 4 seeds.
+  - **X7**: kernel-category profile (E1b method) with fp16_best and int8_best added; descriptive.
+  - X6 (width-model repair) and X5 (packed FP8, go if X3 shows packed beating fp16_best only on DSVT) are
+    registered separately before they run.
+
 - **2026-11-24 — Second review scored (E1, E1b, E2, E4); report revised.** E1 holds: on DSVT packed FP4 is 0.51 ms
   [-0.68, -0.36] (2.0%) below TensorRT FP16 chains in the same FP4 path; CNN configs tie (PP KITTI -0.3%, SECOND +0.4%,
   CIs span 0); PP nuScenes -1.4% with an unresolved backbone difference. TRT chains alone recover 0.36/0.56/4.09 ms of
