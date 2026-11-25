@@ -1825,6 +1825,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-25 — X1/X2 amendments after a pre-accuracy code check on PP KITTI (training-split selection frames
+  only; no validation data, no latency).** (1) X1's registered gate (`fp16_best` backbone rel. MSE vs matched FP16
+  < 1e-4) **failed**: 1.0-1.3e-3 on 3 frames. Decomposition: the fused FP16 glue alone gives 0.0; each TensorRT FP16
+  chain is 0.5-2.4e-5 from the FP32 chain, so the gap is matched FP16's own error vs FP32, not a TRT error. The gate
+  is reported as failed; X1's correctness then rests on the registered full-validation gate (within 0.3 points of
+  matched FP16) and the per-chain FP32 check, both kept. (2) X2: TensorRT INT8 matches a PyTorch fake-quant emulation
+  of the same recipe exactly (rel. MSE agree to 1e-6), but per-tensor absmax ranges give rel. MSE 0.46 / 0.26 on PP
+  KITTI blocks 0/1. So that X2 is not a strawman, the calibrator grid is widened, before any INT8 accuracy run, to
+  absmax and the 99.999, 99.99, 99.9 and 99th percentiles of |x|; same E4 rule picks one per config. An engine-cache
+  bug (scales not in the cache key) is fixed. Claims unchanged.
+
 - **2026-11-25 — Top-venue rigor campaign registered (X1, X2, X3, X4, X7), before measuring.** Sameer approved
   `PLAN_TOP_PAPER.md` ("Do ALL of it"; X3's ~16 GPU-hours approved; venue-agnostic report held to top-venue rigor;
   title "Data Movement, Not Bit Width: Where Low-Bit LiDAR Detectors Spend Their Time on Blackwell GPUs").

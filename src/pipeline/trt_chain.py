@@ -28,9 +28,11 @@ def _qdq(net, t, scale, axis=None):
     s = net.add_constant(trt.Dims([]) if np.ndim(scale) == 0 else (len(scale),),
                          trt.Weights(np.ascontiguousarray(scale, np.float32))).get_output(0)
     q = net.add_quantize(t, s, trt.int8)
+    if axis is not None:
+        q.axis = axis  # before the DQ layer is added: TensorRT validates the scale mode on add
     dq = net.add_dequantize(q.get_output(0), s, trt.float32)
     if axis is not None:
-        q.axis = dq.axis = axis
+        dq.axis = axis
     return dq.get_output(0)
 
 
@@ -70,7 +72,7 @@ def build(spec, shape, int8=None):
 
 def chain_forward(self, x):
     x = x.float().contiguous()
-    key = (tuple(x.shape), self._bmq_trt_int8 is not None)
+    key = (tuple(x.shape), None if self._bmq_trt_int8 is None else tuple(self._bmq_trt_int8))
     if key not in self._bmq_trt:
         self._bmq_trt[key] = build(self._bmq_trt_spec, key[0], self._bmq_trt_int8)
     _, context, out_shape = self._bmq_trt[key]
@@ -109,17 +111,20 @@ def reference(block, x, layers=False):
 
 
 def amax(t, rule):
-    """Calibration statistic of one conv input: 'absmax' or 'p99.99' (99.99th percentile of |x|)."""
+    """Calibration statistic of one conv input: 'absmax' or 'pQ' (Q-th percentile of |x|, e.g. p99.99)."""
     a = t.abs().flatten()
     if rule == "absmax":
         return float(a.max())
-    k = max(1, int(np.ceil(1e-4 * a.numel())))
+    k = max(1, int(np.ceil((1 - float(rule[1:]) / 100) * a.numel())))
     return float(a.topk(k).values.min())
 
 
-def calibrate(h, model, ids, load, rules=("absmax", "p99.99")):
+RULES = ("absmax", "p99.999", "p99.99", "p99.9", "p99")
+
+
+def calibrate(h, model, ids, load, rules=RULES):
     """Per conv input of every chain, on the FP32 reference chain fed with the real block input.
-    absmax: max over frames; p99.99: mean over frames. Returns {rule: {block: [scale per conv]}}."""
+    absmax: max over frames; percentiles: mean over frames. Returns {rule: {block: [scale per conv]}}."""
     stats, hooks = {}, []
     for i, block in enumerate(model.backbone_2d.blocks):
         if hasattr(block, "_bmq_trt_spec"):
