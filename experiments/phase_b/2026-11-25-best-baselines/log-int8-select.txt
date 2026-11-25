@@ -1,0 +1,41 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti {"blocks": 3, "rel_mse": {"fp16": 0.0067479807697236535, "absmax": 0.692638053894043, "p99.999": 0.5236481273174286, "p99.99": 0.649263858795166, "p99.9": 0.5067339617013932, "p99": 0.36085628628730776}, "pick": "p99"}
+second_kitti {"blocks": 2, "rel_mse": {"fp16": 9.42445028158545e-06, "absmax": 0.4691864997148514, "p99.999": 0.0749423448741436, "p99.99": 0.18438993379473687, "p99.9": 0.18137542128562928, "p99": 0.1999593284726143}, "pick": "p99.999"}
+2026-11-25 06:53:07,607   INFO  Loading NuScenes dataset
+2026-11-25 06:53:07,607   INFO  Loading NuScenes dataset
+2026-11-25 06:53:07,607   INFO  Loading NuScenes dataset
+2026-11-25 06:53:07,768   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 06:53:07,768   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 06:53:07,768   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 06:53:11,367   INFO  Loading NuScenes dataset
+2026-11-25 06:53:11,367   INFO  Loading NuScenes dataset
+2026-11-25 06:53:11,367   INFO  Loading NuScenes dataset
+2026-11-25 06:53:11,367   INFO  Loading NuScenes dataset
+2026-11-25 06:53:11,524   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 06:53:11,524   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 06:53:11,524   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 06:53:11,524   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes {"blocks": 3, "rel_mse": {"fp16": 0.0019200860429555177, "absmax": 0.762708979845047, "p99.999": 0.7050232815742493, "p99.99": 0.6801348894834518, "p99.9": 0.6134473425149918, "p99": 0.7598066520690918}, "pick": "p99.9"}
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti {"blocks": 2, "rel_mse": {"fp16": 0.0013212312187533826, "absmax": 0.35489313066005707, "p99.999": 0.31245998322963714, "p99.99": 0.45324308216571807, "p99.9": 0.6081868642568589, "p99": 0.5551816076040268}, "pick": "p99.999"}

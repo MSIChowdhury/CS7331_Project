@@ -1825,6 +1825,19 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-25 — X2 INT8 post-training result on PP KITTI; X2b registered (INT8 with the FP4 fine-tuning recipe),
+  before measuring.** X1 full validation, PP KITTI: `fp16_best` 77.33 Car AP_R11 = matched FP16 77.33 (gate holds).
+  X2 as registered (calibrator picked by the E4 rule: p99): `int8_best` 0.00 AP, 22 detections on 3,769 frames. The
+  rule's p99 scale clips the sparse BEV input of block 0 (scale 7.3e-4 vs 0.10 at absmax); rel. MSE (0.36) again
+  misranks recipes (as E4 on DSVT). No other calibrator is evaluated on validation. X2 PTQ is reported as failed.
+  **X2b**: so INT8 gets the same effort as FP4, the A7 distillation recipe (same training frames, 2000 steps, lr grid
+  3e-5/1e-4/3e-4, cosine, Adam, seed 7331, relative-MSE loss per block against the FP32 chains, straight-through
+  fake quantization that reproduces the TensorRT INT8 engine) trains the folded weights and biases with the activation
+  scales frozen; each of the 5 calibrators (absmax, p99.999, p99.99, p99.9, p99) x 3 lrs is trained and the pair with
+  the lowest selection loss (50 E4 selection frames) is deployed; weight scales are per-channel absmax of the trained
+  weights. `int8_best` in X3 and Table 5 means X2b. X2's accuracy claim (within 1.5 points of matched FP16 on >= 3 of
+  4) is re-registered for X2b; PTQ accuracy is still run on all four configs and reported.
+
 - **2026-11-25 — X1/X2 amendments after a pre-accuracy code check on PP KITTI (training-split selection frames
   only; no validation data, no latency).** (1) X1's registered gate (`fp16_best` backbone rel. MSE vs matched FP16
   < 1e-4) **failed**: 1.0-1.3e-3 on 3 frames. Decomposition: the fused FP16 glue alone gives 0.0; each TensorRT FP16
