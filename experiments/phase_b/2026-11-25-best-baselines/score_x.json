@@ -229,6 +229,197 @@
     }
   },
   "X7": {
-    "pending": "[Errno 2] No such file or directory: '/w/experiments/phase_b/2026-11-25-best-baselines/x7/kernels.json'"
+    "pointpillars_kitti": {
+      "production_fp16": {
+        "gpu_ms_per_frame": 3.32986530999993,
+        "by_kind_ms": {
+          "other": 0.9287330799999773,
+          "copy/reformat": 0.6537614999999934,
+          "trt/cudnn conv": 1.0005145399999684,
+          "elementwise": 0.7468561899999909
+        }
+      },
+      "fp4_implicit": {
+        "gpu_ms_per_frame": 3.133717249999932,
+        "by_kind_ms": {
+          "packed FP4 conv": 0.5015638899999885,
+          "other": 0.945104129999976,
+          "trt/cudnn conv": 0.7919767299999959,
+          "copy/reformat": 0.34407235999998986,
+          "elementwise": 0.5510001399999812
+        }
+      },
+      "fp4_trt_chain": {
+        "gpu_ms_per_frame": 3.100894759999982,
+        "by_kind_ms": {
+          "other": 0.8448629899999939,
+          "trt/cudnn conv": 1.2427111799999941,
+          "copy/reformat": 0.34155190999999385,
+          "elementwise": 0.6717686799999993
+        }
+      },
+      "fp16_best": {
+        "gpu_ms_per_frame": 3.0990570599999505,
+        "by_kind_ms": {
+          "other": 0.9221082299999755,
+          "trt/cudnn conv": 1.1704704000000232,
+          "copy/reformat": 0.3423068900000022,
+          "elementwise": 0.6641715399999504
+        }
+      },
+      "int8_best": {
+        "gpu_ms_per_frame": 2.8502936099999463,
+        "by_kind_ms": {
+          "other": 0.9214400599999757,
+          "trt/cudnn conv": 0.9658391499999673,
+          "copy/reformat": 0.34385022999997983,
+          "elementwise": 0.6191641700000255
+        }
+      }
+    },
+    "second_kitti": {
+      "production_fp16": {
+        "gpu_ms_per_frame": 4.1652064500000385,
+        "by_kind_ms": {
+          "copy/reformat": 0.8388485899999751,
+          "other": 0.9960838300001034,
+          "trt/cudnn conv": 1.8440084899999614,
+          "elementwise": 0.4862655399999987
+        }
+      },
+      "fp4_implicit": {
+        "gpu_ms_per_frame": 4.329601789999869,
+        "by_kind_ms": {
+          "packed FP4 conv": 0.7792730500000046,
+          "other": 1.5271280899999273,
+          "trt/cudnn conv": 1.102433570000025,
+          "copy/reformat": 0.4207757199999704,
+          "elementwise": 0.4999913599999371
+        }
+      },
+      "fp4_trt_chain": {
+        "gpu_ms_per_frame": 4.382120879999982,
+        "by_kind_ms": {
+          "trt/cudnn conv": 1.8730014800000134,
+          "other": 1.4943647099999557,
+          "copy/reformat": 0.4341310000000275,
+          "elementwise": 0.5806236899999849
+        }
+      },
+      "fp16_best": {
+        "gpu_ms_per_frame": 4.550940430000006,
+        "by_kind_ms": {
+          "other": 1.8930941999999804,
+          "trt/cudnn conv": 1.6779515700000327,
+          "copy/reformat": 0.4235145800000183,
+          "elementwise": 0.5563800799999751
+        }
+      },
+      "int8_best": {
+        "gpu_ms_per_frame": 4.090519129999952,
+        "by_kind_ms": {
+          "other": 1.886748989999998,
+          "trt/cudnn conv": 1.2472949799999626,
+          "copy/reformat": 0.42344137999999704,
+          "elementwise": 0.5330337799999934
+        }
+      }
+    },
+    "pointpillars_nuscenes": {
+      "production_fp16": {
+        "gpu_ms_per_frame": 14.822563080000277,
+        "by_kind_ms": {
+          "trt/cudnn conv": 10.50148983000006,
+          "other": 2.7471662300002406,
+          "elementwise": 1.1808486800000932,
+          "copy/reformat": 0.3930583399998791
+        }
+      },
+      "fp4_implicit": {
+        "gpu_ms_per_frame": 14.522758950000366,
+        "by_kind_ms": {
+          "trt/cudnn conv": 10.003419440000348,
+          "other": 2.5473931399997904,
+          "packed FP4 conv": 0.5833745999999844,
+          "elementwise": 1.1163109400003228,
+          "copy/reformat": 0.2722608299999148
+        }
+      },
+      "fp4_trt_chain": {
+        "gpu_ms_per_frame": 14.529114880000254,
+        "by_kind_ms": {
+          "trt/cudnn conv": 10.45998992000003,
+          "other": 2.549498650000139,
+          "elementwise": 1.2461014899999094,
+          "copy/reformat": 0.2735248200001702
+        }
+      },
+      "fp16_best": {
+        "gpu_ms_per_frame": 14.861672770000458,
+        "by_kind_ms": {
+          "trt/cudnn conv": 10.625612690000171,
+          "other": 2.71580968000016,
+          "elementwise": 1.247762330000041,
+          "copy/reformat": 0.2724880700000863
+        }
+      },
+      "int8_best": {
+        "gpu_ms_per_frame": 14.108391240000552,
+        "by_kind_ms": {
+          "trt/cudnn conv": 10.238155980000203,
+          "other": 2.401034450000154,
+          "elementwise": 1.1990484700002835,
+          "copy/reformat": 0.2701523399999113
+        }
+      }
+    },
+    "dsvt_kitti": {
+      "production_fp16": {
+        "gpu_ms_per_frame": 18.45724409999914,
+        "by_kind_ms": {
+          "trt/cudnn conv": 8.211110339999882,
+          "other": 4.695172369999491,
+          "copy/reformat": 1.9397679299999744,
+          "elementwise": 3.611193459999801
+        }
+      },
+      "fp4_implicit": {
+        "gpu_ms_per_frame": 14.792902569999304,
+        "by_kind_ms": {
+          "packed FP4 conv": 2.4913052999999836,
+          "trt/cudnn conv": 3.9901674000000273,
+          "other": 4.09823472999944,
+          "copy/reformat": 1.5421804600001339,
+          "elementwise": 2.671014679999711
+        }
+      },
+      "fp4_trt_chain": {
+        "gpu_ms_per_frame": 15.129177220000322,
+        "by_kind_ms": {
+          "trt/cudnn conv": 6.735300119999984,
+          "other": 3.8995992200003924,
+          "copy/reformat": 1.5044676500001184,
+          "elementwise": 2.989810229999841
+        }
+      },
+      "fp16_best": {
+        "gpu_ms_per_frame": 15.666696089999952,
+        "by_kind_ms": {
+          "trt/cudnn conv": 6.228970130000034,
+          "other": 4.884253530000172,
+          "elementwise": 3.07422987000002,
+          "copy/reformat": 1.4792425599997365
+        }
+      },
+      "int8_best": {
+        "gpu_ms_per_frame": 13.881925400000183,
+        "by_kind_ms": {
+          "trt/cudnn conv": 4.955510480000003,
+          "other": 4.642077160000005,
+          "copy/reformat": 1.4208508700001268,
+          "elementwise": 2.863486890000045
+        }
+      }
+    }
   }
 }

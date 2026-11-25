@@ -1825,6 +1825,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-25 — X7 kernel-category profile (descriptive; torch profiler, 20 calls x frames, not clock-locked).**
+  GPU ms/frame production / packed FP4 / FP4+TRT chain / fp16_best / int8_best: PP KITTI 3.33/3.13/3.10/3.10/2.85,
+  SECOND 4.17/4.33/4.38/4.55/4.09, PP nuScenes 14.82/14.52/14.53/14.86/14.11, DSVT 18.46/14.79/15.13/15.67/13.88.
+  Every non-production variant halves copy/reformat time on the CNN configs (PP 0.65 -> 0.34, SECOND 0.84 -> 0.42);
+  on DSVT, conv kernel time is production 8.21, fp16_best 6.23, int8_best 4.96, packed FP4 2.49 (+ 3.99 remaining
+  cuDNN/TRT convs outside the chains). The INT8 conv saving over FP16 chains is 0.2-1.3 ms; elsewhere variants match
+  within ~0.3 ms except SECOND's "other" bucket (1.0-1.9 ms, unexplained, profiler-only). Rerun details: first run
+  crashed in cleanup (fixed), second refused the empty output folder left by the first; third ran 20:02Z.
+
 - **2026-11-25 — X6 confirmed (repaired width model, new shapes).** 36 new shapes x 2 packer paths, 3 runs on an idle
   GPU (19:30-19:51Z, between day A and day B). FP32 packer: sign right 31/31 decided, median ratio error 1.113,
   crossover N predicted vs measured 497/359, 438/430, 400/339, 386/402 (worst 1.38x). FP16 packer: 35/35, 1.116,

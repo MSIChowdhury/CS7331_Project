@@ -17,18 +17,57 @@ A copy of this license is made available in this container at /NGC-DL-CONTAINER-
   @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
 /usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
   return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
-pointpillars_kitti production_fp16 3.327
-pointpillars_kitti fp4_implicit 3.128
-pointpillars_kitti fp4_trt_chain 3.107
-pointpillars_kitti fp16_best 3.117
-pointpillars_kitti int8_best 2.877
-Traceback (most recent call last):
-  File "/workspace/experiments/phase_b/2026-11-24-reviewer-revision/profile_kernels.py", line 82, in <module>
-    main()
-  File "/workspace/experiments/phase_b/2026-11-24-reviewer-revision/profile_kernels.py", line 76, in main
-    ic.remove(h.model); h.remove_diagnostics()
-  File "/workspace/src/pipeline/implicit_conv.py", line 171, in remove
-    for block in model.backbone_2d.blocks:
-  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1940, in __getattr__
-    raise AttributeError(
-AttributeError: 'VisiblePointPillars' object has no attribute 'blocks'. Did you mean: 'deblocks'?
+pointpillars_kitti production_fp16 3.33
+pointpillars_kitti fp4_implicit 3.134
+pointpillars_kitti fp4_trt_chain 3.101
+pointpillars_kitti fp16_best 3.099
+pointpillars_kitti int8_best 2.85
+second_kitti production_fp16 4.165
+second_kitti fp4_implicit 4.33
+second_kitti fp4_trt_chain 4.382
+second_kitti fp16_best 4.551
+second_kitti int8_best 4.091
+2026-11-25 20:03:42,107   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,107   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,107   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,107   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,264   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,264   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,264   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,264   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,767   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,767   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,767   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,767   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,767   INFO  Loading NuScenes dataset
+2026-11-25 20:03:42,915   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,915   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,915   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,915   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:42,915   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:46,282   INFO  Loading NuScenes dataset
+2026-11-25 20:03:46,282   INFO  Loading NuScenes dataset
+2026-11-25 20:03:46,282   INFO  Loading NuScenes dataset
+2026-11-25 20:03:46,282   INFO  Loading NuScenes dataset
+2026-11-25 20:03:46,282   INFO  Loading NuScenes dataset
+2026-11-25 20:03:46,282   INFO  Loading NuScenes dataset
+2026-11-25 20:03:46,433   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:46,433   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:46,433   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:46,433   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:46,433   INFO  Total samples for NuScenes dataset: 6019
+2026-11-25 20:03:46,433   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes production_fp16 14.823
+pointpillars_nuscenes fp4_implicit 14.523
+pointpillars_nuscenes fp4_trt_chain 14.529
+pointpillars_nuscenes fp16_best 14.862
+pointpillars_nuscenes int8_best 14.108
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti production_fp16 18.457
+dsvt_kitti fp4_implicit 14.793
+dsvt_kitti fp4_trt_chain 15.129
+dsvt_kitti fp16_best 15.667
+dsvt_kitti int8_best 13.882
