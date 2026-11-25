@@ -13,7 +13,7 @@ log() { echo "$(date -u +%FT%TZ) $*" >> $B/run_x.log; }
 own() { docker run --rm -v "$(pwd)":/w bmq:latest chown -R "$(id -u):$(id -g)" /w/$B /w/$I /w/$R >/dev/null 2>&1; }
 step() {  # name, done-marker, command [extra docker flags]
   [ -e "$2" ] && { log "skip $1"; return 0; }
-  log "start $1"; $RUN $4 bmq:sparse-int8 bash -c "$3" > $B/log-$1.txt 2>&1; s=$?; own; log "end $1 exit=$s"; return $s
+  local s; log "start $1"; $RUN $4 bmq:sparse-int8 bash -c "$3" > $B/log-$1.txt 2>&1; s=$?; own; log "end $1 exit=$s"; return $s
 }
 locked() {  # lock the graphics clock for the session, always reset
   echo "nvidia-smi -lgc 2715,2715 >/dev/null && { $1; }; r=\$?; nvidia-smi -rgc >/dev/null; exit \$r"
