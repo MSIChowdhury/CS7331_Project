@@ -1825,6 +1825,13 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-25 — X6 confirmed (repaired width model, new shapes).** 36 new shapes x 2 packer paths, 3 runs on an idle
+  GPU (19:30-19:51Z, between day A and day B). FP32 packer: sign right 31/31 decided, median ratio error 1.113,
+  crossover N predicted vs measured 497/359, 438/430, 400/339, 386/402 (worst 1.38x). FP16 packer: 35/35, 1.116,
+  414/297, 355/324, 319/265, 304/303 (worst 1.39x). All three criteria pass on both paths: the one-parameter packer
+  repair (per-element cost tau) fixes P16's failure; the model predicts the crossover within 1.4x on unmeasured
+  (N, K). Largest misses are overpredicted speedups at K = 512 (up to 1.34x). `x6_check.txt`, `x6-run{1,2,3}.json`.
+
 - **2026-11-25 — X1, X2/X2b and X4 accuracy scored (full validation; `score_x.json`).** **X1 gate holds on all 4**
   (`fp16_best` vs matched FP16: PP KITTI 77.33/77.23, SECOND 78.62/78.62, PP nuScenes 44.67/44.70, DSVT 77.23/77.26).
   **X2 PTQ (E4-rule calibrator)**: PP KITTI 0.00 (p99), SECOND 78.40 (p99.999), PP nuScenes 28.50 (p99.9), DSVT 77.13

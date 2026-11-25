@@ -1,0 +1,95 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+X6 test on new shapes (median over runs)
+  fp32 M,N,K=16384,224,512    predicted 0.53x measured 0.70x
+  fp32 M,N,K=65536,224,512    predicted 0.57x measured 0.64x
+  fp32 M,N,K=16384,224,2048   predicted 0.61x measured 0.68x
+  fp32 M,N,K=65536,224,2048   predicted 0.62x measured 0.63x
+  fp32 M,N,K=16384,448,512    predicted 0.92x measured 1.14x
+  fp32 M,N,K=65536,448,512    predicted 1.02x measured 1.02x
+  fp32 M,N,K=16384,448,2048   predicted 1.10x measured 1.22x
+  fp32 M,N,K=65536,448,2048   predicted 1.13x measured 1.07x
+  fp32 M,N,K=16384,576,512    predicted 1.12x measured 1.37x
+  fp32 M,N,K=65536,576,512    predicted 1.24x measured 1.40x
+  fp32 M,N,K=16384,576,2048   predicted 1.34x measured 1.10x
+  fp32 M,N,K=65536,576,2048   predicted 1.38x measured 1.23x
+  fp32 M,N,K=16384,704,512    predicted 1.30x measured 1.29x
+  fp32 M,N,K=65536,704,512    predicted 1.44x measured 1.34x
+  fp32 M,N,K=16384,704,2048   predicted 1.56x measured 1.42x
+  fp32 M,N,K=65536,704,2048   predicted 1.61x measured 1.44x
+  fp32 M,N,K=16384,832,512    predicted 1.47x measured 1.70x
+  fp32 M,N,K=65536,832,512    predicted 1.63x measured 1.65x
+  fp32 M,N,K=16384,832,2048   predicted 1.76x measured 1.43x
+  fp32 M,N,K=65536,832,2048   predicted 1.82x measured 1.49x
+  fp32 M,N,K=16384,1088,512   predicted 1.77x measured 1.74x
+  fp32 M,N,K=65536,1088,512   predicted 1.96x measured 1.88x
+  fp32 M,N,K=16384,1088,2048  predicted 2.12x measured 2.07x
+  fp32 M,N,K=65536,1088,2048  predicted 2.18x measured 2.20x
+  fp32 M,N,K=16384,1408,512   predicted 2.09x measured 1.98x
+  fp32 M,N,K=65536,1408,512   predicted 2.30x measured 1.99x
+  fp32 M,N,K=16384,1408,2048  predicted 2.49x measured 2.41x
+  fp32 M,N,K=65536,1408,2048  predicted 2.55x measured 2.42x
+  fp32 M,N,K=16384,1792,512   predicted 2.41x measured 1.98x
+  fp32 M,N,K=65536,1792,512   predicted 2.63x measured 2.06x
+  fp32 M,N,K=16384,1792,2048  predicted 2.85x measured 2.42x
+  fp32 M,N,K=65536,1792,2048  predicted 2.92x measured 2.64x
+  fp32 M,N,K=16384,2560,512   predicted 2.91x measured 2.36x
+  fp32 M,N,K=65536,2560,512   predicted 3.14x measured 2.36x
+  fp32 M,N,K=16384,2560,2048  predicted 3.40x measured 3.01x
+  fp32 M,N,K=65536,2560,2048  predicted 3.48x measured 3.12x
+fp32 packer: (1) sign right on 31/31 decided: pass; (2) median ratio error 1.113: pass; (3) crossover N predicted vs measured M,K=16384,512 497 vs 359; M,K=65536,512 438 vs 430; M,K=16384,2048 400 vs 339; M,K=65536,2048 386 vs 402: pass
+  fp16 M,N,K=16384,224,512    predicted 0.61x measured 0.80x
+  fp16 M,N,K=65536,224,512    predicted 0.68x measured 0.77x
+  fp16 M,N,K=16384,224,2048   predicted 0.74x measured 0.84x
+  fp16 M,N,K=65536,224,2048   predicted 0.77x measured 0.77x
+  fp16 M,N,K=16384,448,512    predicted 1.06x measured 1.29x
+  fp16 M,N,K=65536,448,512    predicted 1.20x measured 1.20x
+  fp16 M,N,K=16384,448,2048   predicted 1.31x measured 1.49x
+  fp16 M,N,K=65536,448,2048   predicted 1.36x measured 1.29x
+  fp16 M,N,K=16384,576,512    predicted 1.28x measured 1.59x
+  fp16 M,N,K=65536,576,512    predicted 1.45x measured 1.63x
+  fp16 M,N,K=16384,576,2048   predicted 1.59x measured 1.33x
+  fp16 M,N,K=65536,576,2048   predicted 1.65x measured 1.47x
+  fp16 M,N,K=16384,704,512    predicted 1.48x measured 1.48x
+  fp16 M,N,K=65536,704,512    predicted 1.68x measured 1.54x
+  fp16 M,N,K=16384,704,2048   predicted 1.83x measured 1.70x
+  fp16 M,N,K=65536,704,2048   predicted 1.90x measured 1.72x
+  fp16 M,N,K=16384,832,512    predicted 1.66x measured 1.94x
+  fp16 M,N,K=65536,832,512    predicted 1.88x measured 1.89x
+  fp16 M,N,K=16384,832,2048   predicted 2.05x measured 1.70x
+  fp16 M,N,K=65536,832,2048   predicted 2.13x measured 1.77x
+  fp16 M,N,K=16384,1088,512   predicted 1.99x measured 2.03x
+  fp16 M,N,K=65536,1088,512   predicted 2.23x measured 2.11x
+  fp16 M,N,K=16384,1088,2048  predicted 2.44x measured 2.44x
+  fp16 M,N,K=65536,1088,2048  predicted 2.52x measured 2.57x
+  fp16 M,N,K=16384,1408,512   predicted 2.32x measured 2.25x
+  fp16 M,N,K=65536,1408,512   predicted 2.58x measured 2.21x
+  fp16 M,N,K=16384,1408,2048  predicted 2.82x measured 2.80x
+  fp16 M,N,K=65536,1408,2048  predicted 2.91x measured 2.81x
+  fp16 M,N,K=16384,1792,512   predicted 2.65x measured 2.20x
+  fp16 M,N,K=65536,1792,512   predicted 2.92x measured 2.25x
+  fp16 M,N,K=16384,1792,2048  predicted 3.20x measured 2.76x
+  fp16 M,N,K=65536,1792,2048  predicted 3.29x measured 3.02x
+  fp16 M,N,K=16384,2560,512   predicted 3.15x measured 2.57x
+  fp16 M,N,K=65536,2560,512   predicted 3.42x measured 2.55x
+  fp16 M,N,K=16384,2560,2048  predicted 3.74x measured 3.36x
+  fp16 M,N,K=65536,2560,2048  predicted 3.83x measured 3.45x
+fp16 packer: (1) sign right on 35/35 decided: pass; (2) median ratio error 1.116: pass; (3) crossover N predicted vs measured M,K=16384,512 414 vs 297; M,K=65536,512 355 vs 324; M,K=16384,2048 319 vs 265; M,K=65536,2048 304 vs 303: pass
+CONFIRMED: True
