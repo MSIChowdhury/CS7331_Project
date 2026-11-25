@@ -91,11 +91,27 @@ def int8_scales(config):
     return {int(k): v for k, v in rec["scales"][rec["pick"]].items()}
 
 
-def bind_best(h, precision):
-    """precision "fp16" or "int8": fused FP16 glue plus TensorRT chains on the matched FP16 family."""
+def int8_finetuned(config):
+    """X2b: (scales, weights) from int8_qat.py, or None if it has not run."""
+    path = BEST / "int8" / f"{config}-ft.pt"
+    if not path.exists():
+        return None
+    rec = torch.load(path)
+    return ({int(k): v for k, v in rec["scales"].items()},
+            {int(k): [(l["w"].cuda(), l["b"].cuda()) for l in row] for k, row in rec["state"].items()})
+
+
+def bind_best(h, precision, ptq=False):
+    """precision "fp16" or "int8": fused FP16 glue plus TensorRT chains on the matched FP16 family.
+    INT8 uses the X2b fine-tuned weights and scales when present (ptq=False), else the X2 calibrated scales."""
     from src.pipeline import trt_chain
     fu.configure(None, True, True); ic.remove(h.model)
-    return trt_chain.install(h.model, "fp16", int8_scales(h._bmq_config) if precision == "int8" else None)
+    if precision == "fp16":
+        return trt_chain.install(h.model, "fp16")
+    if not hasattr(h, "_bmq_int8"):
+        ft = None if ptq else int8_finetuned(h._bmq_config)
+        h._bmq_int8 = ft if ft else (int8_scales(h._bmq_config), None)
+    return trt_chain.install(h.model, "fp16", *h._bmq_int8)
 
 
 def fp4_harness(config):
@@ -156,7 +172,8 @@ def accuracy(args):
     else:  # X1/X2
         spec, entry, root, fp4, _ = fe.setup(args.config); fp4.remove_diagnostics(); del fp4
         h = best_harness(spec, entry, root); h._bmq_config = args.config
-        swapped = bind_best(h, args.variant.split("_")[0])
+        swapped = bind_best(h, args.variant.split("_")[0], ptq=args.int8_ptq)
+        args.int8_finetuned = args.variant == "int8_best" and not args.int8_ptq and int8_finetuned(args.config) is not None
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -187,7 +204,7 @@ def accuracy(args):
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
     record = {"kind": "implicit_fp4_accuracy" if args.variant == "fp4_implicit" else args.variant + "_accuracy",
-              "variant": args.variant, "qat_dir": args.qat_dir if args.qat else None, "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
+              "variant": args.variant, "int8_finetuned": getattr(args, "int8_finetuned", None), "qat_dir": args.qat_dir if args.qat else None, "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
               "equalized": args.equalize or args.bias_correct or args.qat, "bias_corrected": args.bias_correct, "qat": args.qat, "blocks": args.blocks,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}
@@ -327,6 +344,7 @@ if __name__ == "__main__":
     a.add_argument("--qat", action="store_true", help="A7 distillation QAT weights from qat/<config>/chain.pt (registered 2026-11-23)")
     a.add_argument("--qat-dir", default="qat", help="X4: fine-tuning output directory (qat-seed<N> for other seeds)")
     a.add_argument("--variant", default="fp4_implicit", choices=["fp4_implicit", "fp16_best", "int8_best"])
+    a.add_argument("--int8-ptq", action="store_true", help="X2: calibrated scales only, ignore X2b fine-tuned weights")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
     m.add_argument("--qat", action="store_true", help="fine-tuned A7 weights (same kernels; replication 2026-11-24)")

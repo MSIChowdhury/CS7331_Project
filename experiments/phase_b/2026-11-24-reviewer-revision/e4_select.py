@@ -4,6 +4,7 @@ training-split selection frames held out of fine-tuning, the relative MSE of the
 against the matched FP16 family on the same frame; pick the lowest mean. No validation frame is read.
 Caveat: the same 50 frames chose the fine-tuning learning rate. bmq:sparse-int8, GPU.
   python experiments/phase_b/2026-11-24-reviewer-revision/e4_select.py   (writes e4_select.json)"""
+import argparse
 import importlib.util
 import json
 from pathlib import Path
@@ -22,6 +23,8 @@ e2e = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(e2e)
 spec_ = importlib.util.spec_from_file_location("qat", IMPL / "qat.py")
 qat = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(qat)
 RECIPES = {"unequalized": dict(equalize=False), "equalized": dict(equalize=True), "fine_tuned": dict(equalize=True, qat=True)}
+ap = argparse.ArgumentParser(); ap.add_argument("--qat-dir", default="qat")  # X4: qat-seed<N>
+ap.add_argument("--output", default="e4_select.json"); args = ap.parse_args()
 torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
 result = {}
 with torch.inference_mode():
@@ -38,7 +41,7 @@ with torch.inference_mode():
             fu.configure_f3("fp4"); ic.remove(fp4.model)
             for block in fp4.model.backbone_2d.blocks:
                 block.__dict__.pop("_bmq_key", None)  # rebuild the cached chain for each recipe
-            e2e.install(config, fp4, entry, **kw)
+            e2e.install(config, fp4, entry, **kw, qat_dir=args.qat_dir)
             errs[recipe] = [float(((e2e.backbone_output(fp4, load(f))[0].cpu() - r) ** 2).mean() / (r ** 2).mean())
                             for f, r in zip(ids, refs)]
             ic.remove(fp4.model); fu.configure(None)
@@ -48,4 +51,4 @@ with torch.inference_mode():
         for h in (fp4, fp16):
             h.remove_diagnostics()
         del fp4, fp16; torch.cuda.empty_cache()
-(HERE / "e4_select.json").write_text(json.dumps(result, indent=2) + "\n")
+(HERE / args.output).write_text(json.dumps(result, indent=2) + "\n")

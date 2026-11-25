@@ -36,15 +36,16 @@ def _qdq(net, t, scale, axis=None):
     return dq.get_output(0)
 
 
-def build(spec, shape, int8=None):
-    """int8: None (FP16 engine) or one activation scale per conv (the conv's input amax / 127)."""
+def build(spec, shape, int8=None, weights=None):
+    """int8: None (FP16 engine) or one activation scale per conv (the conv's input amax / 127).
+    weights: None (the folded weights) or [(w, b)] per conv from X2b fine-tuning."""
     builder = trt.Builder(LOGGER)
     net = builder.create_network(0)
     x = net.add_input("x", trt.float32, shape)
     y = x
     for i, (conv, s, p) in enumerate(spec):
         op = conv.op
-        w, b = _weights(op)
+        w, b = _weights(op) if weights is None else (weights[i][0].float().cpu().numpy(), weights[i][1].float().cpu().numpy())
         if int8 is None:
             layer = net.add_convolution_nd(y, op.n, (3, 3), trt.Weights(w), trt.Weights(b))
         else:
@@ -72,9 +73,9 @@ def build(spec, shape, int8=None):
 
 def chain_forward(self, x):
     x = x.float().contiguous()
-    key = (tuple(x.shape), None if self._bmq_trt_int8 is None else tuple(self._bmq_trt_int8))
+    key = (tuple(x.shape), None if self._bmq_trt_int8 is None else tuple(self._bmq_trt_int8), id(self._bmq_trt_weights))
     if key not in self._bmq_trt:
-        self._bmq_trt[key] = build(self._bmq_trt_spec, key[0], self._bmq_trt_int8)
+        self._bmq_trt[key] = build(self._bmq_trt_spec, key[0], self._bmq_trt_int8, self._bmq_trt_weights)
     _, context, out_shape = self._bmq_trt[key]
     out = torch.empty(out_shape, device=x.device, dtype=torch.float32)
     context.set_tensor_address("x", x.data_ptr()); context.set_tensor_address("y", out.data_ptr())
@@ -83,9 +84,10 @@ def chain_forward(self, x):
     return out
 
 
-def install(model, precision="fp4", int8_scales=None):
+def install(model, precision="fp4", int8_scales=None, int8_weights=None):
     """precision: the family's LoweredConv2d precision ("fp4" for E1, "fp16" for X1/X2).
-    int8_scales: None for FP16 engines, else {block index: [activation scale per conv]}."""
+    int8_scales: None for FP16 engines, else {block index: [activation scale per conv]}.
+    int8_weights: None, else {block index: [(w, b) per conv]} (X2b fine-tuned INT8 weights)."""
     swapped = 0
     for i, block in enumerate(model.backbone_2d.blocks):
         spec = ic.chain_spec(block, precision)
@@ -94,6 +96,7 @@ def install(model, precision="fp4", int8_scales=None):
         if not hasattr(block, "_bmq_trt"):
             block._bmq_trt, block._bmq_trt_spec = {}, spec
         block._bmq_trt_int8 = None if int8_scales is None else int8_scales[i]
+        block._bmq_trt_weights = None if int8_weights is None else int8_weights[i]
         block.forward = types.MethodType(chain_forward, block)
         swapped += 1
     return swapped
