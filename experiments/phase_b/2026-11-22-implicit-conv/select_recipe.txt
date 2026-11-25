@@ -1,0 +1,57 @@
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti {"frames": 50, "rel_mse": {"A4": 0.49696093022823334, "A5": 0.5932428789138794}, "pick": "A4"}
+second_kitti {"frames": 50, "rel_mse": {"A4": 0.41385913848876954, "A5": 0.27683376014232636}, "pick": "A5"}
+2026-11-23 08:12:25,500   INFO  Loading NuScenes dataset
+2026-11-23 08:12:25,500   INFO  Loading NuScenes dataset
+2026-11-23 08:12:25,500   INFO  Loading NuScenes dataset
+2026-11-23 08:12:25,664   INFO  Total samples for NuScenes dataset: 6019
+2026-11-23 08:12:25,664   INFO  Total samples for NuScenes dataset: 6019
+2026-11-23 08:12:25,664   INFO  Total samples for NuScenes dataset: 6019
+2026-11-23 08:12:28,957   INFO  Loading NuScenes dataset
+2026-11-23 08:12:28,957   INFO  Loading NuScenes dataset
+2026-11-23 08:12:28,957   INFO  Loading NuScenes dataset
+2026-11-23 08:12:28,957   INFO  Loading NuScenes dataset
+2026-11-23 08:12:29,117   INFO  Total samples for NuScenes dataset: 6019
+2026-11-23 08:12:29,117   INFO  Total samples for NuScenes dataset: 6019
+2026-11-23 08:12:29,117   INFO  Total samples for NuScenes dataset: 6019
+2026-11-23 08:12:29,117   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes {"frames": 50, "rel_mse": {"A4": 0.790973117351532, "A5": 0.8080816769599914}, "pick": "A4"}
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+Traceback (most recent call last):
+  File "/workspace/experiments/phase_b/2026-11-22-implicit-conv/select_recipe.py", line 39, in <module>
+    refs.append(e2e.backbone_output(fp16, load(f))[0])
+  File "/workspace/experiments/phase_b/2026-11-22-implicit-conv/e2e.py", line 78, in backbone_output
+    out = h.run(raw); torch.cuda.synchronize(); hook.remove()
+  File "/workspace/src/pipeline/stage_harness.py", line 91, in run
+    value = cached[stage] if skip == stage else getattr(self, stage)(dict(value))
+  File "/workspace/src/pipeline/stage_harness.py", line 81, in backbone
+    return self.model.backbone_2d(batch)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1857, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1805, in inner
+    result = forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/pcdet/models/backbones_2d/base_bev_backbone.py", line 93, in forward
+    x = self.blocks[i](x)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/container.py", line 240, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/src/pipeline/fast_lowering.py", line 140, in conv_forward
+    matrix, view = buffer(op, rows, x.device)
+  File "/workspace/src/pipeline/fast_lowering.py", line 83, in buffer
+    out = torch.empty((m, op.padded_k), dtype=OPERAND[op.precision], device=device)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 466.00 MiB. GPU 0 has a total capacity of 15.47 GiB of which 234.94 MiB is free. Including non-PyTorch memory, this process has 8.52 GiB memory in use. Of the allocated memory 6.42 GiB is allocated by PyTorch, and 1.78 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1825,6 +1825,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-24 — Second review scored (E1, E1b, E2, E4); report revised.** E1 holds: on DSVT packed FP4 is 0.51 ms
+  [-0.68, -0.36] (2.0%) below TensorRT FP16 chains in the same FP4 path; CNN configs tie (PP KITTI -0.3%, SECOND +0.4%,
+  CIs span 0); PP nuScenes -1.4% with an unresolved backbone difference. TRT chains alone recover 0.36/0.56/4.09 ms of
+  the production gap on PP KITTI/SECOND/DSVT and none on nuScenes. E1b: conv kernel time similar for TRT chains and
+  packed; production loses in copies (PP), FP32-output cuDNN convs, separate BN and layout conversions (DSVT). E2: DSVT
+  gain 3.59 of 4.22 ms in backbone, 0.74 head+NMS; nuScenes gain outside the backbone (head+NMS 0.48, preprocess 0.23),
+  cause not identified. E4 holds (3/4; wrong on DSVT, where fine-tuning cost 0.38 AP vs unequalized). Report: claims
+  scoped to the named production implementations, T5a gains a packed-vs-TRT-chain column, accuracy section made
+  configuration-specific, Section 6 nuScenes sentence fixed. Content ends on page 10, references start on page 10.
+  Not submitted. Results: `experiments/phase_b/2026-11-24-reviewer-revision/{score_e.json,README.md}`.
+
 - **2026-11-24 — Second review registered (E1, E2, E1b, E4), before measuring.** Sameer: "Do ALL your recommendations
   and decisions and run it" (plan: TRT-in-path experiment, stage breakdown, recipe-selection rule, drop T4/F4 from the
   report, retitle, commit the fine-tuned checkpoints). Code: `src/pipeline/trt_chain.py` (each dense 3x3 chain as one

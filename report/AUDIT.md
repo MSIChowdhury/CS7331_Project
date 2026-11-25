@@ -113,3 +113,17 @@ PC = packed-convolution FP4; FT = fine-tuning; sweep = the 200 fixed sweep frame
 | T7b unequalized / equalized / FT columns | PC | accuracy | full val | `accuracy-unequalized/`, `accuracy/`, `accuracy-qat/` | OK |
 | FP32-out kernel 0.89x, + separate pack 1.13x, explicit unfold 12.7-13.5x (geomean, 20 shapes) | PC variants | kernel | CUDA events | `score.json` R3 | OK |
 | Shape 12 DRAM: PC 11.5 R / 2.0 W MB; FP32 out 65 MB W; separate pack +69 MB R; explicit 2.9 GB; TRT 47.5 MB | PC variants, TRT | kernel | Nsight Compute dram__bytes | `score.json` R4, `traffic/shape12-*.csv` | OK (17.7->86.4 R; 1575+1340 MB; 36.4+11.1 MB) |
+
+## Second review (2026-11-24): E1, E1b, E2, E4
+
+| Claim | Impl. vs baseline | Scope | Metric / set | Source | Status |
+|---|---|---|---|---|---|
+| Packed vs TRT chains -0.3 / +0.4 / -1.4 / -2.0 % [CI] (T5a column, abstract, intro, 5.1, conclusion "tie within 0.4% on CNN", "2.0% faster on DSVT") | PC (FT) vs TRT 10.9 FP16 chain engines in the same FP4 path | frame | first 50 sweep frames x 3 sessions (seeds 505/606/707), two-level CI, % of TRT-chain frame | `2026-11-24-reviewer-revision/score_e.json` E1 | OK (registered claim: DSVT CI < 0, holds) |
+| nuScenes backbone PC - TRT -0.25 ms [-0.73, +0.21] | same | backbone (full - ablation) | same | E1 `backbone` | OK |
+| TRT chains vs prod saved 0.36 / 0.56 / 4.09 ms; nuScenes +0.05 [-0.20, +0.33] | TRT chain vs prod | frame | same | E1 `trt_chain_minus_production` | OK |
+| TRT chain rel. L2 error at most 0.6% | TRT chain vs FP32 F.conv2d chain | per block, first frame | | E1 `trt_chain_rel_l2_error_max` (max 0.0062) | OK |
+| Weighted single-layer TRT/PC 0.86 / 0.96 / 0.83 / 1.08 | single-layer TRT vs PC | kernel, call-weighted | | `score.json` R3 / kernel_ablation | OK (carried from prior session computation) |
+| Conv kernels 0.45/0.50, 0.78/0.78, 0.52/0.58, 2.70/2.51 ms; PP copies +0.35; DSVT conv +2.9, BN +0.59, copies +0.71, layout 1.66 | prod / TRT chain / PC GPU kernel time | per-kernel, summed per frame | CUPTI, 5 frames x 20 calls | `e1b/kernels.json` | OK (DSVT conv 5.56-2.70=2.87; BN 1.49-0.90; copy 1.32-0.61) |
+| DSVT 3.59 of 4.22 ms in backbone, 0.74 head+NMS; nuScenes 0.58: head+NMS 0.48 (NMS alone 0.30), preprocess 0.23, backbone 0.00 | PC vs prod | stage (full - stage ablation) | 50 sweep frames, 1 session, seed 808 | `score_e.json` E2 | OK (descriptive; stage ablations do not sum exactly) |
+| Before FT vs original recipe -5.03 / -3.34 / -3.72 / +1.53; DSVT 77.20 vs FP16 77.22; FT cost DSVT 0.38 (76.82 vs 77.20) | PC unequalized vs original FP4 recipe | accuracy | full val | `results/csvs/final_results.json` | OK |
+| Rule picks FT on 4/4, right on 3/4; DSVT rel. MSE 0.016 vs 0.582 | E4 validation-free rule | backbone output rel. MSE | 50 held-out training frames | `e4_select.json`, `score_e.json` E4 | OK (registered claim >=3/4 holds) |

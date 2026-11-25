@@ -4,6 +4,8 @@ Panel (a) performance, panel (b) accuracy; two files: final_results_table.tex (a
 Reads committed records only:
   latency   experiments/phase_b/2026-11-24-reviewer-revision/score.json (R1: fine-tuned weights, 3 sessions x 100
             sweep frames, mean of session means, two-level session/frame bootstrap 95% CI)
+  TRT chain experiments/phase_b/2026-11-24-reviewer-revision/score_e.json (E1: packed FP4 vs TensorRT FP16 chains in
+            the same FP4 path, 3 other sessions x 50 sweep frames, change as % of the TRT-chain frame, two-level CI)
   energy    experiments/phase_b/2026-11-22-implicit-conv/energy-qat/summary.json (50 sweep frames, fine-tuned weights)
   accuracy  production FP16: results/tables/fp16_baseline_reproduction.tex (T1, full validation)
             original FP4 recipe: results/csvs/phase_a_*_lowered_family_accuracy.csv
@@ -53,6 +55,7 @@ def pct(x):
 
 def main():
     r1 = json.loads(Path("experiments/phase_b/2026-11-24-reviewer-revision/score.json").read_text())["R1"]
+    e1 = json.loads(Path("experiments/phase_b/2026-11-24-reviewer-revision/score_e.json").read_text())["E1"]
     energy = json.loads((ROOT / "energy-qat/summary.json").read_text())
     rows, perf, accu = [], [], []
     mean = lambda xs: sum(xs) / len(xs)
@@ -61,22 +64,26 @@ def main():
         prod, fused, pc = (mean(lat["session_frame_ms"][k]) for k in ("production_fp16", "fp4_f3", "fp4_implicit"))
         lo, hi = lat["frame_diff_ci95"]
         r, rlo, rhi = en["implicit_over_production_total"]
+        tf = e1[config]["frame"]; tms = tf["ms"]["fp4_trt_chain"]; td = tf["packed_minus_trt_chain_ms"]
+        tlo, thi = tf["packed_minus_trt_chain_ci95"]
         acc = (production_accuracy(config), original_fp4(pipeline, dataset), packed(config, "accuracy-unequalized"),
                packed(config, "accuracy"), packed(config, "accuracy-qat"))
         rows.append({"config": config, "production_fp16_ms": prod, "fused_fp4_ms": fused, "packed_fp4_ms": pc,
-                     "change_ms_ci95": [lo, hi], "change_pct": 100 * (pc - prod) / prod, "energy_ratio_ci95": [r, rlo, rhi],
+                     "change_ms_ci95": [lo, hi], "change_pct": 100 * (pc - prod) / prod,
+                     "packed_vs_trt_chain_pct_ci95": [100 * x / tms for x in (td, tlo, thi)], "energy_ratio_ci95": [r, rlo, rhi],
                      "accuracy": dict(zip(("production_fp16", "original_fp4", "packed_unequalized", "packed_equalized",
                                            "packed_fine_tuned"), acc))})
         perf.append(f"{name} & {backend} & {prod:.2f} & {fused:.2f} & {pc:.2f} & {pct(100 * (pc - prod) / prod)} "
-                    f"[{pct(100 * lo / prod)}, {pct(100 * hi / prod)}] & {r:.2f} [{rlo:.2f}, {rhi:.2f}] \\\\")
+                    f"[{pct(100 * lo / prod)}, {pct(100 * hi / prod)}] & "
+                    f"{pct(100 * td / tms)} [{pct(100 * tlo / tms)}, {pct(100 * thi / tms)}] & {r:.2f} [{rlo:.2f}, {rhi:.2f}] \\\\")
         accu.append(f"{name} & {'mAP' if dataset == 'nuscenes' else 'Car AP$_{R11}$'} & {acc[0]:.2f} & {acc[1]:.2f} & "
                     f"{acc[2]:.2f} & {acc[3]:.2f} & {acc[4]:.2f} & {acc[4] - acc[0]:+.2f} \\\\")
     a = "\n".join([
-        r"\begin{tabular}{llrrrrr}", r"\toprule",
-        r" & & \multicolumn{4}{c}{Frame latency, mean of 3 sessions $\times$ 100 sweep frames} & Energy, 50 frames \\",
-        r"\cmidrule(lr){3-6}\cmidrule(lr){7-7}",
-        r"Configuration & Production FP16 & Prod. FP16 & Fused FP4 & Packed FP4 & Packed vs prod. & Packed / prod. \\",
-        r" & backend & (ms) & (ms) & (ms) & (\%) [95\% CI] & [95\% CI] \\",
+        r"\begin{tabular}{llrrrrrr}", r"\toprule",
+        r" & & \multicolumn{4}{c}{Frame latency, 3 sessions $\times$ 100 sweep frames} & 3 other sessions $\times$ 50 & Energy, 50 frames \\",
+        r"\cmidrule(lr){3-6}\cmidrule(lr){7-7}\cmidrule(lr){8-8}",
+        r"Configuration & Production FP16 & Prod. FP16 & Fused FP4 & Packed FP4 & Packed vs prod. & Packed vs TRT chains & Packed / prod. \\",
+        r" & backend & (ms) & (ms) & (ms) & (\%) [95\% CI] & (\%) [95\% CI] & [95\% CI] \\",
         r"\midrule", *perf, r"\bottomrule", r"\end{tabular}", ""])
     b = "\n".join([
         r"\begin{tabular}{llrrrrrr}", r"\toprule",

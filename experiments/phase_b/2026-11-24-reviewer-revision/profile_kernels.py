@@ -54,7 +54,7 @@ def main():
                             h.run(raw)
                     torch.cuda.synchronize()
                 calls = 20 * len(raws)
-                dev = lambda e: getattr(e, "self_device_time_total", None) or e.self_cuda_time_total  # us
+                dev = lambda e: getattr(e, "self_device_time_total", 0)  # us
                 rows = sorted(({"name": e.key, "ms_per_frame": dev(e) / 1e3 / calls, "launches_per_frame": e.count / calls}
                                for e in prof.key_averages() if dev(e) > 0), key=lambda r: -r["ms_per_frame"])
                 out[config][name] = {"gpu_ms_per_frame": sum(r["ms_per_frame"] for r in rows), "kernels": rows}

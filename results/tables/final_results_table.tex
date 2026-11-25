@@ -1,13 +1,13 @@
-\begin{tabular}{llrrrrr}
+\begin{tabular}{llrrrrrr}
 \toprule
- & & \multicolumn{4}{c}{Frame latency, mean of 3 sessions $\times$ 100 sweep frames} & Energy, 50 frames \\
-\cmidrule(lr){3-6}\cmidrule(lr){7-7}
-Configuration & Production FP16 & Prod. FP16 & Fused FP4 & Packed FP4 & Packed vs prod. & Packed / prod. \\
- & backend & (ms) & (ms) & (ms) & (\%) [95\% CI] & [95\% CI] \\
+ & & \multicolumn{4}{c}{Frame latency, 3 sessions $\times$ 100 sweep frames} & 3 other sessions $\times$ 50 & Energy, 50 frames \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-7}\cmidrule(lr){8-8}
+Configuration & Production FP16 & Prod. FP16 & Fused FP4 & Packed FP4 & Packed vs prod. & Packed vs TRT chains & Packed / prod. \\
+ & backend & (ms) & (ms) & (ms) & (\%) [95\% CI] & (\%) [95\% CI] & [95\% CI] \\
 \midrule
-PointPillars / KITTI & TensorRT & 7.06 & 7.94 & 6.72 & -4.8 [-5.0, -4.6] & 0.88 [0.86, 0.90] \\
-SECOND / KITTI & spconv + TensorRT & 9.08 & 10.01 & 8.62 & -5.1 [-5.4, -4.9] & 1.00 [0.97, 1.02] \\
-PointPillars / nuScenes & TensorRT & 31.16 & 32.63 & 30.65 & -1.6 [-1.8, -1.4] & 0.98 [0.96, 1.00] \\
-DSVT / KITTI & PyTorch (cuDNN) & 25.81 & 29.01 & 21.33 & -17.4 [-19.9, -14.4] & 0.74 [0.72, 0.76] \\
+PointPillars / KITTI & TensorRT & 7.06 & 7.94 & 6.72 & -4.8 [-5.0, -4.6] & -0.3 [-1.2, +0.4] & 0.88 [0.86, 0.90] \\
+SECOND / KITTI & spconv + TensorRT & 9.08 & 10.01 & 8.62 & -5.1 [-5.4, -4.9] & +0.4 [-0.4, +1.4] & 1.00 [0.97, 1.02] \\
+PointPillars / nuScenes & TensorRT & 31.16 & 32.63 & 30.65 & -1.6 [-1.8, -1.4] & -1.4 [-2.1, -0.5] & 0.98 [0.96, 1.00] \\
+DSVT / KITTI & PyTorch (cuDNN) & 25.81 & 29.01 & 21.33 & -17.4 [-19.9, -14.4] & -2.0 [-2.7, -1.4] & 0.74 [0.72, 0.76] \\
 \bottomrule
 \end{tabular}

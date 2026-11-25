@@ -48,6 +48,11 @@ table (production FP16 vs packed-convolution FP4 per configuration: frame latenc
 accuracy before/after fine-tuning vs FP16, each column labelled with its frame set). No packing-cost figure is added
 (F7 and the text carry it). T3, T4, F4 and T5 stay in the body (no appendix is accepted for now).
 
+**2026-11-24 second-review revision (Sameer: "Do ALL your recommendations and decisions and run it"):** T4 and F4
+(controller robustness) leave the report to make room for the model tests and the TensorRT-in-path result; both stay
+rendered in `results/` and are listed in `ARTIFACT.md`, and the report text keeps their key numbers in one sentence.
+T7 panel (a) gains a column for TensorRT FP16 chains inside the FP4 path (E1). No other item changes.
+
 **2026-11-22 fused cells and re-registered INT8 (Sameer: "Yes, add fused cells"; "Yes, register and rerun"):** F1 gains a last group per panel, FP16* and FP4 both on the fused code (F3 rerun, 2026-11-21); F2's matched panel gains the fused FP4 points (black edge); T2 gains one "(fused)" row per configuration. PointPillars INT8 uses the re-registered tuned calibration, re-measured with its matched FP16 (R6, 2026-11-22); its production-FP16 view is omitted (different day) and H3's NMS range uses its re-measured NMS latency. No item is added.
 
 **2026-11-05 matched-baseline rendering:** under decision D1 and the A5 latency rule, F1 also shows each separately measured matched FP16 (FP16*) beside its backend family, and F2 has a matched panel and a production panel. No figure or table is added.
@@ -105,5 +110,6 @@ follows.
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
 Committed — Figures: 5/5   Tables: 7/7   Total: 12/12 (F8, T7 added and placed 2026-11-24)
+  In the report since 2026-11-24 (second review): Figures 4/5, Tables 6/7 (F4, T4 artifact-only)
 Stretch — F6: 0/1
 ```

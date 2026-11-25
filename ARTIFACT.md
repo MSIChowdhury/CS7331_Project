@@ -1,0 +1,52 @@
+# Artifact index for `report/report.tex`
+
+Everything the report's numbers come from, by claim. Every experiment ran in Docker (`bmq:sparse-int8` on the GPU,
+`bmq:latest` on the CPU; see `README.md` and `Dockerfile`). Registrations (claims fixed before measuring) are dated
+entries in the `STATUS.md` Decisions Log. Datasets and the pretrained detector checkpoints are not in the repository.
+
+## Kernels and model code
+
+| What | Where |
+|---|---|
+| Packed NVFP4 implicit-GEMM convolution (sm_120a, 128x64 tiles, `-DBMQ_STAGES`, default 3) | `src/pipeline/native/nvfp4_implicit.{cu,cpp}`, Python side `src/pipeline/implicit_conv.py` |
+| Original packer + CUTLASS FP4 GEMM, fused gather/epilogue paths | `src/pipeline/native/nvfp4*.{cu,cpp}`, `src/pipeline/fast_lowering.py`, `src/pipeline/fused_lowering.py` |
+| FP16-input packer (P16 test) | `src/pipeline/native/nvfp4_pack16.{cu,cpp}` |
+| TensorRT FP16 chains inside the FP4 path (E1) | `src/pipeline/trt_chain.py` |
+| Equalization, bias correction, fine-tuning | `src/pipeline/implicit_equalize.py`, `src/pipeline/implicit_biascorr.py`, `experiments/phase_b/2026-11-22-implicit-conv/qat.py` |
+
+## Inputs
+
+| What | Where |
+|---|---|
+| The 20 distinct 3x3 convolution shapes and per-config calls | `experiments/phase_b/2026-11-22-implicit-conv/shapes.json` |
+| KITTI frame IDs per role (sweep, calibration, controller, validation) | `experiments/phase_a_setup/2026-10-03-kitti-full/data_manifest.json` |
+| nuScenes frame tokens per role | `experiments/phase_a_setup/2026-10-04-nuscenes-prepared/data_manifest.json` |
+| Fine-tuned packed-FP4 weights (fine-tuning output, 17 MB each) | `experiments/phase_b/2026-11-22-implicit-conv/qat/<config>/chain.pt` + `summary.json` |
+
+SHA-256 of the fine-tuned weights:
+
+```
+1d89bbb7c1a99b23c184044dd3777c3b84066f9189073e6cecd189c8c340a2e1  qat/pointpillars_kitti/chain.pt
+54ef850b477a500da03b587bdeb0a7e56e71c98ff67f0c4e497142cf476da460  qat/second_kitti/chain.pt
+7993d2612ed8fc0ac3fa971391e04b4cb68b2050808fe00f7b4d602f4d485983  qat/pointpillars_nuscenes/chain.pt
+7deea7eebb2f1eadc26a3f88bab46d9e3301f4f3f9610214a4eea07dd7e24004  qat/dsvt_kitti/chain.pt
+```
+
+## Results by report section
+
+| Report | Data and scoring code |
+|---|---|
+| Sec. 3.1 unfused FP4, Fig. 1-2, Table 3 | `results/csvs/`, `scripts/render_*`, Phase B sweeps under `experiments/phase_b/` |
+| Sec. 3.3 width crossover, Fig. 3 (model fits, held-out check) | `experiments/phase_b/2026-11-16-fp4-breakeven/{prediction.json,confirmation.txt}`, `scripts/fp4_breakeven_model.py` |
+| Sec. 3.4 fused FP4 | `experiments/phase_b/2026-11-19-*`, `2026-11-20-fused-e2e-f3/`, `2026-11-21-f3-rerun/`, `2026-11-21-production-gap/` |
+| Sec. 4 accuracy of the packed layout and fixes | `experiments/phase_b/2026-11-22-implicit-conv/{accuracy-unequalized,accuracy,accuracy-biascorr,accuracy-qat,select_recipe.json}/` |
+| Sec. 5.1 sessions (Table 5a), attribution, kernel ablation, DRAM traffic | `experiments/phase_b/2026-11-24-reviewer-revision/{session1-3,attribution,kernels,traffic}/`, scored by `score.py` (two-level bootstrap: `two_level`) into `score.json` |
+| Sec. 5.1 TensorRT chains in the FP4 path (E1), stage breakdown (E2), kernel profile | `experiments/phase_b/2026-11-24-reviewer-revision/{e1-session1-3,e2,e1b}/`, `score_e.py` -> `score_e.json` |
+| Sec. 5.2 model tests (P16, M2) | `experiments/phase_b/2026-11-24-reviewer-revision/{p16,m2}.py`, `*_prediction.json`, `*-run{1,2,3}.json`, `*_check.txt` |
+| Sec. 5.3 accuracy (Table 5b), weight-set rule (E4) | `results/csvs/final_results.json`, `scripts/render_final_results.py`, `experiments/phase_b/2026-11-24-reviewer-revision/e4_select.json` |
+| Sec. 5.4 energy | `experiments/phase_b/2026-11-22-implicit-conv/energy-qat/summary.json` |
+| Sec. 5.5 control (Table 6) and its robustness (not in the report) | `results/tables/autotuner_effectiveness_table.tex`, `results/tables/qlearning_robustness_table.tex`, `results/figures/qlearning_robustness_summary.pdf`, `experiments/phase_c/` |
+| Hindsight-oracle bound (1.33%) | `experiments/phase_c/2026-11-22-headroom-bound/{bound.py,bound.txt}` |
+
+Each `.tex` source line in the report is followed by a `% Sources:` comment naming its files; `report/AUDIT.md` maps every
+number in the text to its record.

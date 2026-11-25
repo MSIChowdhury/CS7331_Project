@@ -72,3 +72,18 @@ P16: sign right on 30/32 decided points, median ratio error 1.343, measured FP16
 (ratios 1.25-1.52, bound 1.5). The model over-predicts the FP16-input packer speedup; the crossover still moves down
 from the FP32-packer measurement (436-859). M2: sign right on 21/24 decided points (all three wrong at M = 8192: (N, K) = (96, 320),
 (640, 96), (1280, 96)), median ratio error 1.186. Both registered claims fail.
+
+## Second review (E1, E1b, E2, E4; registered in STATUS 2026-11-24)
+
+`run_e.sh` ran all four (log `run_e.log`, `log-*.txt`); `score_e.py` (bmq:latest, `PYTHONPATH` = this directory) writes `score_e.json`.
+
+- **E1** (`e1-session{1,2,3}/`, TRT FP16 chains from `src/pipeline/trt_chain.py` in the same FP4 path, 50 frames x 3
+  sessions): packed minus TRT-chain frame latency -0.02 [-0.09, +0.03], +0.04 [-0.04, +0.14], -0.46 [-0.72, -0.18],
+  -0.51 [-0.68, -0.36] ms (PP KITTI, SECOND, PP nuScenes, DSVT). Registered claim (DSVT CI < 0) **holds**. TRT chain
+  minus production: -0.36, -0.56, +0.05 [-0.20, +0.33], -4.09 ms. TRT chain rel. L2 error <= 0.62%.
+- **E1b** (`e1b/kernels.json`): conv kernels prod / packed / TRT chain 0.45/0.50/0.45, 1.12/0.78/0.78,
+  0.54/0.58/0.52, 5.56/2.51/2.70 ms per frame; production DSVT adds BN 0.59, copies 0.71, layout conversions 1.66 ms.
+- **E2** (`e2/`, 50 frames, 1 session): packed minus production by stage (frame / backbone / head+NMS / preprocess):
+  DSVT -4.22 / -3.59 / -0.74 / -0.08; PP nuScenes -0.58 / 0.00 / -0.48 / -0.23 (isolated NMS -0.30).
+- **E4** (`e4_select.json`): rel. MSE picks fine-tuned on all four; validation-best on 3/4 (not DSVT: unequalized 77.20
+  vs fine-tuned 76.82). Registered claim (>=3/4) **holds**.
