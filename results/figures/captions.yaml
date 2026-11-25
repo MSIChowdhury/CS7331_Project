@@ -117,3 +117,8 @@ related_work_comparison: 'T6: related work against this study. Y: yes; --: no or
   reported; P: partial (a width or batch sweep without a stated crossover); ?: not
   verified from the paper text. Sources and verification notes are in the comment
   header of results/tables/related_work_comparison.tex.'
+kernel_categories: 'F9: GPU kernel time per frame by kernel category (torch profiler, CUDA kernel self time, 20
+  calls per frame after 10 warmups, not clock-locked; X7, 2026-11-25). Production FP16, best FP16 (matched FP16 with
+  fused glue and TensorRT FP16 chains), best INT8 (TensorRT INT8 chains, fine-tuned) and packed-convolution FP4
+  (fine-tuned weights). Categories by kernel name (score_e.kind). Kernel time excludes host gaps, so totals are below
+  frame latency.'

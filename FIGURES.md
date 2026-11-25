@@ -57,7 +57,16 @@ T7 panel (a) gains a column for TensorRT FP16 chains inside the FP4 path (E1). N
 
 **2026-11-05 matched-baseline rendering:** under decision D1 and the A5 latency rule, F1 also shows each separately measured matched FP16 (FP16*) beside its backend family, and F2 has a matched panel and a production panel. No figure or table is added.
 
-## Figures (5 committed)
+**2026-11-25 top-venue revision (Sameer approved `PLAN_TOP_PAPER.md`: "Do ALL of it"; autotuner "Yeah sure, if
+needed"):** F9 is added: stacked GPU kernel time per frame by kernel category (convolutions by library, packed FP4
+convolution, copy/reformat, elementwise, other) for production FP16, best FP16, best INT8 and packed FP4, one panel per
+configuration (X7). T7 becomes the campaign table: (a) frame latency of all six implementations from the same X3
+sessions (2 days x 3 sessions), packed FP4 change vs production FP16, best FP16 and best INT8 with three-level CIs, and
+energy; (b) accuracy for production and best FP16, INT8 post-training and fine-tuned, the original FP4 recipe, and
+packed FP4 unequalized / equalized / fine-tuned (mean +- sd over 4 seeds). If the page limit requires it, T3 leaves the
+body for the artifact and the autotuner is condensed to one paragraph with its key numbers.
+
+## Figures (6 committed)
 
 | ID | File | Shows | Evidence for |
 |---|---|---|---|
@@ -66,6 +75,7 @@ T7 panel (a) gains a column for TensorRT FP16 chains inside the FP4 path (E1). N
 | F4 | `qlearning_robustness_summary.pdf` | Multi-panel: (a) convergence curve with std-dev band across 5 seeds, (b) hyperparameter sensitivity heatmap (sigma × k), PointPillars/KITTI. Panel (c), safety count over time, dropped 2026-11-17: every count is 0 and per-frame counts were not stored; the count is in T4 | §6 — the robustness evidence, covering points 1/3/4/7 |
 | F7 | `fp4_breakeven_by_width.pdf` | Log-log scatter: FP4 (pack+GEMM) speedup over FP16* vs. GEMM output width N; every LiDAR backbone GEMM shape (color=config), held-out shapes, pre-declared roofline model lines | **Headline (added 2026-11-16, Sameer: "Make idea 1 the headline")** — FP4 break-even is set by layer width; LiDAR layers sit below it |
 | F8 | TikZ in `report/report.tex` | (a) original FP4 dataflow, (b) packed-convolution dataflow, (c) 16-value scale groups in the two layouts | What the packed NVFP4 convolution changes (added 2026-11-24) |
+| F9 | `kernel_categories.pdf` | Stacked horizontal bars: GPU kernel time per frame by kernel category, production FP16 / best FP16 / best INT8 / packed FP4, one panel per config | Detector level: where the time differs between implementations is data movement around the convolutions (added 2026-11-25, X7) |
 
 ## Tables (7 committed)
 
@@ -77,7 +87,7 @@ T7 panel (a) gains a column for TensorRT FP16 chains inside the FP4 path (E1). N
 | T4 | `qlearning_robustness_table.tex` | Multi-seed mean±std for key metrics; oracle-gap %; safety-violation raw count; hyperparameter sensitivity (sigma/k/epsilon) numeric backing for F4; convergence checkpoint; explicit plain-EMA vs. kernel-weighted comparison (oracle-gap and convergence speed side by side) |
 | T5 | `hpc_counter_summary.tex` | perf (cache-miss rate, IPC) for CPU stages + Nsight Compute (SM/DRAM throughput %, roofline bound) for GPU backbone, per precision tier — explains E1's gap mechanistically |
 | T6 | `related_work_comparison.tex` | Related-work comparison: LiDAR detector, real low-bit kernels timed, 4-bit, pipeline stage breakdown, shape/break-even analysis, Blackwell; one row per work, "Our study" last; unverified cells marked |
-| T7 | `final_results_table.tex` | Production FP16 vs packed-convolution FP4 per configuration: frame latency, change, energy ratio [95% CI], accuracy before/after fine-tuning vs FP16, frame set per column (added 2026-11-24) |
+| T7 | `final_results_table.tex` | All six implementations per configuration (2026-11-25 campaign): frame latency, packed FP4 change vs production FP16 / best FP16 / best INT8 [three-level 95% CI], energy ratio; accuracy of FP16, INT8 (PTQ, fine-tuned) and packed FP4 (unequalized, equalized, fine-tuned mean +- sd over 4 seeds) (added 2026-11-24, extended 2026-11-25) |
 
 ## Explicitly Not Separate Figures (kept in CSVs / prose only)
 
@@ -109,7 +119,7 @@ follows.
 
 ```
 Phase 0 pilot (not counted): pilot figure [x]   gap table [x]
-Committed — Figures: 5/5   Tables: 7/7   Total: 12/12 (F8, T7 added and placed 2026-11-24)
+Committed — Figures: 6/6   Tables: 7/7   Total: 13/13 (F8, T7 added 2026-11-24; F9 added 2026-11-25)
   In the report since 2026-11-24 (second review): Figures 4/5, Tables 6/7 (F4, T4 artifact-only)
 Stretch — F6: 0/1
 ```
