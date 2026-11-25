@@ -1825,6 +1825,17 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-11-25 — X6 registered (width-model repair, one attempt), prediction committed before the test sweep.**
+  Diagnosis from the P16 runs: the FP16-input packer took 1.27-1.35x its predicted time (FP16 GEMM 0.85x, FP4 GEMM
+  1.03x median), so packing time does not fall in proportion to bytes read. Repair: packer time = c + MK (b/B + tau),
+  one (c, B, tau) for both packers (b = 4.5625 / 2.5625 bytes per element); GEMM forms unchanged; all parameters
+  refitted on every earlier measurement (2026-11-16 sweep + confirmations, P16 runs). Packer fit error 1.03x.
+  Test: 36 new shapes (N in 224..2560, K in {512, 2048}, M in {16384, 65536}; no measured (N, K) pair), both packer
+  paths, 3 runs on an idle GPU. Claim: the 2026-11-16 criteria (sign, median ratio error <= 1.25, crossover within
+  1.5x) hold for both paths. Predicted crossover N: FP32 packer 386-497, FP16 packer 304-414
+  (`experiments/phase_b/2026-11-25-best-baselines/x6_prediction.json`). If it fails, the paper presents the model as
+  a ranking heuristic; no further attempt.
+
 - **2026-11-25 — X2 INT8 post-training result on PP KITTI; X2b registered (INT8 with the FP4 fine-tuning recipe),
   before measuring.** X1 full validation, PP KITTI: `fp16_best` 77.33 Car AP_R11 = matched FP16 77.33 (gate holds).
   X2 as registered (calibrator picked by the E4 rule: p99): `int8_best` 0.00 AP, 22 detections on 3,769 frames. The
