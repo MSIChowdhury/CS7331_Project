@@ -46,6 +46,8 @@ SHA-256 of the fine-tuned weights:
 | Sec. 5.3 accuracy (Table 5b), weight-set rule (E4) | `results/csvs/final_results.json`, `scripts/render_final_results.py`, `experiments/phase_b/2026-11-24-reviewer-revision/e4_select.json` |
 | Sec. 5.4 energy | `experiments/phase_b/2026-11-22-implicit-conv/energy-qat/summary.json` |
 | Sec. 5.5 control (Table 6) and its robustness (not in the report) | `results/tables/autotuner_effectiveness_table.tex`, `results/tables/qlearning_robustness_table.tex`, `results/figures/qlearning_robustness_summary.pdf`, `experiments/phase_c/` |
+| T7a/T7b, abstract/Sec. 5 latency macros (X3, 2 days x 3 sessions), X1/X2/X2b/X4 accuracy, F9 kernel categories (X7), X6 width-model confirmation | `experiments/phase_b/2026-11-25-best-baselines/` (`run_x.sh`, `run_x.log`, `x3-day{A,B}-s{1,2,3}/`, `x7/`, `x6*`), scored by `score_x.py` -> `score_x.json`; `scripts/render_final_results.py` -> `results/tables/{final_results_table,final_results_accuracy,x3_numbers}.tex`; `scripts/render_kernel_categories.py` -> `results/figures/kernel_categories.pdf` |
+| Controller tables T3/F4 (artifact only since the 2026-11-25 rewrite) | `results/tables/autotuner_effectiveness_table.tex`, `results/figures/qlearning_robustness_summary.pdf` |
 | Hindsight-oracle bound (1.33%) | `experiments/phase_c/2026-11-22-headroom-bound/{bound.py,bound.txt}` |
 
 Each `.tex` source line in the report is followed by a `% Sources:` comment naming its files; `report/AUDIT.md` maps every

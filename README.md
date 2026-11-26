@@ -15,6 +15,11 @@ faster—and can a controller recover time left in downstream processing?
 
 ## Current state
 
+**2026-11-26:** the best-baselines campaign is complete and `report/report.tex` is rewritten as "Data Movement, Not
+Bit Width" (10 pages, not submitted). Packed FP4 beats production FP16 (1.7-16.2%) and the best FP16 build
+(0.8-2.5%) on all four configurations, but fine-tuned TensorRT INT8 is faster and more accurate than FP4 everywhere.
+See `STATUS.md` (Decisions Log, 2026-11-26) and `ARTIFACT.md`. The history below is kept for the record.
+
 **Five native tiers approved on 2026-10-07:** FP16, BF16, FP8 E4M3, signed INT8 and FP4 E2M1 across the same four configurations (20 cells). Tested native INT4 routes widened to physical INT8; their evidence is retained outside the active sweep. Emulated INT4 is not part of the approved scope.
 
 Sameer confirmed proposal submission on 2026-09-29. Phase A setup continues: the active inventory has 12/20 execution registrations and 0/20 reviewed measurement contracts, with eight missing backend paths. The new PointPillars FP16/BF16/FP8 families have full native accuracy and exact 114-operator/tier proofs; dispatcher integration and formal policy acceptance remain pending. Phase B requires every active contract and explicit A5 review.

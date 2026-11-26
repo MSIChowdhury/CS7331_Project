@@ -127,3 +127,24 @@ PC = packed-convolution FP4; FT = fine-tuning; sweep = the 200 fixed sweep frame
 | DSVT 3.59 of 4.22 ms in backbone, 0.74 head+NMS; nuScenes 0.58: head+NMS 0.48 (NMS alone 0.30), preprocess 0.23, backbone 0.00 | PC vs prod | stage (full - stage ablation) | 50 sweep frames, 1 session, seed 808 | `score_e.json` E2 | OK (descriptive; stage ablations do not sum exactly) |
 | Before FT vs original recipe -5.03 / -3.34 / -3.72 / +1.53; DSVT 77.20 vs FP16 77.22; FT cost DSVT 0.38 (76.82 vs 77.20) | PC unequalized vs original FP4 recipe | accuracy | full val | `results/csvs/final_results.json` | OK |
 | Rule picks FT on 4/4, right on 3/4; DSVT rel. MSE 0.016 vs 0.582 | E4 validation-free rule | backbone output rel. MSE | 50 held-out training frames | `e4_select.json`, `score_e.json` E4 | OK (registered claim >=3/4 holds) |
+
+## 2026-11-26 rewrite (best-baselines campaign)
+
+The rewrite replaces the R1/E1 session numbers above with the X3 campaign; rows above that cite
+`2026-11-24-reviewer-revision/score.json` R1 for frame latency are superseded by these. All campaign latencies in the
+text are macros from `results/tables/x3_numbers.tex`, so they cannot drift from `score_x.json`.
+
+| Claim | Impl. vs baseline | Scope | Set | Source | Status |
+|---|---|---|---|---|---|
+| PC beats prod on 4/4 (A2) | PC (FT) vs prod | frame | 100 sweep frames x 2 days x 3 sessions, three-level bootstrap | `2026-11-25-best-baselines/score_x.json` X3 | OK (4.8/5.0/1.7/16.2%) |
+| PC beats best FP16 by 0.8-2.5% (X1) | PC vs fp16_best | frame | same | same | OK (all 4 CIs < 0, both days) |
+| PC beats FP4 + TRT chains on DSVT (E1) | PC vs fp4_trt_chain | frame | same | same | OK (-0.45 [-0.61,-0.32] ms) |
+| Best FP16 recovers most of the DSVT gain | fp16_best vs prod | frame | same | same | OK (-3.65 of -4.20 ms) |
+| INT8 faster than PC on every config | int8_best vs PC | frame | same | same | OK (+0.6 to +5.8%, all CIs > 0) |
+| Non-chain FP4 saves 0.04-0.21 ms; PP nuScenes CI includes zero | fp4_trt_chain vs fp16_best | frame | same | same | OK (sentence states the nuScenes exception) |
+| Every T7a interval excludes zero; each day same sign | T7a cells | frame | same | same | OK (12/12) |
+| INT8 PTQ fails on PP; FT INT8 within 0.36 of prod | int8_ptq / int8_best vs prod | accuracy | full val | `score_x.json` X1_X2, `final_results.json` | OK |
+| PC FT 4 seeds mean +- sd; E4 rule 12/16 | PC (FT) | accuracy | full val | `score_x.json` X4 | OK |
+| Repaired width model confirmed, both packers | model vs measured | kernel | 36 new shapes x 3 runs | `x6_check.txt` | OK |
+| F9 kernel categories | 4 variants | GPU kernel time | torch profiler, 1 session, not clock-locked | `score_x.json` X7 | OK (disclosed as single-session) |
+

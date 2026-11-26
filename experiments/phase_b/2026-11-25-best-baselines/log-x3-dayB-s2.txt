@@ -1,0 +1,97 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti frame 10
+pointpillars_kitti frame 20
+pointpillars_kitti frame 30
+pointpillars_kitti frame 40
+pointpillars_kitti frame 50
+pointpillars_kitti frame 60
+pointpillars_kitti frame 70
+pointpillars_kitti frame 80
+pointpillars_kitti frame 90
+pointpillars_kitti frame 100
+pointpillars_kitti {"frames": 100, "seed": 1505, "qat": true, "mean_detections": {"production_fp16": 16.91, "fp16_best": 16.76, "int8_best": 16.38, "fp4_f3": 15.86, "fp4_implicit": 15.58, "fp4_trt_chain": 17.02}, "frame_ms": {"production_fp16": 7.475319314980879, "fp16_best": 7.146148167666979, "int8_best": 6.898962416453287, "fp4_f3": 8.304608991020359, "fp4_implicit": 7.103324006893672, "fp4_trt_chain": 7.1089986053993925}, "backbone_ms": {"production_fp16": 1.6361757216509432, "fp16_best": 1.3233973394380882, "int8_best": 1.0687529045389965, "fp4_f3": 2.472327401628718, "fp4_implicit": 1.2892851751530543, "fp4_trt_chain": 1.2890232529025525}, "implicit_minus_production_ms": -0.3719953080872074, "ci95": [-0.3863399172114441, -0.35902253999665845], "condition_ms": {"production_fp16": {"full": 7.475319314980879, "ablation": 5.839143593329936}, "fp16_best": {"full": 7.146148167666979, "ablation": 5.822750828228891}, "int8_best": {"full": 6.898962416453287, "ablation": 5.8302095119142905}, "fp4_f3": {"full": 8.304608991020359, "ablation": 5.832281589391641}, "fp4_implicit": {"full": 7.103324006893672, "ablation": 5.814038831740618}, "fp4_trt_chain": {"full": 7.1089986053993925, "ablation": 5.81997535249684}}, "trt_chain_rel_l2_error": [0.0043785362504422665, 0.0020213352981954813, 0.002049613744020462], "trt_rel_l2_error": {"fp16_best": [0.0043785362504422665, 0.0020213352981954813, 0.002049613744020462], "int8_best": [0.09367992728948593, 0.24230070412158966, 0.09615787863731384], "fp4_trt_chain": [0.0043785362504422665, 0.0020213352981954813, 0.002049613744020462]}, "A2_below_zero": true}
+second_kitti frame 10
+second_kitti frame 20
+second_kitti frame 30
+second_kitti frame 40
+second_kitti frame 50
+second_kitti frame 60
+second_kitti frame 70
+second_kitti frame 80
+second_kitti frame 90
+second_kitti frame 100
+second_kitti {"frames": 100, "seed": 1505, "qat": true, "mean_detections": {"production_fp16": 14.31, "fp16_best": 14.29, "int8_best": 14.29, "fp4_f3": 11.95, "fp4_implicit": 12.24, "fp4_trt_chain": 12.44}, "frame_ms": {"production_fp16": 9.905222975066863, "fp16_best": 9.60250990523491, "int8_best": 9.123939210548997, "fp4_f3": 10.875289653777145, "fp4_implicit": 9.404542320407927, "fp4_trt_chain": 9.377491056220606}, "backbone_ms": {"production_fp16": 5.204496194492094, "fp16_best": 4.910347185796127, "int8_best": 4.432288660318591, "fp4_f3": 6.174125405959785, "fp4_implicit": 4.703690917813219, "fp4_trt_chain": 4.66875116340816}, "implicit_minus_production_ms": -0.500680654658936, "ci95": [-0.5499419546104036, -0.4531808629835723], "condition_ms": {"production_fp16": {"full": 9.905222975066863, "ablation": 4.700726780574769}, "fp16_best": {"full": 9.60250990523491, "ablation": 4.692162719438784}, "int8_best": {"full": 9.123939210548997, "ablation": 4.691650550230406}, "fp4_f3": {"full": 10.875289653777145, "ablation": 4.70116424781736}, "fp4_implicit": {"full": 9.404542320407927, "ablation": 4.700851402594708}, "fp4_trt_chain": {"full": 9.377491056220606, "ablation": 4.708739892812446}}, "trt_chain_rel_l2_error": [0.0021975236013531685, 0.001936567947268486], "trt_rel_l2_error": {"fp16_best": [0.0024100947193801403, 0.0019617322832345963], "int8_best": [0.05241621285676956, 0.043408188968896866], "fp4_trt_chain": [0.0021975236013531685, 0.001936567947268486]}, "A2_below_zero": true}
+2026-11-26 13:32:50,635   INFO  Loading NuScenes dataset
+2026-11-26 13:32:50,635   INFO  Loading NuScenes dataset
+2026-11-26 13:32:50,635   INFO  Loading NuScenes dataset
+2026-11-26 13:32:50,635   INFO  Loading NuScenes dataset
+2026-11-26 13:32:50,955   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:50,955   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:50,955   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:50,955   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:51,476   INFO  Loading NuScenes dataset
+2026-11-26 13:32:51,476   INFO  Loading NuScenes dataset
+2026-11-26 13:32:51,476   INFO  Loading NuScenes dataset
+2026-11-26 13:32:51,476   INFO  Loading NuScenes dataset
+2026-11-26 13:32:51,476   INFO  Loading NuScenes dataset
+2026-11-26 13:32:51,636   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:51,636   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:51,636   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:51,636   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:51,636   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:55,102   INFO  Loading NuScenes dataset
+2026-11-26 13:32:55,102   INFO  Loading NuScenes dataset
+2026-11-26 13:32:55,102   INFO  Loading NuScenes dataset
+2026-11-26 13:32:55,102   INFO  Loading NuScenes dataset
+2026-11-26 13:32:55,102   INFO  Loading NuScenes dataset
+2026-11-26 13:32:55,102   INFO  Loading NuScenes dataset
+2026-11-26 13:32:55,258   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:55,258   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:55,258   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:55,258   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:55,258   INFO  Total samples for NuScenes dataset: 6019
+2026-11-26 13:32:55,258   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes frame 10
+pointpillars_nuscenes frame 20
+pointpillars_nuscenes frame 30
+pointpillars_nuscenes frame 40
+pointpillars_nuscenes frame 50
+pointpillars_nuscenes frame 60
+pointpillars_nuscenes frame 70
+pointpillars_nuscenes frame 80
+pointpillars_nuscenes frame 90
+pointpillars_nuscenes frame 100
+pointpillars_nuscenes {"frames": 100, "seed": 1505, "qat": true, "mean_detections": {"production_fp16": 93.16, "fp16_best": 93.17, "int8_best": 89.8, "fp4_f3": 83.1, "fp4_implicit": 85.97, "fp4_trt_chain": 92.26}, "frame_ms": {"production_fp16": 31.845313594676554, "fp16_best": 31.600516746984795, "int8_best": 31.07405257760547, "fp4_f3": 33.31439538334962, "fp4_implicit": 31.204961374751292, "fp4_trt_chain": 31.5238124987809}, "backbone_ms": {"production_fp16": 1.2734849902335554, "fp16_best": 0.9467604482779279, "int8_best": 0.560163741465658, "fp4_f3": 2.512974165729247, "fp4_implicit": 1.0007597593357787, "fp4_trt_chain": 0.9560132247861475}, "implicit_minus_production_ms": -0.640352219925262, "ci95": [-0.8454448084085016, -0.43911422460223554], "condition_ms": {"production_fp16": {"full": 31.845313594676554, "ablation": 30.571828604443}, "fp16_best": {"full": 31.600516746984795, "ablation": 30.653756298706867}, "int8_best": {"full": 31.07405257760547, "ablation": 30.513888836139813}, "fp4_f3": {"full": 33.31439538334962, "ablation": 30.801421217620373}, "fp4_implicit": {"full": 31.204961374751292, "ablation": 30.204201615415514}, "fp4_trt_chain": {"full": 31.5238124987809, "ablation": 30.56779927399475}}, "trt_chain_rel_l2_error": [0.003612220985814929, 0.0025572292506694794, 0.0031564016826450825], "trt_rel_l2_error": {"fp16_best": [0.003612220985814929, 0.0025572292506694794, 0.0031564016826450825], "int8_best": [0.08876985311508179, 0.16952446103096008, 0.15702113509178162], "fp4_trt_chain": [0.003612220985814929, 0.0025572292506694794, 0.0031564016826450825]}, "A2_below_zero": true}
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti frame 10
+dsvt_kitti frame 20
+dsvt_kitti frame 30
+dsvt_kitti frame 40
+dsvt_kitti frame 50
+dsvt_kitti frame 60
+dsvt_kitti frame 70
+dsvt_kitti frame 80
+dsvt_kitti frame 90
+dsvt_kitti frame 100
+dsvt_kitti {"frames": 100, "seed": 1505, "qat": true, "mean_detections": {"production_fp16": 14.65, "fp16_best": 14.71, "int8_best": 14.57, "fp4_f3": 12.93, "fp4_implicit": 13.6, "fp4_trt_chain": 14.15}, "frame_ms": {"production_fp16": 25.534861917840317, "fp16_best": 21.94625777483452, "int8_best": 20.290008625597693, "fp4_f3": 28.887279157643206, "fp4_implicit": 21.407750353682786, "fp4_trt_chain": 21.883580709109083}, "backbone_ms": {"production_fp16": 17.72571426758077, "fp16_best": 14.724036979605444, "int8_best": 13.06614063505549, "fp4_f3": 21.691804933943786, "fp4_implicit": 14.203653050935827, "fp4_trt_chain": 14.664635034278035}, "implicit_minus_production_ms": -4.127111564157531, "ci95": [-4.288043057022151, -3.9754842967668083], "condition_ms": {"production_fp16": {"full": 25.534861917840317, "ablation": 7.809147650259547}, "fp16_best": {"full": 21.94625777483452, "ablation": 7.222220795229077}, "int8_best": {"full": 20.290008625597693, "ablation": 7.223867990542203}, "fp4_f3": {"full": 28.887279157643206, "ablation": 7.195474223699421}, "fp4_implicit": {"full": 21.407750353682786, "ablation": 7.204097302746959}, "fp4_trt_chain": {"full": 21.883580709109083, "ablation": 7.218945674831048}}, "trt_chain_rel_l2_error": [0.00621750857681036, 0.002603862201794982], "trt_rel_l2_error": {"fp16_best": [0.006175941321998835, 0.0025963846128433943], "int8_best": [0.11608916521072388, 0.15783077478408813], "fp4_trt_chain": [0.00621750857681036, 0.002603862201794982]}, "A2_below_zero": true}

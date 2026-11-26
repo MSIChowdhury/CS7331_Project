@@ -3,7 +3,7 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **Phase C closed 2026-11-17 (PP KITTI controller results accepted; replay and transfer dropped)**
-**Last updated:** 2026-11-17 (report draft complete and audited)
+**Last updated:** 2026-11-26 (X campaign complete; report rewritten, not submitted)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1824,6 +1824,30 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+- **2026-11-26 — Report rewrite finalized on both X3 days.** `report.tex` (title "Data Movement, Not Bit Width")
+  reads every campaign latency from `results/tables/x3_numbers.tex` (generated from `score_x.json`). Checked against
+  the final scores: the abstract range 0.8-2.5% (packed vs fp16_best, PP KITTI min, DSVT max); "every interval in
+  T7a excludes zero and each day alone gave the same sign" (true for all 12 T7a cells); INT8 faster than packed on all
+  four. One sentence changed: trt_chain_minus_fp16_best now notes that its PP nuScenes interval includes zero.
+  Builds to 10 pages, no undefined references. Not submitted.
+
+- **2026-11-26 — X5 (packed FP8) NO-GO by its registered criterion.** The go rule was "X3 shows packed FP4 beating
+  fp16_best only on DSVT". X3 shows it on all four configurations (frame), so packed-FP8-vs-FP4 would not isolate a
+  DSVT-only effect. Not built; the report's limitations already state that no packed FP8/INT8 version of our kernel
+  exists, so the FP4-vs-INT8 comparison also compares our kernel with TensorRT's.
+
+- **2026-11-26 — X3 final (2 days x 3 clock-locked sessions, day B 10:24-17:58Z, exactly 24 h after day A; 0 failed
+  sessions; clock p5/p95 2700/2707 MHz).** Frame deltas, ms [95% CI, three-level bootstrap] (day A / day B):
+  packed - production: PP KITTI -0.36 [-0.38,-0.35], SECOND -0.49 [-0.50,-0.47], PP nuScenes -0.56 [-0.66,-0.45],
+  DSVT -4.20 [-4.31,-4.10]; all hold (A2 holds 4/4).
+  packed - fp16_best: -0.055 [-0.10,-0.03], -0.22 [-0.23,-0.20], -0.28 [-0.39,-0.15], -0.55 [-0.69,-0.43]; all hold
+  (X1 holds on DSVT; also holds on the other three).
+  packed - trt_chain on DSVT: -0.45 [-0.61,-0.32] (E1 holds). packed - int8_best: +0.21, +0.24, +0.18, +1.19, all
+  CIs > 0 (INT8 faster everywhere). fp16_best - production on DSVT: -3.65 [-3.83,-3.52].
+  Not significant (descriptive only): trt_chain - fp16_best on PP nuScenes frame (-0.085 [-0.167,+0.026]);
+  packed - trt_chain on SECOND frame; several backbone-level CNN pairs. Each day's mean matched the pooled sign for
+  every pair that holds. The 2-frame smoke runs before each session are not scored (disclosed in the report).
 
 - **2026-11-25 — X7 kernel-category profile (descriptive; torch profiler, 20 calls x frames, not clock-locked).**
   GPU ms/frame production / packed FP4 / FP4+TRT chain / fp16_best / int8_best: PP KITTI 3.33/3.13/3.10/3.10/2.85,

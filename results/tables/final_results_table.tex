@@ -1,13 +1,13 @@
-\begin{tabular}{llrrrrrr}
+\begin{tabular}{llrrrrrrrrrr}
 \toprule
- & & \multicolumn{4}{c}{Frame latency, 3 sessions $\times$ 100 sweep frames} & 3 other sessions $\times$ 50 & Energy, 50 frames \\
-\cmidrule(lr){3-6}\cmidrule(lr){7-7}\cmidrule(lr){8-8}
-Configuration & Production FP16 & Prod. FP16 & Fused FP4 & Packed FP4 & Packed vs prod. & Packed vs TRT chains & Packed / prod. \\
- & backend & (ms) & (ms) & (ms) & (\%) [95\% CI] & (\%) [95\% CI] & [95\% CI] \\
+ & & \multicolumn{6}{c}{Frame latency (ms), 2 days $\times$ 3 sessions $\times$ 100 sweep frames} & \multicolumn{3}{c}{Packed FP4 change (\%) [95\% CI]} & Energy \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-11}\cmidrule(lr){12-12}
+Configuration & Production & Prod. & Best & Best & Fused & FP4 + TRT & Packed & vs prod. & vs best & vs best & Packed / \\
+ & FP16 backend & FP16 & FP16 & INT8 & FP4 & chains & FP4 & FP16 & FP16 & INT8 & prod. [CI] \\
 \midrule
-PointPillars / KITTI & TensorRT & 7.06 & 7.94 & 6.72 & -4.8 [-5.0, -4.6] & -0.3 [-1.2, +0.4] & 0.88 [0.86, 0.90] \\
-SECOND / KITTI & spconv + TensorRT & 9.08 & 10.01 & 8.62 & -5.1 [-5.4, -4.9] & +0.4 [-0.4, +1.4] & 1.00 [0.97, 1.02] \\
-PointPillars / nuScenes & TensorRT & 31.16 & 32.63 & 30.65 & -1.6 [-1.8, -1.4] & -1.4 [-2.1, -0.5] & 0.98 [0.96, 1.00] \\
-DSVT / KITTI & PyTorch (cuDNN) & 25.81 & 29.01 & 21.33 & -17.4 [-19.9, -14.4] & -2.0 [-2.7, -1.4] & 0.74 [0.72, 0.76] \\
+PointPillars / KITTI & TensorRT & 7.49 & 7.18 & 6.93 & 8.34 & 7.14 & 7.13 & -4.8 [-5.1, -4.7] & -0.8 [-1.4, -0.5] & +3.0 [+2.7, +3.1] & 0.88 [0.86, 0.90] \\
+SECOND / KITTI & spconv + TensorRT & 9.67 & 9.40 & 8.95 & 10.61 & 9.19 & 9.19 & -5.0 [-5.2, -4.9] & -2.3 [-2.5, -2.1] & +2.7 [+2.4, +2.9] & 1.00 [0.97, 1.02] \\
+PointPillars / nuScenes & TensorRT & 32.19 & 31.91 & 31.45 & 33.58 & 31.82 & 31.63 & -1.7 [-2.1, -1.4] & -0.9 [-1.2, -0.5] & +0.6 [+0.3, +0.8] & 0.98 [0.96, 1.00] \\
+DSVT / KITTI & PyTorch (cuDNN) & 25.92 & 22.27 & 20.53 & 29.32 & 22.17 & 21.72 & -16.2 [-16.6, -15.8] & -2.5 [-3.1, -1.9] & +5.8 [+5.3, +6.3] & 0.74 [0.72, 0.76] \\
 \bottomrule
 \end{tabular}

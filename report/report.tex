@@ -522,7 +522,7 @@ by \xf{pointpillars_kitti}{packed_minus_int8_best/abs}, \xf{second_kitti}{packed
 \xf{pointpillars_nuscenes}{packed_minus_int8_best/abs} and \xf{dsvt_kitti}{packed_minus_int8_best/abs}\,ms, although
 its chains move twice as many bits per value. Third, running the non-chain layers in fused FP4 rather than FP16 (FP4 +
 TRT chains against best FP16) saved only \xf{pointpillars_kitti}{trt_chain_minus_fp16_best/abs} to
-\xf{second_kitti}{trt_chain_minus_fp16_best/abs}\,ms. The bit width of the arithmetic is therefore not what decides
+\xf{second_kitti}{trt_chain_minus_fp16_best/abs}\,ms, and on PointPillars/nuScenes its interval included zero. The bit width of the arithmetic is therefore not what decides
 these frames.
 % Pairs: score_x.json X3 <config>.frame.{fp16_best_minus_production,packed_minus_int8_best,trt_chain_minus_fp16_best}.
 
