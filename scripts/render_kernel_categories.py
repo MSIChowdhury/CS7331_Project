@@ -1,6 +1,7 @@
-"""Render F9 (results/figures/kernel_categories.{pdf,png}): GPU kernel time per frame by category (X7, 2026-11-25).
-Reads experiments/phase_b/2026-11-25-best-baselines/score_x.json ("X7", torch-profiler CUDA kernel time, 20 calls per
-frame; kinds from experiments/phase_b/2026-11-24-reviewer-revision/score_e.kind). bmq:latest, CPU.
+"""Render F9 (results/figures/kernel_categories.{pdf,png}): GPU kernel time per frame by category, mean of the 3
+clock-locked Y2 sessions (2026-12-02; X7 repeated). Reads experiments/phase_b/2026-12-02-controlled/score_y.json
+("Y2", torch-profiler CUDA kernel time, 20 calls per frame; kinds from
+experiments/phase_b/2026-11-24-reviewer-revision/score_e.kind). bmq:latest, CPU.
   python -m scripts.render_kernel_categories"""
 import json
 from pathlib import Path
@@ -8,7 +9,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-X7 = json.loads(Path("experiments/phase_b/2026-11-25-best-baselines/score_x.json").read_text())["X7"]
+Y2 = json.loads(Path("experiments/phase_b/2026-12-02-controlled/score_y.json").read_text())["Y2"]["kernels"]
+X7 = {c: {v: {"by_kind_ms": d["mean_by_kind_ms"]} for v, d in vs.items()} for c, vs in Y2.items()}
 CONFIGS = (("pointpillars_kitti", "PointPillars / KITTI"), ("second_kitti", "SECOND / KITTI"),
            ("pointpillars_nuscenes", "PointPillars / nuScenes"), ("dsvt_kitti", "DSVT / KITTI"))
 VARIANTS = (("production_fp16", "Prod. FP16"), ("fp16_best", "Best FP16"), ("int8_best", "Best INT8"),

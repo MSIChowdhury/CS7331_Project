@@ -1,0 +1,31 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+second_kitti: train 250, selection 50
+second_kitti absmax lr 0.001 {"selection_loss": 0.30390102297067645, "seconds": 97.50311199505813, "train_loss_first_250": 0.8964036738872528, "train_loss_last_250": 0.3117789987325668}
+second_kitti absmax lr 0.003 {"selection_loss": 1.9993828439712524, "seconds": 82.79430115805008, "train_loss_first_250": 5.8087417893409725, "train_loss_last_250": 1.9993852343559264}
+second_kitti p99.999 lr 0.001 {"selection_loss": 0.6320643782615661, "seconds": 84.49730610498227, "train_loss_first_250": 1.3003815891742707, "train_loss_last_250": 0.6405028607845307}
+second_kitti p99.999 lr 0.003 {"selection_loss": 1.5544359803199768, "seconds": 82.91610013088211, "train_loss_first_250": 3.0545304737091064, "train_loss_last_250": 1.5575996656417848}
+second_kitti p99.99 lr 0.001 {"selection_loss": 1.4868164777755737, "seconds": 85.2854872548487, "train_loss_first_250": 3.2883984479904176, "train_loss_last_250": 1.4850578908920289}
+second_kitti p99.99 lr 0.003 {"selection_loss": 14.015335483551025, "seconds": 72.68438318488188, "train_loss_first_250": 3.4536912112236022, "train_loss_last_250": 13.710945095062256}
+second_kitti p99.9 lr 0.001 {"selection_loss": 65.79151809692382, "seconds": 137.3390523251146, "train_loss_first_250": 1.6156003292798995, "train_loss_last_250": 88.64475743103027}
+second_kitti p99.9 lr 0.003 {"selection_loss": 55370.80828125, "seconds": 170.44382080598734, "train_loss_first_250": 5.45675289273262, "train_loss_last_250": 55224.1715}
+second_kitti p99 lr 0.001 {"selection_loss": 6161.559326171875, "seconds": 156.66986191901378, "train_loss_first_250": 1.6627769315242766, "train_loss_last_250": 6232.603153320312}
+second_kitti p99 lr 0.003 {"selection_loss": 30960.4097265625, "seconds": 178.16373887611553, "train_loss_first_250": 40.21841596186161, "train_loss_last_250": 30933.1753984375}
+{"picked_calibrator": "absmax", "picked_lr": 0.001, "picked_selection_loss": 0.30390102297067645, "deploy_check_rel_mse": 1.9890503608621657e-06, "seconds": 1164.5197530030273}

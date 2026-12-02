@@ -91,9 +91,9 @@ def int8_scales(config):
     return {int(k): v for k, v in rec["scales"][rec["pick"]].items()}
 
 
-def int8_finetuned(config):
-    """X2b: (scales, weights) from int8_qat.py, or None if it has not run."""
-    path = BEST / "int8" / f"{config}-ft.pt"
+def int8_finetuned(config, tag=""):
+    """X2b: (scales, weights) from int8_qat.py, or None if it has not run. tag: Y5 widened-grid run ("-y5hi")."""
+    path = BEST / "int8" / f"{config}-ft{tag}.pt"
     if not path.exists():
         return None
     rec = torch.load(path)
@@ -101,16 +101,25 @@ def int8_finetuned(config):
             {int(k): [(l["w"].cuda(), l["b"].cuda()) for l in row] for k, row in rec["state"].items()})
 
 
-def bind_best(h, precision, ptq=False):
+BEST_MODES = ("fp16_best", "int8_best", "int8_packed")
+
+
+def bind_best(h, precision, ptq=False, packed=False):
     """precision "fp16" or "int8": fused FP16 glue plus TensorRT chains on the matched FP16 family.
-    INT8 uses the X2b fine-tuned weights and scales when present (ptq=False), else the X2 calibrated scales."""
+    INT8 uses the X2b fine-tuned weights and scales when present (ptq=False), else the X2 calibrated scales.
+    packed=True (Y1, 2026-12-02): our packed INT8 kernel instead of TensorRT, same X2b weights and scales."""
     from src.pipeline import trt_chain
     fu.configure(None, True, True); ic.remove(h.model)
     if precision == "fp16":
         return trt_chain.install(h.model, "fp16")
     if not hasattr(h, "_bmq_int8"):
-        ft = None if ptq else int8_finetuned(h._bmq_config)
+        ft = None if ptq else int8_finetuned(h._bmq_config, getattr(h, "_bmq_int8_tag", ""))
         h._bmq_int8 = ft if ft else (int8_scales(h._bmq_config), None)
+    if packed:
+        from src.pipeline import int8_implicit
+        if h._bmq_int8[1] is None:
+            raise ValueError("int8_packed needs the X2b fine-tuned weights")
+        return int8_implicit.install(h.model, *h._bmq_int8)
     return trt_chain.install(h.model, "fp16", *h._bmq_int8)
 
 
@@ -169,11 +178,19 @@ def accuracy(args):
         spec, entry, root, h, _ = fp4_harness(args.config)
         swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None, args.bias_correct,
                           args.qat, qat_dir=args.qat_dir)
+        if args.fp16_groups:  # Y3 (2026-12-02): these submodules from the matched FP16 family instead of FP4
+            fp16 = best_harness(spec, entry, root)
+            for path in args.fp16_groups:
+                *parent, leaf = path.split(".")
+                src, dst = fp16.model, h.model
+                for name in parent:
+                    src, dst = getattr(src, name), getattr(dst, name)
+                setattr(dst, leaf, getattr(src, leaf))
     else:  # X1/X2
         spec, entry, root, fp4, _ = fe.setup(args.config); fp4.remove_diagnostics(); del fp4
-        h = best_harness(spec, entry, root); h._bmq_config = args.config
-        swapped = bind_best(h, args.variant.split("_")[0], ptq=args.int8_ptq)
-        args.int8_finetuned = args.variant == "int8_best" and not args.int8_ptq and int8_finetuned(args.config) is not None
+        h = best_harness(spec, entry, root); h._bmq_config, h._bmq_int8_tag = args.config, args.int8_tag
+        swapped = bind_best(h, args.variant.split("_")[0], ptq=args.int8_ptq, packed=args.variant == "int8_packed")
+        args.int8_finetuned = args.variant in ("int8_best", "int8_packed") and not args.int8_ptq and int8_finetuned(args.config, args.int8_tag) is not None
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -204,7 +221,7 @@ def accuracy(args):
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
     record = {"kind": "implicit_fp4_accuracy" if args.variant == "fp4_implicit" else args.variant + "_accuracy",
-              "variant": args.variant, "int8_finetuned": getattr(args, "int8_finetuned", None), "qat_dir": args.qat_dir if args.qat else None, "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
+              "variant": args.variant, "fp16_groups": args.fp16_groups, "int8_finetuned": getattr(args, "int8_finetuned", None), "int8_tag": args.int8_tag, "qat_dir": args.qat_dir if args.qat else None, "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
               "equalized": args.equalize or args.bias_correct or args.qat, "bias_corrected": args.bias_correct, "qat": args.qat, "blocks": args.blocks,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}
@@ -226,7 +243,7 @@ def run_measure(args):
     deadline = time.monotonic() + 3.9 * 3600
     summary = {}
     modes = {"production_fp16": None, "fp4_f3": "f3", "fp4_implicit": "implicit", "fp4_trt_chain": "trt",
-             "fp16_best": "fp16_best", "int8_best": "int8_best"}
+             "fp16_best": "fp16_best", "int8_best": "int8_best", "int8_packed": "int8_packed"}
     variants = [(n, modes[n]) for n in args.variants]
     conditions = [("full", "full", "full"), ("ablation", "ablation", "backbone")]
     if args.stages:  # E2 (2026-11-24): every stage ablation and the isolated NMS call
@@ -239,8 +256,8 @@ def run_measure(args):
     monitor = GpuMonitor(args.output / "gpu_monitor.csv") if args.monitor else None
 
     def bind(config, fp4, entry, mode, best=None):
-        if mode in ("fp16_best", "int8_best"):  # X1/X2
-            ic.remove(fp4.model); bind_best(best, mode.split("_")[0]); return
+        if mode in BEST_MODES:  # X1/X2, Y1
+            ic.remove(fp4.model); bind_best(best, mode.split("_")[0], packed=mode == "int8_packed"); return
         fu.configure(None); ic.remove(fp4.model)
         if best is not None:
             ic.remove(best.model)
@@ -274,7 +291,7 @@ def run_measure(args):
             spec, entry, root, fp4, frames = fe.setup(config)
             production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
             best = None
-            if {"fp16_best", "int8_best"} & set(args.variants):
+            if set(BEST_MODES) & set(args.variants):
                 best = best_harness(spec, entry, root); best._bmq_config = config
             rows, trt_errors = [], {}
             for i, frame in enumerate(frames[:args.frames]):
@@ -282,12 +299,12 @@ def run_measure(args):
                     raise RuntimeError("Another compute process is on the GPU; refusing to time")
                 prepared = {}
                 for name, mode in variants:
-                    h = production if mode is None else best if mode in ("fp16_best", "int8_best") else fp4
+                    h = production if mode is None else best if mode in BEST_MODES else fp4
                     bind(config, fp4, entry, mode, best)
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
                     detections = count(h.run(raw))  # outside timing; NMS work depends on the detections
-                    if mode in ("trt", "fp16_best", "int8_best") and name not in trt_errors:
+                    if mode in ("trt", *BEST_MODES) and name not in trt_errors:
                         trt_errors[name] = trt_check(h, raw)
                     calls = {key: h.condition(raw, k, s, cached, hb) for key, k, s in conditions}
                     # the closures read the module state at call time, so bind each variant's glue around its calls
@@ -313,7 +330,8 @@ def run_measure(args):
             frame = lambda v: np.array([get[(f, v, "full")] for f in used])
             back = lambda v: np.array([get[(f, v, "full")] - get[(f, v, "ablation")] for f in used])
             boot = lambda d: [float(x) for x in np.percentile(np.random.default_rng(7331).choice(d, (2000, len(d))).mean(1), (2.5, 97.5))]
-            d = frame("fp4_implicit") - frame("production_fp16")
+            pair = {"fp4_implicit", "production_fp16"} <= set(args.variants)  # Y1c runs without production
+            d = frame("fp4_implicit") - frame("production_fp16") if pair else np.zeros(1)
             names = [n for n, _ in variants]
             kinds = [k for k, _, _ in conditions]
             mean_of = lambda v, k: float(np.mean([get[(f, v, k)] for f in used]))
@@ -324,7 +342,7 @@ def run_measure(args):
                                "backbone_ms": {v: float(back(v).mean()) for v in names},
                                "implicit_minus_production_ms": float(d.mean()), "ci95": boot(d),
                                "condition_ms": {v: {k: mean_of(v, k) for k in kinds} for v in names},
-                               "trt_chain_rel_l2_error": trt_errors.get("fp4_trt_chain"), "trt_rel_l2_error": trt_errors, "A2_below_zero": boot(d)[1] < 0}
+                               "trt_chain_rel_l2_error": trt_errors.get("fp4_trt_chain"), "trt_rel_l2_error": trt_errors, "A2_below_zero": boot(d)[1] < 0 if pair else None}
             print(config, json.dumps(summary[config]), flush=True)
             for h in (fp4, production, best):
                 if h is not None:
@@ -343,7 +361,9 @@ if __name__ == "__main__":
     a.add_argument("--bias-correct", action="store_true", help="A5 bias correction on top of A4 (registered 2026-11-23)")
     a.add_argument("--qat", action="store_true", help="A7 distillation QAT weights from qat/<config>/chain.pt (registered 2026-11-23)")
     a.add_argument("--qat-dir", default="qat", help="X4: fine-tuning output directory (qat-seed<N> for other seeds)")
-    a.add_argument("--variant", default="fp4_implicit", choices=["fp4_implicit", "fp16_best", "int8_best"])
+    a.add_argument("--variant", default="fp4_implicit", choices=["fp4_implicit", "fp16_best", "int8_best", "int8_packed"])
+    a.add_argument("--fp16-groups", nargs="+", help="Y3: submodule paths taken from the matched FP16 family (fp4_implicit)")
+    a.add_argument("--int8-tag", default="", help="Y5: X2b weights from int8/<config>-ft<tag>.pt")
     a.add_argument("--int8-ptq", action="store_true", help="X2: calibrated scales only, ignore X2b fine-tuned weights")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
@@ -353,7 +373,7 @@ if __name__ == "__main__":
     m.add_argument("--monitor", action="store_true", help="log GPU clocks/temp/power/processes; refuse to time if shared")
     m.add_argument("--roundtrip", action="store_true", help="add the FP32-round-trip ablation variant (2026-11-24)")
     m.add_argument("--variants", nargs="+", default=["production_fp16", "fp4_f3", "fp4_implicit"],
-                   choices=["production_fp16", "fp4_f3", "fp4_implicit", "fp4_trt_chain", "fp16_best", "int8_best"],
+                   choices=["production_fp16", "fp4_f3", "fp4_implicit", "fp4_trt_chain", "fp16_best", "int8_best", "int8_packed"],
                    help="fp4_trt_chain: E1 TensorRT FP16 chains in the FP4 path (2026-11-24); fp16_best / int8_best: "
                         "X1/X2 matched FP16 family, fused FP16 glue, TensorRT FP16 / INT8 chains (2026-11-25)")
     m.add_argument("--stages", action="store_true", help="E2: time every stage ablation and isolated NMS (2026-11-24)")

@@ -1,0 +1,82 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+2026-12-02 09:44:51,937   INFO  Loading NuScenes dataset
+2026-12-02 09:44:52,106   INFO  Total samples for NuScenes dataset: 6019
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+======
+Loading NuScenes tables for version v1.0-trainval...
+23 category,
+8 attribute,
+4 visibility,
+64386 instance,
+12 sensor,
+10200 calibrated_sensor,
+2631083 ego_pose,
+68 log,
+850 scene,
+34149 sample,
+2631083 sample_data,
+1166187 sample_annotation,
+4 map,
+Done loading in 15.406 seconds.
+======
+Reverse indexing ...
+Done reverse indexing in 3.5 seconds.
+======
+2026-12-02 09:58:42,861   INFO  The predictions of NuScenes have been saved to experiments/phase_b/2026-11-22-implicit-conv/accuracy-qat-hi-s7331/pointpillars_nuscenes/native_metrics/results_nusc.json
+Initializing nuScenes detection evaluation
+Loaded results from experiments/phase_b/2026-11-22-implicit-conv/accuracy-qat-hi-s7331/pointpillars_nuscenes/native_metrics/results_nusc.json. Found detections for 6019 samples.
+Loading annotations for val split from nuScenes version: v1.0-trainval
+  0%|          | 0/6019 [00:00<?, ?it/s]  5%|▍         | 276/6019 [00:00<00:02, 2733.81it/s]  9%|▉         | 550/6019 [00:00<00:02, 1992.17it/s] 13%|█▎        | 761/6019 [00:00<00:02, 1941.76it/s] 16%|█▌        | 961/6019 [00:00<00:03, 1617.49it/s] 19%|█▉        | 1131/6019 [00:00<00:03, 1360.79it/s] 22%|██▏       | 1328/6019 [00:00<00:03, 1513.15it/s] 26%|██▌       | 1540/6019 [00:00<00:02, 1670.18it/s] 29%|██▊       | 1718/6019 [00:01<00:02, 1487.93it/s] 31%|███       | 1877/6019 [00:01<00:02, 1497.41it/s] 34%|███▍      | 2034/6019 [00:01<00:02, 1404.10it/s] 36%|███▌      | 2180/6019 [00:01<00:02, 1340.71it/s] 39%|███▊      | 2329/6019 [00:01<00:02, 1377.30it/s] 42%|████▏     | 2506/6019 [00:01<00:02, 1481.53it/s] 44%|████▍     | 2666/6019 [00:01<00:02, 1510.52it/s] 47%|████▋     | 2820/6019 [00:01<00:02, 1507.62it/s] 50%|████▉     | 3003/6019 [00:01<00:01, 1600.00it/s] 53%|█████▎    | 3175/6019 [00:02<00:01, 1633.85it/s] 56%|█████▌    | 3368/6019 [00:02<00:01, 1719.79it/s] 59%|█████▉    | 3581/6019 [00:02<00:01, 1839.97it/s] 63%|██████▎   | 3766/6019 [00:02<00:01, 1822.40it/s] 67%|██████▋   | 4055/6019 [00:02<00:00, 2136.60it/s] 71%|███████   | 4270/6019 [00:02<00:00, 2103.42it/s] 74%|███████▍  | 4482/6019 [00:02<00:00, 1859.09it/s] 81%|████████  | 4849/6019 [00:02<00:00, 2348.25it/s] 85%|████████▌ | 5140/6019 [00:02<00:00, 2503.87it/s] 90%|████████▉ | 5399/6019 [00:03<00:00, 2126.15it/s]100%|██████████| 6019/6019 [00:03<00:00, 1918.06it/s]
+Loaded ground truth annotations for 6019 samples.
+Filtering predictions
+=> Original number of boxes: 504748
+=> After distance based filtering: 397426
+=> After LIDAR and RADAR points based filtering: 397426
+=> After bike rack filtering: 397089
+Filtering ground truth annotations
+=> Original number of boxes: 187528
+=> After distance based filtering: 134565
+=> After LIDAR and RADAR points based filtering: 121871
+=> After bike rack filtering: 121861
+Accumulating metric data...
+Calculating metrics...
+Saving metrics to: experiments/phase_b/2026-11-22-implicit-conv/accuracy-qat-hi-s7331/pointpillars_nuscenes/native_metrics
+mAP: 0.4330
+mATE: 0.3397
+mASE: 0.2600
+mAOE: 0.3471
+mAVE: 0.2995
+mAAE: 0.2016
+NDS: 0.5717
+Eval time: 23.8s
+
+Per-class results:
+Object Class        	AP    	ATE   	ASE   	AOE   	AVE   	AAE   
+car                 	0.801 	0.191 	0.156 	0.134 	0.288 	0.205 
+truck               	0.481 	0.356 	0.192 	0.099 	0.223 	0.246 
+bus                 	0.619 	0.366 	0.186 	0.055 	0.454 	0.270 
+trailer             	0.349 	0.596 	0.208 	0.401 	0.171 	0.168 
+construction_vehicle	0.118 	0.755 	0.449 	0.889 	0.128 	0.341 
+pedestrian          	0.705 	0.169 	0.277 	0.382 	0.262 	0.085 
+motorcycle          	0.279 	0.230 	0.242 	0.483 	0.600 	0.259 
+bicycle             	0.061 	0.194 	0.270 	0.613 	0.270 	0.038 
+traffic_cone        	0.441 	0.185 	0.332 	nan   	nan   	nan   
+barrier             	0.477 	0.356 	0.288 	0.068 	nan   	nan   
+{"kind": "implicit_fp4_accuracy", "variant": "fp4_implicit", "fp16_groups": null, "int8_finetuned": null, "int8_tag": "", "qat_dir": "qat-hi-s7331", "config": "pointpillars_nuscenes", "frames": 6019, "blocks_swapped": 3, "equalized": true, "bias_corrected": false, "qat": true, "blocks": null, "timestamp_utc": "2026-12-02T09:59:22.079645+00:00", "seconds": 869.6837700188626, "detections": 504748, "map": 43.29924029753605, "nds": 57.17147886885755}

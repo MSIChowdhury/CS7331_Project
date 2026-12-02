@@ -89,6 +89,7 @@ def main():
     p.add_argument("--config", choices=fe.CONFIGS, required=True)
     p.add_argument("--frames", type=int, default=1000); p.add_argument("--steps", type=int, default=2000)
     p.add_argument("--lrs", type=float, nargs="+", default=[3e-5, 1e-4, 3e-4])  # A7's registered grid
+    p.add_argument("--tag", default="", help="Y5 (2026-12-02): writes int8/<config>-ft<tag>.{pt,json}")
     args = p.parse_args()
     torch.manual_seed(7331); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     rec = json.loads((HERE / "int8" / f"{args.config}.json").read_text())
@@ -142,8 +143,8 @@ def main():
     ic.remove(h.model); fu.configure(None)
     torch.save({"config": args.config, "calibrator": cal, "lr": lr, "scales": calibrators[cal],
                 "state": {i: [{"w": l["w"].cpu(), "b": l["b"].cpu()} for l in row] for i, row in state.items()}},
-               HERE / "int8" / f"{args.config}-ft.pt")
-    (HERE / "int8" / f"{args.config}-ft.json").write_text(json.dumps(summary, indent=1) + "\n")
+               HERE / "int8" / f"{args.config}-ft{args.tag}.pt")
+    (HERE / "int8" / f"{args.config}-ft{args.tag}.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps({k: summary[k] for k in ("picked_calibrator", "picked_lr", "picked_selection_loss",
                                                "deploy_check_rel_mse", "seconds")}), flush=True)
     # engine vs fake-quant student must be small next to the student's own quantization error (first bound, 1e-3

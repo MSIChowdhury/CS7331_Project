@@ -57,6 +57,10 @@ T7 panel (a) gains a column for TensorRT FP16 chains inside the FP4 path (E1). N
 
 **2026-11-05 matched-baseline rendering:** under decision D1 and the A5 latency rule, F1 also shows each separately measured matched FP16 (FP16*) beside its backend family, and F2 has a matched panel and a production panel. No figure or table is added.
 
+**2026-12-02 Y campaign (Sameer: "Do all these and run it and show me", approving the proposed Figure 1):** F10 is
+added and placed as the report's first figure; F9 is re-rendered from the mean of the 3 clock-locked Y2 sessions
+instead of the single X7 session. No other item changes.
+
 **2026-11-25 top-venue revision (Sameer approved `PLAN_TOP_PAPER.md`: "Do ALL of it"; autotuner "Yeah sure, if
 needed"):** F9 is added: stacked GPU kernel time per frame by kernel category (convolutions by library, packed FP4
 convolution, copy/reformat, elementwise, other) for production FP16, best FP16, best INT8 and packed FP4, one panel per
@@ -76,6 +80,7 @@ body for the artifact and the autotuner is condensed to one paragraph with its k
 | F7 | `fp4_breakeven_by_width.pdf` | Log-log scatter: FP4 (pack+GEMM) speedup over FP16* vs. GEMM output width N; every LiDAR backbone GEMM shape (color=config), held-out shapes, pre-declared roofline model lines | **Headline (added 2026-11-16, Sameer: "Make idea 1 the headline")** — FP4 break-even is set by layer width; LiDAR layers sit below it |
 | F8 | TikZ in `report/report.tex` | (a) original FP4 dataflow, (b) packed-convolution dataflow, (c) 16-value scale groups in the two layouts | What the packed NVFP4 convolution changes (added 2026-11-24) |
 | F9 | `kernel_categories.pdf` | Stacked horizontal bars: GPU kernel time per frame by kernel category, production FP16 / best FP16 / best INT8 / packed FP4, one panel per config | Detector level: where the time differs between implementations is data movement around the convolutions (added 2026-11-25, X7) |
+| F10 | `kernel_design.pdf` | Grouped horizontal bars: backbone_2d chain time with TensorRT FP16, TensorRT INT8, our packed INT8 and our packed FP4, relative to TensorRT FP16, one group per config; placed first in the report (Figure 1) | Kernel design, not bit width, decides INT8 vs FP4 (added 2026-12-02, Y1b) |
 
 ## Tables (7 committed)
 

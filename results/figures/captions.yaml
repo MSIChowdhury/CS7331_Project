@@ -118,7 +118,11 @@ related_work_comparison: 'T6: related work against this study. Y: yes; --: no or
   verified from the paper text. Sources and verification notes are in the comment
   header of results/tables/related_work_comparison.tex.'
 kernel_categories: 'F9: GPU kernel time per frame by kernel category (torch profiler, CUDA kernel self time, 20
-  calls per frame after 10 warmups, not clock-locked; X7, 2026-11-25). Production FP16, best FP16 (matched FP16 with
+  calls per frame after 10 warmups; mean of 3 clock-locked sessions, Y2 2026-12-02, repeating X7 2026-11-25). Production FP16, best FP16 (matched FP16 with
   fused glue and TensorRT FP16 chains), best INT8 (TensorRT INT8 chains, fine-tuned) and packed-convolution FP4
   (fine-tuned weights). Categories by kernel name (score_e.kind). Kernel time excludes host gaps, so totals are below
   frame latency.'
+kernel_design: 'F10: time of all eligible backbone_2d convolution chains per frame with four kernels: TensorRT FP16,
+  TensorRT INT8 (X2b fine-tuned weights and scales), our packed INT8 implicit-GEMM convolution (same weights and scales)
+  and our packed FP4 convolution (fine-tuned, seed 7331), relative to TensorRT FP16; bar labels in ms. Mean of 3
+  clock-locked runs (Y1b, 2026-12-02), each the median of 100 calls per chain after 10 warmups.'

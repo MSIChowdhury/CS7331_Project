@@ -1,0 +1,55 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+{'shape': [1, 37, 53, 64, 64, 1, 1], 'quantize_equal': True, 'rel_err': 4.23487648504306e-07, 'codes_equal': 0.9999920725822449}
+{'shape': [1, 64, 64, 128, 128, 2, 1], 'quantize_equal': True, 'rel_err': 5.95203232478525e-07, 'codes_equal': 0.9999847412109375}
+{'shape': [2, 31, 29, 192, 256, 1, 0], 'quantize_equal': True, 'rel_err': 7.408638111883192e-07, 'codes_equal': 0.9999825358390808}
+{'shape': [1, 100, 88, 256, 64, 1, 1], 'quantize_equal': True, 'rel_err': 8.462027949462936e-07, 'codes_equal': 0.9999822378158569}
+{'shape': [1, 17, 300, 64, 384, 2, 0], 'quantize_equal': True, 'rel_err': 4.2729507754302176e-07, 'codes_equal': 1.0}
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti 000033 True [4.9e-07, 2.582e-05, 8.066e-05] 0.999997615814209
+pointpillars_kitti 000102 True [1e-08, 4.21e-06, 1.099e-05] 0.9999988079071045
+pointpillars_kitti 000161 True [0.0, 1.51e-06, 8.19e-06] 0.9999994039535522
+second_kitti 000033 True [5.2e-07, 1.919e-05] 0.9999988675117493
+second_kitti 000102 True [2.6e-07, 2.23e-06] 0.9999991059303284
+second_kitti 000161 True [5.6e-07, 1.013e-05] 0.9999982118606567
+2026-12-02 07:17:33,424   INFO  Loading NuScenes dataset
+2026-12-02 07:17:33,424   INFO  Loading NuScenes dataset
+2026-12-02 07:17:33,424   INFO  Loading NuScenes dataset
+2026-12-02 07:17:33,587   INFO  Total samples for NuScenes dataset: 6019
+2026-12-02 07:17:33,587   INFO  Total samples for NuScenes dataset: 6019
+2026-12-02 07:17:33,587   INFO  Total samples for NuScenes dataset: 6019
+2026-12-02 07:17:38,457   INFO  Loading NuScenes dataset
+2026-12-02 07:17:38,457   INFO  Loading NuScenes dataset
+2026-12-02 07:17:38,457   INFO  Loading NuScenes dataset
+2026-12-02 07:17:38,457   INFO  Loading NuScenes dataset
+2026-12-02 07:17:38,611   INFO  Total samples for NuScenes dataset: 6019
+2026-12-02 07:17:38,611   INFO  Total samples for NuScenes dataset: 6019
+2026-12-02 07:17:38,611   INFO  Total samples for NuScenes dataset: 6019
+2026-12-02 07:17:38,611   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes 006cbdb235c64999b6f5cfbb63ec88c4 False [3.3e-07, 1.789e-05, 0.0005617] 0.9999990463256836
+pointpillars_nuscenes 01963bcec49d4fceb084713049217422 False [7e-08, 2.382e-05, 0.00036548] 0.9999990463256836
+pointpillars_nuscenes 03a9cc3384ea4d25968a6e0afa4278bf False [2.4e-07, 2.552e-05, 0.00039121] 0.9999990463256836
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti 000033 True [1.09e-06, 2.468e-05] 0.999999463558197
+dsvt_kitti 000102 True [9.3e-07, 1.111e-05] 0.9999995827674866
+dsvt_kitti 000161 True [8.7e-07, 1.922e-05] 0.9999995827674866
+passed False

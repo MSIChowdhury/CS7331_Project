@@ -1,0 +1,35 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti: train 250, selection 50
+dsvt_kitti absmax lr 0.001 {"selection_loss": 0.08922912865877151, "seconds": 524.1804464729503, "train_loss_first_250": 0.5577671978473663, "train_loss_last_250": 0.08816584531962872}
+dsvt_kitti absmax lr 0.003 {"selection_loss": 2.0930871415138244, "seconds": 488.0156233829912, "train_loss_first_250": 7.708849314689636, "train_loss_last_250": 2.1093224511146547}
+dsvt_kitti p99.999 lr 0.001 {"selection_loss": 4546.624169921875, "seconds": 335.4090622609947, "train_loss_first_250": 16.084951787233354, "train_loss_last_250": 4667.88709375}
+dsvt_kitti p99.999 lr 0.003 {"selection_loss": 1.219584014415741, "seconds": 361.70503992191516, "train_loss_first_250": 12.444539964199066, "train_loss_last_250": 1.2238777532577514}
+dsvt_kitti p99.99 lr 0.001 {"selection_loss": 486121.76125, "seconds": 303.87180114001967, "train_loss_first_250": 9.840421022891999, "train_loss_last_250": 478356.2673125}
+dsvt_kitti p99.99 lr 0.003 {"selection_loss": 1.8260029172897339, "seconds": 342.3079591121059, "train_loss_first_250": 40.29904334926605, "train_loss_last_250": 1.8272749667167663}
+dsvt_kitti p99.9 lr 0.001 {"selection_loss": 408844.18125, "seconds": 505.93151828600094, "train_loss_first_250": 4765.07632404995, "train_loss_last_250": 418486.6553125}
+dsvt_kitti p99.9 lr 0.003 {"selection_loss": 18159.985703125, "seconds": 472.83088035997935, "train_loss_first_250": 352.71915852308274, "train_loss_last_250": 17215.491072265624}
+dsvt_kitti p99 lr 0.001 {"selection_loss": 1139.8453698730468, "seconds": 326.6511952178553, "train_loss_first_250": 27.24861194562912, "train_loss_last_250": 1168.116005126953}
+dsvt_kitti p99 lr 0.003 {"selection_loss": 108934.88984375, "seconds": 362.91320596588776, "train_loss_first_250": 4806.615301073074, "train_loss_last_250": 112368.30275}
+{"picked_calibrator": "absmax", "picked_lr": 0.001, "picked_selection_loss": 0.08922912865877151, "deploy_check_rel_mse": 8.172094567271415e-06, "seconds": 4056.380620782962}
