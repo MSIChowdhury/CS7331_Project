@@ -1825,6 +1825,27 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-12-03 A5 RESULTS (kernel characterization).** run_a5.sh: 16 chain profiles and CUTLASS, all exit 0, ncu
+  --set full, --clock-control none at a locked 2715 MHz. a5_analysis.py -> a5_results.json (conv kernels only,
+  duration-weighted).
+  - **P1 HOLDS.** Our packed FP4 conv kernels:
+    - tensor pipe 11.7 to 23.1% of peak and DRAM 4.3 to 15.1%, on every chain;
+    - 108 to 210 TFLOP/s, at 756 to 3105 FLOP/byte;
+    - 79 registers, 21 KB shared memory, a 128x64 tile, 50% theoretical occupancy (42 to 48% achieved);
+    - top stalls "wait" (fixed-latency dependencies) and "mio_throttle" (shared-memory load queue feeding mma.sync).
+    So the main loop is issue- and latency-bound, not limited by bandwidth or tensor throughput.
+  - **CUTLASS 4.9 conv:**
+    - tensor 25 to 69% and 115 to 629 TFLOP/s;
+    - 128 registers, 88 KB shared memory (deep TMA pipeline), 33% theoretical occupancy;
+    - "sleeping" stalls (warp-specialized producers and consumers waiting on barriers): it hides latency by pipelining,
+      not by occupancy.
+  - **TRT INT8:** sm80 xmma IMMA kernels; tensor 41 to 86% and 201 to 384 TOPS; 16 to 19% occupancy, 180 to 228
+    registers.
+  - **Small layers:** waves per SM 0.43 to 0.83 on the narrow late chains (PP blocks 1 and 2, all kernels alike), so batch
+    1 leaves SMs idle there (A7 batch sweep).
+  - **Packing:** the chain's first quantize_nchw is 69 us of PP-KITTI block 0's 215 us.
+  - The roofline figure waits for approval; the numbers are in a5_results.json.
+
 - **2026-12-03 A2 RESULTS (CUTLASS 4.9 FP4 conv baseline).** run_a2.sh, clock locked 2715 MHz, desktop present (Xorg
   2.25 GB etc. logged). The first attempt failed on an import path (CuTeDSL dirs not on PYTHONPATH); fixed and both steps rerun
   (try1 kept). All 20 unique layers passed the upstream reference check. Copy bandwidth 798 GB/s. a2_results.json.
