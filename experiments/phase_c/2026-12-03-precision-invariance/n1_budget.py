@@ -11,7 +11,10 @@ import numpy as np
 HERE = Path(__file__).parent
 spec = importlib.util.spec_from_file_location("b_eval", HERE.parent / "2026-12-03-point-budget" / "b_eval.py")
 B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)  # also sets learners.ACTIONS to the budgets
-LAMBDAS, SEEDS, PERM = (1.0, 5.0, 10.0), 5, 1000
+LAMBDAS, PERM = (1.0, 5.0, 10.0), 1000
+import os
+SEEDS = int(os.environ.get("SEEDS", 5))  # N2-d reruns with SEEDS=20
+OUT = "n1_budget.json" if SEEDS == 5 else f"n2d_budget_{SEEDS}seeds.json"
 
 
 def main():
@@ -72,14 +75,18 @@ def main():
             for name, tiers in (("all", B.TIERS), ("fp16_only", ("fp16",))):
                 vals = [episode("fp4", "test", B.order(test, "fp4", f"eval{s}"), train(kind, s, tiers), lam) for s in range(SEEDS)]
                 out["N1c"][f"{kind}|{lam}|{name}"] = statistics.mean(vals)
+                out["N1c"][f"{kind}|{lam}|{name}|seeds"] = vals
             loss = out["N1c"][f"{kind}|{lam}|all"] - out["N1c"][f"{kind}|{lam}|fp16_only"]
+            a, f = out["N1c"][f"{kind}|{lam}|all|seeds"], out["N1c"][f"{kind}|{lam}|fp16_only|seeds"]
+            boot = sorted(statistics.mean(rng.choice(a) for _ in a) - statistics.mean(rng.choice(f) for _ in f) for _ in range(2000))
             out["N1c"][f"{kind}|{lam}|loss_ms"] = loss
-            print("N1c", kind, lam, round(loss, 4), flush=True)
+            out["N1c"][f"{kind}|{lam}|loss_ci95"] = [boot[49], boot[1949]]
+            print("N1c", kind, lam, round(loss, 4), [round(boot[49], 3), round(boot[1949], 3)], flush=True)
     out["verdicts"] = {"N1b_fp4_lambdas_above_null": [lam for lam in LAMBDAS if out["N1b"][f"{lam}|fp4"]["p"] < 0.05],
                        **{f"N1c_{k}_lambdas_within_0.05": sum(out["N1c"][f"{k}|{lam}|loss_ms"] <= 0.05 for lam in LAMBDAS)
                           for k in ("table", "kernel")}}
     print(out["verdicts"])
-    (HERE / "n1_budget.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / OUT).write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":
