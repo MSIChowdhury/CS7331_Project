@@ -77,6 +77,17 @@ def macros(x3):
                         "plo": f"{100 * d['ci95'][0] / ref:.1f}", "phi": f"{100 * d['ci95'][1] / ref:.1f}"}
                 for k, v in vals.items():
                     put(f"{c}/{level}/{pair}/{k}", v)
+    # ranges over configurations (review fix 2026-12-03: the prose quoted fixed configurations as range ends)
+    configs = [row[0] for row in CONFIGS]
+    for level in ("frame", "backbone"):
+        pairs = [p for p in x3[configs[0]][level] if p not in ("ms", "ms_by_day")]
+        for pair in pairs:
+            ref = lambda c: x3[c][level]["ms"][PAIR_REF[pair]]
+            absms = [abs(x3[c][level][pair]["ms"]) for c in configs]
+            abspct = [abs(100 * x3[c][level][pair]["ms"] / ref(c)) for c in configs]
+            put(f"range/{level}/{pair}/abs/min", f"{min(absms):.2f}"); put(f"range/{level}/{pair}/abs/max", f"{max(absms):.2f}")
+            put(f"range/{level}/{pair}/abspct/min", f"{min(abspct):.1f}")
+            put(f"range/{level}/{pair}/abspct/max", f"{max(abspct):.1f}")
     clocks = [v for v in x3.get("clocks", {}).values()]
     if clocks:
         put("clock/p5", f"{min(c[0] for c in clocks):.0f}"); put("clock/p95", f"{max(c[2] for c in clocks):.0f}")

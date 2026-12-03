@@ -297,6 +297,13 @@ def run_measure(args):
         out = out[0] if isinstance(out, (list, tuple)) else out
         return int(out["pred_scores"].numel())
 
+    if args.cold:
+        gpu_buf = torch.empty(64 * 2**20, dtype=torch.float32, device="cuda")  # 256 MB > RTX 5080 L2
+        cpu_buf = np.ones(32 * 2**20, dtype=np.float64)  # 256 MB > 9800X3D L3 (96 MB)
+
+        def flush():
+            gpu_buf.add_(1.0); float(cpu_buf.sum()); torch.cuda.synchronize()
+
     with torch.inference_mode(), (monitor or nullcontext()):
         for config in args.configs:
             spec, entry, root, fp4, frames = fe.setup(config)
@@ -326,10 +333,17 @@ def run_measure(args):
                 for name, kind in order:
                     mode, calls, detections = prepared[name]
                     bind(config, fp4, entry, mode, best)
-                    wall, cuda = timed(calls[kind], 10, 100, deadline)
+                    if args.cold:  # review fix G1 (2026-12-03): single calls after evicting GPU L2 and CPU L3
+                        wall, cuda = [], []
+                        for _ in range(args.cold):
+                            flush()
+                            w, c = timed(calls[kind], 0, 1, deadline); wall += w; cuda += c
+                    else:
+                        wall, cuda = timed(calls[kind], 10, 100, deadline)
                     rows.append({"config": config, "frame_id": frame, "variant": name, "measurement": kind,
                                  "wall_median_ms": statistics.median(wall), "cuda_median_ms": statistics.median(cuda),
-                                 "detections": detections, "t_monotonic": time.monotonic()})
+                                 "detections": detections, "t_monotonic": time.monotonic(),
+                                 "wall_p95_ms": float(np.percentile(wall, 95))})
                 if (i + 1) % 10 == 0:
                     print(f"{config} frame {i + 1}", flush=True)
             bind(config, fp4, entry, None, best)
@@ -379,6 +393,8 @@ if __name__ == "__main__":
     a.add_argument("--int8-ptq", action="store_true", help="X2: calibrated scales only, ignore X2b fine-tuned weights")
     m = sub.add_parser("measure"); m.add_argument("--output", type=Path, required=True)
     m.add_argument("--frames", type=int, default=100); m.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
+    m.add_argument("--cold", type=int, default=0, help="G1 (2026-12-03): N single calls per frame and variant, each after "
+                                                      "evicting GPU L2 and CPU L3, instead of 10 warmups + 100 calls")
     m.add_argument("--qat", action="store_true", help="fine-tuned A7 weights (same kernels; replication 2026-11-24)")
     m.add_argument("--qat-dir", default="qat")
     m.add_argument("--seed", type=int, default=7331, help="variant-order seed (sessions use different seeds)")
