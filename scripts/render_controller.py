@@ -55,7 +55,7 @@ def t3(rows, acc):
         return f"{name} & " + " & ".join(f"{d:+.3f}" for d in delta) + f" & {ovh} & {mchange} \\\\"
     lines += [row(name, key) for key, name in POLICIES]
     ref = [st.mean(f(r["mean_latency_gap_to_undiscounted_reference_ms"]) for r in rows[("fixed", t)]) for t in TIERS]
-    lines.append("Offline oracle & " + " & ".join(f"{-g:+.3f}" for g in ref) + r" & -- & -- \\")
+    lines.append("Hindsight oracle & " + " & ".join(f"{-g:+.3f}" for g in ref) + r" & -- & -- \\")
     lines.append(row("OpenPCDet default", "openpcdet_default_gpu@0.1", overhead=False))
     misses = sum(int(f(r["deadline_misses"])) for (k, _), rs in rows.items() for r in rs)
     assert misses == 0, "caption states every policy met the deadline"
@@ -107,7 +107,7 @@ def t4(rows, acc):
     cols["kernel_q"].append(f"{max(lat) - min(lat):.3f} ms over 27 settings")
     cols["table_q"].append(r"$\epsilon$ only (3 settings)")
     names = ["Latency vs.\\ fixed, with overhead (ms)", "Frame time vs.\\ fixed (ms)",
-             "Return gap to offline oracle (\\%)", "Gap closure (range over tiers)", "Safety (lookup) violations",
+             "Return gap to hindsight oracle (\\%)", "Gap closure (range over tiers)", "Safety (lookup) violations",
              "Accuracy violations ($\\geq$1 point)", "Deadline misses", "Updates until Q estimates stabilize",
              "Largest second-half Q change", "Validation latency spread (sensitivity grid)"]
     lines = [r"\begin{tabular}{lrr}", r"\toprule", r"Metric (5 seeds $\times$ 5 tiers) & Binned TQL & Kernel TQL \\", r"\midrule"]
