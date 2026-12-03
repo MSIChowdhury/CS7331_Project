@@ -1,0 +1,187 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 807B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/bmq:sparse-int8
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/bmq:sparse-int8@sha256:1e1bb96a563fa87d430793bd3370c58d99fec56a2f2647f81d178df6de9b0183
+#4 resolve docker.io/library/bmq:sparse-int8@sha256:1e1bb96a563fa87d430793bd3370c58d99fec56a2f2647f81d178df6de9b0183 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN pip install --no-cache-dir nvidia-cutlass-dsl==4.9.0  && git clone --depth 1 --branch v4.9.0 --filter=blob:none --sparse https://github.com/NVIDIA/cutlass.git /opt/cutlass49  && cd /opt/cutlass49 && git sparse-checkout set examples/python/CuTeDSL
+#5 CACHED
+
+#6 [3/3] RUN pip install --no-cache-dir torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+#6 0.351 Looking in indexes: https://download.pytorch.org/whl/cu128
+#6 0.416 Collecting torch==2.11.0
+#6 0.484   Downloading torch-2.11.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (29 kB)
+#6 0.487 Requirement already satisfied: filelock in /usr/local/lib/python3.10/dist-packages (from torch==2.11.0) (3.32.3)
+#6 0.488 Requirement already satisfied: typing-extensions>=4.10.0 in /usr/local/lib/python3.10/dist-packages (from torch==2.11.0) (4.16.0)
+#6 0.499 Collecting setuptools<82 (from torch==2.11.0)
+#6 0.509   Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+#6 0.518 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/dist-packages (from torch==2.11.0) (1.14.0)
+#6 0.518 Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/dist-packages (from torch==2.11.0) (3.4.2)
+#6 0.518 Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/dist-packages (from torch==2.11.0) (3.1.6)
+#6 0.518 Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.10/dist-packages (from torch==2.11.0) (2026.7.0)
+#6 0.606 Collecting cuda-toolkit==12.8.1 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 0.674   Downloading cuda_toolkit-12.8.1-py2.py3-none-any.whl (2.3 kB)
+#6 0.851 Collecting cuda-bindings<13,>=12.9.4 (from torch==2.11.0)
+#6 0.906   Downloading cuda_bindings-12.9.7-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.6 kB)
+#6 0.926 Collecting nvidia-cudnn-cu12==9.19.0.56 (from torch==2.11.0)
+#6 0.944   Downloading nvidia_cudnn_cu12-9.19.0.56-py3-none-manylinux_2_27_x86_64.whl (657.9 MB)
+#6 58.49      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 657.9/657.9 MB 11.3 MB/s  0:00:57
+#6 58.77 Collecting nvidia-cusparselt-cu12==0.7.1 (from torch==2.11.0)
+#6 58.90   Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+#6 83.80      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 287.2/287.2 MB 11.5 MB/s  0:00:24
+#6 83.94 Collecting nvidia-nccl-cu12==2.28.9 (from torch==2.11.0)
+#6 83.99   Downloading nvidia_nccl_cu12-2.28.9-py3-none-manylinux_2_18_x86_64.whl (296.8 MB)
+#6 109.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 296.8/296.8 MB 11.5 MB/s  0:00:25
+#6 109.9 Collecting nvidia-nvshmem-cu12==3.4.5 (from torch==2.11.0)
+#6 109.9   Downloading nvidia_nvshmem_cu12-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (139.1 MB)
+#6 122.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.1/139.1 MB 11.5 MB/s  0:00:12
+#6 122.0 Collecting triton==3.6.0 (from torch==2.11.0)
+#6 122.1   Downloading triton-3.6.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+#6 122.1 Collecting nvidia-nvtx-cu12==12.8.90.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 122.1   Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+#6 122.1 Collecting nvidia-cufft-cu12==11.3.3.83.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 122.1   Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+#6 138.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.1/193.1 MB 11.6 MB/s  0:00:16
+#6 139.0 Collecting nvidia-cusparse-cu12==12.5.8.93.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 139.0   Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (288.2 MB)
+#6 163.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 288.2/288.2 MB 11.5 MB/s  0:00:24
+#6 164.1 Collecting nvidia-cusolver-cu12==11.7.3.90.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 164.1   Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl (267.5 MB)
+#6 187.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 267.5/267.5 MB 11.4 MB/s  0:00:23
+#6 187.6 Collecting nvidia-cufile-cu12==1.13.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 187.6   Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+#6 187.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 11.9 MB/s  0:00:00
+#6 187.8 Collecting nvidia-cuda-nvrtc-cu12==12.8.93.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 187.8   Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+#6 195.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 11.7 MB/s  0:00:07
+#6 195.3 Collecting nvidia-nvjitlink-cu12==12.8.93.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 195.3   Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.3 MB)
+#6 198.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.3/39.3 MB 11.1 MB/s  0:00:03
+#6 198.9 Collecting nvidia-cuda-cupti-cu12==12.8.90.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 199.0   Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+#6 199.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 11.5 MB/s  0:00:00
+#6 199.9 Collecting nvidia-cuda-runtime-cu12==12.8.90.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 199.9   Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+#6 200.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 12.0 MB/s  0:00:00
+#6 200.0 Collecting nvidia-cublas-cu12==12.8.4.1.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 200.1   Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (594.3 MB)
+#6 251.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 594.3/594.3 MB 11.5 MB/s  0:00:51
+#6 252.1 Collecting nvidia-curand-cu12==10.3.9.90.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == "Linux"->torch==2.11.0)
+#6 252.1   Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+#6 257.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 11.7 MB/s  0:00:05
+#6 257.6 Collecting cuda-pathfinder~=1.1 (from cuda-bindings<13,>=12.9.4->torch==2.11.0)
+#6 257.6   Downloading cuda_pathfinder-1.6.0-py3-none-any.whl.metadata (1.9 kB)
+#6 257.6 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/dist-packages (from sympy>=1.13.3->torch==2.11.0) (1.3.0)
+#6 257.6 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/dist-packages (from jinja2->torch==2.11.0) (3.0.3)
+#6 257.6 Downloading torch-2.11.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (820.2 MB)
+#6 328.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.2/820.2 MB 11.5 MB/s  0:01:11
+#6 328.7 Downloading triton-3.6.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (188.1 MB)
+#6 345.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.1/188.1 MB 11.4 MB/s  0:00:16
+#6 345.2 Downloading cuda_bindings-12.9.7-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.7 MB)
+#6 345.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.7/7.7 MB 11.8 MB/s  0:00:00
+#6 345.9 Downloading cuda_pathfinder-1.6.0-py3-none-any.whl (54 kB)
+#6 345.9 Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+#6 346.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 11.9 MB/s  0:00:00
+#6 346.6 Installing collected packages: nvidia-cusparselt-cu12, cuda-toolkit, triton, setuptools, nvidia-nvtx-cu12, nvidia-nvshmem-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, cuda-pathfinder, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, cuda-bindings, nvidia-cusolver-cu12, torch
+#6 346.6   Attempting uninstall: nvidia-cusparselt-cu12
+#6 346.6     Found existing installation: nvidia-cusparselt-cu12 0.6.3
+#6 346.6     Uninstalling nvidia-cusparselt-cu12-0.6.3:
+#6 346.7       Successfully uninstalled nvidia-cusparselt-cu12-0.6.3
+#6 348.0   Attempting uninstall: triton
+#6 348.0     Found existing installation: triton 3.3.1
+#6 348.0     Uninstalling triton-3.3.1:
+#6 348.2       Successfully uninstalled triton-3.3.1
+#6 349.8   Attempting uninstall: setuptools
+#6 349.8     Found existing installation: setuptools 84.0.0
+#6 349.9     Uninstalling setuptools-84.0.0:
+#6 350.0       Successfully uninstalled setuptools-84.0.0
+#6 350.3   Attempting uninstall: nvidia-nvtx-cu12
+#6 350.3     Found existing installation: nvidia-nvtx-cu12 12.8.55
+#6 350.3     Uninstalling nvidia-nvtx-cu12-12.8.55:
+#6 350.3       Successfully uninstalled nvidia-nvtx-cu12-12.8.55
+#6 351.1   Attempting uninstall: nvidia-nvjitlink-cu12
+#6 351.1     Found existing installation: nvidia-nvjitlink-cu12 12.8.61
+#6 351.1     Uninstalling nvidia-nvjitlink-cu12-12.8.61:
+#6 351.1       Successfully uninstalled nvidia-nvjitlink-cu12-12.8.61
+#6 351.4   Attempting uninstall: nvidia-nccl-cu12
+#6 351.4     Found existing installation: nvidia-nccl-cu12 2.26.2
+#6 351.4     Uninstalling nvidia-nccl-cu12-2.26.2:
+#6 351.5       Successfully uninstalled nvidia-nccl-cu12-2.26.2
+#6 353.2   Attempting uninstall: nvidia-curand-cu12
+#6 353.2     Found existing installation: nvidia-curand-cu12 10.3.9.55
+#6 353.2     Uninstalling nvidia-curand-cu12-10.3.9.55:
+#6 353.2       Successfully uninstalled nvidia-curand-cu12-10.3.9.55
+#6 353.5   Attempting uninstall: nvidia-cufile-cu12
+#6 353.5     Found existing installation: nvidia-cufile-cu12 1.13.0.11
+#6 353.5     Uninstalling nvidia-cufile-cu12-1.13.0.11:
+#6 353.5       Successfully uninstalled nvidia-cufile-cu12-1.13.0.11
+#6 353.5   Attempting uninstall: nvidia-cuda-runtime-cu12
+#6 353.5     Found existing installation: nvidia-cuda-runtime-cu12 12.8.57
+#6 353.5     Uninstalling nvidia-cuda-runtime-cu12-12.8.57:
+#6 353.5       Successfully uninstalled nvidia-cuda-runtime-cu12-12.8.57
+#6 353.5   Attempting uninstall: nvidia-cuda-nvrtc-cu12
+#6 353.5     Found existing installation: nvidia-cuda-nvrtc-cu12 12.8.61
+#6 353.5     Uninstalling nvidia-cuda-nvrtc-cu12-12.8.61:
+#6 353.7       Successfully uninstalled nvidia-cuda-nvrtc-cu12-12.8.61
+#6 354.3   Attempting uninstall: nvidia-cuda-cupti-cu12
+#6 354.3     Found existing installation: nvidia-cuda-cupti-cu12 12.8.57
+#6 354.3     Uninstalling nvidia-cuda-cupti-cu12-12.8.57:
+#6 354.3       Successfully uninstalled nvidia-cuda-cupti-cu12-12.8.57
+#6 354.4   Attempting uninstall: nvidia-cublas-cu12
+#6 354.4     Found existing installation: nvidia-cublas-cu12 12.8.3.14
+#6 354.4     Uninstalling nvidia-cublas-cu12-12.8.3.14:
+#6 354.9       Successfully uninstalled nvidia-cublas-cu12-12.8.3.14
+#6 357.3   Attempting uninstall: nvidia-cusparse-cu12
+#6 357.3     Found existing installation: nvidia-cusparse-cu12 12.5.7.53
+#6 357.3     Uninstalling nvidia-cusparse-cu12-12.5.7.53:
+#6 357.4       Successfully uninstalled nvidia-cusparse-cu12-12.5.7.53
+#6 359.1   Attempting uninstall: nvidia-cufft-cu12
+#6 359.1     Found existing installation: nvidia-cufft-cu12 11.3.3.41
+#6 359.1     Uninstalling nvidia-cufft-cu12-11.3.3.41:
+#6 359.2       Successfully uninstalled nvidia-cufft-cu12-11.3.3.41
+#6 360.1   Attempting uninstall: nvidia-cudnn-cu12
+#6 360.1     Found existing installation: nvidia-cudnn-cu12 9.7.1.26
+#6 360.1     Uninstalling nvidia-cudnn-cu12-9.7.1.26:
+#6 360.7       Successfully uninstalled nvidia-cudnn-cu12-9.7.1.26
+#6 364.5   Attempting uninstall: cuda-bindings
+#6 364.5     Found existing installation: cuda-bindings 12.8.0
+#6 364.5     Uninstalling cuda-bindings-12.8.0:
+#6 364.6       Successfully uninstalled cuda-bindings-12.8.0
+#6 364.7   Attempting uninstall: nvidia-cusolver-cu12
+#6 364.7     Found existing installation: nvidia-cusolver-cu12 11.7.2.55
+#6 364.7     Uninstalling nvidia-cusolver-cu12-11.7.2.55:
+#6 364.8       Successfully uninstalled nvidia-cusolver-cu12-11.7.2.55
+#6 366.4   Attempting uninstall: torch
+#6 366.4     Found existing installation: torch 2.7.1+cu128
+#6 366.5     Uninstalling torch-2.7.1+cu128:
+#6 368.2       Successfully uninstalled torch-2.7.1+cu128
+#6 376.3 
+#6 376.3 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+#6 376.3 cuda-python 12.8.0 requires cuda-bindings~=12.8.0, but you have cuda-bindings 12.9.7 which is incompatible.
+#6 376.3 torchvision 0.22.1+cu128 requires torch==2.7.1, but you have torch 2.11.0+cu128 which is incompatible.
+#6 376.3 Successfully installed cuda-bindings-12.9.7 cuda-pathfinder-1.6.0 cuda-toolkit-12.8.1 nvidia-cublas-cu12-12.8.4.1 nvidia-cuda-cupti-cu12-12.8.90 nvidia-cuda-nvrtc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90 nvidia-cudnn-cu12-9.19.0.56 nvidia-cufft-cu12-11.3.3.83 nvidia-cufile-cu12-1.13.1.3 nvidia-curand-cu12-10.3.9.90 nvidia-cusolver-cu12-11.7.3.90 nvidia-cusparse-cu12-12.5.8.93 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.28.9 nvidia-nvjitlink-cu12-12.8.93 nvidia-nvshmem-cu12-3.4.5 nvidia-nvtx-cu12-12.8.90 setuptools-78.1.0 torch-2.11.0+cu128 triton-3.6.0
+#6 376.3 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#6 DONE 376.7s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 102.6s done
+#7 exporting manifest sha256:c8b359109f1f8d469e8d5977b385fdb419c84d6f4d8764d2bab6bd0fcf8863bb done
+#7 exporting config sha256:828cc369f32880e10ac34ed5e28ac654ced4c657af9a9bfb73e94312a5284840 done
+#7 exporting attestation manifest sha256:48d40ab02d738ecf8db57a709d476ff7d246ca21ce27a7acfa1092f17e63a98c 0.0s done
+#7 exporting manifest list sha256:72f378a9aa2b5b5b0e2f695634e3a95ae42b2393a4bf898a432d9bc7085f1771 done
+#7 naming to docker.io/library/bmq:cutlass49 done
+#7 unpacking to docker.io/library/bmq:cutlass49
+#7 unpacking to docker.io/library/bmq:cutlass49 16.4s done
+#7 DONE 119.1s

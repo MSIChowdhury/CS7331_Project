@@ -1825,6 +1825,57 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-12-03 A2 RESULTS (CUTLASS 4.9 FP4 conv baseline).** run_a2.sh, clock locked 2715 MHz, desktop present (Xorg
+  2.25 GB etc. logged). The first attempt failed on an import path (CuTeDSL dirs not on PYTHONPATH); fixed and both steps rerun
+  (try1 kept). All 20 unique layers passed the upstream reference check. Copy bandwidth 798 GB/s. a2_results.json.
+  Chain ms (ours packed FP4 / CUTLASS conv + packing bandwidth estimate / CUTLASS conv alone / TRT INT8), chain totals:
+  PP-KITTI 0.615 / 0.452 / 0.270 / 0.370; SECOND 0.851 / 0.437 / 0.251 / 0.446; PP-nuS 0.729 / 0.517 / 0.295 / 0.426;
+  DSVT 2.721 / 1.492 / 0.801 / 1.545.
+  - **P1 FAILS** on 8 of 10 chains: ours wins only the two 64-channel block-0 chains (PP-KITTI 0.221 vs 0.247, PP-nuS
+    0.271 vs 0.290).
+  - **P2 HOLDS**: the CUTLASS conv alone is 1.6 to 3.4x faster than our chain on every chain. Its main loop is much
+    faster than ours (up to about 360 TFLOP/s on 256-channel layers).
+  - The packing "lower bound" is not strict: our own packers measured faster on some chains (hot L2). Supplement
+    (a2_pack.py, not registered; our quantize_nchw, then quantize_rows on FP32 rows, pessimistic for CUTLASS's FP16
+    output): CUTLASS + measured packing = 0.488 / 0.501 / 0.594 / 1.761 ms. Ours ties PP-KITTI block 0 (0.221 vs 0.223),
+    wins PP-nuS block 0 (0.271 vs 0.308) and loses the other 8.
+  - **Consequences.**
+    - Our kernel is not the best FP4 convolution; per the registration, CUTLASS becomes the FP4 reference.
+    - TRT INT8 still beats CUTLASS FP4 + packing on every configuration's chain total.
+    - The CUTLASS conv alone beats TRT INT8 on every configuration (0.270 vs 0.370 and so on). So an FP4 conv with
+      CUTLASS's main loop that wrote packed FP4 in its epilogue (our quantize-on-store) would be the fastest backbone.
+      That is a prediction, not a measurement. The data-movement thesis stands (packing is 37 to 55% of CUTLASS+pack),
+      but "INT8 stays ahead" now depends on the epilogue.
+
+- **2026-12-03 A5 PRE-REGISTERED (kernel characterization), before any profile.** Nsight Compute (`--set full`,
+  `--page raw`) on one call of every eligible chain (the Y1b chains, real first-sweep-frame inputs, 10 warmups first) for
+  trt_fp16, trt_int8, packed_int8 and packed_fp4 (a5-kernel/a5_chain.py; a spin kernel marks each chain's start), and on
+  the A2 CUTLASS conv per layer. Reported per chain: time, DRAM bytes, DRAM and SM throughput and tensor-pipe activity
+  as % of peak, achieved and theoretical occupancy, registers per thread, shared memory per block, waves per SM, top
+  warp stall reasons. Analytic FLOPs from the shapes give achieved TFLOP/s and arithmetic intensity (roofline numbers;
+  a roofline *figure* waits for approval, FIGURES.md).
+  **Prediction (P1):** on every chain, our packed FP4 conv kernels, duration-weighted, keep the tensor pipe below 25% of
+  peak and DRAM below 50% of peak, i.e. they sit under both roofs, and the cause shows as occupancy or stall reasons, not
+  as a saturated resource. Not headless (desktop present); the counters are replay-based, so this matters little.
+
+- **2026-12-03 A2 PRE-REGISTERED (CUTLASS 4.9 FP4 convolution baseline; Sameer: "Do the next steps").** Before any
+  CUTLASS timing. Image `bmq:cutlass49` (experiments/phase_b/2026-12-03-iiswc/a2-cutlass/Dockerfile): bmq:sparse-int8 +
+  nvidia-cutlass-dsl 4.9.0 + the v4.9.0 CuTe DSL examples + PyTorch 2.11 (the example's FP4 storage type and DLPack export
+  need it; this image runs only the baseline). Kernel: upstream `blackwell_geforce/kernel/conv/dense_blockscaled_implicit_gemm_fprop.py`
+  (NVFP4 A/B, E4M3 scales per 16, FP32 accumulate, fused bias + ReLU, FP16 output; it cannot emit FP4, so a CUTLASS
+  chain needs a packing pass between layers). Smoke test passed its reference check on 1x64x62x54, 3x3.
+  **Protocol:** every layer of every eligible backbone_2d chain (the Y1b chains, all 4 configs) at its real shape, batch 1;
+  per layer the fastest of the tile shapes that can_implement accepts among (128,64,128), (128,128,128), (128,256,128)
+  (tuned, so the baseline is not handicapped); upstream benchmark (CUDA graphs, 10 warmups, 100 iterations, mean), one
+  reference check per layer at the chosen tile. Packing cost is a *lower bound*: bytes moved (read the FP16 output, or the
+  FP32 block input for layer 1 as our kernel does; write FP4 + E4M3 scales) at the copy bandwidth measured in the same
+  session. Same session, clock locked at 2715 MHz: y1_bench.py --seed 7331 reruns our packed FP4 chains. Not headless
+  (rustdesk present); the A4 headless block repeats it.
+  **Predictions:** (P1) on every chain of all 4 configs our chain-persistent packed FP4 is faster than CUTLASS conv sum
+  + packing lower bound. (P2) on at least one chain the CUTLASS conv sum alone (no packing) is faster than our chain, i.e.
+  our advantage comes from not packing between layers, not from a faster MMA loop. If P1 fails, the paper reports it and
+  uses CUTLASS as the FP4 reference.
+
 - **2026-12-03 B1 RESULTS (full KITTI training split).** All 30 steps exited 0 (run_b1.log); scoring in
   experiments/phase_b/2026-12-03-iiswc/b1_analysis.py -> b1_results.json. Car AP_R11 moderate, full validation:
   - FP4 4-seed mean (full split vs 250-frame): PP KITTI 76.60 +- 0.15 vs 76.50 (+0.11); SECOND 72.81 +- 0.08 vs 72.79
