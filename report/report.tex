@@ -78,10 +78,13 @@ slower than the best fixed setting, also with accuracy-aware rewards and point b
 not depend on the precision, so a controller trained at FP16 works at FP4.
 \end{enumerate}
 Every hypothesis was committed to the project repository before its measurement, and we report the predictions that
-failed.
+failed. The lesson for practitioners is to remove data movement first and lower the bit width second: in our
+measurements, the integration around the convolutions was worth more than halving the bits inside them.
 
 \section{Background}\label{sec:background}
-\textbf{LiDAR detection pipelines.} The encoder turns groups of points into features on a grid. PointPillars~\cite{pointpillars} runs a dense 2D convolutional neural network (CNN) backbone,
+\textbf{LiDAR detection pipelines.} Preprocessing groups the points into pillars or voxels, the encoder turns each
+group into a feature vector on a grid, the backbone extracts features from that grid, and the head predicts boxes that
+NMS filters. PointPillars~\cite{pointpillars} runs a dense 2D convolutional neural network (CNN) backbone,
 SECOND~\cite{second} a sparse 3D CNN followed by a 2D CNN, and DSVT~\cite{dsvt} a sparse voxel transformer followed by
 a 2D CNN.
 
@@ -522,15 +525,17 @@ every latency in advance, gains only 0.006 to 0.089\,ms over the fixed CPU NMS a
 because NMS never exceeds 9.6\% of the frame. Both learners are slower than the fixed policy, binned TQL by 0.062 to
 0.116\,ms and kernel TQL by 0.350 to 0.376\,ms, of which 0.042 and 0.296\,ms are their own decision and update time.
 They are 1.10 to 4.25 points more accurate, because they sometimes choose threshold 0.3, which the reward does not
-count. Three registered ablations of kernel TQL (no discounting, uniform weights, no stage features) were also
-slower, by 0.196 to 0.415\,ms. No policy caused a safety violation, an accuracy violation or a deadline miss in 25 seed and precision runs,
+count. The three registered ablations of kernel TQL, without discounting ($\gamma=0$), with uniform instead of distance
+weights, and without the stage-timing and bottleneck features, were also slower than the fixed policy, by 0.196 to
+0.415\,ms. No policy caused a safety violation, an accuracy violation or a deadline miss in 25 seed and precision runs,
 also with fused FP4 traces and when transferred without retraining to the other three configurations, including the
 transfer from CNNs to the DSVT transformer.
 % Sources: results/tables/{autotuner_effectiveness_table,qlearning_robustness_table}.tex; experiments/phase_c/2026-11-21-f3-controller-evaluation/; 2026-11-19-transfer/; 2026-11-21-f3-transfer/.
 
 \textbf{Kernel TQL is robust, but the gaps are below its resolution.} Its validation latency varied by 0.075\,ms
 over 27 hyperparameter settings, and its estimates stabilized after 3,190 updates (binned TQL: 11,745), but a 0.1\,ms
-difference is about one Q-value unit, against a standard deviation of 3.9 between equal actions. Across 11
+difference is about one Q-value unit, against a standard deviation of 3.9 between equal actions. Even with noise-free latencies, kernel TQL kept the best
+setting on only 52\% of FP4 frames. Across 11
 configuration and precision cells, the oracle bounds the gain of any controller of these settings at 1.33\% of a
 frame, always below the NMS share, and remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.10\%, so these
 bounds are upper limits. Part~I explains why: these settings act on small stages.
@@ -538,10 +543,11 @@ bounds are upper limits. Part~I explains why: these settings act on small stages
 
 \textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} (i) Cheaper decisions (0.181 instead of 0.304\,ms for
 kernel TQL, 0.005\,ms from a frozen grid) still leave the chosen settings 0.041 to 0.064\,ms per frame slower. (ii) Rewarding true positives ($\lambda\le1$\,ms each) leaves at most 0.10\,ms of oracle headroom
-and makes threshold 0.3 the best fixed setting (+3.0 to 8.2 mAP); no learner beats it. (iii) A per-frame point budget (a random 75, 50 or 25\% of the points) acts on every stage: half the points saves 22\% of an FP16 frame but costs 14.8 mAP. At $\lambda$ of 5 and
+and makes threshold 0.3 the best fixed setting (+3.0 to 8.2 mAP); no learner beats it. (iii) A per-frame point budget (a random 75, 50 or 25\% of the points) acts on every stage: half the points saves 22\% of an FP16 frame (1.5\,ms) but costs 14.8 mAP (66.9 to 52.1), and FP4 behaves alike. At $\lambda$ of 5 and
 10 (exploratory), where 75\% or all points are the best fixed budget, the oracle gains 1.5 to 2.4\,ms, yet at every
-$\lambda$ and precision both learners lose 0.05 to 1.6\,ms to the best fixed budget and lie on or below the line
-between fixed budgets. The oracle knows which frames hold objects; the point count does not. 
+$\lambda$ and precision both learners lose 0.05 to 1.6\,ms to the best fixed budget and lie on or below the line between fixed budgets: at FP16, kernel TQL reaches 59.6 mAP at 5.84\,ms, against 60.5
+on that line. The oracle knows which frames hold objects; the point count does not. Under GPU contention from a second process,
+frames ran 4 to 5 times slower, yet CPU NMS at threshold 0.5 stayed best and the oracle headroom stayed below 0.53\%. 
 
 \textbf{Precision does not change what to control.} The best per-frame NMS setting at BF16, FP8 and FP4 matches
 FP16's on 73 to 80\% of the 500 test frames, close to the 78\% at which two FP16 measurements agree,
@@ -572,14 +578,27 @@ and our INT8 twin is not tuned for INT8.
 \item \emph{Model development.} The width crossover was found after the first sweep, then tested on held-out synthetic
 shapes, and the model needed one registered repair.
 \item \emph{Control evaluation.} The controllers replay measured traces rather than running in a live real-time
-loop. Fine-tuning used only the 250 KITTI training frames on our disk.
+loop, and two measurements of the same frames agreed on the best setting for only 78\% of frames, so per-frame
+differences below about 0.1\,ms are noise. Fine-tuning used only the 250 KITTI training frames on our disk.
 \item \emph{Shared GPU.} A remote-desktop process (about 0.5\,GB) shared the GPU during the controlled INT8 campaign
-(Figure~\ref{fig:f10}), whose repeated runs differed by at most 0.015\,ms per chain.
+(Figure~\ref{fig:f10}), whose repeated runs differed by at most 0.015\,ms per chain, and during the point-budget and
+repeat-measurement traces of Section~\ref{sec:control}.
 \end{enumerate}
 
+\section{Reproducibility}\label{sec:repro}
+Every experiment ran in Docker, on the GPU in an image with the packed kernels and TensorRT and on the CPU in a second
+image, both built from the repository's Dockerfile. Each hypothesis and its decision rule is a dated entry in the
+repository's decisions log, written before the measurement it governs, and the log keeps the predictions that failed
+and every deviation. An artifact index maps each figure, table and claim to its raw data and scoring script, and the
+\LaTeX{} source names the file behind each number. The fine-tuned FP4 weights are included with their SHA-256 hashes;
+the datasets and published checkpoints are not.
+% Sources: ARTIFACT.md; STATUS.md (Decisions Log); Dockerfile; README.md.
+
 \section{Conclusion}\label{sec:conclusion}
-For RQ1, backbone quantization does not move the bottleneck: frame speedups follow Amdahl's law to within 1.02\%. For RQ2, data movement, not bit width, limits the
-speedup: FP4 stayed slower until a packed NVFP4 convolution removed its packing, and fine-tuned INT8 TensorRT stayed faster and more accurate. For RQ3, control after the backbone cannot make up the difference: NMS control can gain at most
+We asked whether backbone quantization speeds up LiDAR 3D detection on a Blackwell GPU. For RQ1, it does not move
+the bottleneck: frame speedups follow Amdahl's law to within 1.02\%. For RQ2, data movement, not bit width, limits the
+speedup: FP4 stayed slower until a packed NVFP4 convolution removed its packing, most of the remaining gain came from
+the code around the convolutions, and fine-tuned INT8 TensorRT stayed faster and more accurate. For RQ3, control after the backbone cannot make up the difference: NMS control can gain at most
 1.33\% of a frame, and learned point budgets did not beat fixed ones;
 what a controller should do does not depend on the precision. On these pipelines, data movement, not bit width,
 decides where the time goes.

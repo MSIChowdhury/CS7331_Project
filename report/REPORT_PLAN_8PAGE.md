@@ -131,3 +131,8 @@ Top papers end their evaluation with actionable lessons. Three, each one sentenc
 - Simulated peer review.
 - Fix.
 - Commit.
+
+## Update 2026-12-03: limit raised to 10 pages plus references
+
+Text cut only for space was restored, and a Reproducibility section was added. The body ends on page 9. The remaining
+page is reserved for a teaser figure (needs approval) and fixes from the simulated review.
