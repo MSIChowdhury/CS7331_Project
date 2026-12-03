@@ -354,9 +354,7 @@ the unfused detections bit for bit. Matched FP16 paid for the same generic copie
 which alone made its backbone 30 to 48\% faster. Fused FP4 then ran the backbone 1.09 to 1.22$\times$ faster than fused
 matched FP16, but still lost to production FP16 on every configuration, because preparing its operands took 0.99 to
 5.96\,ms per frame, at least the whole remaining gap. Removing that cost requires a convolution that reads packed
-operands directly. No such FP4 convolution existed for this GPU in our stack: TensorRT
-10.9 runs FP4 convolutions with FP16 kernels, and CUTLASS~\cite{cutlass} 3.9.2 offers implicit-GEMM convolutions only
-for other architectures and without block-scaled FP4 operands.
+operands directly. No such FP4 convolution existed for this GPU in our pinned stack: TensorRT 10.9 runs FP4 convolutions with FP16 kernels, and CUTLASS~\cite{cutlass} 3.9.2 offers implicit-GEMM convolutions only for other architectures and without block-scaled FP4 operands. CUTLASS 4.8 later added one as a Python example, and we compare with it in Section~\ref{sec:eval}.
 % Sources: experiments/phase_b/2026-11-19-fused-e2e*/; 2026-11-21-production-gap/README.md.
 
 \begin{figure*}[t]
@@ -509,6 +507,20 @@ twin ports the FP4 tile design and is not tuned for INT8, and no TensorRT FP4 co
 compare with, so the test does not show that an equally mature FP4 kernel would beat TensorRT INT8.
 % Sources: experiments/phase_b/2026-12-02-controlled/{y1b-run*/,y1c-s*/,accuracy-int8_packed/,score_y.json Y1b Y1c Y1d}.
 
+\textbf{A mature FP4 convolution beats ours, but packing still costs it the lead.} We timed the block-scaled FP4
+convolution of CUTLASS 4.9 on every layer of the same chains, with the fastest of three tile shapes per layer and bias
+and ReLU fused, after each layer passed its reference check. Its convolutions alone took 0.27, 0.25, 0.30 and 0.80\,ms
+over the chains of the four configurations, 2.3 to 3.4 times less than ours and less than TensorRT INT8 (0.37, 0.45,
+0.43 and 1.55\,ms). It writes FP16, however, so its chains need a packing pass between layers. With our packing
+kernels they took 0.49, 0.50, 0.59 and 1.76\,ms: faster than ours on 8 of 10 chains, but slower than TensorRT INT8 on
+every configuration. Nsight Compute shows why its main loop is faster. Ours keeps the FP4 tensor pipe 12 to 23\% busy
+and DRAM at most 15\% busy, and its warps wait on fixed-latency dependencies and on the shared-memory queue that feeds
+the tensor cores. CUTLASS keeps the tensor pipe 25 to 69\% busy with a warp-specialized pipeline of asynchronous
+copies, and TensorRT INT8 41 to 86\%. Thus our kernel is not the fastest FP4 convolution, and INT8 keeps its lead
+because of the packing pass. A convolution with the CUTLASS main loop that packed its output in the epilogue, as ours
+does, would beat TensorRT INT8 on these chains if that epilogue stays as cheap as ours, which we did not test.
+% Sources: experiments/phase_b/2026-12-03-iiswc/{a2-cutlass/a2_results.json,a2-cutlass/pack.json,a5-kernel/a5_results.json}.
+
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{../results/figures/kernel_categories.pdf}
 \caption{GPU kernel time per frame by kernel category (torch profiler, 20 calls per frame, mean of 3 clock-locked
@@ -587,7 +599,7 @@ took 6.76\,ms and the ranking was unchanged. Every policy met the 100\,ms deadli
 \textbf{There is almost nothing to recover.} Table~\ref{tab:t3} gives the results on PointPillars/KITTI. The hindsight oracle, which knows
 every latency in advance, gains only 0.006 to 0.089\,ms over the fixed CPU NMS at threshold 0.5. The rule never acts, because of this small NMS share. Both learners are slower than the fixed policy, binned TQL by 0.062 to
 0.116\,ms and kernel TQL by 0.350 to 0.376\,ms, of which 0.042 and 0.296\,ms are their own decision and update time.
-Kernel TQL's choices alone cost less than 0.08\,ms; the rest is its decision time. Both learners are 1.10 to 1.87 points
+ Both learners are 1.10 to 1.87 points
 more accurate outside INT8, because they sometimes choose threshold 0.3, which the reward does not count. The three registered ablations of kernel TQL, without discounting ($\gamma=0$), with uniform instead of distance
 weights, and without the stage-timing and bottleneck features, were also slower than the fixed policy, by 0.196 to
 0.415\,ms. No policy caused a safety violation, an accuracy violation or a deadline miss in 25 seed and precision runs,
@@ -599,35 +611,27 @@ transfer from CNNs to the DSVT transformer.
 configuration and precision cells, the oracle bounds the gain of any controller of these settings at 1.33\% of a frame
 (95\% upper limit 1.67\%; measured before its claim was registered), always below the NMS share. This bound is inflated
 by measurement noise: remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.10\%, and per-frame choices made on one
-measurement were 0.04\% slower than the fixed setting on the other. Part~I explains why the bound is small: these
-settings act on small stages.
+measurement were 0.04\% slower than the fixed setting on the other.
 
 \textbf{Kernel TQL is robust, but the gaps are below its resolution.} Its validation latency varied by 0.075\,ms over 27
-hyperparameter settings, and its estimates stabilized after 3,190 updates (binned TQL: 11,745). However, a 0.1\,ms
-difference is about one Q-value unit, against a standard deviation of 3.9 between equal actions. Even with noise-free
-latencies, kernel TQL kept the best setting on only 52\% of FP4 frames.
+hyperparameter settings, yet a 0.1\,ms difference is about one Q-value unit, against a standard deviation of 3.9
+between equal actions.
 % Sources: experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md; 2026-11-22-headroom-bound/{bound.txt,README.md}.
 
-\textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} We tested three changes that could
-have helped the learners. (i) Cheaper decisions (0.181 instead of 0.304\,ms for
-kernel TQL, 0.005\,ms from a frozen grid) still leave the chosen settings 0.041 to 0.064\,ms per frame slower. (ii) Rewarding true positives ($\lambda\le1$\,ms each) leaves at most 0.10\,ms of oracle headroom
-and makes threshold 0.3 the best fixed setting (+3.0 to 4.6 mAP outside INT8); no learner beats it. (iii) A per-frame point budget (a random 75, 50 or 25\% of the points) acts on every stage: half the points saves 22\% of an FP16 frame (1.5\,ms) but costs 14.8 mAP (66.9 to 52.1), and FP4 behaves alike. At $\lambda$ of 5 and
-10 (exploratory), where 75\% or all points are the best fixed budget, the oracle gains 1.5 to 2.4\,ms, yet at every
-$\lambda$ and precision both learners lose 0.05 to 1.6\,ms to the best fixed budget and lie on or below the line between fixed budgets: at FP16, kernel TQL reaches 59.6 mAP at 5.84\,ms, against 60.5
-on that line. The oracle knows which frames hold objects, but the point count does not. Lastly, under GPU contention from a
-second process,
-frames ran 4 to 5 times slower, yet CPU NMS at threshold 0.5 stayed best and the oracle headroom stayed below 0.53\%. 
+\textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} (i) Cheaper decisions (0.005\,ms
+from a frozen grid) still leave the chosen settings 0.041 to 0.064\,ms per frame slower. (ii) Rewarding true positives
+leaves at most 0.10\,ms of oracle headroom, and no learner beats the best fixed threshold. (iii) A per-frame point
+budget acts on every stage: half the points saves 22\% of an FP16 frame (1.5\,ms) but costs 14.8 mAP. Where 75\% or all
+points are the best fixed budget (exploratory $\lambda$ of 5 and 10), the oracle gains 1.5 to 2.4\,ms, yet both learners
+lose 0.05 to 1.6\,ms to it, because the oracle knows which frames hold objects and the point count does not. Under GPU
+contention from a second process, frames ran 4 to 5 times slower, yet CPU NMS at threshold 0.5 stayed best and the
+oracle headroom stayed below 0.53\%. 
 
-\textbf{Precision does not change what to control, because there is little to control.} Since the precision is set
-from outside, a controller should ideally be trained once and reused at every precision. On the 500 test frames, the
-best per-frame NMS setting at BF16, FP8 and FP4 matches FP16's on 73 to 80\% of frames (57 to 61\% by chance), and
-INT8, the collapsed model, matches at chance. On a 100-frame subset, two FP16 measurements agree on 78\%, BF16 and FP4
-on 75 to 76\%, and FP8 on 67\%, missing our registered margin of 5 points. FP16 and FP4 also agree above chance on
-SECOND and PointPillars/nuScenes, but not on DSVT. Because the NMS headroom is near measurement noise, this mainly shows
-that there is nothing precision-specific to learn: NMS controllers trained only at FP16 lost no time at FP4 on all four
-configurations. The point budget, which has real headroom, is the counterexample. Its reward depends on accuracy, which
-differs by precision, and binned TQL trained only at FP16 lost 1.14\,ms at FP4 for $\lambda=1$ against training on all
-precisions (and gained 0.93\,ms for $\lambda=10$). Kernel TQL varied too much across seeds to decide. Thus the
+\textbf{Precision does not change what to control, because there is little to control.} The best per-frame NMS
+setting at BF16 and FP4 matches FP16's on 75 to 80\% of test frames, about as often as two FP16 measurements agree
+(78\%), while FP8 (67\%) missed our registered margin. NMS controllers trained only at FP16 lost no time at FP4 on all
+four configurations. The point budget is the counterexample: its reward depends on accuracy, which differs by
+precision, and binned TQL trained only at FP16 lost 1.14\,ms at FP4 for $\lambda=1$. Thus the
 answer to RQ3 is no for the knobs we tested: they act on small stages, and the one knob with real headroom, the point
 budget, could not be learned from point-count state.
 % Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-03-point-budget/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
@@ -639,11 +643,10 @@ The three research questions give four lessons for deploying low-bit LiDAR detec
 FP4's gain over production FP16.
 \item \emph{Compare layer widths with the crossover before porting to FP4.} With a separate packing pass, FP4 pays off
 on the RTX~5080 only above 265 to 859 output channels, fewer for deeper reductions, while the layers of these four
-detectors have 16 to 256. Removing the packing pass is necessary but not sufficient: our packed convolution still lost to
-TensorRT INT8.
+detectors have 16 to 256. Removing the packing pass is necessary but not sufficient: our packed convolution still lost to TensorRT INT8, and so did the faster CUTLASS FP4 convolution once packing was added between its layers.
 \item \emph{Bound a controller, and check the bound against a repeat measurement, before building one.} The oracle left
 at most 1.33\% of a frame for NMS control, and its per-frame choices lost to the fixed setting on a second measurement.
-The point budget had 1.5 to 2.4\,ms of oracle headroom that point-count state could not reach.
+
 \item \emph{Measure slack and co-tenancy before tuning precision.} A second process on the GPU slowed frames 4 to 5
 times, far more than any change of precision.
 \end{enumerate}
@@ -657,8 +660,7 @@ throughput~\cite{rtxblackwell}, the width model predicts crossovers of 279 to 56
 Blackwell (sm\_100) and embedded Blackwell, with lower memory bandwidth, power modes and Arm CPUs that could change the
 NMS placement, are untested, and the four detectors do not cover wider backbones.
 \item \emph{Kernel coverage.} The packed convolution covers only dense 3$\times$3 chains whose channels are multiples
-of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. We did not build a packed FP8 kernel,
-and our INT8 twin is not tuned for INT8.
+of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. Its main loop is 2.3 to 3.4 times slower than that of CUTLASS 4.9. We did not build a packed FP8 kernel, and our INT8 twin is not tuned for INT8.
 \item \emph{Model development.} The width crossover was found after the first sweep, then tested on held-out synthetic
 shapes, and the model needed one registered repair. Fine-tuning used 1000 training frames and one seed for INT8, and the PointPillars/KITTI INT8 result moved by 0.25 points when the frame pool grew from 250 to 3,712 frames.
 \item \emph{Control evaluation.} Only NMS placement and threshold and per-frame point budgets with point-count state were
@@ -670,7 +672,7 @@ differences below about 0.1\,ms are noise.
 \item \emph{Shared GPU.} A remote-desktop process (about 0.5\,GB), which the in-container monitor cannot see, shared the
 GPU during the controlled INT8 campaign
 (Figure~\ref{fig:f10}), whose repeated runs differed by at most 0.015\,ms per chain, and during the point-budget and
-repeat-measurement traces of Section~\ref{sec:control}.
+repeat-measurement traces of Section~\ref{sec:control}. The desktop session also shared it during the CUTLASS comparison and the kernel profiles.
 \end{enumerate}
 
 \section{Reproducibility}\label{sec:repro}
@@ -685,7 +687,7 @@ the datasets and published checkpoints are not.
 \section{Conclusion}\label{sec:conclusion}
 We asked whether backbone quantization speeds up LiDAR 3D detection on a Blackwell GPU. For RQ1, it does not move
 the bottleneck, because no precision made a backbone fast enough to do so. For RQ2, data movement limits the FP4 speedup: FP4 stayed slower until a packed NVFP4 convolution removed its
-packing, the code around the convolutions then delivered half or more of the gain, and fine-tuned INT8 TensorRT stayed faster and, on cars, at least as accurate. For RQ3, per-frame control of NMS and of a point budget does not make up the difference: NMS control can gain at
+packing, the code around the convolutions then delivered half or more of the gain, and fine-tuned INT8 TensorRT stayed faster and, on cars, at least as accurate, also against a faster CUTLASS FP4 convolution that must pack between layers. For RQ3, per-frame control of NMS and of a point budget does not make up the difference: NMS control can gain at
 most 1.33\% of a frame, much of it noise, and learned point budgets did not beat fixed ones. On these pipelines, the
 code around the convolutions matters as much as their bit width, and it should be optimized first.
 
