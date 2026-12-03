@@ -1825,6 +1825,19 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-12-03 — Y7/Y8 RESULTS (run_y78.sh, all 6 steps exit 0, clock locked at 2715 MHz; score_y.json).** Y7, SECOND mixed (conv_input+conv1 FP16, rest FP4), 3 sessions x 100 frames: fp4_mixed 8.95 ms vs fp4_implicit 8.86, fp16_best 9.07, int8_best 8.65. fp4_mixed - fp4_implicit = +0.088 ms (CI 0.079 to 0.098, all sessions same sign) -> registered "< 0.3 ms slower" HOLDS. Mixed is 0.12 ms faster than fp16_best and 0.30 ms slower than int8_best (both hold). Y8, INT8 energy, 3 sessions x 50 frames: int8_best / production total 0.85, 0.97, 0.97, 0.65 (PP-KITTI, SECOND, PP-nuS, DSVT); int8 / packed FP4 0.96, 0.98, 0.98, 0.90. Descriptive: INT8 leads on energy as on latency. Report: Y7 sentence in Accuracy, Y8 sentence in the Sec 5.3 energy paragraph; 11 pages, body ends p10.
+
+- **2026-12-02 — Y7/Y8 PRE-REGISTERED (Sameer: "Do ALL of them", after the quick review), before any measurement.**
+  **Y7 (SECOND mixed precision):** variant `fp4_mixed` = packed FP4 (fine-tuned seed 7331) with `backbone_3d.conv_input`
+  and `backbone_3d.conv1` taken from the matched FP16 family (the Y3 groups; accuracy already measured in Y3: 78.25).
+  `e2e.py measure --qat --monitor --configs second_kitti --frames 100 --variants fp16_best int8_best fp4_implicit
+  fp4_mixed`, 3 clock-locked sessions (seeds 4101/4202/4303). Descriptive: frame latency of fp4_mixed against
+  fp4_implicit, fp16_best and int8_best, two-level bootstrap as Y1c; "costs/saves" stated only if the CI excludes 0 and
+  all 3 sessions share the sign. Expectation (not a claim): fp4_mixed is slower than fp4_implicit by less than 0.3 ms.
+  **Y8 (INT8 energy):** `energy.py --qat --int8 --frames 50`, 3 clock-locked sessions, all 4 configs; reports
+  int8_best/production and int8_best/fp4_implicit energy ratios with frame-bootstrap CIs per session. Descriptive.
+  Both are smoke-tested on 2 frames first (not scored). Text-only review fixes (items 1-4) are edits, not measurements.
+
 - **2026-12-02 — Y campaign RESULTS (scored by `experiments/phase_b/2026-12-02-controlled/score_y.py` → `score_y.json`).**
   Runner finished 16:44Z, all real steps exit 0. Clocks locked at 2700 MHz median in all 3 Y1c sessions. A remote-desktop
   process (~556 MiB) shared the GPU throughout; the container's NVML did not see it; Y1b run-to-run spread ≤0.015 ms.

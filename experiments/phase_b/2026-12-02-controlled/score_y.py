@@ -119,6 +119,33 @@ def y2():
     return {"kernels": kinds, "energy": energy}
 
 
+def y7():
+    """SECOND mixed precision (fp4_mixed), 3 locked sessions, same rule as Y1c."""
+    loaded = [sx.load(HERE / f"y7-s{n}" / "second_kitti.csv")[0] for n in RUNS]
+    variants = ("fp16_best", "int8_best", "fp4_implicit", "fp4_mixed")
+    out = {"ms": {v: float(np.mean([f(v).mean() for f in loaded])) for v in variants}}
+    for b in ("fp4_implicit", "fp16_best", "int8_best"):
+        diffs = [f("fp4_mixed") - f(b) for f in loaded]
+        by_s = [float(x.mean()) for x in diffs]
+        ci = sx.three_level([diffs])
+        out[f"fp4_mixed_minus_{b}"] = {"ms": float(np.mean(by_s)), "ci95": ci, "by_session": by_s,
+                                       "holds": (ci[0] > 0 or ci[1] < 0) and len({np.sign(x) for x in by_s}) == 1}
+    return out
+
+
+def y8():
+    out = {}
+    for n in RUNS:
+        sm = json.loads((HERE / f"y8-s{n}" / "summary.json").read_text())
+        for c in CONFIGS:
+            for k in ("int8_over_production_total", "int8_over_implicit_total", "implicit_over_production_total"):
+                out.setdefault(c, {}).setdefault(k, []).append(sm[c][k])
+    for c in CONFIGS:
+        for k in list(out[c]):
+            out[c][k + "_mean"] = float(np.mean([x[0] for x in out[c][k]]))
+    return out
+
+
 def y5():
     sel = json.loads((HERE / "y5_select.json").read_text())
     final = {r["config"]: r["accuracy"] for r in json.loads(Path("results/csvs/final_results.json").read_text())}
@@ -138,7 +165,7 @@ def y5():
 
 
 if __name__ == "__main__":
-    score = {"Y1b": y1b(), "Y1c": y1c(), **y1d_y3(), "Y2": y2(), "Y5": y5(),
+    score = {"Y7": y7(), "Y8": y8(), "Y1b": y1b(), "Y1c": y1c(), **y1d_y3(), "Y2": y2(), "Y5": y5(),
              "Y4": json.loads((HERE / "y4_prediction.json").read_text())["predicted_breakeven_n"]}
     (HERE / "score_y.json").write_text(json.dumps(score, indent=1) + "\n")
     print(json.dumps({k: v for k, v in score.items() if k != "Y2"}, indent=1)[:9000])

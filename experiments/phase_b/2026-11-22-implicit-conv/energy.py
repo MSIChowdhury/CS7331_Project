@@ -30,6 +30,7 @@ def main():
     p.add_argument("--frames", type=int, default=50); p.add_argument("--output", type=Path, required=True)
     p.add_argument("--configs", nargs="+", default=list(fe.CONFIGS))
     p.add_argument("--qat", action="store_true", help="fine-tuned A7 weights instead of A5 biases (same kernels)")
+    p.add_argument("--int8", action="store_true", help="Y8 (2026-12-02): add best INT8 (TensorRT INT8 chains, X2b)")
     args = p.parse_args()
     os.sched_setaffinity(0, {2}); torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
@@ -39,9 +40,17 @@ def main():
         for config in args.configs:
             spec, entry, root, fp4, frames = fe.setup(config)
             production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
+            best = None
+            if args.int8:
+                best = e2e.best_harness(spec, entry, root); best._bmq_config = config
+            names = ("production_fp16", "fp4_implicit") + (("int8_best",) if args.int8 else ())
 
             def bind(mode):
                 fu.configure(None); ic.remove(fp4.model)
+                if best is not None:
+                    ic.remove(best.model)
+                if mode == "int8":
+                    e2e.bind_best(best, "int8")
                 if mode == "implicit":
                     fu.configure_f3("fp4"); e2e.install(config, fp4, entry, True, bias_correct=not args.qat, qat=args.qat)
 
@@ -49,7 +58,8 @@ def main():
             meter, rows = EnergyMeter(), []
             for i, frame in enumerate(frames[:args.frames]):
                 calls = {}
-                for name, h, mode in (("production_fp16", production, None), ("fp4_implicit", fp4, "implicit")):
+                for name, h, mode in (("production_fp16", production, None), ("fp4_implicit", fp4, "implicit"),
+                                      ("int8_best", best, "int8"))[:len(names)]:
                     bind(mode)
                     raw = h.load_frame(frame); cached, hb, _ = h.check_frame(raw)
                     calls[name] = (mode, h.condition(raw, "full", "full", cached, hb))
@@ -74,13 +84,18 @@ def main():
             col = lambda v, k: [get[(f, v)][k] if k != "total" else get[(f, v)]["gpu_mj"] + get[(f, v)]["cpu_mj"] for f in used]
             boot = np.random.default_rng(7331)
             summary[config] = {"frames": len(used), "idle_gpu_w": meter.idle["gpu_power_w"],
-                               "mean_mj": {v: float(np.mean(col(v, "total"))) for v in ("production_fp16", "fp4_implicit")},
+                               "mean_mj": {v: float(np.mean(col(v, "total"))) for v in names},
                                **{f"implicit_over_production_{k}": [float(x) for x in ratio(col("fp4_implicit", k), col("production_fp16", k), boot)]
                                   for k in ("total", "gpu_mj", "cpu_mj", "latency_ms")}}
+            if args.int8:
+                for k in ("total", "latency_ms"):
+                    summary[config][f"int8_over_production_{k}"] = [float(x) for x in ratio(col("int8_best", k), col("production_fp16", k), boot)]
+                    summary[config][f"int8_over_implicit_{k}"] = [float(x) for x in ratio(col("int8_best", k), col("fp4_implicit", k), boot)]
             print(config, json.dumps(summary[config]), flush=True)
-            for h in (fp4, production):
-                h.remove_diagnostics()
-            del fp4, production; torch.cuda.empty_cache()
+            for h in (fp4, production, best):
+                if h is not None:
+                    h.remove_diagnostics()
+            del fp4, production, best; torch.cuda.empty_cache()
             (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 

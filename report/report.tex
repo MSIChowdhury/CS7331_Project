@@ -37,8 +37,8 @@ detectors using it beat production FP16 on all four configurations (DSVT: \xf{ds
 chains, by \xf{pointpillars_kitti}{packed_minus_fp16_best/abspct} to \xf{dsvt_kitti}{packed_minus_fp16_best/abspct}\%.
 Yet that FP16 recovers most of the gain over production on its own, and fine-tuned INT8 TensorRT chains are faster
 still and within 0.3 points of matched FP16 accuracy, while FP4 loses 0.4 to 5.8 points against production FP16. An
-INT8 twin of our convolution, as accurate as those chains, is slower than packed FP4 on every configuration: INT8's
-lead comes from TensorRT's kernels, not from its bit width.
+INT8 twin of our convolution, as accurate as those chains, is slower than packed FP4 on every configuration: at equal
+kernel design FP4 is faster, and INT8's lead in our measurements comes from TensorRT's more mature kernels.
 \emph{Frame:} no precision changes the dominant stage, and per-frame downstream control can recover at most 1.33\%.
 \end{abstract}
 
@@ -71,8 +71,8 @@ starts to pay off.
 activations packed across whole convolution chains is the existence proof that FP4 can win end to end. It beats
 production FP16 and the best FP16 we could build on all four configurations, but the best FP16 recovers most of the
 gain over production with no change of precision. Fine-tuned INT8 TensorRT chains are faster than FP4, but an INT8
-twin of our own convolution is slower than FP4 on every configuration (Figure~\ref{fig:f10}), so INT8's lead is kernel
-engineering, not bit width. FP4's accuracy cost depends on the configuration (Section~\ref{sec:accuracy}).
+twin of our own convolution is slower than FP4 on every configuration (Figure~\ref{fig:f10}): at equal kernel design
+FP4 is faster, and INT8's lead comes from TensorRT's more mature kernels. FP4's accuracy cost depends on the configuration (Section~\ref{sec:accuracy}).
 \item \textbf{Frame (Section~\ref{sec:frame}).} No precision changes the dominant stage, and a hindsight oracle bounds
 what per-frame control after the backbone can recover at 1.33\% of a frame.
 \end{enumerate}
@@ -543,14 +543,19 @@ these frames.
 Is INT8's lead its bit width or TensorRT's kernels? We declared a controlled test: an INT8 twin of our packed
 convolution with the same tiles, pipeline, layout and fused epilogue (two m16n8k32 INT8 MMAs per 64-deep step,
 per-tensor activation and per-channel weight scales), running the fine-tuned weights and scales of best INT8. Its
-accuracy is within 0.03 points of best INT8 on every configuration. Over the chains alone (Figure~\ref{fig:f10}; three
+accuracy is within 0.03 points of best INT8 on every configuration, although it missed our declared chain-output bound
+(relative error below $10^{-4}$) on PointPillars/nuScenes: each layer matches exact integer arithmetic, but one-code
+rounding differences compound over its 16 layers to $4$--$6\cdot10^{-4}$. Over the chains alone (Figure~\ref{fig:f10}; three
 clock-locked runs, spread at most 0.015\,ms), our INT8 took 1.10 to 1.43$\times$ the time of our FP4, and TensorRT INT8
 0.40 to 0.53$\times$ that of our INT8: on every configuration the two INT8 kernels differ more than the two bit widths
 in our design, as our declared rule required on at least three. In three further clock-locked sessions, with the four
 implementations interleaved per frame, packed FP4 was faster than packed INT8 by 0.25, 0.42, 0.24 and 1.37\,ms per
-frame and TensorRT INT8 faster than packed INT8 by 0.41, 0.62, 0.46 and 2.40\,ms; every 95\% interval (two-level
-bootstrap over sessions and frames) excludes zero, and every session gave the same sign. At equal kernel engineering,
-FP4 is the faster format; TensorRT's INT8 kernels are what beat it.
+frame (3.5, 4.5, 0.8 and 6.2\% of the packed INT8 frame) and TensorRT INT8 faster than packed INT8 by 0.41, 0.62, 0.46
+and 2.40\,ms (5.8, 6.7, 1.5 and 11.0\%); every 95\% interval (two-level
+bootstrap over sessions and frames) excludes zero, and every session gave the same sign. At equal kernel design, FP4
+is the faster format; TensorRT's INT8 kernels are what beat it. Our twin ports the FP4 tile design (two INT8 MMAs and
+twice the shared-memory bytes per step) and is not tuned for INT8, and no TensorRT FP4 convolution exists to compare
+with, so the test does not show that an equally mature FP4 kernel would beat TensorRT INT8.
 % Sources: experiments/phase_b/2026-12-02-controlled/{y1b-run*/,y1c-s*/,accuracy-int8_packed/,score_y.json Y1b Y1c Y1d}.
 
 \subsection{Where the Time Goes}
@@ -593,8 +598,10 @@ gain: the 0.58\,ms gain lies in the head and NMS (0.48\,ms) and preprocessing (0
 does not change, and we did not identify the cause. With the fine-tuned weights, packed FP4 used 0.88, 1.00, 0.98 and
 0.74$\times$ the combined GPU and CPU energy per frame of production FP16 (Table~\ref{tab:t7}a), and 0.86, 1.00, 0.99
 and 0.71$\times$ on mean over three later clock-locked sessions, each within 0.02 of that mean; unfused FP4 had used
-1.25 to 1.50$\times$ that of matched FP16, more than its latency increase.
-% Sources: experiments/phase_b/2026-11-24-reviewer-revision/{e2/,score_e.json}; 2026-11-22-implicit-conv/energy-qat/; 2026-11-17-energy/summary.csv; 2026-12-02-controlled/y2-energy-s*/.
+1.25 to 1.50$\times$ that of matched FP16, more than its latency increase. Best INT8 used 0.85, 0.97, 0.97 and
+0.65$\times$ production's energy (0.90 to 0.98$\times$ packed FP4's; three clock-locked sessions), so INT8 leads on
+energy as on latency.
+% Sources: experiments/phase_b/2026-11-24-reviewer-revision/{e2/,score_e.json}; 2026-11-22-implicit-conv/energy-qat/; 2026-11-17-energy/summary.csv; 2026-12-02-controlled/{y2-energy-s*,y8-s*}/.
 
 \section{Accuracy}\label{sec:accuracy}
 Low-bit latency is only useful at an acceptable accuracy, so we gave INT8 and FP4 the same effort
@@ -625,7 +632,11 @@ Against production FP16, fine-tuned INT8 is within 0.36 points on every configur
 to 1.33 points below on three configurations and 5.81 below on SECOND. The SECOND loss is already present in our
 original FP4 recipe (5.77 points against matched FP16, while BF16 and FP8 lose at most 0.08) and is not introduced by
 the packed layout. Returning groups of SECOND's FP4 layers to FP16 locates it: the first two sparse 3D convolutions
-alone recover 94\% of the gap (78.25 against 78.62), groups without them at most 4\%, and FP16 everywhere restores 78.62. Combined with Table~\ref{tab:t7}a, fine-tuned
+alone recover 94\% of the gap (78.25 against 78.62), groups without them at most 4\%, and FP16 everywhere restores 78.62. Keeping those two layers in FP16 costs 0.09\,ms per frame
+over all-FP4 (8.95 against 8.86\,ms; three clock-locked sessions, 95\% CI 0.08 to 0.10), still 0.12\,ms faster than best
+FP16 but 0.30\,ms slower than best INT8.
+% Sources: experiments/phase_b/2026-12-02-controlled/{y7-s*/,score_y.json}.
+Combined with Table~\ref{tab:t7}a, fine-tuned
 INT8 is both faster and more accurate than packed FP4 on all four configurations.
 
 \section{Frame Level: The Bottleneck Does Not Move}\label{sec:frame}
@@ -653,7 +664,8 @@ deep; most LiDAR backbone layers fail one of these conditions. For a whole detec
 between implementations sits around the convolutions, which is why a fair comparison matters: the same fusion made
 matched FP16 30 to 48\% faster on its own, and best FP16 recovered most of the gain over production on DSVT. FP4 can
 still win, but only when its convolution reads packed activations in place. Fine-tuned INT8 TensorRT chains won
-more, yet an INT8 convolution of our own design lost to packed FP4, so the INT8 lead belongs to TensorRT's kernels. We read this as a design rule for low-bit LiDAR deployment: remove the
+more, yet an INT8 convolution of our own design lost to packed FP4, so in our measurements the INT8 lead belongs to
+TensorRT's kernel maturity rather than to the format. We read this as a design rule for low-bit LiDAR deployment: remove the
 data movement around and between layers first, then lower the bit width where layers are wide enough to repay
 conversion. The width model carried to other GeForce Blackwell GPUs by their published bandwidth and tensor
 throughput~\cite{rtxblackwell} predicts a crossover of 279 to 564 output channels from the RTX~5070 to the RTX~5090,
@@ -662,8 +674,8 @@ still above most LiDAR layers; we have not measured those GPUs.
 These findings have limits. All results come from one RTX~5080 and four configurations; the shape microbenchmarks use
 synthetic operands. The packed convolution covers only dense 3$\times$3 chains whose channels are multiples of 64, so
 SECOND's sparse 3D layers and DSVT's attention layers run fused FP4, while best INT8 runs FP16 outside its chains. We
-did not build a packed FP8 version of our kernel, and our INT8 twin is a direct port of the FP4 tile design,
-not tuned for INT8 separately. The width crossover was found after the first sweep and then tested on held-out shapes, and the
+did not build a packed FP8 version of our kernel. A remote-desktop process (about 0.5\,GB) shared the GPU
+during the controlled INT8 campaign (Figure~\ref{fig:f10}); its repeated runs differed by at most 0.015\,ms per chain. The width crossover was found after the first sweep and then tested on held-out shapes, and the
 model needed one registered repair. Fine-tuning used the 250 KITTI training frames on our disk. Every reported campaign session ran after small pre-registration smoke runs of 2
 frames, which are not scored.
 

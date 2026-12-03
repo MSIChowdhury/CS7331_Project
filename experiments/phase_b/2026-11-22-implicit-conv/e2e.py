@@ -123,6 +123,19 @@ def bind_best(h, precision, ptq=False, packed=False):
     return trt_chain.install(h.model, "fp16", *h._bmq_int8)
 
 
+MIXED_SECOND = ("backbone_3d.conv_input", "backbone_3d.conv1")  # Y7: the Y3 groups that hold SECOND's FP4 loss
+
+
+def swap_modules(dst, src, paths):
+    """Set each dotted submodule of dst to src's (src: a model, or a {path: module} dict); return dst's previous ones."""
+    old = {}
+    for path in paths:
+        parent, leaf = dst.get_submodule(path.rpartition(".")[0]), path.rpartition(".")[2]
+        old[path] = getattr(parent, leaf)
+        setattr(parent, leaf, src[path] if isinstance(src, dict) else src.get_submodule(path))
+    return old
+
+
 def fp4_harness(config):
     spec, entry, root, h, frames = fe.setup(config)
     fu.configure_f3("fp4")
@@ -179,13 +192,7 @@ def accuracy(args):
         swapped = install(args.config, h, entry, args.equalize, set(args.blocks) if args.blocks else None, args.bias_correct,
                           args.qat, qat_dir=args.qat_dir)
         if args.fp16_groups:  # Y3 (2026-12-02): these submodules from the matched FP16 family instead of FP4
-            fp16 = best_harness(spec, entry, root)
-            for path in args.fp16_groups:
-                *parent, leaf = path.split(".")
-                src, dst = fp16.model, h.model
-                for name in parent:
-                    src, dst = getattr(src, name), getattr(dst, name)
-                setattr(dst, leaf, getattr(src, leaf))
+            swap_modules(h.model, best_harness(spec, entry, root).model, args.fp16_groups)
     else:  # X1/X2
         spec, entry, root, fp4, _ = fe.setup(args.config); fp4.remove_diagnostics(); del fp4
         h = best_harness(spec, entry, root); h._bmq_config, h._bmq_int8_tag = args.config, args.int8_tag
@@ -243,7 +250,7 @@ def run_measure(args):
     deadline = time.monotonic() + 3.9 * 3600
     summary = {}
     modes = {"production_fp16": None, "fp4_f3": "f3", "fp4_implicit": "implicit", "fp4_trt_chain": "trt",
-             "fp16_best": "fp16_best", "int8_best": "int8_best", "int8_packed": "int8_packed"}
+             "fp16_best": "fp16_best", "int8_best": "int8_best", "int8_packed": "int8_packed", "fp4_mixed": "mixed"}
     variants = [(n, modes[n]) for n in args.variants]
     conditions = [("full", "full", "full"), ("ablation", "ablation", "backbone")]
     if args.stages:  # E2 (2026-11-24): every stage ablation and the isolated NMS call
@@ -256,6 +263,8 @@ def run_measure(args):
     monitor = GpuMonitor(args.output / "gpu_monitor.csv") if args.monitor else None
 
     def bind(config, fp4, entry, mode, best=None):
+        if getattr(fp4, "_bmq_mixed_saved", None):  # Y7: put the FP4 modules back first
+            swap_modules(fp4.model, fp4._bmq_mixed_saved, MIXED_SECOND); fp4._bmq_mixed_saved = None
         if mode in BEST_MODES:  # X1/X2, Y1
             ic.remove(fp4.model); bind_best(best, mode.split("_")[0], packed=mode == "int8_packed"); return
         fu.configure(None); ic.remove(fp4.model)
@@ -263,8 +272,10 @@ def run_measure(args):
             ic.remove(best.model)
         if mode:
             fu.configure_f3("fp4")
-        if mode in ("implicit", "roundtrip"):
+        if mode in ("implicit", "roundtrip", "mixed"):
             install(config, fp4, entry, args.equalize, qat=args.qat, roundtrip=mode == "roundtrip", qat_dir=args.qat_dir)
+        if mode == "mixed":  # Y7 (2026-12-02): SECOND with its first two sparse convs from the matched FP16 family
+            fp4._bmq_mixed_saved = swap_modules(fp4.model, best.model, MIXED_SECOND)
         if mode == "trt":  # E1: TensorRT FP16 chains from the folded FP32 weights, same FP4 glue elsewhere
             from src.pipeline import trt_chain
             trt_chain.install(fp4.model)
@@ -291,7 +302,7 @@ def run_measure(args):
             spec, entry, root, fp4, frames = fe.setup(config)
             production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
             best = None
-            if set(BEST_MODES) & set(args.variants):
+            if set(BEST_MODES) & set(args.variants) or "fp4_mixed" in args.variants:
                 best = best_harness(spec, entry, root); best._bmq_config = config
             rows, trt_errors = [], {}
             for i, frame in enumerate(frames[:args.frames]):
@@ -300,6 +311,7 @@ def run_measure(args):
                 prepared = {}
                 for name, mode in variants:
                     h = production if mode is None else best if mode in BEST_MODES else fp4
+                    assert mode != "mixed" or config == "second_kitti", "fp4_mixed is defined for SECOND only"
                     bind(config, fp4, entry, mode, best)
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
@@ -320,7 +332,7 @@ def run_measure(args):
                                  "detections": detections, "t_monotonic": time.monotonic()})
                 if (i + 1) % 10 == 0:
                     print(f"{config} frame {i + 1}", flush=True)
-            fu.configure(None); ic.remove(fp4.model)
+            bind(config, fp4, entry, None, best)
             if best is not None:
                 ic.remove(best.model)
             with (args.output / f"{config}.csv").open("w", newline="") as stream:
@@ -373,7 +385,7 @@ if __name__ == "__main__":
     m.add_argument("--monitor", action="store_true", help="log GPU clocks/temp/power/processes; refuse to time if shared")
     m.add_argument("--roundtrip", action="store_true", help="add the FP32-round-trip ablation variant (2026-11-24)")
     m.add_argument("--variants", nargs="+", default=["production_fp16", "fp4_f3", "fp4_implicit"],
-                   choices=["production_fp16", "fp4_f3", "fp4_implicit", "fp4_trt_chain", "fp16_best", "int8_best", "int8_packed"],
+                   choices=["production_fp16", "fp4_f3", "fp4_implicit", "fp4_trt_chain", "fp16_best", "int8_best", "int8_packed", "fp4_mixed"],
                    help="fp4_trt_chain: E1 TensorRT FP16 chains in the FP4 path (2026-11-24); fp16_best / int8_best: "
                         "X1/X2 matched FP16 family, fused FP16 glue, TensorRT FP16 / INT8 chains (2026-11-25)")
     m.add_argument("--stages", action="store_true", help="E2: time every stage ablation and isolated NMS (2026-11-24)")
