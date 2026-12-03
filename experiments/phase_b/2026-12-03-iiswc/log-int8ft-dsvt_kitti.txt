@@ -1,0 +1,40 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti: train 1000, selection 50
+dsvt_kitti absmax lr 3e-05 {"selection_loss": 0.04674316398799419, "seconds": 227.9251767809037, "train_loss_first_250": 0.27320489078760146, "train_loss_last_250": 0.05181428998708725}
+dsvt_kitti absmax lr 0.0001 {"selection_loss": 0.024214092772454024, "seconds": 226.6793080989737, "train_loss_first_250": 0.20905675886571407, "train_loss_last_250": 0.02613888605684042}
+dsvt_kitti absmax lr 0.0003 {"selection_loss": 0.027714112624526024, "seconds": 226.473149118945, "train_loss_first_250": 0.2812733020782471, "train_loss_last_250": 0.028104268349707126}
+dsvt_kitti p99.999 lr 3e-05 {"selection_loss": 0.02394785337150097, "seconds": 226.47184848692268, "train_loss_first_250": 0.12153972260653972, "train_loss_last_250": 0.02351275857537985}
+dsvt_kitti p99.999 lr 0.0001 {"selection_loss": 0.021338707506656646, "seconds": 226.36179619003087, "train_loss_first_250": 0.17081044736504555, "train_loss_last_250": 0.02103658690676093}
+dsvt_kitti p99.999 lr 0.0003 {"selection_loss": 0.023517183139920236, "seconds": 226.4192861819174, "train_loss_first_250": 0.2925382851362228, "train_loss_last_250": 0.0235606007874012}
+dsvt_kitti p99.99 lr 3e-05 {"selection_loss": 0.049421580657362935, "seconds": 226.53282872284763, "train_loss_first_250": 0.16241887661814688, "train_loss_last_250": 0.05002888878434896}
+dsvt_kitti p99.99 lr 0.0001 {"selection_loss": 0.04487090803682804, "seconds": 226.45943869207986, "train_loss_first_250": 0.19530321824550628, "train_loss_last_250": 0.04443009904772043}
+dsvt_kitti p99.99 lr 0.0003 {"selection_loss": 0.056596953496336935, "seconds": 226.36324189906009, "train_loss_first_250": 0.23397300669550897, "train_loss_last_250": 0.05723225729167462}
+dsvt_kitti p99.9 lr 3e-05 {"selection_loss": 0.23383202999830247, "seconds": 226.47263624914922, "train_loss_first_250": 0.3639691691994667, "train_loss_last_250": 0.2396220193505287}
+dsvt_kitti p99.9 lr 0.0001 {"selection_loss": 0.19917604848742484, "seconds": 226.34620836703107, "train_loss_first_250": 0.38751319879293444, "train_loss_last_250": 0.20193840089440346}
+dsvt_kitti p99.9 lr 0.0003 {"selection_loss": 0.18660975322127343, "seconds": 226.3776386019308, "train_loss_first_250": 0.5062487676739693, "train_loss_last_250": 0.1872927902340889}
+dsvt_kitti p99 lr 3e-05 {"selection_loss": 1.977090172767639, "seconds": 226.52430506586097, "train_loss_first_250": 1.3121591050624848, "train_loss_last_250": 2.0163524012565612}
+dsvt_kitti p99 lr 0.0001 {"selection_loss": 0.8072096526622772, "seconds": 226.35503168799914, "train_loss_first_250": 2.2670533514022826, "train_loss_last_250": 0.8372893979549408}
+dsvt_kitti p99 lr 0.0003 {"selection_loss": 1.5741290760040283, "seconds": 226.36318765813485, "train_loss_first_250": 7.8322742991447445, "train_loss_last_250": 1.5793995404243468}
+{"picked_calibrator": "p99.999", "picked_lr": 0.0001, "picked_selection_loss": 0.021338707506656646, "deploy_check_rel_mse": 6.971343100303784e-05, "seconds": 3418.0675048059784}

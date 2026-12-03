@@ -11,6 +11,7 @@ Reads committed records only:
             original FP4 recipe: results/csvs/phase_a_*_lowered_family_accuracy.csv
             packed FP4 unequalized / equalized (before fine-tuning) / fine-tuned: .../implicit-conv/
             accuracy-unequalized/, accuracy/, accuracy-qat/ (full validation)
+            KITTI fine-tuned INT8 and FP4: experiments/phase_b/2026-12-03-iiswc/b1_results.json (full training split)
 KITTI: Car 3D AP_R11 at moderate difficulty; nuScenes: mAP. bmq:latest, CPU.
   python -m scripts.render_final_results"""
 import csv
@@ -104,6 +105,7 @@ def main():
     sx = score_x()
     x3, x12, x4 = sx["X3"], sx["X1_X2"], sx["X4"]
     energy = json.loads((ROOT / "energy-qat/summary.json").read_text())
+    b1 = json.loads(Path("experiments/phase_b/2026-12-03-iiswc/b1_results.json").read_text())
     rows, perf, accu = [], [], []
     for config, name, backend, pipeline, dataset in CONFIGS:
         f, en = x3[config]["frame"], energy[config]
@@ -117,6 +119,9 @@ def main():
                "original_fp4": original_fp4(pipeline, dataset), "packed_unequalized": packed(config, "accuracy-unequalized"),
                "packed_equalized": packed(config, "accuracy"), "packed_fine_tuned": packed(config, "accuracy-qat")}
         seeds = x4[config] if "pending" not in x4 else None
+        if config in b1:  # B1: KITTI fine-tuning on the full training split replaces the 250-frame recipe
+            acc["int8_best"] = b1[config]["int8_full"]
+            seeds = {"mean": b1[config]["fp4_full_mean"], "sd": b1[config]["fp4_full_sd"]}
         rows.append({"config": config, "frame_ms": ms, "pairs": {k: f[k] for k in f if k not in ("ms", "ms_by_day")},
                      "energy_ratio_ci95": [r, rlo, rhi], "accuracy": acc,
                      "packed_fine_tuned_seeds": None if seeds is None else {"mean": seeds["mean"], "sd": seeds["sd"]}})

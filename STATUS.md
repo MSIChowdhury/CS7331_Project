@@ -1825,6 +1825,19 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-12-03 B1 RESULTS (full KITTI training split).** All 30 steps exited 0 (run_b1.log); scoring in
+  experiments/phase_b/2026-12-03-iiswc/b1_analysis.py -> b1_results.json. Car AP_R11 moderate, full validation:
+  - FP4 4-seed mean (full split vs 250-frame): PP KITTI 76.60 +- 0.15 vs 76.50 (+0.11); SECOND 72.81 +- 0.08 vs 72.79
+    (+0.02); DSVT 76.88 +- 0.13 vs 76.85 (+0.03). **Holds** (all within 0.5).
+  - SECOND FP4 vs production FP16: -5.79. **Holds** (more than 4 below).
+  - Fine-tuned INT8 (seed 7331) vs production FP16: PP KITTI 76.68 (-0.61; 250-frame was 76.93); SECOND 78.55 (-0.05);
+    DSVT 77.56 (+0.34). **Fails on PP KITTI** (0.61 > 0.36); holds on SECOND and DSVT.
+  - Three-class AP_R40, not registered: PP KITTI INT8 60.25 (250-frame 63.66) vs FP4 seed 7331 62.29, so on PP KITTI
+    FP4 now beats INT8 on pedestrians and cyclists; best FP16 64.27.
+  - Per the registration, the report now uses the full-split numbers (render_final_results.py reads b1_results.json for
+    the KITTI rows). Claims softened: "INT8 faster and more accurate than FP4" -> "faster, and at least as accurate on
+    cars"; the R40 reversal on PP KITTI is stated. Latency is unaffected (same kernels, new weights).
+
 - **2026-12-03 — IISWC-style revision of the course report; B1 PRE-REGISTERED, before any run (Sameer: "I want to go with IISWC"; "I just want the report updated in that manner while adhering to the requirements of the technical report given in the PDF"; "No second GPU"; "Yes, I'll stop rustdesk"; "Download it yourself").** Plan: report/IISWC_PLAN.md. The course report itself is revised (ACM template, at most 10 pages plus references, per project_description.pdf); Part II is compressed, not deleted, so RQ3 stays answered. No second GPU.
   Correction: the full KITTI training split (3,712 frames) was already on disk at data/dsvt_training/ (used for DSVT training); the "250 frames on our disk" statement was wrong about the disk and right only about data/kitti/. No download needed. data/kitti_full/ is a symlink view (validation + all training frames) resolved inside the container via read-only mounts /kitti_orig and /kitti_train; the overlapping 300 frames were checked byte-identical.
   B1 (fine-tuning on the full split): rerun A7 FP4 fine-tuning (qat.py, recipe unchanged, 1000 frames sampled from the full training pool minus held roles and the 50 selection frames, seeds 7331-7334) and X2b INT8 fine-tuning (int8_qat.py, seed 7331, tag -full) for PP KITTI, SECOND and DSVT; full-validation accuracy as before. Prediction: the 4-seed mean FP4 Car AP_R11 changes by at most 0.5 points from the 250-frame recipe on each configuration, and SECOND stays more than 4 points below production FP16 (its loss sits in sparse 3D layers the fine-tuning does not touch). Fine-tuned INT8 stays within 0.36 points of production FP16. The paper reports the full-split numbers whatever the outcome.

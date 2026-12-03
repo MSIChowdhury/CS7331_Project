@@ -1,0 +1,50 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+second_kitti: pool 3662, train 1000, selection 50
+captured selection inputs in 3 s, shape (1, 256, 200, 176)
+init selection loss 0.8868680113554
+lr 3e-05 step 250: train loss (last 250) 0.0644
+lr 3e-05 step 500: train loss (last 250) 0.0147
+lr 3e-05 step 750: train loss (last 250) 0.0188
+lr 3e-05 step 1000: train loss (last 250) 0.0221
+lr 3e-05 step 1250: train loss (last 250) 0.0184
+lr 3e-05 step 1500: train loss (last 250) 0.0151
+lr 3e-05 step 1750: train loss (last 250) 0.0103
+lr 3e-05 step 2000: train loss (last 250) 0.0163
+lr 3e-05 {"selection_loss": 0.013180140145123006, "seconds": 71.0800867038779, "train_loss_first_250": 0.06444392919167877, "train_loss_last_250": 0.01631485313549638}
+lr 0.0001 step 250: train loss (last 250) 0.0655
+lr 0.0001 step 500: train loss (last 250) 0.0304
+lr 0.0001 step 750: train loss (last 250) 0.0149
+lr 0.0001 step 1000: train loss (last 250) 0.0112
+lr 0.0001 step 1250: train loss (last 250) 0.0113
+lr 0.0001 step 1500: train loss (last 250) 0.0145
+lr 0.0001 step 1750: train loss (last 250) 0.0102
+lr 0.0001 step 2000: train loss (last 250) 0.0098
+lr 0.0001 {"selection_loss": 0.009869661089032889, "seconds": 70.30494130286388, "train_loss_first_250": 0.065534791264683, "train_loss_last_250": 0.009809088353067636}
+lr 0.0003 step 250: train loss (last 250) 0.0801
+lr 0.0003 step 500: train loss (last 250) 0.0140
+lr 0.0003 step 750: train loss (last 250) 0.0134
+lr 0.0003 step 1000: train loss (last 250) 0.0178
+lr 0.0003 step 1250: train loss (last 250) 0.0117
+lr 0.0003 step 1500: train loss (last 250) 0.0097
+lr 0.0003 step 1750: train loss (last 250) 0.0108
+lr 0.0003 step 2000: train loss (last 250) 0.0080
+lr 0.0003 {"selection_loss": 0.006829631067812442, "seconds": 70.21514795091935, "train_loss_first_250": 0.08008373482525348, "train_loss_last_250": 0.008024765336886048}
+{"config": "second_kitti", "seed": 7332, "train_frames": 1000, "selection_frames": 50, "steps": 2000, "init_selection_loss": 0.8868680113554, "runs": {"3e-05": {"selection_loss": 0.013180140145123006, "seconds": 71.0800867038779, "train_loss_first_250": 0.06444392919167877, "train_loss_last_250": 0.01631485313549638}, "0.0001": {"selection_loss": 0.009869661089032889, "seconds": 70.30494130286388, "train_loss_first_250": 0.065534791264683, "train_loss_last_250": 0.009809088353067636}, "0.0003": {"selection_loss": 0.006829631067812442, "seconds": 70.21514795091935, "train_loss_first_250": 0.08008373482525348, "train_loss_last_250": 0.008024765336886048}}, "picked_lr": 0.0003, "seconds": 215.27550952206366, "deploy_check": {"kernel_loss": 0.007325920462608338, "student_loss": 0.0073227623477578165}}

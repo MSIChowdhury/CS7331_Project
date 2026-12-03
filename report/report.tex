@@ -36,7 +36,7 @@ and no precision made a backbone more than 1.31 times faster. Second, FP4 with a
 detector 8 to 19\% slower, because converting each layer's input to FP4 costs more than the narrow layers of LiDAR
 backbones save. Our packed NVFP4 convolution removes this conversion and makes FP4 1.7 to 16.2\% faster than production
 FP16, also with cold caches and at a lower clock. However, FP16 with the same surrounding code recovers half or more of
-that gain, and fine-tuned INT8 TensorRT kernels stay faster and more accurate. Third, per-frame control of NMS and of a
+that gain, and fine-tuned INT8 TensorRT kernels stay faster and, on car detection, at least as accurate. Third, per-frame control of NMS and of a
 point budget does not make up the difference. A hindsight oracle bounds NMS control at 1.33\% of a frame (95\% upper
 limit 1.67\%), its per-frame choices do not survive a repeat measurement, and tabular Q-learning controllers never beat
 the best fixed setting. Thus, on these pipelines, the code around the convolutions matters as much as their bit width,
@@ -63,8 +63,7 @@ stage by stage.
 \caption{Frame latency of four backbone implementations relative to production FP16 (mean of 2 days $\times$ 3
 clock-locked sessions $\times$ 100 sweep frames). Fused FP4 is 4 to 13\% slower. Our packed NVFP4 convolution makes
 FP4 2 to 16\% faster than production, but FP16 with the same surrounding code recovers half or more of that gain, and
-fine-tuned INT8 TensorRT is the fastest on every configuration, while staying within 0.36 accuracy points of
-production FP16 against 0.37 to 5.81 points lost by packed FP4}
+fine-tuned INT8 TensorRT is the fastest on every configuration, while staying within 0.61 accuracy points of production FP16 against 0.34 to 5.79 points lost by packed FP4}
 \label{fig:teaser}
 \Description{Grouped horizontal bars for four configurations, four bars each, relative to production FP16 with labels
 in ms. PointPillars/KITTI: fused FP4 8.34, FP16 same code 7.18, packed FP4 7.13, INT8 TensorRT 6.93 (production 7.49).
@@ -547,19 +546,14 @@ the detector stays accurate, so we gave INT8 and FP4 the same fine-tuning effort
 correction, this cost 5.03, 3.34 and 3.71 points against the original FP4 recipe on PointPillars/KITTI, SECOND and
 PointPillars/nuScenes. A registered quantization-aware fine-tuning~\cite{jacob2018}, after per-channel
 equalization~\cite{dfq}, trains the chain weights and biases so that each block's output matches full precision, as in
-block reconstruction~\cite{brecq}. It ran 2000 Adam steps on 250 KITTI or 1000 nuScenes training frames with no validation data. On the three CNN
-configurations it recovered the layout's loss and matched the original FP4 recipe (within 0.16 points on SECOND, where
-two of four seeds fell below it); on DSVT, where the layout cost nothing, it cost 0.35 points. The same recipe brought INT8 to within 0.30 points of matched FP16 on every configuration,
+block reconstruction~\cite{brecq}. It ran 2000 Adam steps on 1000 training frames drawn from the full KITTI (3,712) or nuScenes training split, with no validation data. On the three CNN
+configurations it recovered the layout's loss and matched the original FP4 recipe (within 0.15 points on SECOND, where two of four seeds fell below it); on DSVT, where the layout cost nothing, it cost 0.32 points. The same recipe brought INT8 to within 0.55 points of matched FP16 on every configuration,
 where post-training INT8 had collapsed on PointPillars/KITTI and lost 16.2 mAP on nuScenes.
 
-Against production FP16, fine-tuned INT8 is within 0.36 points everywhere, while packed FP4 is 0.37 to 1.33 points
-below on three configurations and 5.81 below on SECOND. The order holds with three-class AP$_{R40}$, which also
-weights pedestrians and cyclists: on the KITTI configurations, best INT8 is 0.61 to 1.28 points below best FP16 and packed
-FP4 (seed 7331) 1.15 to 8.99 below, and on nuScenes NDS drops by 0.09 for INT8 and 0.98 for FP4. The SECOND loss is already present in our original FP4 recipe,
+Against production FP16, fine-tuned INT8 is within 0.61 points everywhere, while packed FP4 is 0.34 to 1.33 points below on three configurations and 5.79 below on SECOND. On PointPillars/KITTI the two are tied on cars (76.68 against 76.60 $\pm$ 0.15). Three-class AP$_{R40}$, which also weights pedestrians and cyclists, keeps the order on SECOND and DSVT but reverses it there: best INT8 is 0.56 to 4.02 points below best FP16 and packed FP4 (seed 7331) 1.52 to 8.89 below, with PointPillars/KITTI INT8 4.02 and FP4 1.99 below, and on nuScenes NDS drops by 0.09 for INT8 and 0.98 for FP4. The SECOND loss is already present in our original FP4 recipe,
 where BF16 and FP8 lose at most 0.08, and it sits in the first two sparse 3D convolutions. Keeping only those in FP16
 recovers 94\% of the gap (78.25 against 78.62) for 0.09\,ms per frame, still 0.12\,ms faster than best FP16 but
-0.30\,ms slower than best INT8. Thus fine-tuned INT8 is both faster and more accurate than packed FP4 on all four
-configurations. This answers RQ2: data movement, not arithmetic, limits the FP4 speedup. Removing it makes FP4 faster
+0.30\,ms slower than best INT8. Thus fine-tuned INT8 is faster than packed FP4 on all four configurations and at least as accurate on cars. This answers RQ2: data movement, not arithmetic, limits the FP4 speedup. Removing it makes FP4 faster
 than production FP16, but FP16 in the same code shares most of the gain, and mature INT8 kernels stay ahead.
 % Sources: experiments/phase_b/2026-11-22-implicit-conv/{accuracy*/,qat*/}; 2026-11-25-best-baselines/{int8/,accuracy-int8_*/,score_x.json}; 2026-12-02-controlled/{y3/,y7-s*/,score_y.json Y3 Y7}.
 
@@ -666,7 +660,7 @@ NMS placement, are untested, and the four detectors do not cover wider backbones
 of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. We did not build a packed FP8 kernel,
 and our INT8 twin is not tuned for INT8.
 \item \emph{Model development.} The width crossover was found after the first sweep, then tested on held-out synthetic
-shapes, and the model needed one registered repair. Fine-tuning used only the 250 KITTI training frames on our disk.
+shapes, and the model needed one registered repair. Fine-tuning used 1000 training frames and one seed for INT8, and the PointPillars/KITTI INT8 result moved by 0.25 points when the frame pool grew from 250 to 3,712 frames.
 \item \emph{Control evaluation.} Only NMS placement and threshold and per-frame point budgets with point-count state were
 tested; knobs that act on the backbone, such as frame skipping or branch routing~\cite{agile3d,valo}, were not. The
 controllers replay measured traces rather than running in a live real-time loop, which holds while frames of 6.5 to
@@ -691,8 +685,7 @@ the datasets and published checkpoints are not.
 \section{Conclusion}\label{sec:conclusion}
 We asked whether backbone quantization speeds up LiDAR 3D detection on a Blackwell GPU. For RQ1, it does not move
 the bottleneck, because no precision made a backbone fast enough to do so. For RQ2, data movement limits the FP4 speedup: FP4 stayed slower until a packed NVFP4 convolution removed its
-packing, the code around the convolutions then delivered half or more of the gain, and fine-tuned INT8 TensorRT stayed
-faster and more accurate. For RQ3, per-frame control of NMS and of a point budget does not make up the difference: NMS control can gain at
+packing, the code around the convolutions then delivered half or more of the gain, and fine-tuned INT8 TensorRT stayed faster and, on cars, at least as accurate. For RQ3, per-frame control of NMS and of a point budget does not make up the difference: NMS control can gain at
 most 1.33\% of a frame, much of it noise, and learned point budgets did not beat fixed ones. On these pipelines, the
 code around the convolutions matters as much as their bit width, and it should be optimized first.
 

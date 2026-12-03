@@ -1,0 +1,54 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+dsvt_kitti: pool 3662, train 1000, selection 50
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+captured selection inputs in 2 s, shape (1, 192, 400, 352)
+init selection loss 0.5331978541612625
+lr 3e-05 step 250: train loss (last 250) 0.1371
+lr 3e-05 step 500: train loss (last 250) 0.0698
+lr 3e-05 step 750: train loss (last 250) 0.0510
+lr 3e-05 step 1000: train loss (last 250) 0.0606
+lr 3e-05 step 1250: train loss (last 250) 0.0465
+lr 3e-05 step 1500: train loss (last 250) 0.0453
+lr 3e-05 step 1750: train loss (last 250) 0.0404
+lr 3e-05 step 2000: train loss (last 250) 0.0386
+lr 3e-05 {"selection_loss": 0.03653225742280483, "seconds": 264.4309071809985, "train_loss_first_250": 0.13708717723190783, "train_loss_last_250": 0.03860519314557314}
+lr 0.0001 step 250: train loss (last 250) 0.1270
+lr 0.0001 step 500: train loss (last 250) 0.0783
+lr 0.0001 step 750: train loss (last 250) 0.0486
+lr 0.0001 step 1000: train loss (last 250) 0.0333
+lr 0.0001 step 1250: train loss (last 250) 0.0343
+lr 0.0001 step 1500: train loss (last 250) 0.0278
+lr 0.0001 step 1750: train loss (last 250) 0.0252
+lr 0.0001 step 2000: train loss (last 250) 0.0277
+lr 0.0001 {"selection_loss": 0.029486866258084773, "seconds": 263.1739359139465, "train_loss_first_250": 0.12702457724511623, "train_loss_last_250": 0.027690150916576384}
+lr 0.0003 step 250: train loss (last 250) 0.1096
+lr 0.0003 step 500: train loss (last 250) 0.0362
+lr 0.0003 step 750: train loss (last 250) 0.0268
+lr 0.0003 step 1000: train loss (last 250) 0.0223
+lr 0.0003 step 1250: train loss (last 250) 0.0200
+lr 0.0003 step 1500: train loss (last 250) 0.0184
+lr 0.0003 step 1750: train loss (last 250) 0.0184
+lr 0.0003 step 2000: train loss (last 250) 0.0170
+lr 0.0003 {"selection_loss": 0.01566568488255143, "seconds": 263.04767748410814, "train_loss_first_250": 0.1096153479963541, "train_loss_last_250": 0.01699430204555392}
+{"config": "dsvt_kitti", "seed": 7333, "train_frames": 1000, "selection_frames": 50, "steps": 2000, "init_selection_loss": 0.5331978541612625, "runs": {"3e-05": {"selection_loss": 0.03653225742280483, "seconds": 264.4309071809985, "train_loss_first_250": 0.13708717723190783, "train_loss_last_250": 0.03860519314557314}, "0.0001": {"selection_loss": 0.029486866258084773, "seconds": 263.1739359139465, "train_loss_first_250": 0.12702457724511623, "train_loss_last_250": 0.027690150916576384}, "0.0003": {"selection_loss": 0.01566568488255143, "seconds": 263.04767748410814, "train_loss_first_250": 0.1096153479963541, "train_loss_last_250": 0.01699430204555392}}, "picked_lr": 0.0003, "seconds": 797.202485447051, "deploy_check": {"kernel_loss": 0.01659819632768631, "student_loss": 0.016597240418195724}}
