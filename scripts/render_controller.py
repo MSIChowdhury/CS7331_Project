@@ -34,33 +34,31 @@ def load():
 
 
 def t3(rows, acc):
+    """Single-column T3 (2026-12-03 approval): latency change per precision and controller time; the mAP changes are
+    given in the report text and caption (returned as the second value for the caller to check them)."""
     fixed = {t: st.mean(f(r["mean_latency_ms"]) for r in rows[("fixed", t)]) for t in TIERS}
     fixed_map = {t: st.mean(acc[("fixed", t)]) for t in TIERS}
-    lines = [r"\begin{tabular}{l" + "r" * len(TIERS) + "rr}", r"\toprule",
-             r" & \multicolumn{5}{c}{Latency change against the fixed policy (ms)} & Controller & mAP change \\",
-             r"\cmidrule(lr){2-6}",
-             "Policy & " + " & ".join(t.upper() for t in TIERS) + r" & time (ms) & (points) \\", r"\midrule",
-             r"Fixed policy (absolute latency, ms) & " + " & ".join(f"{fixed[t]:.3f}" for t in TIERS) + r" & -- & -- \\", r"\midrule"]
+    lines = [r"\begin{tabular}{@{}l" + "r" * len(TIERS) + "r@{}}", r"\toprule",
+             r" & \multicolumn{5}{c}{Change vs.\ fixed policy (ms)} & Ctrl. \\", r"\cmidrule(lr){2-6}",
+             "Policy & " + " & ".join(t.upper() for t in TIERS) + r" & (ms) \\", r"\midrule",
+             r"Fixed (ms) & " + " & ".join(f"{fixed[t]:.2f}" for t in TIERS) + r" & -- \\", r"\midrule"]
+    mapchange = {}
 
     def row(name, key, overhead=True):
         delta = [st.mean(f(r["mean_latency_ms"]) for r in rows[(key, t)]) - fixed[t] for t in TIERS]
-        change = {t: st.mean(acc[(key, t)]) - fixed_map[t] for t in TIERS}
-        normal = [v for t, v in change.items() if t != "int8" or abs(v) < 10]
-        lo, hi = f"{min(normal):+.2f}", f"{max(normal):+.2f}"
-        mchange = lo if lo == hi else f"{lo} to {hi}"
-        if len(normal) < len(TIERS):  # INT8 accuracy collapses at the fixed threshold; keep its outlier visible
-            mchange += f" ({change['int8']:+.2f} at INT8)"
+        mapchange[name] = {t: st.mean(acc[(key, t)]) - fixed_map[t] for t in TIERS}
         ovh = (f'{st.mean(f(r["decision_ms_mean"]) + f(r["update_ms_mean"]) for t in TIERS for r in rows[(key, t)]):.3f}'
                if overhead else "--")
-        return f"{name} & " + " & ".join(f"{d:+.3f}" for d in delta) + f" & {ovh} & {mchange} \\\\"
-    lines += [row(name, key) for key, name in POLICIES]
+        return f"{name} & " + " & ".join(f"{d:+.3f}" for d in delta) + f" & {ovh} \\\\"
+    short = {"Rule-based": "Rule", "Binned TQL": "Binned TQL", "Kernel TQL": "Kernel TQL"}
+    lines += [row(short.get(name, name), key) for key, name in POLICIES]
     ref = [st.mean(f(r["mean_latency_gap_to_undiscounted_reference_ms"]) for r in rows[("fixed", t)]) for t in TIERS]
-    lines.append("Hindsight oracle & " + " & ".join(f"{-g:+.3f}" for g in ref) + r" & -- & -- \\")
-    lines.append(row("OpenPCDet default", "openpcdet_default_gpu@0.1", overhead=False))
+    lines.append("Oracle & " + " & ".join(f"{-g:+.3f}" for g in ref) + r" & -- \\")
+    lines.append(row("Default", "openpcdet_default_gpu@0.1", overhead=False))
     misses = sum(int(f(r["deadline_misses"])) for (k, _), rs in rows.items() for r in rs)
     assert misses == 0, "caption states every policy met the deadline"
     lines += [r"\bottomrule", r"\end{tabular}"]
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n", mapchange
 
 
 def stabilization():
@@ -152,7 +150,9 @@ def f4():
 
 def main():
     rows, acc = load()
-    Path("results/tables/autotuner_effectiveness_table.tex").write_text(t3(rows, acc))
+    table, mapchange = t3(rows, acc)
+    Path("results/tables/autotuner_effectiveness_table.tex").write_text(table)
+    print({k: {t: round(v, 2) for t, v in d.items()} for k, d in mapchange.items()})
     Path("results/tables/qlearning_robustness_table.tex").write_text(t4(rows, acc))
     f4()
 

@@ -128,3 +128,7 @@ Committed — Figures: 6/6   Tables: 7/7   Total: 13/13 (F8, T7 added 2026-11-24
   In the report since 2026-11-24 (second review): Figures 4/5, Tables 6/7 (F4, T4 artifact-only)
 Stretch — F6: 0/1
 ```
+
+**2026-12-03 8-page plan (Sameer: "Do your suggested steps", report/REPORT_PLAN_8PAGE.md):** T3 is rendered single-column
+(same rows and latency data; the mAP-change column moves to the text and caption, labels shortened; renderer
+scripts/render_controller.py). The report gains a short Takeaways section (text only). No item is added or removed.

@@ -35,8 +35,9 @@ the dominant stage. FP4 even made every detector 8 to 19\% slower, because conve
 more than the narrow layers of LiDAR backbones save. A packed NVFP4 convolution that removes this conversion makes FP4
 faster than production FP16 on all four configurations, yet FP16 with the same surrounding code recovers most of that
 gain, and fine-tuned INT8 TensorRT kernels stay faster and more accurate. Downstream control cannot make up the
-difference: a hindsight oracle bounds its gain at 1.33\% of a frame, and tabular Q-learning controllers recover none of
-it. For these pipelines, data movement, not bit width, decides where the time goes.
+difference: a hindsight oracle bounds its gain at no more than 1.33\% of a frame, tabular Q-learning controllers recover
+none of it, also with accuracy-aware rewards and per-frame point budgets, and what they should do does not change
+with the precision. For these pipelines, data movement, not bit width, decides where the time goes.
 \end{abstract}
 
 \keywords{LiDAR 3D object detection, quantization, bottleneck analysis, Amdahl's law, NVFP4, INT8, Blackwell GPU,
@@ -51,7 +52,9 @@ runs a backbone network, and applies a detection head followed by non-maximum su
 backbone, that is, running it with fewer bits per number, is the usual way to shorten this pipeline. NVIDIA's Blackwell
 GPUs add native 4-bit floating-point (NVFP4, written FP4 below) matrix multiplication with several times the throughput
 of FP16, and 4-bit LiDAR detectors keep most of their accuracy~\cite{point4bit}. Whether fewer bits make the whole
-detector faster, however, has not been measured stage by stage. This paper answers three research questions:
+detector faster, however, has not been measured stage by stage. We find that they do not: these detectors are bound by
+data movement, and FP4 pays off only above an output width that most LiDAR layers do not reach
+(Figure~\ref{fig:f7}). This paper answers three research questions:
 \begin{enumerate}
 \item[\textbf{RQ1}] Does backbone quantization accelerate the entire pipeline, and does its bottleneck migrate to
 another stage?
@@ -69,17 +72,16 @@ contributions are:
 detector because packing its inputs costs more than narrow layers save, and a model with one packing cost predicts
 where this reverses. Our packed convolution makes FP4 faster than production FP16, but most of the gain comes from the
 code around the convolutions.
-\item \textbf{A bound on downstream control (Section~\ref{sec:control}).} A hindsight oracle limits what per-frame NMS
-placement and threshold control can gain to 1.33\% of a frame, and rule-based, binned and kernel tabular Q-learning
-controllers are all slower than the best fixed setting, also for accuracy-aware and point-budget variants.
+\item \textbf{Consequences for control (Section~\ref{sec:control}).} A hindsight oracle bounds what per-frame NMS
+control can gain at no more than 1.33\% of a frame. Rule-based, binned and kernel tabular Q-learning controllers are all
+slower than the best fixed setting, also with accuracy-aware rewards and point budgets, and the best NMS setting does
+not depend on the precision, so a controller trained at FP16 works at FP4.
 \end{enumerate}
-The lesson for practitioners is to remove data movement first and lower the bit width second: in our measurements,
-the integration around the convolutions was worth more than halving the bits inside them.
+Every hypothesis was committed to the project repository before its measurement, and we report the predictions that
+failed.
 
 \section{Background}\label{sec:background}
-\textbf{LiDAR detection pipelines.} Preprocessing groups the points into pillars or voxels, the encoder turns each group
-into a feature vector on a grid, the backbone extracts features from that grid, and the head predicts boxes that NMS
-filters. PointPillars~\cite{pointpillars} runs a dense 2D convolutional neural network (CNN) backbone,
+\textbf{LiDAR detection pipelines.} The encoder turns groups of points into features on a grid. PointPillars~\cite{pointpillars} runs a dense 2D convolutional neural network (CNN) backbone,
 SECOND~\cite{second} a sparse 3D CNN followed by a 2D CNN, and DSVT~\cite{dsvt} a sparse voxel transformer followed by
 a 2D CNN.
 
@@ -493,31 +495,27 @@ configurations.
 \section{Part II: Bottleneck-Aware Control}\label{sec:control}
 This section answers RQ3: with the backbone precision fixed, can control of the stages after it recover time?
 
-\textbf{Formulation.} After each frame, a controller chooses one knob setting for the next frame:
-\begin{enumerate}
-\item \emph{State:} the completed frame's stage timings, the bottleneck stage, the workload density, the precision and
-the current settings.
-\item \emph{Actions:} NMS on the CPU or GPU, or score threshold 0.3, 0.5 or 0.7, each changing one knob.
-\item \emph{Reward:} the negative frame latency, with penalties for losing 1 accuracy point or more and for missing the
-100\,ms deadline. A training-only accuracy lookup masks unsafe actions.
-\item \emph{Policies:} a rule that moves NMS when the head and NMS dominate; binned tabular Q-learning
-(TQL)~\cite{qlearning}; and kernel TQL, which estimates each value from the $k$ nearest stored same-action
-transitions with Gaussian weights~\cite{kernelrl,mfec}, with no neural network.
-\end{enumerate}
+\textbf{Formulation.} After each frame, a controller sets the next frame's NMS placement (CPU or GPU) or score
+threshold (0.3, 0.5 or 0.7), one knob at a time. Its state holds the completed frame's stage timings, the bottleneck
+stage, the workload density, the precision and the current settings. Its reward is the negative frame latency, with
+penalties for losing 1 accuracy point or more and for missing the 100\,ms deadline, and a training-only accuracy lookup
+masks unsafe actions. We compare a rule that moves NMS when the head and NMS dominate, binned tabular Q-learning
+(TQL)~\cite{qlearning}, and kernel TQL, which estimates each value from the $k$ nearest stored same-action transitions
+with Gaussian weights~\cite{kernelrl,mfec}, with no neural network.
 Every frame was measured at every setting beforehand, on 250 training, 250 validation and 500 test frames per precision
 on PointPillars/KITTI. Each policy replays these traces over 5 seeds, so all policies see the same workload, and
 hyperparameters are chosen on the validation frames.
 % Sources: experiments/phase_c/2026-11-15-calibration/summary.txt; 2026-11-17-controller-evaluation/.
 
-\begin{table*}[t]
-\caption{Control policies on PointPillars/KITTI over 500 held-out test frames and 5 seeds per precision, on the
-original code (FP4 fixed policy at 12.08\,ms). Latency changes include the controller's own time, and mAP is KITTI
-three-class 3D AP$_{R40}$ at moderate difficulty. Every policy met the 100\,ms deadline on every frame, and even the
-hindsight oracle gains at most 0.09\,ms}
+\begin{table}[t]
+\caption{Control policies on PointPillars/KITTI on the original code: mean latency change against the fixed policy (CPU
+NMS at threshold 0.5) over 500 held-out test frames and 5 seeds, including the controller's own time (Ctrl.). Default
+is OpenPCDet's GPU NMS at threshold 0.1, 3.03 to 4.21 mAP points more accurate (26.19 at INT8). Every policy met the
+100\,ms deadline on every frame}
 \label{tab:t3}
-\small\centering
+\footnotesize\centering\setlength{\tabcolsep}{3pt}
 \input{../results/tables/autotuner_effectiveness_table.tex}
-\end{table*}
+\end{table}
 
 \textbf{There is almost nothing to recover.} Table~\ref{tab:t3} gives the results. The hindsight oracle, which knows
 every latency in advance, gains only 0.006 to 0.089\,ms over the fixed CPU NMS at threshold 0.5. The rule never acts,
@@ -530,47 +528,61 @@ also with fused FP4 traces and when transferred without retraining to the other 
 transfer from CNNs to the DSVT transformer.
 % Sources: results/tables/{autotuner_effectiveness_table,qlearning_robustness_table}.tex; experiments/phase_c/2026-11-21-f3-controller-evaluation/; 2026-11-19-transfer/; 2026-11-21-f3-transfer/.
 
-\textbf{Kernel TQL is robust, but the gaps are below its resolution.} Its validation latency varied by only 0.075\,ms
-over 27 hyperparameter settings, and its Q estimates stabilized after 3,190 updates, against 11,745 for binned TQL.
-But a 0.1\,ms difference is about one Q-value unit, while two equal actions differed with a standard deviation of 3.9. Across 11 configuration and precision cells,
-the hindsight oracle bounds the gain of any controller of these settings at 1.33\% of a frame (0.02 to 1.33\%), always
-below the NMS share. Part~I explains why: these settings act on small stages.
+\textbf{Kernel TQL is robust, but the gaps are below its resolution.} Its validation latency varied by 0.075\,ms
+over 27 hyperparameter settings, and its estimates stabilized after 3,190 updates (binned TQL: 11,745), but a 0.1\,ms
+difference is about one Q-value unit, against a standard deviation of 3.9 between equal actions. Across 11
+configuration and precision cells, the oracle bounds the gain of any controller of these settings at 1.33\% of a
+frame, always below the NMS share, and remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.10\%, so these
+bounds are upper limits. Part~I explains why: these settings act on small stages.
 % Sources: experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md; 2026-11-22-headroom-bound/{bound.txt,README.md}.
 
-\textbf{Registered follow-ups leave the answer unchanged.} (i) Cheaper decisions (0.181 instead of 0.304\,ms for
+\textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} (i) Cheaper decisions (0.181 instead of 0.304\,ms for
 kernel TQL, 0.005\,ms from a frozen grid) still leave the chosen settings 0.041 to 0.064\,ms per frame slower. (ii) Rewarding true positives ($\lambda\le1$\,ms each) leaves at most 0.10\,ms of oracle headroom
 and makes threshold 0.3 the best fixed setting (+3.0 to 8.2 mAP); no learner beats it. (iii) A per-frame point budget (a random 75, 50 or 25\% of the points) acts on every stage: half the points saves 22\% of an FP16 frame but costs 14.8 mAP. At $\lambda$ of 5 and
 10 (exploratory), where 75\% or all points are the best fixed budget, the oracle gains 1.5 to 2.4\,ms, yet at every
 $\lambda$ and precision both learners lose 0.05 to 1.6\,ms to the best fixed budget and lie on or below the line
-between fixed budgets. The oracle knows which frames hold objects; the point count does not. Precision does not change what to control: per-frame best
-NMS settings at BF16, FP8 and FP4 match FP16's on 73 to 80\% of frames, close to the 78\% at which two FP16
-measurements agree, and NMS controllers trained at FP16 lose no time at FP4 on all four configurations; learned point
-budgets transfer less reliably. Remeasuring cut the FP16 oracle headroom from 0.36 to 0.10\%, so the oracle bounds
-are upper bounds.
+between fixed budgets. The oracle knows which frames hold objects; the point count does not. 
+
+\textbf{Precision does not change what to control.} The best per-frame NMS setting at BF16, FP8 and FP4 matches
+FP16's on 73 to 80\% of the 500 test frames, close to the 78\% at which two FP16 measurements agree,
+and FP16 and FP4 agree above chance on SECOND and PointPillars/nuScenes as well. Controllers trained only at FP16 lost
+no time at FP4 on all four configurations. The point budget is the exception: its reward depends on accuracy, which
+differs by precision, and binned TQL trained only at FP16 lost 1.14\,ms at FP4 for $\lambda=1$ against training on all
+precisions.
 % Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-03-point-budget/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
 
+\section{Takeaways}\label{sec:takeaways}
+\begin{enumerate}
+\item \emph{Check the stage share before lowering bits.} The frame speedup cannot exceed $1/(1-f)$ for a backbone
+share $f$, and our detectors followed Amdahl's law to within 1.02\%.
+\item \emph{Compare layer widths with the crossover before porting to FP4.} On the RTX~5080, FP4 pays off only above
+265 to 430 output channels, while LiDAR backbone layers have 16 to 256; fusing the packing moves the crossover.
+\item \emph{Bound a controller before building one.} A hindsight oracle over measured traces, checked against a repeat
+measurement, left at most 1.33\% of a frame to recover here, much of it measurement noise.
+\end{enumerate}
+
 \section{Limitations}\label{sec:limitations}
-The following limits apply to our conclusions:
 \begin{enumerate}
 \item \emph{One GPU and four configurations.} All results come from one RTX~5080. Scaled by published bandwidth and tensor
 throughput~\cite{rtxblackwell}, the width model predicts crossovers of 279 to 564 channels from the RTX~5070 to the
-5090, above most LiDAR layers, but we have not measured those GPUs.
+5090, above most LiDAR layers; measuring those GPUs is the test that could falsify the model.
 \item \emph{Kernel coverage.} The packed convolution covers only dense 3$\times$3 chains whose channels are multiples
 of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. We did not build a packed FP8 kernel,
 and our INT8 twin is not tuned for INT8.
 \item \emph{Model development.} The width crossover was found after the first sweep, then tested on held-out synthetic
 shapes, and the model needed one registered repair.
-\item \emph{Control evaluation.} The controllers replay measured traces on PointPillars/KITTI rather than running in a
-live real-time loop, and fine-tuning used only the 250 KITTI training frames on our disk.
+\item \emph{Control evaluation.} The controllers replay measured traces rather than running in a live real-time
+loop. Fine-tuning used only the 250 KITTI training frames on our disk.
 \item \emph{Shared GPU.} A remote-desktop process (about 0.5\,GB) shared the GPU during the controlled INT8 campaign
 (Figure~\ref{fig:f10}), whose repeated runs differed by at most 0.015\,ms per chain.
 \end{enumerate}
 
 \section{Conclusion}\label{sec:conclusion}
-We asked whether backbone quantization speeds up LiDAR 3D detection on a Blackwell GPU. For RQ1, it does
-not move the bottleneck: frame speedups follow Amdahl's law to within 1.02\%. For RQ2, data movement, not bit width, limits the
+For RQ1, backbone quantization does not move the bottleneck: frame speedups follow Amdahl's law to within 1.02\%. For RQ2, data movement, not bit width, limits the
 speedup: FP4 stayed slower until a packed NVFP4 convolution removed its packing, and fine-tuned INT8 TensorRT stayed faster and more accurate. For RQ3, control after the backbone cannot make up the difference: NMS control can gain at most
-1.33\% of a frame, and learned point budgets did not beat fixed ones.
+1.33\% of a frame, and learned point budgets did not beat fixed ones;
+what a controller should do does not depend on the precision. On these pipelines, data movement, not bit width,
+decides where the time goes.
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
