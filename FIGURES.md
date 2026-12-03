@@ -132,3 +132,8 @@ Stretch — F6: 0/1
 **2026-12-03 8-page plan (Sameer: "Do your suggested steps", report/REPORT_PLAN_8PAGE.md):** T3 is rendered single-column
 (same rows and latency data; the mAP-change column moves to the text and caption, labels shortened; renderer
 scripts/render_controller.py). The report gains a short Takeaways section (text only). No item is added or removed.
+
+**2026-12-03 opening figure (Sameer: "Do both of those things"):** F11 `teaser_frame_latency` is added: frame latency of
+fused FP4, FP16 with the same surrounding code, packed FP4 and fine-tuned INT8 TensorRT relative to production FP16,
+per configuration (the T7a X3 records, no new measurement; renderer scripts/render_teaser.py). It is the report's first
+figure and summarizes RQ2's outcome.

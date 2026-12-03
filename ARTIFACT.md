@@ -36,6 +36,8 @@ SHA-256 of the fine-tuned weights:
 
 | Report | Data and scoring code |
 |---|---|
+| Opening figure (F11, teaser): frame latency relative to production FP16 | `experiments/phase_b/2026-11-25-best-baselines/score_x.json` (X3), `scripts/render_teaser.py` |
+| Part II follow-ups (accuracy reward, point budget, precision invariance), review of related work | `experiments/phase_c/2026-12-03-{accuracy-reward,point-budget,precision-invariance,lit-review}/` |
 | Sec. 3.1 unfused FP4, Fig. 1-2, Table 3 | `results/csvs/`, `scripts/render_*`, Phase B sweeps under `experiments/phase_b/` |
 | Sec. 3.3 width crossover, Fig. 3 (model fits, held-out check) | `experiments/phase_b/2026-11-16-fp4-breakeven/{prediction.json,confirmation.txt}`, `scripts/fp4_breakeven_model.py` |
 | Sec. 3.4 fused FP4 | `experiments/phase_b/2026-11-19-*`, `2026-11-20-fused-e2e-f3/`, `2026-11-21-f3-rerun/`, `2026-11-21-production-gap/` |
