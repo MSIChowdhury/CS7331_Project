@@ -114,7 +114,7 @@ We locate the width at which FP4 pays off and show that most LiDAR layers lie be
 
 \textbf{Precision selection and adaptive control.} HAQ~\cite{haq} and HAWQ-V3~\cite{hawqv3} choose per-layer bit widths,
 whereas our precision is fixed from outside and the controller reacts to it. Anytime-Lidar~\cite{anytimelidar} and
-VALO~\cite{valo} trade detector work for deadlines. Kernel-based reinforcement learning~\cite{kernelrl} and episodic
+VALO~\cite{valo} trade detector work for deadlines, and Agile3D~\cite{agile3d} learns which LiDAR detector branch to run. Kernel-based reinforcement learning~\cite{kernelrl} and episodic
 control~\cite{mfec} estimate values from nearby stored experience, which we apply to stage-level control with
 Q-learning~\cite{qlearning}. Table~\ref{tab:t6} summarizes the comparison.
 
@@ -536,25 +536,25 @@ transfer from CNNs to the DSVT transformer.
 over 27 hyperparameter settings, and its Q estimates stabilized after 3,190 updates, against 11,745 for binned TQL.
 But a 0.1\,ms difference is about one Q-value unit, while two equal actions differed with a standard deviation of 3.9. Across 11 configuration and precision cells,
 the hindsight oracle bounds the gain of any controller of these settings at 1.33\% of a frame (0.02 to 1.33\%), always
-below the NMS share. Part~I explains why: these settings act on small stages, while the backbone or preprocessing dominates.
+below the NMS share. Part~I explains why: these settings act on small stages.
 % Sources: experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md; 2026-11-22-headroom-bound/{bound.txt,README.md}.
 
-\textbf{Three registered follow-ups leave the answer unchanged.} (i) A KD-tree kernel TQL decides in 0.181 instead of
-0.304\,ms and a frozen grid in 0.005\,ms, but the chosen settings still cost 0.041 to 0.064\,ms per frame. (ii) Rewarding true positives ($\lambda\le1$\,ms each) leaves at most 0.10\,ms of oracle headroom
+\textbf{Three registered follow-ups leave the answer unchanged.} (i) Cheaper decisions (0.181 instead of 0.304\,ms for
+kernel TQL, 0.005\,ms from a frozen grid) still leave the chosen settings 0.041 to 0.064\,ms per frame slower. (ii) Rewarding true positives ($\lambda\le1$\,ms each) leaves at most 0.10\,ms of oracle headroom
 and makes threshold 0.3 the best fixed setting (+3.0 to 8.2 mAP); no learner beats it. (iii) A per-frame point budget (a random 75, 50 or 25\% of the points) acts on every stage: half the points saves 22\% of an FP16 frame but costs 14.8 mAP. At $\lambda$ of 5 and
 10 (exploratory), where 75\% or all points are the best fixed budget, the oracle gains 1.5 to 2.4\,ms, yet at every
 $\lambda$ and precision both learners lose 0.05 to 1.6\,ms to the best fixed budget and lie on or below the line
-between fixed budgets. The oracle knows which frames hold objects; the point count does not. Under GPU contention, frames ran 4 to 5 times slower, but the fixed
-setting stayed best.
+between fixed budgets. The oracle knows which frames hold objects; the point count does not. Precision does not change what to control: per-frame best
+NMS settings at BF16, FP8 and FP4 match FP16's on 73 to 80\% of frames (57 to 61\% by chance), and FP16-trained
+controllers transfer without loss. Under GPU contention (4 to 5 times slower frames) the fixed setting stayed best.
 % Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-03-point-budget/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
 
 \section{Limitations}\label{sec:limitations}
 The following limits apply to our conclusions:
 \begin{enumerate}
-\item \emph{One GPU and four configurations.} All results come from one RTX~5080. The width model carried to other
-GeForce Blackwell GPUs by their published bandwidth and tensor throughput~\cite{rtxblackwell} predicts crossovers of
-279 to 564 output channels from the RTX~5070 to the RTX~5090, still above most LiDAR layers, but we have not measured
-those GPUs.
+\item \emph{One GPU and four configurations.} All results come from one RTX~5080. Scaled by published bandwidth and tensor
+throughput~\cite{rtxblackwell}, the width model predicts crossovers of 279 to 564 channels from the RTX~5070 to the
+5090, above most LiDAR layers, but we have not measured those GPUs.
 \item \emph{Kernel coverage.} The packed convolution covers only dense 3$\times$3 chains whose channels are multiples
 of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. We did not build a packed FP8 kernel,
 and our INT8 twin is not tuned for INT8.
@@ -569,8 +569,7 @@ live real-time loop, and fine-tuning used only the 250 KITTI training frames on 
 \section{Conclusion}\label{sec:conclusion}
 We asked whether backbone quantization speeds up LiDAR 3D detection on a Blackwell GPU. For RQ1, it does
 not move the bottleneck: frame speedups follow Amdahl's law to within 1.02\%. For RQ2, data movement, not bit width, limits the
-speedup: FP4 stayed slower until a packed NVFP4 convolution removed its packing, most of the remaining gain came from
-the code around the convolutions, and fine-tuned INT8 TensorRT stayed faster and more accurate. For RQ3, control after the backbone cannot make up the difference: a hindsight oracle bounds NMS
+speedup: FP4 stayed slower until a packed NVFP4 convolution removed its packing, and fine-tuned INT8 TensorRT stayed faster and more accurate. For RQ3, control after the backbone cannot make up the difference: a hindsight oracle bounds NMS
 control at 1.33\% of a frame, and learned point budgets did not beat fixed ones.
 
 \FloatBarrier
