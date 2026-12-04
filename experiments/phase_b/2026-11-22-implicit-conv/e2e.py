@@ -74,6 +74,39 @@ def install(config, h, entry, equalize, blocks=None, bias_correct=False, qat=Fal
     return swapped
 
 
+def _to32(x):
+    if torch.is_tensor(x):
+        return x.float() if x.dtype == torch.float16 else x
+    if isinstance(x, dict):
+        return type(x)((k, _to32(v)) for k, v in x.items())
+    if isinstance(x, (list, tuple)):
+        return type(x)(_to32(v) for v in x)
+    return x
+
+
+def fp16_encoder_head(model):
+    """A3 (STATUS 2026-12-04): the encoder (model.vfe) and the head's layers (model.dense_head up to box decoding) run
+    under torch.autocast FP16; their outputs return to FP32, so the backbone, box decoding and NMS are unchanged."""
+    if getattr(model, "_bmq_fp16_eh", False):
+        return
+    head, vfe_fwd, head_fwd = model.dense_head, model.vfe.forward, model.dense_head.forward
+    decode = head.generate_predicted_boxes
+
+    def vfe(batch_dict, **kw):
+        with torch.autocast("cuda", dtype=torch.float16):
+            return _to32(vfe_fwd(batch_dict, **kw))
+
+    def dense(data_dict):
+        with torch.autocast("cuda", dtype=torch.float16):
+            return _to32(head_fwd(data_dict))
+
+    def boxes(*a, **kw):
+        with torch.autocast("cuda", enabled=False):
+            return decode(*_to32(a), **_to32(kw))
+    model.vfe.forward, head.forward, head.generate_predicted_boxes = vfe, dense, boxes
+    model._bmq_fp16_eh = True
+
+
 BEST = Path(__file__).parent.parent / "2026-11-25-best-baselines"
 
 
@@ -198,6 +231,8 @@ def accuracy(args):
         h = best_harness(spec, entry, root); h._bmq_config, h._bmq_int8_tag = args.config, args.int8_tag
         swapped = bind_best(h, args.variant.split("_")[0], ptq=args.int8_ptq, packed=args.variant == "int8_packed")
         args.int8_finetuned = args.variant in ("int8_best", "int8_packed") and not args.int8_ptq and int8_finetuned(args.config, args.int8_tag) is not None
+    if args.fp16_encoder_head:
+        fp16_encoder_head(h.model)
     kitti = spec["dataset"] == "kitti"
     config = h.wrapper.config
     if kitti:
@@ -252,6 +287,9 @@ def run_measure(args):
     modes = {"production_fp16": None, "fp4_f3": "f3", "fp4_implicit": "implicit", "fp4_trt_chain": "trt",
              "fp16_best": "fp16_best", "int8_best": "int8_best", "int8_packed": "int8_packed", "fp4_mixed": "mixed"}
     variants = [(n, modes[n]) for n in args.variants]
+    groups = {"fp4_mixed": MIXED_SECOND}  # B2 (2026-12-04): "fp4_mixed:<path>+<path>" takes those paths from FP16
+    for spec_ in args.mixed:
+        variants.append((f"fp4_mixed:{spec_}", "mixed")); groups[f"fp4_mixed:{spec_}"] = tuple(spec_.split("+"))
     conditions = [("full", "full", "full"), ("ablation", "ablation", "backbone")]
     if args.stages:  # E2 (2026-11-24): every stage ablation and the isolated NMS call
         conditions += [(f"ablation_{s}", "ablation", s) for s in ("preprocess", "encode", "head_nms")]
@@ -262,9 +300,9 @@ def run_measure(args):
     from src.metrics.gpu_monitor import GpuMonitor
     monitor = GpuMonitor(args.output / "gpu_monitor.csv") if args.monitor else None
 
-    def bind(config, fp4, entry, mode, best=None):
+    def bind(config, fp4, entry, mode, best=None, name=None):
         if getattr(fp4, "_bmq_mixed_saved", None):  # Y7: put the FP4 modules back first
-            swap_modules(fp4.model, fp4._bmq_mixed_saved, MIXED_SECOND); fp4._bmq_mixed_saved = None
+            swap_modules(fp4.model, fp4._bmq_mixed_saved, list(fp4._bmq_mixed_saved)); fp4._bmq_mixed_saved = None
         if mode in BEST_MODES:  # X1/X2, Y1
             ic.remove(fp4.model); bind_best(best, mode.split("_")[0], packed=mode == "int8_packed"); return
         fu.configure(None); ic.remove(fp4.model)
@@ -275,7 +313,11 @@ def run_measure(args):
         if mode in ("implicit", "roundtrip", "mixed"):
             install(config, fp4, entry, args.equalize, qat=args.qat, roundtrip=mode == "roundtrip", qat_dir=args.qat_dir)
         if mode == "mixed":  # Y7 (2026-12-02): SECOND with its first two sparse convs from the matched FP16 family
-            fp4._bmq_mixed_saved = swap_modules(fp4.model, best.model, MIXED_SECOND)
+            paths = groups[name or "fp4_mixed"]
+            if any(x.startswith("backbone_2d.blocks") for x in paths):  # B2: FP16 chains as TensorRT engines (fp16_best)
+                from src.pipeline import trt_chain
+                trt_chain.install(best.model, "fp16")
+            fp4._bmq_mixed_saved = swap_modules(fp4.model, best.model, paths)
         if mode == "trt":  # E1: TensorRT FP16 chains from the folded FP32 weights, same FP4 glue elsewhere
             from src.pipeline import trt_chain
             trt_chain.install(fp4.model)
@@ -309,17 +351,21 @@ def run_measure(args):
             spec, entry, root, fp4, frames = fe.setup(config)
             production = study_harness_from_spec(spec, "fp16", root, entry["precision"]["fp16"])
             best = None
-            if set(BEST_MODES) & set(args.variants) or "fp4_mixed" in args.variants:
+            if set(BEST_MODES) & set(args.variants) or "fp4_mixed" in args.variants or args.mixed:
                 best = best_harness(spec, entry, root); best._bmq_config = config
+            if args.fp16_encoder_head:
+                for h_ in (production, fp4, best):
+                    if h_ is not None:
+                        fp16_encoder_head(h_.model)
             rows, trt_errors = [], {}
-            for i, frame in enumerate(frames[:args.frames]):
+            for i, frame in enumerate(frames[args.frame_offset:args.frame_offset + args.frames]):
                 if monitor and monitor.others():
                     raise RuntimeError("Another compute process is on the GPU; refusing to time")
                 prepared = {}
                 for name, mode in variants:
                     h = production if mode is None else best if mode in BEST_MODES else fp4
-                    assert mode != "mixed" or config == "second_kitti", "fp4_mixed is defined for SECOND only"
-                    bind(config, fp4, entry, mode, best)
+                    assert name != "fp4_mixed" or config == "second_kitti", "fp4_mixed is defined for SECOND only"
+                    bind(config, fp4, entry, mode, best, name)
                     raw = h.load_frame(frame)
                     cached, hb, _ = h.check_frame(raw)
                     detections = count(h.run(raw))  # outside timing; NMS work depends on the detections
@@ -332,7 +378,7 @@ def run_measure(args):
                 rng.shuffle(order)
                 for name, kind in order:
                     mode, calls, detections = prepared[name]
-                    bind(config, fp4, entry, mode, best)
+                    bind(config, fp4, entry, mode, best, name)
                     if args.cold:  # review fix G1 (2026-12-03): single calls after evicting GPU L2 and CPU L3
                         wall, cuda = [], []
                         for _ in range(args.cold):
@@ -363,7 +409,8 @@ def run_measure(args):
             mean_of = lambda v, k: float(np.mean([get[(f, v, k)] for f in used]))
             dets = {v: float(np.mean([r["detections"] for r in rows if r["variant"] == v and r["measurement"] == "full"]))
                     for v in names}
-            summary[config] = {"frames": len(used), "seed": args.seed, "qat": args.qat, "mean_detections": dets,
+            summary[config] = {"frames": len(used), "seed": args.seed, "qat": args.qat, "fp16_encoder_head": args.fp16_encoder_head,
+                               "frame_offset": args.frame_offset, "mean_detections": dets,
                                "frame_ms": {v: float(frame(v).mean()) for v in names},
                                "backbone_ms": {v: float(back(v).mean()) for v in names},
                                "implicit_minus_production_ms": float(d.mean()), "ci95": boot(d),
@@ -405,6 +452,11 @@ if __name__ == "__main__":
                    help="fp4_trt_chain: E1 TensorRT FP16 chains in the FP4 path (2026-11-24); fp16_best / int8_best: "
                         "X1/X2 matched FP16 family, fused FP16 glue, TensorRT FP16 / INT8 chains (2026-11-25)")
     m.add_argument("--stages", action="store_true", help="E2: time every stage ablation and isolated NMS (2026-11-24)")
+    m.add_argument("--mixed", nargs="+", default=[], help="B2: extra fp4_mixed variants, each a '+'-joined list of "
+                   "submodule paths taken from the matched FP16 family (backbone_2d blocks as TensorRT FP16 chains)")
+    m.add_argument("--frame-offset", type=int, default=0, help="A3: start at this sweep frame (2026-12-04)")
+    for s in (a, m):
+        s.add_argument("--fp16-encoder-head", action="store_true", help="A3: encoder and head layers under FP16 autocast (2026-12-04)")
     for s in (c, a, m):
         s.add_argument("--equalize", action="store_true", help="A4 per-channel equalization (registered 2026-11-22)")
     args = p.parse_args()

@@ -90,15 +90,16 @@ def main():
     p.add_argument("--frames", type=int, default=1000); p.add_argument("--steps", type=int, default=2000)
     p.add_argument("--lrs", type=float, nargs="+", default=[3e-5, 1e-4, 3e-4])  # A7's registered grid
     p.add_argument("--tag", default="", help="Y5 (2026-12-02): writes int8/<config>-ft<tag>.{pt,json}")
+    p.add_argument("--seed", type=int, default=7331, help="2026-12-04: fine-tuning seed as qat.py; 7331 reproduces X2b")
     args = p.parse_args()
-    torch.manual_seed(7331); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+    torch.manual_seed(args.seed); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     rec = json.loads((HERE / "int8" / f"{args.config}.json").read_text())
     calibrators = {r: {int(k): v for k, v in sc.items()} for r, sc in rec["scales"].items()}
     spec, entry, root, fp4, _ = fe.setup(args.config); fp4.remove_diagnostics(); del fp4
     h = e2e.best_harness(spec, entry, root)
     fu.configure(None, True, True); trt_chain.install(h.model, "fp16")  # the chains' specs; block input is unchanged
     pool, load, sel_ids, sel_load = qat.frames_for(args.config, h, spec, entry)
-    train = random.Random(7331).sample(pool, min(args.frames, len(pool)))
+    train = random.Random(args.seed).sample(pool, min(args.frames, len(pool)))
     started = time.monotonic()
     sel = [qat.block_input(h, sel_load(f)).cpu() for f in sel_ids]
     print(f"{args.config}: train {len(train)}, selection {len(sel)}", flush=True)
@@ -117,7 +118,7 @@ def main():
             chains.load_state(init)
             opt = torch.optim.Adam(chains.params(), lr=lr)
             sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: 0.5 * (1 + math.cos(math.pi * i / args.steps)))
-            order, t0, curve = random.Random(lr.hex()).choices(train, k=args.steps), time.monotonic(), []
+            order, t0, curve = random.Random(lr.hex() if args.seed == 7331 else f"{args.seed}-{lr.hex()}").choices(train, k=args.steps), time.monotonic(), []
             for f in order:
                 loss = chains.loss(qat.block_input(h, load(f)))
                 opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()

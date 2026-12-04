@@ -1825,6 +1825,57 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+- **2026-12-04 A6, A7, A3, B2 PRE-REGISTERED (before any measurement; GPU alone after X3h day A, clock 2715 MHz).**
+  - **A6 INT8 fairness** (a6-int8/). `int8_tiles.cu`: the packed INT8 twin with tile (BM 64/128/256, BN 64/128) and
+    pipeline depth (2 to 4 stages) as template parameters, 10 variants; index 0 is the original kernel. Gate: every
+    variant's chain output equals the original kernel's bit for bit (integer accumulate, same epilogue). `a6_bench.py`
+    times each chain at each uniform tile and at the fastest tile per layer, with the original kernel and TensorRT INT8
+    in the same session (Y1b timing). Second 8-bit reference: CUTLASS 4.9's sm_120 dense conv accepts no INT8, so
+    `a6_cutlass_fp8.py` times its FP8 path (E4M3 in and out, FP32 accumulate, fused bias and ReLU) per layer as A2.
+    Predictions: P1 the tuned twin (per-layer picks) is >= 10% faster than the original on >= 1 config (A5: low tensor
+    use, waves < 1); P2 TensorRT INT8 stays faster than the tuned twin on >= 3 of 4 configs; P3 CUTLASS FP8 conv sum
+    is below our packed FP4 chain total on all 4 configs.
+  - **A7 batch sweep** (a7-batch/a7_batch.py). Y1b's four kernels at batch 1, 4, 8, 16 (block inputs of the first 16
+    sweep frames). Width model: packing costs bytes per element and FP4 saves work per element, so the crossover is set
+    by the output width N, not by M = B x H x W. Predictions: P1 TensorRT INT8 below packed FP4 in all 16
+    (config, B) cells; P2 the packed FP4 / TensorRT INT8 chain ratio at B=16 is within 25% of its B=1 value on >= 3 of
+    4 configs; P3 per-frame chain time at B=16 is <= 0.8x that at B=1 for every kernel and config (B=1 underfills the
+    GPU, A5 waves 0.43 to 0.83).
+  - **A3 FP16 encoder and head** (e2e.py --fp16-encoder-head: model.vfe and model.dense_head under torch.autocast
+    FP16, outputs cast back to FP32; box decoding and NMS stay FP32). Step 1: production_fp16, 10 frames from sweep
+    frame 100, --stages, FP32 and FP16 encoder/head, giving the encode and head_nms stage savings per config. Step 2,
+    written to a3-fp16/a3_prediction.json and committed before step 3: predicted frame time per (config, variant) =
+    X3h day-A mean over sweep frames 0-29 minus both savings, and the predicted stage shares. Step 3: e2e.py measure
+    --fp16-encoder-head --stages, 4 variants (production_fp16, fp16_best, int8_best, fp4_implicit), 30 frames. Rules:
+    R1 |predicted - measured| <= 3% of the frame on >= 14 of 16 cells; R2 the dominant stage is the same for all 4
+    variants within each config (no migration) on all 4 configs; R3 the backbone share rises on every cell. Accuracy:
+    fp4_implicit and int8_best with FP16 encoder/head within 0.3 points of their FP32-encoder values on all 4.
+  - **B2 per-group precision** (b2-mixed/). Groups: each backbone_2d block, backbone_2d.deblocks, and backbone_3d
+    (SECOND: conv_input+conv1, the Y3 group). Accuracy: fp4_implicit (KITTI: B1 seed-7331 weights; nuScenes: qat) with
+    one group from the matched FP16 family (--fp16-groups). Latency: e2e.py --mixed (the group from fp16_best, its
+    chains as TensorRT FP16 engines), 20 frames, with fp4_implicit, int8_best and fp16_best in the same session.
+    Predictions: P1 SECOND's conv_input+conv1 recovers >= 80% of its FP4 gap (Y3: 94% on the 250-frame weights);
+    P2 the group holding the first quantized layer recovers the largest share of the gap on >= 3 of 4 configs; P3
+    every single-group mix is faster than fp16_best; P4 int8_best is at least as accurate and faster than every FP4
+    mix on >= 3 of 4 configs. The Pareto figure (latency vs accuracy) needs a FIGURES.md entry.
+
+- **2026-12-04 A4 PRE-REGISTERED (headless reruns).** Sameer stopped rustdesk ("I did stop Rustdesk. Do the rest
+  now"). The local X session stays up: Xorg (about 2.2 GB), gnome-shell, a browser and Zotero hold GPU memory but are
+  idle. We describe the condition as "remote desktop stopped", not "headless", and log the host GPU process list
+  before and after every step (run_a4.log). Clock locked at 2715 MHz (G2 at 1500), one Docker process at a time.
+  - **X3h**: the X3 design unchanged (6 variants, 100 frames, 2 days x 3 sessions, day B >= 24 h after day A's first
+    session, 10 min idle), seeds 5101/5202/5303 and 5404/5505/5606. Same claim rules (pooled three-level CI upper < 0
+    and each day's mean of the same sign). Predictions: A2' (packed below production) holds 4/4, X1 (packed below
+    fp16_best) holds on DSVT, E1' (packed below fp4_trt_chain) holds on DSVT, and INT8 is faster than packed FP4 on
+    all 4 (CI > 0). Every pair that held in X3 keeps its sign. We report headless minus X3 per variant and config.
+  - **Y1b x3, Y1c x3, A2**: Fig. 10's chain bench and frame sessions, and A2's same-session y1b + CUTLASS. Predictions:
+    INT8 (TensorRT) chain total below packed FP4 on all 4; CUTLASS conv + measured packing below ours on >= 7 of 10
+    chains (A2 had 8); TensorRT INT8 below CUTLASS + measured packing on all 4 configs.
+  - **G1, G2**: the 2026-12-03 rules unchanged (packed FP4 below production FP16 and INT8 fastest, cold cache;
+    INT8 < packed FP4 < production at 1500 MHz).
+  - The report takes its latency numbers from these runs where a headless counterpart exists, and says which
+    numbers still come from the shared-GPU runs.
+
 - **2026-12-03 A5 RESULTS (kernel characterization).** run_a5.sh: 16 chain profiles and CUTLASS, all exit 0, ncu
   --set full, --clock-control none at a locked 2715 MHz. a5_analysis.py -> a5_results.json (conv kernels only,
   duration-weighted).

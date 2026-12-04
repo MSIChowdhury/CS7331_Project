@@ -137,3 +137,11 @@ scripts/render_controller.py). The report gains a short Takeaways section (text 
 fused FP4, FP16 with the same surrounding code, packed FP4 and fine-tuned INT8 TensorRT relative to production FP16,
 per configuration (the T7a X3 records, no new measurement; renderer scripts/render_teaser.py). It is the report's first
 figure and summarizes RQ2's outcome.
+
+**2026-12-04 IISWC plan figures (Sameer: "I did stop Rustdesk. Do the rest now", in reply to the question whether the
+roofline may be added; both figures are in the approved report/IISWC_PLAN.md, A5 and B2):**
+- F12 `roofline`: A5 roofline of the backbone_2d chain convolutions, one point per (chain, kernel) for TensorRT FP16,
+  TensorRT INT8, our packed INT8, our packed FP4 and CUTLASS 4.9 FP4, ceilings implied by Nsight Compute's
+  percent-of-peak (renderer scripts/render_roofline.py).
+- F13 `precision_pareto`: B2 frame latency against full-validation accuracy per configuration: fp16_best, int8_best,
+  packed FP4, and packed FP4 with one layer group in FP16 (renderer scripts/render_pareto.py).
