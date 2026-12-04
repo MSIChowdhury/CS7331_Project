@@ -263,7 +263,7 @@ def accuracy(args):
     text, metrics = dataset.evaluation(preds, config.CLASS_NAMES, **kwargs)
     (args.output / "native_evaluation.txt").write_text(text)
     record = {"kind": "implicit_fp4_accuracy" if args.variant == "fp4_implicit" else args.variant + "_accuracy",
-              "variant": args.variant, "fp16_groups": args.fp16_groups, "int8_finetuned": getattr(args, "int8_finetuned", None), "int8_tag": args.int8_tag, "qat_dir": args.qat_dir if args.qat else None, "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
+              "variant": args.variant, "fp16_encoder_head": args.fp16_encoder_head, "fp16_groups": args.fp16_groups, "int8_finetuned": getattr(args, "int8_finetuned", None), "int8_tag": args.int8_tag, "qat_dir": args.qat_dir if args.qat else None, "config": args.config, "frames": len(ids), "blocks_swapped": swapped,
               "equalized": args.equalize or args.bias_correct or args.qat, "bias_corrected": args.bias_correct, "qat": args.qat, "blocks": args.blocks,
               "timestamp_utc": datetime.now(timezone.utc).isoformat(), "seconds": time.monotonic() - started,
               "detections": int(sum(len(p["score"]) for p in preds))}

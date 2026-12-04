@@ -21,6 +21,8 @@ for ax, (c, title) in zip(axes.flat, CONFIGS):
                                       ("fp4_implicit", "packed FP4", "#d97706", "^")):
         ax.scatter(r[key]["frame_ms"], r[key]["accuracy"], s=16, color=color, marker=marker, label=label, zorder=3)
     for g, p in r["groups"].items():
+        if p["frame_ms"] is None:  # DSVT backbone_3d: accuracy only (no gated latency)
+            continue
         ax.scatter(p["frame_ms"], p["accuracy"], s=10, color="#fcd34d", marker="^", edgecolor="#d97706", lw=0.4,
                    label="FP4, one group FP16" if g == next(iter(r["groups"])) else None, zorder=2)
         ax.annotate(SHORT.get(g, g), (p["frame_ms"], p["accuracy"]), fontsize=4.8, xytext=(2, 1), textcoords="offset points")

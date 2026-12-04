@@ -89,12 +89,12 @@ def main():
                     continue
                 e2e.bind_best(best, "int8", packed=True)
                 block = best.model.backbone_2d.blocks[b]; x = xs[b]
-                ref = block(x)
+                ref = i8.chain_forward(block, x)
                 n_layers = len(block._bmq_i8)
                 ok = {t: bool(torch.equal(chain(ext6, block, x, [t] * n_layers), ref)) for t in tiles if valid(ext6, t, block)}
                 if not all(ok.values()):
                     raise SystemExit(f"bit-exact gate failed: {config} block {b}: {ok}")
-                runs = {"packed_int8": lambda: block(x)}
+                runs = {"packed_int8": lambda: i8.chain_forward(block, x)}  # direct call, like the tiles (no module hooks)
                 for t in ok:
                     runs[f"tile{t}"] = lambda t=t: chain(ext6, block, x, [t] * n_layers)
                 order = list(runs); rng.shuffle(order)
@@ -112,7 +112,7 @@ def main():
                 chain_ms["per_layer_best"] = y1.timed(lambda: chain(ext6, block, x, picks))
                 e2e.bind_best(best, "int8")  # TensorRT INT8, same session
                 blk = best.model.backbone_2d.blocks[b]
-                chain_ms["trt_int8"] = y1.timed(lambda: blk(x))
+                chain_ms["trt_int8"] = y1.timed(lambda: blk.forward(x))
                 xq = x.float().contiguous()  # the first-layer quantize pass, which a CUTLASS 8-bit chain also needs
                 quant_ms = y1.timed(lambda: i8.load().quantize_nchw(xq, block._bmq_i8[0]["a"]))
                 rows.append({"block": b, "shape": list(x.shape), "bit_exact": ok, "chain_ms": chain_ms, "quantize_first_ms": quant_ms,

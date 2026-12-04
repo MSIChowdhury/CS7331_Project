@@ -28,14 +28,15 @@ for c, groups in GROUPS.items():
     int8 = acc((BEST / "accuracy-int8_best" if nus else HERE.parent / "accuracy-int8-full") / c / "accuracy.json")
     lat = json.loads((HERE / f"lat-{c}" / "summary.json").read_text())[c]["frame_ms"]
     gap = fp16 - fp4
-    rows = {g: {"accuracy": acc(HERE / "acc" / c / g / "accuracy.json"), "frame_ms": lat[f"fp4_mixed:{g}"]} for g in groups}
+    # DSVT backbone_3d has no latency: the FP16 transformer inside the FP4 harness fails the equivalence gate (STATUS)
+    rows = {g: {"accuracy": acc(HERE / "acc" / c / g / "accuracy.json"), "frame_ms": lat.get(f"fp4_mixed:{g}")} for g in groups}
     for g, r in rows.items():
         r["gap_recovered"] = (r["accuracy"] - fp4) / gap if gap > 0 else None
     shares = {g: r["gap_recovered"] for g, r in rows.items() if r["gap_recovered"] is not None}
     first_best = bool(shares) and max(shares, key=shares.get) == groups[0]
     p2n += first_best
-    p3 &= all(r["frame_ms"] < lat["fp16_best"] for r in rows.values())
-    fp4_points = [(acc_, ms) for acc_, ms in [(fp4, lat["fp4_implicit"])] + [(r["accuracy"], r["frame_ms"]) for r in rows.values()]]
+    p3 &= all(r["frame_ms"] < lat["fp16_best"] for r in rows.values() if r["frame_ms"] is not None)
+    fp4_points = [(acc_, ms) for acc_, ms in [(fp4, lat["fp4_implicit"])] + [(r["accuracy"], r["frame_ms"]) for r in rows.values() if r["frame_ms"] is not None]]
     dominates = all(int8 >= a and lat["int8_best"] < ms for a, ms in fp4_points)
     p4n += dominates
     out["configs"][c] = {"fp4_implicit": {"accuracy": fp4, "frame_ms": lat["fp4_implicit"]},
@@ -47,5 +48,5 @@ out.update(P1_holds=sec is not None and sec >= 0.8, P2_holds=p2n >= 3, P3_holds=
 (HERE / "b2_results.json").write_text(json.dumps(out, indent=1) + "\n")
 for c, v in out["configs"].items():
     print(c, "gap", round(v["gap"], 2), {g: (round(r["accuracy"], 2), None if r["gap_recovered"] is None else round(r["gap_recovered"], 2),
-                                             round(r["frame_ms"], 3)) for g, r in v["groups"].items()})
+                                             r["frame_ms"] and round(r["frame_ms"], 3)) for g, r in v["groups"].items()})
 print({k: out[k] for k in ("P1_holds", "P2_holds", "P3_holds", "P4_holds")})

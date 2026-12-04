@@ -26,6 +26,7 @@ groups() { case $1 in
   pointpillars_kitti|pointpillars_nuscenes) echo backbone_2d.blocks.0 backbone_2d.blocks.1 backbone_2d.blocks.2 backbone_2d.deblocks ;;
   second_kitti) echo backbone_3d.conv_input+backbone_3d.conv1 backbone_2d.blocks.0 backbone_2d.blocks.1 backbone_2d.deblocks ;;
   dsvt_kitti) echo backbone_3d backbone_2d.blocks.0 backbone_2d.blocks.1 backbone_2d.deblocks ;; esac; }
+# B2 latency drops DSVT backbone_3d: FP16 transformer in the FP4 harness fails the equivalence gate (smoke 2026-12-04)
 C="pointpillars_kitti second_kitti pointpillars_nuscenes dsvt_kitti"
 
 # 1. untimed
@@ -61,7 +62,7 @@ step a3-s3 $H/a3-fp16/s3/summary.json "$(locked "python $I/e2e.py measure --qat 
   --variants production_fp16 fp16_best int8_best fp4_implicit --output $H/a3-fp16/s3")" || exit 1
 for c in $C; do
   step b2-lat-$c $H/b2-mixed/lat-$c/summary.json "$(locked "python $I/e2e.py measure --qat --monitor --configs $c --frames 20 --seed 6901 \
-    --variants fp4_implicit int8_best fp16_best --mixed $(groups $c) --output $H/b2-mixed/lat-$c")" || exit 1
+    --variants fp4_implicit int8_best fp16_best --mixed $(groups $c | sed "s/^backbone_3d //") --output $H/b2-mixed/lat-$c")" || exit 1
 done
 log "rest done; starting day B"
 $H/a4-headless/run_a4.sh dayB || { log "day B failed"; exit 1; }

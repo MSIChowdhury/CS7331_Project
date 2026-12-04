@@ -23,7 +23,7 @@ BATCHES = (1, 4, 8, 16)
 
 def stacked(h, frames):
     per = [y1.block_inputs(h, h.load_frame(f)) for f in frames]
-    return {i: torch.cat([p[i] for p in per]) for i in per[0]}
+    return {i: torch.cat([p[i].cpu() for p in per]) for i in per[0]}  # host copy: DSVT at B=16 does not fit beside the engines
 
 
 def main():
@@ -58,9 +58,10 @@ def main():
                         bind()
                         blk = h.model.backbone_2d.blocks[i]
                         assert "forward" in blk.__dict__, (config, i, name)
-                        x = xs[i][:b].contiguous()
+                        x = xs[i][:b].contiguous().cuda()
                         ms = y1.timed(lambda: blk(x))
                         rows.append({"block": i, "batch": b, "kernel": name, "shape": list(x.shape), "median_ms": ms})
+                        blk.__dict__.get("_bmq_trt", {}).clear(); del x; torch.cuda.empty_cache()  # one engine at a time
                     print(config, i, b, {r["kernel"]: round(r["median_ms"], 4) for r in rows
                                          if r["block"] == i and r["batch"] == b}, flush=True)
             total = {str(b): {k: sum(r["median_ms"] for r in rows if r["kernel"] == k and r["batch"] == b) for k in kernels}

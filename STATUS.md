@@ -1825,6 +1825,13 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-04 A4 day A done; smoke-test deviations before the timed runs (logged before any A6/A7/A3/B2 timing)
+- X3h day A: 3/3 sessions exit 0 (09:32-16:46Z), remote desktop stopped, local X session (Xorg, gnome-shell) still on the GPU as logged in run_a4.log.
+- A6: the original kernel is timed as a direct `int8_implicit.chain_forward` call and TensorRT INT8 as `blk.forward`, like the tile variants (no module hooks in any arm). Smoke (unlocked clock, PP KITTI): the templated copy at the original tile (tile0, per-chunk im2col precompute) is already ~0.07 ms faster than the original on blocks 0 and 1. We report A6 as original -> rewrite at the same tile -> best tile -> per-layer picks; P1 is scored on per-layer picks against the original, as registered.
+- A7: stacked inputs kept on the host and copied per (chain, B); each TensorRT engine freed after it is timed (DSVT at B=8 ran out of GPU memory otherwise). Timing unchanged.
+- B2: DSVT `backbone_3d` in FP16 inside the FP4 harness fails the order-free equivalence gate (one detection near the 0.1 score threshold; the harness run is deterministic, the native reference differs by up to 0.005 in score). We do not relax the gate: DSVT backbone_3d gets accuracy only, no latency point; P3 and P4 are scored over the mixes that have latency.
+- e2e accuracy.json now records `fp16_encoder_head`.
+
 - **2026-12-04 A6, A7, A3, B2 PRE-REGISTERED (before any measurement; GPU alone after X3h day A, clock 2715 MHz).**
   - **A6 INT8 fairness** (a6-int8/). `int8_tiles.cu`: the packed INT8 twin with tile (BM 64/128/256, BN 64/128) and
     pipeline depth (2 to 4 stages) as template parameters, 10 variants; index 0 is the original kernel. Gate: every
