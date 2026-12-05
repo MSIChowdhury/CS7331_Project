@@ -1,0 +1,51 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti 0 {'trt_fp16': 0.2341, 'packed_fp4': 0.2236, 'trt_int8': 0.1558, 'packed_int8': 0.2506}
+pointpillars_kitti 1 {'trt_fp16': 0.1879, 'packed_int8': 0.2402, 'packed_fp4': 0.192, 'trt_int8': 0.1067}
+pointpillars_kitti 2 {'trt_int8': 0.106, 'packed_int8': 0.2239, 'trt_fp16': 0.1827, 'packed_fp4': 0.2065}
+pointpillars_kitti {"trt_fp16": 0.6046880036592484, "trt_int8": 0.36848000064492226, "packed_int8": 0.7147200033068657, "packed_fp4": 0.6220799908041954}
+second_kitti 0 {'packed_int8': 0.6238, 'trt_int8': 0.2457, 'packed_fp4': 0.4636, 'trt_fp16': 0.5263}
+second_kitti 1 {'trt_fp16': 0.372, 'trt_int8': 0.2023, 'packed_int8': 0.4509, 'packed_fp4': 0.3826}
+second_kitti {"trt_fp16": 0.8982720077037811, "trt_int8": 0.4480639919638634, "packed_int8": 1.0747359991073608, "packed_fp4": 0.84620800614357}
+2026-12-04 19:05:15,842   INFO  Loading NuScenes dataset
+2026-12-04 19:05:15,842   INFO  Loading NuScenes dataset
+2026-12-04 19:05:15,842   INFO  Loading NuScenes dataset
+2026-12-04 19:05:15,994   INFO  Total samples for NuScenes dataset: 6019
+2026-12-04 19:05:15,994   INFO  Total samples for NuScenes dataset: 6019
+2026-12-04 19:05:15,994   INFO  Total samples for NuScenes dataset: 6019
+2026-12-04 19:05:19,482   INFO  Loading NuScenes dataset
+2026-12-04 19:05:19,482   INFO  Loading NuScenes dataset
+2026-12-04 19:05:19,482   INFO  Loading NuScenes dataset
+2026-12-04 19:05:19,482   INFO  Loading NuScenes dataset
+2026-12-04 19:05:19,629   INFO  Total samples for NuScenes dataset: 6019
+2026-12-04 19:05:19,629   INFO  Total samples for NuScenes dataset: 6019
+2026-12-04 19:05:19,629   INFO  Total samples for NuScenes dataset: 6019
+2026-12-04 19:05:19,629   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes 0 {'packed_fp4': 0.2717, 'packed_int8': 0.3005, 'trt_fp16': 0.2845, 'trt_int8': 0.1819}
+pointpillars_nuscenes 1 {'trt_int8': 0.1263, 'packed_fp4': 0.2493, 'trt_fp16': 0.2108, 'packed_int8': 0.2715}
+pointpillars_nuscenes 2 {'packed_fp4': 0.2084, 'trt_fp16': 0.2043, 'trt_int8': 0.1233, 'packed_int8': 0.2274}
+pointpillars_nuscenes {"trt_fp16": 0.6996000036597252, "trt_int8": 0.4314880073070526, "packed_int8": 0.7994400039315224, "packed_fp4": 0.7293920069932938}
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti 0 {'packed_int8': 2.1846, 'packed_fp4': 1.5489, 'trt_int8': 0.853, 'trt_fp16': 1.8111}
+dsvt_kitti 1 {'trt_int8': 0.6963, 'packed_int8': 1.6888, 'packed_fp4': 1.1801, 'trt_fp16': 1.3694}
+dsvt_kitti {"trt_fp16": 3.180447995662689, "trt_int8": 1.5492960214614868, "packed_int8": 3.873375952243805, "packed_fp4": 2.7290080189704895}

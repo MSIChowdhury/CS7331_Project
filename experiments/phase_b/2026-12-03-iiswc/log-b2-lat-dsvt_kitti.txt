@@ -1,0 +1,26 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti frame 10
+dsvt_kitti frame 20
+dsvt_kitti {"frames": 20, "seed": 6901, "qat": true, "fp16_encoder_head": false, "frame_offset": 0, "mean_detections": {"fp4_implicit": 14.15, "int8_best": 15.3, "fp16_best": 15.1, "fp4_mixed:backbone_2d.blocks.0": 13.75, "fp4_mixed:backbone_2d.blocks.1": 14.6, "fp4_mixed:backbone_2d.deblocks": 14.45}, "frame_ms": {"fp4_implicit": 20.70948479231447, "int8_best": 19.689294043928385, "fp16_best": 21.273473900509998, "fp4_mixed:backbone_2d.blocks.0": 20.938615687191486, "fp4_mixed:backbone_2d.blocks.1": 20.88361768401228, "fp4_mixed:backbone_2d.deblocks": 21.341551962541416}, "backbone_ms": {"fp4_implicit": 13.586063880939037, "int8_best": 12.53458287101239, "fp16_best": 14.103980822255835, "fp4_mixed:backbone_2d.blocks.0": 13.803718239068985, "fp4_mixed:backbone_2d.blocks.1": 13.754100393271074, "fp4_mixed:backbone_2d.deblocks": 14.205601264256984}, "implicit_minus_production_ms": 0.0, "ci95": [0.0, 0.0], "condition_ms": {"fp4_implicit": {"full": 20.70948479231447, "ablation": 7.123420911375433}, "int8_best": {"full": 19.689294043928385, "ablation": 7.154711172915995}, "fp16_best": {"full": 21.273473900509998, "ablation": 7.169493078254163}, "fp4_mixed:backbone_2d.blocks.0": {"full": 20.938615687191486, "ablation": 7.134897448122501}, "fp4_mixed:backbone_2d.blocks.1": {"full": 20.88361768401228, "ablation": 7.129517290741205}, "fp4_mixed:backbone_2d.deblocks": {"full": 21.341551962541416, "ablation": 7.135950698284432}}, "trt_chain_rel_l2_error": null, "trt_rel_l2_error": {"int8_best": [0.11608916521072388, 0.15783077478408813], "fp16_best": [0.006175941321998835, 0.0025963846128433943]}, "A2_below_zero": null}

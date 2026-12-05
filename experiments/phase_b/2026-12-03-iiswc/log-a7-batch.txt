@@ -1,0 +1,81 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti 0 1 {'packed_fp4': 0.2228, 'trt_int8': 0.156, 'packed_int8': 0.2492, 'trt_fp16': 0.2346}
+pointpillars_kitti 0 4 {'packed_fp4': 0.971, 'packed_int8': 1.2593, 'trt_fp16': 0.9604, 'trt_int8': 0.5559}
+pointpillars_kitti 0 8 {'trt_int8': 1.1675, 'packed_int8': 2.4515, 'trt_fp16': 2.0031, 'packed_fp4': 2.0672}
+pointpillars_kitti 0 16 {'packed_fp4': 4.0461, 'packed_int8': 4.8297, 'trt_int8': 2.3368, 'trt_fp16': 3.9393}
+pointpillars_kitti 1 1 {'packed_fp4': 0.192, 'packed_int8': 0.2379, 'trt_int8': 0.1067, 'trt_fp16': 0.1901}
+pointpillars_kitti 1 4 {'trt_fp16': 0.6042, 'packed_int8': 0.7837, 'trt_int8': 0.3482, 'packed_fp4': 0.5934}
+pointpillars_kitti 1 8 {'trt_int8': 0.6426, 'trt_fp16': 1.2163, 'packed_fp4': 1.1319, 'packed_int8': 1.5498}
+pointpillars_kitti 1 16 {'packed_fp4': 2.3564, 'packed_int8': 3.2464, 'trt_int8': 1.27, 'trt_fp16': 2.4996}
+pointpillars_kitti 2 1 {'trt_fp16': 0.1836, 'packed_int8': 0.2262, 'trt_int8': 0.1061, 'packed_fp4': 0.2064}
+pointpillars_kitti 2 4 {'trt_int8': 0.2822, 'packed_fp4': 0.4642, 'trt_fp16': 0.5417, 'packed_int8': 0.6571}
+pointpillars_kitti 2 8 {'trt_fp16': 0.9863, 'packed_fp4': 0.8962, 'trt_int8': 0.546, 'packed_int8': 1.2638}
+pointpillars_kitti 2 16 {'packed_int8': 2.4333, 'trt_fp16': 1.9826, 'packed_fp4': 1.6946, 'trt_int8': 1.0432}
+pointpillars_kitti {"1": {"trt_fp16": 0.608255997300148, "trt_int8": 0.3688480034470558, "packed_int8": 0.7133120000362396, "packed_fp4": 0.6212480068206787}, "4": {"trt_fp16": 2.1063520312309265, "trt_int8": 1.1862559914588928, "packed_int8": 2.70006400346756, "packed_fp4": 2.0285439789295197}, "8": {"trt_fp16": 4.2056960463523865, "trt_int8": 2.3561439514160156, "packed_int8": 5.265023946762085, "packed_fp4": 4.09524804353714}, "16": {"trt_fp16": 8.421472132205963, "trt_int8": 4.650079965591431, "packed_int8": 10.509439826011658, "packed_fp4": 8.097231984138489}}
+second_kitti 0 1 {'packed_fp4': 0.4642, 'packed_int8': 0.6219, 'trt_fp16': 0.5254, 'trt_int8': 0.2432}
+second_kitti 0 4 {'trt_fp16': 2.0077, 'trt_int8': 0.9514, 'packed_int8': 2.3286, 'packed_fp4': 1.7067}
+second_kitti 0 8 {'trt_int8': 1.8898, 'packed_int8': 4.8917, 'packed_fp4': 3.4109, 'trt_fp16': 3.9135}
+second_kitti 0 16 {'trt_int8': 3.7058, 'trt_fp16': 7.6004, 'packed_fp4': 8.9516, 'packed_int8': 11.5001}
+second_kitti 1 1 {'trt_int8': 0.2024, 'packed_fp4': 0.3827, 'packed_int8': 0.4512, 'trt_fp16': 0.372}
+second_kitti 1 4 {'packed_fp4': 1.1762, 'packed_int8': 1.6868, 'trt_fp16': 1.3652, 'trt_int8': 0.7049}
+second_kitti 1 8 {'packed_fp4': 2.25, 'packed_int8': 3.2586, 'trt_fp16': 2.773, 'trt_int8': 1.3625}
+second_kitti 1 16 {'packed_fp4': 4.6294, 'packed_int8': 7.2513, 'trt_fp16': 5.4219, 'trt_int8': 2.681}
+second_kitti {"1": {"trt_fp16": 0.8974080085754395, "trt_int8": 0.4456480070948601, "packed_int8": 1.0730559825897217, "packed_fp4": 0.8468959927558899}, "4": {"trt_fp16": 3.3728639483451843, "trt_int8": 1.6562559604644775, "packed_int8": 4.015424132347107, "packed_fp4": 2.88291198015213}, "8": {"trt_fp16": 6.686560153961182, "trt_int8": 3.2523199915885925, "packed_int8": 8.150336027145386, "packed_fp4": 5.660911917686462}, "16": {"trt_fp16": 13.022288084030151, "trt_int8": 6.386751890182495, "packed_int8": 18.751439571380615, "packed_fp4": 13.581008434295654}}
+2026-12-05 02:37:48,666   INFO  Loading NuScenes dataset
+2026-12-05 02:37:48,666   INFO  Loading NuScenes dataset
+2026-12-05 02:37:48,666   INFO  Loading NuScenes dataset
+2026-12-05 02:37:48,820   INFO  Total samples for NuScenes dataset: 6019
+2026-12-05 02:37:48,820   INFO  Total samples for NuScenes dataset: 6019
+2026-12-05 02:37:48,820   INFO  Total samples for NuScenes dataset: 6019
+2026-12-05 02:37:52,263   INFO  Loading NuScenes dataset
+2026-12-05 02:37:52,263   INFO  Loading NuScenes dataset
+2026-12-05 02:37:52,263   INFO  Loading NuScenes dataset
+2026-12-05 02:37:52,263   INFO  Loading NuScenes dataset
+2026-12-05 02:37:52,412   INFO  Total samples for NuScenes dataset: 6019
+2026-12-05 02:37:52,412   INFO  Total samples for NuScenes dataset: 6019
+2026-12-05 02:37:52,412   INFO  Total samples for NuScenes dataset: 6019
+2026-12-05 02:37:52,412   INFO  Total samples for NuScenes dataset: 6019
+pointpillars_nuscenes 0 1 {'trt_int8': 0.1835, 'packed_fp4': 0.2748, 'trt_fp16': 0.2836, 'packed_int8': 0.2984}
+pointpillars_nuscenes 0 4 {'packed_fp4': 1.2811, 'trt_int8': 0.6807, 'trt_fp16': 1.2047, 'packed_int8': 1.5292}
+pointpillars_nuscenes 0 8 {'trt_int8': 1.4163, 'trt_fp16': 2.4317, 'packed_fp4': 2.501, 'packed_int8': 2.9925}
+pointpillars_nuscenes 0 16 {'trt_int8': 2.9738, 'trt_fp16': 4.759, 'packed_fp4': 4.9396, 'packed_int8': 5.8932}
+pointpillars_nuscenes 1 1 {'packed_int8': 0.2711, 'packed_fp4': 0.2492, 'trt_fp16': 0.2112, 'trt_int8': 0.1265}
+pointpillars_nuscenes 1 4 {'packed_fp4': 0.7211, 'trt_int8': 0.4076, 'trt_fp16': 0.8068, 'packed_int8': 0.9597}
+pointpillars_nuscenes 1 8 {'packed_int8': 1.8909, 'trt_fp16': 1.5921, 'trt_int8': 0.7635, 'packed_fp4': 1.3817}
+pointpillars_nuscenes 1 16 {'trt_fp16': 3.106, 'packed_fp4': 2.9634, 'trt_int8': 1.502, 'packed_int8': 3.9122}
+pointpillars_nuscenes 2 1 {'packed_fp4': 0.2085, 'packed_int8': 0.2271, 'trt_fp16': 0.2045, 'trt_int8': 0.1168}
+pointpillars_nuscenes 2 4 {'packed_int8': 0.8295, 'trt_int8': 0.3334, 'trt_fp16': 0.722, 'packed_fp4': 0.6007}
+pointpillars_nuscenes 2 8 {'trt_fp16': 1.3562, 'packed_int8': 1.5557, 'packed_fp4': 1.1067, 'trt_int8': 0.6536}
+pointpillars_nuscenes 2 16 {'packed_int8': 3.0166, 'trt_int8': 1.2431, 'packed_fp4': 2.1052, 'trt_fp16': 2.5772}
+pointpillars_nuscenes {"1": {"trt_fp16": 0.6993280127644539, "trt_int8": 0.4267359972000122, "packed_int8": 0.7965120077133179, "packed_fp4": 0.7324479967355728}, "4": {"trt_fp16": 2.733471989631653, "trt_int8": 1.4216959774494171, "packed_int8": 3.3183520138263702, "packed_fp4": 2.602895975112915}, "8": {"trt_fp16": 5.380080044269562, "trt_int8": 2.833407998085022, "packed_int8": 6.4391040205955505, "packed_fp4": 4.989359974861145}, "16": {"trt_fp16": 10.442256212234497, "trt_int8": 5.7189120054244995, "packed_int8": 12.822096109390259, "packed_fp4": 10.008271932601929}}
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti 0 1 {'trt_fp16': 1.8021, 'packed_int8': 2.1121, 'packed_fp4': 1.5649, 'trt_int8': 0.852}
+dsvt_kitti 0 4 {'trt_fp16': 6.9761, 'trt_int8': 3.2505, 'packed_fp4': 7.1257, 'packed_int8': 10.2145}
+dsvt_kitti 0 8 {'trt_fp16': 13.7145, 'packed_fp4': 14.1514, 'trt_int8': 6.47, 'packed_int8': 20.3304}
+dsvt_kitti 0 16 {'trt_int8': 12.8499, 'trt_fp16': 27.2244, 'packed_int8': 40.5741, 'packed_fp4': 28.193}
+dsvt_kitti 1 1 {'trt_fp16': 1.3741, 'packed_int8': 1.6439, 'trt_int8': 0.6986, 'packed_fp4': 1.1871}
+dsvt_kitti 1 4 {'trt_int8': 2.6349, 'packed_int8': 7.2645, 'packed_fp4': 4.7191, 'trt_fp16': 5.414}
+dsvt_kitti 1 8 {'packed_fp4': 9.7074, 'trt_fp16': 10.7533, 'packed_int8': 14.3597, 'trt_int8': 5.1945}
+dsvt_kitti 1 16 {'trt_fp16': 21.0199, 'packed_int8': 28.5487, 'packed_fp4': 19.3557, 'trt_int8': 10.3771}
+dsvt_kitti {"1": {"trt_fp16": 3.1762560606002808, "trt_int8": 1.5506880283355713, "packed_int8": 3.7560160160064697, "packed_fp4": 2.751952052116394}, "4": {"trt_fp16": 12.390016078948975, "trt_int8": 5.8853759765625, "packed_int8": 17.479023933410645, "packed_fp4": 11.844784259796143}, "8": {"trt_fp16": 24.46772813796997, "trt_int8": 11.664463996887207, "packed_int8": 34.690112590789795, "packed_fp4": 23.858752250671387}, "16": {"trt_fp16": 48.244303703308105, "trt_int8": 23.22705602645874, "packed_int8": 69.12281703948975, "packed_fp4": 47.54868698120117}}

@@ -1,0 +1,36 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+pointpillars_kitti: train 1000, selection 50
+pointpillars_kitti absmax lr 3e-05 {"selection_loss": 0.180173998773098, "seconds": 44.27869883202948, "train_loss_first_250": 1.0663864808082582, "train_loss_last_250": 0.20306642764806748}
+pointpillars_kitti absmax lr 0.0001 {"selection_loss": 0.10373070016503334, "seconds": 43.61035591899417, "train_loss_first_250": 0.7768738856315612, "train_loss_last_250": 0.11715457969903946}
+pointpillars_kitti absmax lr 0.0003 {"selection_loss": 0.10678000122308731, "seconds": 43.24692740710452, "train_loss_first_250": 0.7400305113792419, "train_loss_last_250": 0.11184837052226067}
+pointpillars_kitti p99.999 lr 3e-05 {"selection_loss": 0.053148496821522714, "seconds": 43.0478664918337, "train_loss_first_250": 0.46599419206380843, "train_loss_last_250": 0.05812817381322384}
+pointpillars_kitti p99.999 lr 0.0001 {"selection_loss": 0.09472056761384011, "seconds": 43.04947513109073, "train_loss_first_250": 0.4238657906651497, "train_loss_last_250": 0.09317393860220909}
+pointpillars_kitti p99.999 lr 0.0003 {"selection_loss": 0.033267765901982785, "seconds": 43.08475405490026, "train_loss_first_250": 0.5445188530683518, "train_loss_last_250": 0.03293061665445566}
+pointpillars_kitti p99.99 lr 3e-05 {"selection_loss": 0.05678886041045189, "seconds": 43.01603230298497, "train_loss_first_250": 0.3869599694609642, "train_loss_last_250": 0.05761349070072174}
+pointpillars_kitti p99.99 lr 0.0001 {"selection_loss": 0.03741522151976824, "seconds": 43.03619869798422, "train_loss_first_250": 0.4350234863460064, "train_loss_last_250": 0.03692258481681347}
+pointpillars_kitti p99.99 lr 0.0003 {"selection_loss": 0.07143460161983967, "seconds": 43.04229698609561, "train_loss_first_250": 0.5332506852149963, "train_loss_last_250": 0.06805450147390366}
+pointpillars_kitti p99.9 lr 3e-05 {"selection_loss": 0.11967409148812294, "seconds": 43.068648820975795, "train_loss_first_250": 0.3889632748067379, "train_loss_last_250": 0.12192004498839379}
+pointpillars_kitti p99.9 lr 0.0001 {"selection_loss": 0.2553754323720932, "seconds": 43.02499015396461, "train_loss_first_250": 0.5796350507736207, "train_loss_last_250": 0.2537953270673752}
+pointpillars_kitti p99.9 lr 0.0003 {"selection_loss": 0.6933700543642044, "seconds": 43.01202578493394, "train_loss_first_250": 0.830612842798233, "train_loss_last_250": 0.6885442088842392}
+pointpillars_kitti p99 lr 3e-05 {"selection_loss": 4.274459137916565, "seconds": 42.53075999603607, "train_loss_first_250": 1.056024599790573, "train_loss_last_250": 4.242594534873962}
+pointpillars_kitti p99 lr 0.0001 {"selection_loss": 81.29646148681641, "seconds": 43.077836191048846, "train_loss_first_250": 1.698948301076889, "train_loss_last_250": 81.90316833496094}
+pointpillars_kitti p99 lr 0.0003 {"selection_loss": 1995.4233374023438, "seconds": 42.98400363698602, "train_loss_first_250": 74.91336437225341, "train_loss_last_250": 2053.8836416015624}
+{"picked_calibrator": "p99.999", "picked_lr": 0.0003, "picked_selection_loss": 0.033267765901982785, "deploy_check_rel_mse": 3.147646566503681e-05, "seconds": 651.1577787280548}

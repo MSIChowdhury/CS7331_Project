@@ -1,0 +1,425 @@
+{
+ "inputs": {
+  "s1-fp32": "6a87ee1659fa16aa98a5d3f2bca25f552b40c2892aa6c0cc3c8594203df03c45",
+  "s1-fp16": "b066aa5ea8a3b6787753442ee0030309149bc38e946d5007133717bcfef0b3f8"
+ },
+ "frames": 30,
+ "configs": {
+  "pointpillars_kitti": {
+   "step1_fp32": {
+    "preprocess": 3.359639283735305,
+    "encode": 0.5916222580708563,
+    "backbone": 1.5613070805557072,
+    "head_nms": 1.3317344360984862,
+    "frame": 7.001848111394793
+   },
+   "step1_fp16": {
+    "preprocess": 3.4196263877674937,
+    "encode": 0.5150651093572378,
+    "backbone": 1.585891004651785,
+    "head_nms": 1.7297407845035195,
+    "frame": 7.285035389941186
+   },
+   "encode_saving_ms": 0.07655714871361852,
+   "head_saving_ms": -0.39800634840503335,
+   "x3h_frames": [
+    "000033",
+    "000102",
+    "000161",
+    "000194",
+    "000195",
+    "000212",
+    "000242",
+    "000266",
+    "000283",
+    "000293",
+    "000354",
+    "000398",
+    "000427",
+    "000452",
+    "000475",
+    "000492",
+    "000519",
+    "000524",
+    "000548",
+    "000583",
+    "000694",
+    "000773",
+    "000778",
+    "000795",
+    "000844",
+    "000859",
+    "000876",
+    "000911",
+    "001066",
+    "001096"
+   ],
+   "cells": {
+    "production_fp16": {
+     "x3h_frame_ms": 7.386211960369514,
+     "x3h_backbone_share": 0.21844060308848276,
+     "predicted_frame_ms": 7.707661160060929,
+     "predicted_stage_ms": {
+      "preprocess": 3.4196263877674937,
+      "encode": 0.5150651093572378,
+      "backbone": 1.613448595162481,
+      "head_nms": 1.7297407845035195
+     },
+     "predicted_backbone_share": 0.20933050398257605,
+     "predicted_dominant": "preprocess"
+    },
+    "fp16_best": {
+     "x3h_frame_ms": 7.075043105416828,
+     "x3h_backbone_share": 0.18628351126851472,
+     "predicted_frame_ms": 7.396492305108243,
+     "predicted_stage_ms": {
+      "preprocess": 3.4196263877674937,
+      "encode": 0.5150651093572378,
+      "backbone": 1.317963872053143,
+      "head_nms": 1.7297407845035195
+     },
+     "predicted_backbone_share": 0.17818768920274777,
+     "predicted_dominant": "preprocess"
+    },
+    "int8_best": {
+     "x3h_frame_ms": 6.827081254838656,
+     "x3h_backbone_share": 0.15636607319843096,
+     "predicted_frame_ms": 7.1485304545300705,
+     "predicted_stage_ms": {
+      "preprocess": 3.4196263877674937,
+      "encode": 0.5150651093572378,
+      "backbone": 1.067523887225737,
+      "head_nms": 1.7297407845035195
+     },
+     "predicted_backbone_share": 0.14933473306380618,
+     "predicted_dominant": "preprocess"
+    },
+    "fp4_implicit": {
+     "x3h_frame_ms": 7.042542684616314,
+     "x3h_backbone_share": 0.18174565233519285,
+     "predicted_frame_ms": 7.363991884307729,
+     "predicted_stage_ms": {
+      "preprocess": 3.4196263877674937,
+      "encode": 0.5150651093572378,
+      "backbone": 1.2799515143140323,
+      "head_nms": 1.7297407845035195
+     },
+     "predicted_backbone_share": 0.17381218426401857,
+     "predicted_dominant": "preprocess"
+    }
+   }
+  },
+  "second_kitti": {
+   "step1_fp32": {
+    "preprocess": 2.9411767493002117,
+    "encode": 0.030399742536246777,
+    "backbone": 4.7774785896763206,
+    "head_nms": 1.1999712674878538,
+    "frame": 8.886571088805795
+   },
+   "step1_fp16": {
+    "preprocess": 2.9355547740124166,
+    "encode": 0.04773278487846255,
+    "backbone": 4.778880730737001,
+    "head_nms": 1.4903443749062717,
+    "frame": 9.164955734740943
+   },
+   "encode_saving_ms": -0.017333042342215776,
+   "head_saving_ms": -0.29037310741841793,
+   "x3h_frames": [
+    "000033",
+    "000102",
+    "000161",
+    "000194",
+    "000195",
+    "000212",
+    "000242",
+    "000266",
+    "000283",
+    "000293",
+    "000354",
+    "000398",
+    "000427",
+    "000452",
+    "000475",
+    "000492",
+    "000519",
+    "000524",
+    "000548",
+    "000583",
+    "000694",
+    "000773",
+    "000778",
+    "000795",
+    "000844",
+    "000859",
+    "000876",
+    "000911",
+    "001066",
+    "001096"
+   ],
+   "cells": {
+    "production_fp16": {
+     "x3h_frame_ms": 9.434285555552277,
+     "x3h_backbone_share": 0.5121367877002095,
+     "predicted_frame_ms": 9.74199170531291,
+     "predicted_stage_ms": {
+      "preprocess": 2.9355547740124166,
+      "encode": 0.04773278487846255,
+      "backbone": 4.83164469866703,
+      "head_nms": 1.4903443749062717
+     },
+     "predicted_backbone_share": 0.49596066644483333,
+     "predicted_dominant": "backbone"
+    },
+    "fp16_best": {
+     "x3h_frame_ms": 9.205851549955291,
+     "x3h_backbone_share": 0.4997526027732489,
+     "predicted_frame_ms": 9.513557699715925,
+     "predicted_stage_ms": {
+      "preprocess": 2.9355547740124166,
+      "encode": 0.04773278487846255,
+      "backbone": 4.600648272834304,
+      "head_nms": 1.4903443749062717
+     },
+     "predicted_backbone_share": 0.4835886235253169,
+     "predicted_dominant": "backbone"
+    },
+    "int8_best": {
+     "x3h_frame_ms": 8.78088462502799,
+     "x3h_backbone_share": 0.4753177203569777,
+     "predicted_frame_ms": 9.088590774788624,
+     "predicted_stage_ms": {
+      "preprocess": 2.9355547740124166,
+      "encode": 0.04773278487846255,
+      "backbone": 4.17371006268594,
+      "head_nms": 1.4903443749062717
+     },
+     "predicted_backbone_share": 0.45922521610981093,
+     "predicted_dominant": "backbone"
+    },
+    "fp4_implicit": {
+     "x3h_frame_ms": 9.00207723930685,
+     "x3h_backbone_share": 0.4877473108205541,
+     "predicted_frame_ms": 9.309783389067483,
+     "predicted_stage_ms": {
+      "preprocess": 2.9355547740124166,
+      "encode": 0.04773278487846255,
+      "backbone": 4.390738965270834,
+      "head_nms": 1.4903443749062717
+     },
+     "predicted_backbone_share": 0.4716263291825776,
+     "predicted_dominant": "backbone"
+    }
+   }
+  },
+  "pointpillars_nuscenes": {
+   "step1_fp32": {
+    "preprocess": 13.930028164759278,
+    "encode": 1.1826745234429836,
+    "backbone": 1.1182189802639186,
+    "head_nms": 13.219615223351866,
+    "frame": 29.405586153734475
+   },
+   "step1_fp16": {
+    "preprocess": 13.94447359489277,
+    "encode": 0.8516026195138693,
+    "backbone": 1.0357729508541524,
+    "head_nms": 6.530657550320029,
+    "frame": 22.33955510891974
+   },
+   "encode_saving_ms": 0.33107190392911434,
+   "head_saving_ms": 6.688957673031837,
+   "x3h_frames": [
+    "006cbdb235c64999b6f5cfbb63ec88c4",
+    "01963bcec49d4fceb084713049217422",
+    "03a9cc3384ea4d25968a6e0afa4278bf",
+    "05bc7e5f49ca4c079e7411d5f5e6167e",
+    "0799844f6afa4ac1840181d0c8b26f08",
+    "07aa86866b04474491cb54589c61fd9f",
+    "08461b5c6f364b1aa0549f44f84ac3be",
+    "0966ed2dfcd744ef831f394b7933f747",
+    "0acad604b9b34979bbb48672f8e9c5ff",
+    "0b8bdcce84ce40a8982a6a5909ce7b33",
+    "1102a6f0591d4af0bc6fd1a9bc873945",
+    "1223445bb2b14ecda09c2b8149e0ec77",
+    "1263172dcdf2494c9d4b252875233079",
+    "12ef9ffe9eb640078c007b33f0ce8b47",
+    "13ade121714c46d6a028516ecb5bff60",
+    "148a98a0b7ce45fcb92738418dd17a64",
+    "15c9fc58c4544a929763a1f2a34a2269",
+    "15e8288c2e60438bb4d65702ff0df804",
+    "15f6744bf59e4e0189e534de13d468f7",
+    "171a761e6314498b90360e2c4685cfd0",
+    "17dc38b84c1049cdb8891866948a25f0",
+    "19f02e3faab4412988f28d419e1727fa",
+    "1c5d68d702df41fab44824a6b8e360c9",
+    "205a77495c02441193752562fab8d06e",
+    "20a964781c964fbdbc709a14955cbd24",
+    "2417605b784b4c3594076159a7e58376",
+    "26a1551251504eab9012061870b6306e",
+    "2a07391a099947f285e1801d1386abcc",
+    "2a21a555004043768a6da4f645f67896",
+    "2e849ae04cf34bbeb2076be2238b01d0"
+   ],
+   "cells": {
+    "production_fp16": {
+     "x3h_frame_ms": 29.787383465251576,
+     "x3h_backbone_share": 0.038450448899968855,
+     "predicted_frame_ms": 22.767353888290625,
+     "predicted_stage_ms": {
+      "preprocess": 13.94447359489277,
+      "encode": 0.8516026195138693,
+      "backbone": 1.1453382657944329,
+      "head_nms": 6.530657550320029
+     },
+     "predicted_backbone_share": 0.05030616519662773,
+     "predicted_dominant": "preprocess"
+    },
+    "fp16_best": {
+     "x3h_frame_ms": 29.4856792781502,
+     "x3h_backbone_share": 0.030260951138634976,
+     "predicted_frame_ms": 22.46564970118925,
+     "predicted_stage_ms": {
+      "preprocess": 13.94447359489277,
+      "encode": 0.8516026195138693,
+      "backbone": 0.892264699925565,
+      "head_nms": 6.530657550320029
+     },
+     "predicted_backbone_share": 0.0397168437945657,
+     "predicted_dominant": "preprocess"
+    },
+    "int8_best": {
+     "x3h_frame_ms": 29.08118081977591,
+     "x3h_backbone_share": 0.020911708324764036,
+     "predicted_frame_ms": 22.061151242814958,
+     "predicted_stage_ms": {
+      "preprocess": 13.94447359489277,
+      "encode": 0.8516026195138693,
+      "backbone": 0.6081371710428761,
+      "head_nms": 6.530657550320029
+     },
+     "predicted_backbone_share": 0.02756597624255619,
+     "predicted_dominant": "preprocess"
+    },
+    "fp4_implicit": {
+     "x3h_frame_ms": 29.28111889115017,
+     "x3h_backbone_share": 0.03225160458989441,
+     "predicted_frame_ms": 22.26108931418922,
+     "predicted_stage_ms": {
+      "preprocess": 13.94447359489277,
+      "encode": 0.8516026195138693,
+      "backbone": 0.9443630684270627,
+      "head_nms": 6.530657550320029
+     },
+     "predicted_backbone_share": 0.04242214094281207,
+     "predicted_dominant": "preprocess"
+    }
+   }
+  },
+  "dsvt_kitti": {
+   "step1_fp32": {
+    "preprocess": 2.803357597440481,
+    "encode": 1.180647558066994,
+    "backbone": 16.60922699375078,
+    "head_nms": 3.387760720215738,
+    "frame": 23.92931126523763
+   },
+   "step1_fp16": {
+    "preprocess": 2.7844589087180793,
+    "encode": 1.154139160644263,
+    "backbone": 16.609759745188057,
+    "head_nms": 5.280773516278714,
+    "frame": 25.80479724565521
+   },
+   "encode_saving_ms": 0.026508397422730923,
+   "head_saving_ms": -1.8930127960629761,
+   "x3h_frames": [
+    "000033",
+    "000102",
+    "000161",
+    "000194",
+    "000195",
+    "000212",
+    "000242",
+    "000266",
+    "000283",
+    "000293",
+    "000354",
+    "000398",
+    "000427",
+    "000452",
+    "000475",
+    "000492",
+    "000519",
+    "000524",
+    "000548",
+    "000583",
+    "000694",
+    "000773",
+    "000778",
+    "000795",
+    "000844",
+    "000859",
+    "000876",
+    "000911",
+    "001066",
+    "001096"
+   ],
+   "cells": {
+    "production_fp16": {
+     "x3h_frame_ms": 24.304521306314403,
+     "x3h_backbone_share": 0.6828347494318162,
+     "predicted_frame_ms": 26.171025704954648,
+     "predicted_stage_ms": {
+      "preprocess": 2.7844589087180793,
+      "encode": 1.154139160644263,
+      "backbone": 16.595971716257434,
+      "head_nms": 5.280773516278714
+     },
+     "predicted_backbone_share": 0.6341353183232523,
+     "predicted_dominant": "backbone"
+    },
+    "fp16_best": {
+     "x3h_frame_ms": 21.11954341073417,
+     "x3h_backbone_share": 0.6622276205077094,
+     "predicted_frame_ms": 22.986047809374416,
+     "predicted_stage_ms": {
+      "preprocess": 2.7844589087180793,
+      "encode": 1.154139160644263,
+      "backbone": 13.985944979099763,
+      "head_nms": 5.280773516278714
+     },
+     "predicted_backbone_share": 0.6084536626342466,
+     "predicted_dominant": "backbone"
+    },
+    "int8_best": {
+     "x3h_frame_ms": 19.53412597843756,
+     "x3h_backbone_share": 0.6346986539988586,
+     "predicted_frame_ms": 21.400630377077807,
+     "predicted_stage_ms": {
+      "preprocess": 2.7844589087180793,
+      "encode": 1.154139160644263,
+      "backbone": 12.398283465558457,
+      "head_nms": 5.280773516278714
+     },
+     "predicted_backbone_share": 0.5793419748437992,
+     "predicted_dominant": "backbone"
+    },
+    "fp4_implicit": {
+     "x3h_frame_ms": 20.56140169346084,
+     "x3h_backbone_share": 0.6542913883117678,
+     "predicted_frame_ms": 22.427906092101086,
+     "predicted_stage_ms": {
+      "preprocess": 2.7844589087180793,
+      "encode": 1.154139160644263,
+      "backbone": 13.453148059650427,
+      "head_nms": 5.280773516278714
+     },
+     "predicted_backbone_share": 0.5998396820641455,
+     "predicted_dominant": "backbone"
+    }
+   }
+  }
+ }
+}

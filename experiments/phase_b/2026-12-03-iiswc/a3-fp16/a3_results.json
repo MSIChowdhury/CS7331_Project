@@ -1,0 +1,345 @@
+{
+ "configs": {
+  "pointpillars_kitti": {
+   "cells": {
+    "production_fp16": {
+     "measured_frame_ms": 7.5981428458665805,
+     "predicted_frame_ms": 7.707661160060929,
+     "error": 0.014413826696338923,
+     "measured_stage_ms": {
+      "preprocess": 3.7758023672116297,
+      "encode": 0.5167635390534997,
+      "backbone": 1.586474451081206,
+      "head_nms": 1.7161160901499288
+     },
+     "backbone_share": 0.20879766059468788,
+     "x3h_backbone_share": 0.21844060308848276,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.4201688268585923
+    },
+    "fp16_best": {
+     "measured_frame_ms": 7.342681843632211,
+     "predicted_frame_ms": 7.396492305108243,
+     "error": 0.007328447918889197,
+     "measured_stage_ms": {
+      "preprocess": 3.7861506183010833,
+      "encode": 0.5496367424105602,
+      "backbone": 1.3234905238884185,
+      "head_nms": 1.687748427502811
+     },
+     "backbone_share": 0.1802462032365175,
+     "x3h_backbone_share": 0.18628351126851472,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.34956098087885723
+    },
+    "int8_best": {
+     "measured_frame_ms": 7.099226315040141,
+     "predicted_frame_ms": 7.1485304545300705,
+     "error": 0.006945001793431401,
+     "measured_stage_ms": {
+      "preprocess": 3.7822281980576613,
+      "encode": 0.5417400777029497,
+      "backbone": 1.0757003910839558,
+      "head_nms": 1.6976166089686258
+     },
+     "backbone_share": 0.15152360881988214,
+     "x3h_backbone_share": 0.15636607319843096,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.28440917225364
+    },
+    "fp4_implicit": {
+     "measured_frame_ms": 7.279291640346249,
+     "predicted_frame_ms": 7.363991884307729,
+     "error": 0.01163578108232675,
+     "measured_stage_ms": {
+      "preprocess": 3.7694900568264225,
+      "encode": 0.5773572095980244,
+      "backbone": 1.2860131915658712,
+      "head_nms": 1.6674178458439801
+     },
+     "backbone_share": 0.17666735379003173,
+     "x3h_backbone_share": 0.18174565233519285,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.3411637044212237
+    }
+   },
+   "dominant_stages": [
+    "preprocess"
+   ],
+   "accuracy": {
+    "fp4_implicit": {
+     "fp16_encoder_head": 76.4926,
+     "fp32": 76.715,
+     "delta": -0.22240000000000748
+    },
+    "int8_best": {
+     "fp16_encoder_head": 76.7139,
+     "fp32": 76.6795,
+     "delta": 0.03439999999999088
+    }
+   },
+   "migration_factor_fp32_production": 0.46472461734636555
+  },
+  "second_kitti": {
+   "cells": {
+    "production_fp16": {
+     "measured_frame_ms": 9.74198495193074,
+     "predicted_frame_ms": 9.74199170531291,
+     "error": 6.932244509979851e-07,
+     "measured_stage_ms": {
+      "preprocess": 3.5096371818023417,
+      "encode": 0.0519209036913999,
+      "backbone": 4.929892998188733,
+      "head_nms": 1.5009414210605119
+     },
+     "backbone_share": 0.5060460493948606,
+     "x3h_backbone_share": 0.5121367877002095,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 1.4046731165689987
+    },
+    "fp16_best": {
+     "measured_frame_ms": 9.475096532454094,
+     "predicted_frame_ms": 9.513557699715925,
+     "error": 0.0040591847407668875,
+     "measured_stage_ms": {
+      "preprocess": 3.5059222641090555,
+      "encode": 0.07370636255170027,
+      "backbone": 4.668366008748611,
+      "head_nms": 1.470829957785707
+     },
+     "backbone_share": 0.4926985168708865,
+     "x3h_backbone_share": 0.4997526027732489,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 1.3315657499140137
+    },
+    "int8_best": {
+     "measured_frame_ms": 9.023674643443277,
+     "predicted_frame_ms": 9.088590774788624,
+     "error": 0.0071939796048072465,
+     "measured_stage_ms": {
+      "preprocess": 3.4928677215551343,
+      "encode": 0.04772030903647462,
+      "backbone": 4.213160652822505,
+      "head_nms": 1.451565236008416
+     },
+     "backbone_share": 0.46690077150375137,
+     "x3h_backbone_share": 0.4753177203569777,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 1.2062182105615706
+    },
+    "fp4_implicit": {
+     "measured_frame_ms": 9.260906915490827,
+     "predicted_frame_ms": 9.309783389067483,
+     "error": 0.005277719992509661,
+     "measured_stage_ms": {
+      "preprocess": 3.49544850178063,
+      "encode": 0.04559676550949732,
+      "backbone": 4.445727530401201,
+      "head_nms": 1.4655891805887231
+     },
+     "backbone_share": 0.4800531493265288,
+     "x3h_backbone_share": 0.4877473108205541,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 1.2718618306453338
+    }
+   },
+   "dominant_stages": [
+    "backbone"
+   ],
+   "accuracy": {
+    "fp4_implicit": {
+     "fp16_encoder_head": 72.8197,
+     "fp32": 72.8266,
+     "delta": -0.0069000000000016826
+    },
+    "int8_best": {
+     "fp16_encoder_head": 78.5488,
+     "fp32": 78.5514,
+     "delta": -0.002600000000001046
+    }
+   },
+   "migration_factor_fp32_production": 1.6243425665638818
+  },
+  "pointpillars_nuscenes": {
+   "cells": {
+    "production_fp16": {
+     "measured_frame_ms": 22.361816427049536,
+     "predicted_frame_ms": 22.767353888290625,
+     "error": 0.01813526475204126,
+     "measured_stage_ms": {
+      "preprocess": 13.906760661241908,
+      "encode": 0.8487626483353452,
+      "backbone": 1.0220707937454172,
+      "head_nms": 6.579869244402895
+     },
+     "backbone_share": 0.0457060720930116,
+     "x3h_backbone_share": 0.038450448899968855,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.0734945267731489
+    },
+    "fp16_best": {
+     "measured_frame_ms": 22.196246648672968,
+     "predicted_frame_ms": 22.46564970118925,
+     "error": 0.012137324691892817,
+     "measured_stage_ms": {
+      "preprocess": 13.877534524848064,
+      "encode": 0.8472851011902094,
+      "backbone": 0.8823508823600896,
+      "head_nms": 6.578234233893454
+     },
+     "backbone_share": 0.039752256150606534,
+     "x3h_backbone_share": 0.030260951138634976,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.06358124209889147
+    },
+    "int8_best": {
+     "measured_frame_ms": 21.811523067299277,
+     "predicted_frame_ms": 22.061151242814958,
+     "error": 0.01144478424296441,
+     "measured_stage_ms": {
+      "preprocess": 13.887137973991532,
+      "encode": 0.8305911323986948,
+      "backbone": 0.6088483418958894,
+      "head_nms": 6.47634023722882
+     },
+     "backbone_share": 0.027914068174757573,
+     "x3h_backbone_share": 0.020911708324764036,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.04384260767309783
+    },
+    "fp4_implicit": {
+     "measured_frame_ms": 21.944578395535547,
+     "predicted_frame_ms": 22.26108931418922,
+     "error": 0.01442319432840254,
+     "measured_stage_ms": {
+      "preprocess": 13.833579141646622,
+      "encode": 0.8952776940229015,
+      "backbone": 0.9029081983802207,
+      "head_nms": 6.358620532167453
+     },
+     "backbone_share": 0.041144932570858155,
+     "x3h_backbone_share": 0.03225160458989441,
+     "dominant": "preprocess",
+     "predicted_dominant": "preprocess",
+     "migration_factor": 0.06526931238366031
+    }
+   },
+   "dominant_stages": [
+    "preprocess"
+   ],
+   "accuracy": {
+    "fp4_implicit": {
+     "fp16_encoder_head": 43.264096360949154,
+     "fp32": 43.38070918307995,
+     "delta": -0.11661282213079716
+    },
+    "int8_best": {
+     "fp16_encoder_head": 44.61978878291821,
+     "fp32": 44.616089180456484,
+     "delta": 0.0036996024617224066
+    }
+   },
+   "migration_factor_fp32_production": 0.08027399277575276
+  },
+  "dsvt_kitti": {
+   "cells": {
+    "production_fp16": {
+     "measured_frame_ms": 26.158326627531398,
+     "predicted_frame_ms": 26.171025704954648,
+     "error": 0.0004854697933882339,
+     "measured_stage_ms": {
+      "preprocess": 3.140032194399584,
+      "encode": 1.1584750570667275,
+      "backbone": 16.599279327783734,
+      "head_nms": 5.309308002082009
+     },
+     "backbone_share": 0.6345696177030355,
+     "x3h_backbone_share": 0.6828347494318162,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 3.1264487427126926
+    },
+    "fp16_best": {
+     "measured_frame_ms": 22.742756285394233,
+     "predicted_frame_ms": 22.986047809374416,
+     "error": 0.010697539072536635,
+     "measured_stage_ms": {
+      "preprocess": 3.132527437992394,
+      "encode": 1.1072348454035819,
+      "backbone": 13.996246643364431,
+      "head_nms": 4.553342036282025
+     },
+     "backbone_share": 0.6154155840975638,
+     "x3h_backbone_share": 0.6622276205077094,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 3.073840386212869
+    },
+    "int8_best": {
+     "measured_frame_ms": 21.164949141287554,
+     "predicted_frame_ms": 21.400630377077807,
+     "error": 0.011135450135833173,
+     "measured_stage_ms": {
+      "preprocess": 3.12969844089821,
+      "encode": 1.1066854116506875,
+      "backbone": 12.416256711973498,
+      "head_nms": 4.544717050157487
+     },
+     "backbone_share": 0.5866424071746276,
+     "x3h_backbone_share": 0.6346986539988586,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 2.732019744010959
+    },
+    "fp4_implicit": {
+     "measured_frame_ms": 22.216368253187586,
+     "predicted_frame_ms": 22.427906092101086,
+     "error": 0.00952171104217941,
+     "measured_stage_ms": {
+      "preprocess": 3.120613129188616,
+      "encode": 1.1132343361775057,
+      "backbone": 13.497152544247607,
+      "head_nms": 4.537286923732609
+     },
+     "backbone_share": 0.6075319057745204,
+     "x3h_backbone_share": 0.6542913883117678,
+     "dominant": "backbone",
+     "predicted_dominant": "backbone",
+     "migration_factor": 2.974718762802892
+    }
+   },
+   "dominant_stages": [
+    "backbone"
+   ],
+   "accuracy": {
+    "fp4_implicit": {
+     "fp16_encoder_head": 76.855,
+     "fp32": 76.7059,
+     "delta": 0.14910000000000423
+    },
+    "int8_best": {
+     "fp16_encoder_head": 77.6166,
+     "fp32": 77.563,
+     "delta": 0.05360000000000298
+    }
+   },
+   "migration_factor_fp32_production": 4.9027155001351685
+  }
+ },
+ "R1_cells_within_3pct": 16,
+ "R1_holds": true,
+ "R2_holds": true,
+ "R3_holds": false,
+ "accuracy_within_0p3": true
+}

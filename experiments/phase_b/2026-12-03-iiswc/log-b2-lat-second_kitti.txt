@@ -1,0 +1,22 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+second_kitti frame 10
+second_kitti frame 20
+second_kitti {"frames": 20, "seed": 6901, "qat": true, "fp16_encoder_head": false, "frame_offset": 0, "mean_detections": {"fp4_implicit": 12.95, "int8_best": 15.05, "fp16_best": 15.05, "fp4_mixed:backbone_3d.conv_input+backbone_3d.conv1": 14.1, "fp4_mixed:backbone_2d.blocks.0": 12.75, "fp4_mixed:backbone_2d.blocks.1": 13.05, "fp4_mixed:backbone_2d.deblocks": 13.15}, "frame_ms": {"fp4_implicit": 9.016749839065596, "int8_best": 8.79861208377406, "fp16_best": 9.212651842972264, "fp4_mixed:backbone_3d.conv_input+backbone_3d.conv1": 9.083923185244203, "fp4_mixed:backbone_2d.blocks.0": 9.044946084031835, "fp4_mixed:backbone_2d.blocks.1": 9.006178216077387, "fp4_mixed:backbone_2d.deblocks": 9.169109171489254}, "backbone_ms": {"fp4_implicit": 4.422149277525023, "int8_best": 4.2209390085190535, "fp16_best": 4.636775702238083, "fp4_mixed:backbone_3d.conv_input+backbone_3d.conv1": 4.505417926702648, "fp4_mixed:backbone_2d.blocks.0": 4.452625924022868, "fp4_mixed:backbone_2d.blocks.1": 4.4057225866708905, "fp4_mixed:backbone_2d.deblocks": 4.566489969147369}, "implicit_minus_production_ms": 0.0, "ci95": [0.0, 0.0], "condition_ms": {"fp4_implicit": {"full": 9.016749839065596, "ablation": 4.594600561540574}, "int8_best": {"full": 8.79861208377406, "ablation": 4.5776730752550066}, "fp16_best": {"full": 9.212651842972264, "ablation": 4.575876140734181}, "fp4_mixed:backbone_3d.conv_input+backbone_3d.conv1": {"full": 9.083923185244203, "ablation": 4.578505258541554}, "fp4_mixed:backbone_2d.blocks.0": {"full": 9.044946084031835, "ablation": 4.592320160008967}, "fp4_mixed:backbone_2d.blocks.1": {"full": 9.006178216077387, "ablation": 4.600455629406497}, "fp4_mixed:backbone_2d.deblocks": {"full": 9.169109171489254, "ablation": 4.602619202341884}}, "trt_chain_rel_l2_error": null, "trt_rel_l2_error": {"int8_best": [0.05241621285676956, 0.043408188968896866], "fp16_best": [0.0024100947193801403, 0.0019617322832345963]}, "A2_below_zero": null}

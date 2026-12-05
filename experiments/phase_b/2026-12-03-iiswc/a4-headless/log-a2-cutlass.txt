@@ -1,0 +1,690 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 496, 432), ktrs: (64, 1, 3, 3), zpq: (1, 248, 216)
+implicit GEMM mnk: (53568, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+Compiled conv kernel.
+Average Runtime :  0.03114975929260254 ms
+GFLOPS          :  126789.47104859074
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 496, 432), ktrs: (64, 1, 3, 3), zpq: (1, 248, 216)
+implicit GEMM mnk: (53568, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+Compiled conv kernel.
+Average Runtime :  0.04737055778503418 ms
+GFLOPS          :  83373.75975014921
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 64
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 496, 432), ktrs: (64, 1, 3, 3), zpq: (1, 248, 216)
+implicit GEMM mnk: (53568, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.029737279415130616 ms
+GFLOPS          :  132811.79656234712
+pointpillars_kitti 0 0 {'c': 64, 'k': 64, 'h': 496, 'w': 432, 'stride': 2, 'pad': 1} (128, 64, 128) 31.15
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 248, 216), ktrs: (64, 1, 3, 3), zpq: (1, 248, 216)
+implicit GEMM mnk: (53568, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.03381247997283936 ms
+GFLOPS          :  116804.84564197878
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 248, 216), ktrs: (64, 1, 3, 3), zpq: (1, 248, 216)
+implicit GEMM mnk: (53568, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.05066720008850098 ms
+GFLOPS          :  77949.07745250242
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 64
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 248, 216), ktrs: (64, 1, 3, 3), zpq: (1, 248, 216)
+implicit GEMM mnk: (53568, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.029972479343414307 ms
+GFLOPS          :  131769.596326965
+pointpillars_kitti 0 1 {'c': 64, 'k': 64, 'h': 248, 'w': 216, 'stride': 1, 'pad': 1} (128, 64, 128) 33.81
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 248, 216), ktrs: (128, 1, 3, 3), zpq: (1, 124, 108)
+implicit GEMM mnk: (13392, 128, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.017274559736251832 ms
+GFLOPS          :  114314.38960819904
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 248, 216), ktrs: (128, 1, 3, 3), zpq: (1, 124, 108)
+implicit GEMM mnk: (13392, 128, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.015278079509735108 ms
+GFLOPS          :  129252.55106453088
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 248, 216), ktrs: (128, 1, 3, 3), zpq: (1, 124, 108)
+implicit GEMM mnk: (13392, 128, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.01521664023399353 ms
+GFLOPS          :  129774.42599901318
+pointpillars_kitti 1 0 {'c': 64, 'k': 128, 'h': 248, 'w': 216, 'stride': 2, 'pad': 1} (128, 128, 128) 15.28
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 124, 108), ktrs: (128, 1, 3, 3), zpq: (1, 124, 108)
+implicit GEMM mnk: (13392, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.011284480094909668 ms
+GFLOPS          :  349990.5596697865
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 124, 108), ktrs: (128, 1, 3, 3), zpq: (1, 124, 108)
+implicit GEMM mnk: (13392, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.01235967993736267 ms
+GFLOPS          :  319543.9949914061
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 124, 108), ktrs: (128, 1, 3, 3), zpq: (1, 124, 108)
+implicit GEMM mnk: (13392, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.011343040466308595 ms
+GFLOPS          :  348183.6740096976
+pointpillars_kitti 1 1 {'c': 128, 'k': 128, 'h': 124, 'w': 108, 'stride': 1, 'pad': 1} (128, 64, 128) 11.28
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 124, 108), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.008120319843292235 ms
+GFLOPS          :  243183.86345720358
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 124, 108), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.007168319821357727 ms
+GFLOPS          :  275480.28006735514
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 124, 108), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+Compiled conv kernel.
+Average Runtime :  0.011714880466461181 ms
+GFLOPS          :  168566.01803607855
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 124, 108), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.007208960056304932 ms
+GFLOPS          :  273927.2705877885
+pointpillars_kitti 2 0 {'c': 128, 'k': 256, 'h': 124, 'w': 108, 'stride': 2, 'pad': 1} (128, 128, 128) 7.17
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 62, 54), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.013424639701843261 ms
+GFLOPS          :  294194.97220902855
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 62, 54), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.010956799983978272 ms
+GFLOPS          :  360457.57062054187
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 62, 54), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.018554879426956175 ms
+GFLOPS          :  212852.98670614357
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 62, 54), ktrs: (256, 1, 3, 3), zpq: (1, 62, 54)
+implicit GEMM mnk: (3348, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.010977280139923096 ms
+GFLOPS          :  359785.07004082605
+pointpillars_kitti 2 1 {'c': 256, 'k': 256, 'h': 62, 'w': 54, 'stride': 1, 'pad': 1} (128, 128, 128) 10.96
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 200, 176), ktrs: (128, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 128, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.04042751789093017 ms
+GFLOPS          :  513556.2577948389
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 200, 176), ktrs: (128, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 128, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.037027840614318845 ms
+GFLOPS          :  560707.9552992164
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 200, 176), ktrs: (128, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 128, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.03696608066558838 ms
+GFLOPS          :  561644.740967281
+second_kitti 0 0 {'c': 256, 'k': 128, 'h': 200, 'w': 176, 'stride': 1, 'pad': 1} (128, 128, 128) 37.03
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 200, 176), ktrs: (128, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.022845439910888672 ms
+GFLOPS          :  454397.13310367113
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 200, 176), ktrs: (128, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.021412160396575928 ms
+GFLOPS          :  484813.4054544088
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 200, 176), ktrs: (128, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.021500799655914307 ms
+GFLOPS          :  482814.7122958046
+second_kitti 0 1 {'c': 128, 'k': 128, 'h': 200, 'w': 176, 'stride': 1, 'pad': 1} (128, 128, 128) 21.41
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.013865280151367187 ms
+GFLOPS          :  374348.81541057036
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.01260543942451477 ms
+GFLOPS          :  411762.81327453995
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.012216639518737794 ms
+GFLOPS          :  424867.34523343545
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.012247040271759033 ms
+GFLOPS          :  423812.6996257929
+second_kitti 1 0 {'c': 128, 'k': 256, 'h': 200, 'w': 176, 'stride': 2, 'pad': 1} (128, 256, 128) 12.22
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 100, 88), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.02422784090042114 ms
+GFLOPS          :  428469.9756229435
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 100, 88), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.02024415969848633 ms
+GFLOPS          :  512785.04786623415
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 100, 88), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.021071040630340578 ms
+GFLOPS          :  492662.0655390104
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 100, 88), ktrs: (256, 1, 3, 3), zpq: (1, 100, 88)
+implicit GEMM mnk: (8800, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.020285439491271973 ms
+GFLOPS          :  511741.557508108
+second_kitti 1 1 {'c': 256, 'k': 256, 'h': 100, 'w': 88, 'stride': 1, 'pad': 1} (128, 128, 128) 20.24
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 512, 512), ktrs: (64, 1, 3, 3), zpq: (1, 256, 256)
+implicit GEMM mnk: (65536, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.03777535915374756 ms
+GFLOPS          :  127909.78871528877
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 512, 512), ktrs: (64, 1, 3, 3), zpq: (1, 256, 256)
+implicit GEMM mnk: (65536, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.050227198600769046 ms
+GFLOPS          :  96199.63570745548
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 64
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 512, 512), ktrs: (64, 1, 3, 3), zpq: (1, 256, 256)
+implicit GEMM mnk: (65536, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.0384716796875 ms
+GFLOPS          :  125594.67762386089
+pointpillars_nuscenes 0 0 {'c': 64, 'k': 64, 'h': 512, 'w': 512, 'stride': 2, 'pad': 1} (128, 64, 128) 37.78
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 256, 256), ktrs: (64, 1, 3, 3), zpq: (1, 256, 256)
+implicit GEMM mnk: (65536, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.03832832098007202 ms
+GFLOPS          :  126064.43706501543
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 256, 256), ktrs: (64, 1, 3, 3), zpq: (1, 256, 256)
+implicit GEMM mnk: (65536, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.048401598930358884 ms
+GFLOPS          :  99828.07003859806
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 64
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 256, 256), ktrs: (64, 1, 3, 3), zpq: (1, 256, 256)
+implicit GEMM mnk: (65536, 64, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.03931135892868042 ms
+GFLOPS          :  122912.01168512217
+pointpillars_nuscenes 0 1 {'c': 64, 'k': 64, 'h': 256, 'w': 256, 'stride': 1, 'pad': 1} (128, 64, 128) 38.33
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 256, 256), ktrs: (128, 1, 3, 3), zpq: (1, 128, 128)
+implicit GEMM mnk: (16384, 128, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.018995200395584107 ms
+GFLOPS          :  127185.76554536581
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 256, 256), ktrs: (128, 1, 3, 3), zpq: (1, 128, 128)
+implicit GEMM mnk: (16384, 128, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.015247360467910767 ms
+GFLOPS          :  158448.34973794225
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 64, 1, 256, 256), ktrs: (128, 1, 3, 3), zpq: (1, 128, 128)
+implicit GEMM mnk: (16384, 128, 576)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.01540127992630005 ms
+GFLOPS          :  156864.82653136167
+pointpillars_nuscenes 1 0 {'c': 64, 'k': 128, 'h': 256, 'w': 256, 'stride': 2, 'pad': 1} (128, 128, 128) 15.25
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 128, 128), ktrs: (128, 1, 3, 3), zpq: (1, 128, 128)
+implicit GEMM mnk: (16384, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.013588479757308959 ms
+GFLOPS          :  355583.4276016826
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 128, 128), ktrs: (128, 1, 3, 3), zpq: (1, 128, 128)
+implicit GEMM mnk: (16384, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.012451519966125488 ms
+GFLOPS          :  388052.0788743121
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 128, 128), ktrs: (128, 1, 3, 3), zpq: (1, 128, 128)
+implicit GEMM mnk: (16384, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.012431679964065552 ms
+GFLOPS          :  388671.3800521483
+pointpillars_nuscenes 1 1 {'c': 128, 'k': 128, 'h': 128, 'w': 128, 'stride': 1, 'pad': 1} (128, 128, 128) 12.45
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 128, 128), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.008110399842262268 ms
+GFLOPS          :  297879.1614454014
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 128, 128), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.007249919772148132 ms
+GFLOPS          :  333233.9087780235
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 128, 128), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.011714240312576294 ms
+GFLOPS          :  206237.79601023658
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 128, 128), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.007270399928092957 ms
+GFLOPS          :  332295.2145541327
+pointpillars_nuscenes 2 0 {'c': 128, 'k': 256, 'h': 128, 'w': 128, 'stride': 2, 'pad': 1} (128, 128, 128) 7.25
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 64, 64), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.013311680555343628 ms
+GFLOPS          :  362977.32565858366
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 64, 64), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.011171519756317139 ms
+GFLOPS          :  432513.95632789796
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 64, 64), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.01866752028465271 ms
+GFLOPS          :  258836.63894943992
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 64, 64), ktrs: (256, 1, 3, 3), zpq: (1, 64, 64)
+implicit GEMM mnk: (4096, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.01117184042930603 ms
+GFLOPS          :  432501.54158352426
+pointpillars_nuscenes 2 1 {'c': 256, 'k': 256, 'h': 64, 'w': 64, 'stride': 1, 'pad': 1} (128, 128, 128) 11.17
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 192, 1, 400, 352), ktrs: (128, 1, 3, 3), zpq: (1, 400, 352)
+implicit GEMM mnk: (140800, 128, 1728)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.21092351913452148 ms
+GFLOPS          :  295298.573888652
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 192, 1, 400, 352), ktrs: (128, 1, 3, 3), zpq: (1, 400, 352)
+implicit GEMM mnk: (140800, 128, 1728)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.1441379165649414 ms
+GFLOPS          :  432123.7318005584
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 192, 1, 400, 352), ktrs: (128, 1, 3, 3), zpq: (1, 400, 352)
+implicit GEMM mnk: (140800, 128, 1728)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.14410143852233886 ms
+GFLOPS          :  432233.1202151351
+dsvt_kitti 0 0 {'c': 192, 'k': 128, 'h': 400, 'w': 352, 'stride': 1, 'pad': 1} (128, 128, 128) 144.14
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 400, 352), ktrs: (128, 1, 3, 3), zpq: (1, 400, 352)
+implicit GEMM mnk: (140800, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.07912415981292725 ms
+GFLOPS          :  524790.5279269189
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 400, 352), ktrs: (128, 1, 3, 3), zpq: (1, 400, 352)
+implicit GEMM mnk: (140800, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.0633244800567627 ms
+GFLOPS          :  655727.6042816164
+tile_n=256 splits each work item into two 128-wide halves, so a trailing remainder has to leave the high half live: K needs K % 256 == 0 or K % 256 > 128, got K = 128
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 400, 352), ktrs: (128, 1, 3, 3), zpq: (1, 400, 352)
+implicit GEMM mnk: (140800, 128, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.06338528156280518 ms
+GFLOPS          :  655098.6061149924
+dsvt_kitti 0 1 {'c': 128, 'k': 128, 'h': 400, 'w': 352, 'stride': 1, 'pad': 1} (128, 128, 128) 63.32
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 400, 352), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.042178559303283694 ms
+GFLOPS          :  492235.9877375814
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 400, 352), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.034618558883666994 ms
+GFLOPS          :  599730.476065409
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 400, 352), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.04017119884490967 ms
+GFLOPS          :  516833.0893025079
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 128, 1, 400, 352), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 1152)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.034601280689239504 ms
+GFLOPS          :  600029.952257132
+dsvt_kitti 1 0 {'c': 128, 'k': 256, 'h': 400, 'w': 352, 'stride': 2, 'pad': 1} (128, 128, 128) 34.62
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 64, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.07766016006469727 ms
+GFLOPS          :  534683.5438583624
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.06142975807189941 ms
+GFLOPS          :  675952.6799926413
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 256, 128)
+Skip reference checking: True
+Compiled conv kernel.
+Average Runtime :  0.06841343879699707 ms
+GFLOPS          :  606951.0659040667
+Running Blackwell Geforce SM120 NVFP4 fprop with:
+ncdhw: (1, 256, 1, 200, 176), ktrs: (256, 1, 3, 3), zpq: (1, 200, 176)
+implicit GEMM mnk: (35200, 256, 2304)
+A/B dtype: Float4E2M1FN, SF dtype: Float8E4M3FN, D dtype: Float16, Acc dtype: Float32
+Tile Shape: (128, 128, 128)
+Skip reference checking: False
+Compiled conv kernel.
+✓ Results match within tolerance!
+Average Runtime :  0.061265602111816406 ms
+GFLOPS          :  677763.8375970725
+dsvt_kitti 1 1 {'c': 256, 'k': 256, 'h': 200, 'w': 176, 'stride': 1, 'pad': 1} (128, 128, 128) 61.43
+copy GB/s 797.2

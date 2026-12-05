@@ -1,0 +1,229 @@
+{
+ "tiles": {
+  "0": [
+   128,
+   64,
+   3
+  ],
+  "1": [
+   128,
+   64,
+   2
+  ],
+  "2": [
+   128,
+   64,
+   4
+  ],
+  "3": [
+   64,
+   64,
+   3
+  ],
+  "4": [
+   64,
+   64,
+   4
+  ],
+  "5": [
+   128,
+   128,
+   3
+  ],
+  "6": [
+   128,
+   128,
+   4
+  ],
+  "7": [
+   64,
+   128,
+   3
+  ],
+  "8": [
+   256,
+   64,
+   3
+  ],
+  "9": [
+   256,
+   64,
+   4
+  ]
+ },
+ "configs": {
+  "pointpillars_kitti": {
+   "total_ms": {
+    "original": 0.7062079906463623,
+    "per_layer_best": 0.5050719976425171,
+    "best_uniform": 0.5058559998869896,
+    "trt_int8": 0.3675999976694584,
+    "quantize_first": 0.05412799911573529,
+    "tuned": 0.5050719976425171,
+    "cutlass_fp8_conv": 0.3985270380973816,
+    "cutlass_fp8_with_quantize": 0.4526550372131169,
+    "packed_fp4": 0.6213386630018553,
+    "tuned_speedup_vs_original": 1.398232319238982
+   },
+   "picks": {
+    "0": {
+     "uniform": "tile1",
+     "per_layer": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "1": {
+     "uniform": "tile1",
+     "per_layer": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "2": {
+     "uniform": "tile3",
+     "per_layer": [
+      4,
+      4,
+      4,
+      4,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  "second_kitti": {
+   "total_ms": {
+    "original": 1.0731520056724548,
+    "per_layer_best": 0.709184005856514,
+    "best_uniform": 0.7219679951667786,
+    "trt_int8": 0.4532160013914108,
+    "quantize_first": 0.028144000098109245,
+    "tuned": 0.709184005856514,
+    "cutlass_fp8_conv": 0.7000575852394104,
+    "cutlass_fp8_with_quantize": 0.7282015853375197,
+    "packed_fp4": 0.8495360066493353,
+    "tuned_speedup_vs_original": 1.5132208239473197
+   },
+   "picks": {
+    "0": {
+     "uniform": "tile1",
+     "per_layer": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "1": {
+     "uniform": "tile5",
+     "per_layer": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    }
+   }
+  },
+  "pointpillars_nuscenes": {
+   "total_ms": {
+    "original": 0.7981760054826736,
+    "per_layer_best": 0.5972479954361916,
+    "best_uniform": 0.5984960049390793,
+    "trt_int8": 0.423104003071785,
+    "quantize_first": 0.0942400018684566,
+    "tuned": 0.5972479954361916,
+    "cutlass_fp8_conv": 0.46871360540390017,
+    "cutlass_fp8_with_quantize": 0.5629536072723568,
+    "packed_fp4": 0.7301280076305071,
+    "tuned_speedup_vs_original": 1.3364230798292378
+   },
+   "picks": {
+    "0": {
+     "uniform": "tile1",
+     "per_layer": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "1": {
+     "uniform": "tile5",
+     "per_layer": [
+      1,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    },
+    "2": {
+     "uniform": "tile0",
+     "per_layer": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "dsvt_kitti": {
+   "total_ms": {
+    "original": 3.8715359568595886,
+    "per_layer_best": 2.571343958377838,
+    "best_uniform": 2.651247978210449,
+    "trt_int8": 1.546960026025772,
+    "quantize_first": 0.23840000480413437,
+    "tuned": 2.571343958377838,
+    "cutlass_fp8_conv": 2.3990034580230715,
+    "cutlass_fp8_with_quantize": 2.637403462827206,
+    "packed_fp4": 2.7315626740455627,
+    "tuned_speedup_vs_original": 1.5056468599797872
+   },
+   "picks": {
+    "0": {
+     "uniform": "tile1",
+     "per_layer": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      1
+     ]
+    },
+    "1": {
+     "uniform": "tile5",
+     "per_layer": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    }
+   }
+  }
+ },
+ "P1_holds": true,
+ "P2_holds": true,
+ "P3_holds": true
+}
