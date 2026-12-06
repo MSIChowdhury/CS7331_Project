@@ -1825,6 +1825,10 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-06 A4 day-B rerun: session 3 contaminated again; rerun session 3 only
+- Day-B rerun s1 (07:44-10:02Z) and s2 (10:12-12:28Z) clean. rustdesk --server started 14:16:22Z during s3 (12:38-15:02Z): PP KITTI and SECOND finished before (12:54, 13:10Z), PP nuScenes overlapped its last ~4 min, DSVT fully. s3 moved to x3h-dayB-rustdesk2-s3; s3 reruns with its pre-registered seed 5606, same gate.
+- Interim score, day A (3 sessions) + clean day B (s1, s2): every X3 claim holds with the same sign on every day; int8_best faster than packed on 4/4. Not final until s3 is in.
+
 ### 2026-12-06 A4 day B RERUN (user: "Do b")
 - The rustdesk-contaminated day B moves to x3h-dayB-rustdesk-s{1,2,3} (kept, reported as such). Day B reruns with the same pre-registered seeds (5404/5505/5606) and scoring rules. Each session waits until rustdesk is off the GPU (nvidia-smi poll, 60 s) and is flagged CONTAMINATED in run_a4.log if rustdesk is on the GPU after it. Ordering condition (>= 24 h after day A) already met.
 
