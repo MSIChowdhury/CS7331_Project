@@ -1825,6 +1825,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-06 RESULTS: A4 X3h final (day A + clean day B, 3 + 3 sessions)
+- Day-B s3 rerun 15:30-17:50Z: no rustdesk on the GPU before or after (gate passed). rustdesk --server/--tray restarted at 17:09Z with no connection manager (no remote session) and no GPU context; disclosed, not excluded.
+- Every pre-registered X3 claim holds with the same sign on both days (packed < production 4/4; packed < TRT-FP16 chain and < fp16_best on DSVT). int8_best faster than packed on 4/4 (packed - int8, day A / day B: 0.212/0.198, 0.213/0.200, 0.229/0.186, 1.044/1.045 ms). Not registered but observed: packed < TRT-FP16 chain and < fp16_best now hold on all 4 configs.
+- Headless minus X3 (frame, all variants): -1.3 to -1.5% PP KITTI, -1.9 to -2.5% SECOND, -5.8 to -6.1% PP nuScenes, -5.0 to -6.9% DSVT. The remote desktop shifted absolute latency, not any comparison.
+
 ### 2026-12-06 A4 day-B rerun: session 3 contaminated again; rerun session 3 only
 - Day-B rerun s1 (07:44-10:02Z) and s2 (10:12-12:28Z) clean. rustdesk --server started 14:16:22Z during s3 (12:38-15:02Z): PP KITTI and SECOND finished before (12:54, 13:10Z), PP nuScenes overlapped its last ~4 min, DSVT fully. s3 moved to x3h-dayB-rustdesk2-s3; s3 reruns with its pre-registered seed 5606, same gate.
 - Interim score, day A (3 sessions) + clean day B (s1, s2): every X3 claim holds with the same sign on every day; int8_best faster than packed on 4/4. Not final until s3 is in.
