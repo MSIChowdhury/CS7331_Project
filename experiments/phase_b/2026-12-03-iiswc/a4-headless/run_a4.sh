@@ -18,9 +18,12 @@ step() {  # name, done-marker, command [image]
   [ -e "$2" ] && { log "skip $1"; return 0; }
   local s; gpu; log "start $1"; $RUN ${4:-bmq:sparse-int8} bash -c "$3" > $H/log-$1.txt 2>&1; s=$?; own; log "end $1 exit=$s"; gpu; return $s
 }
-session() {  # day, n, seed
+ondesk() { docker run --rm --gpus all --pid=host --entrypoint nvidia-smi bmq:sparse-int8 2>/dev/null | grep -q rustdesk; }
+session() {  # day, n, seed. Day-B rerun (2026-12-06): wait until rustdesk is off the GPU; flag a session if it appears
+  while ondesk; do log "rustdesk on the GPU; waiting"; sleep 60; done
   step x3h-day$1-s$2 $H/x3h-day$1-s$2/summary.json "$(locked 2715 "python $I/e2e.py measure --qat --monitor --frames 100 --seed $3 \
     --variants $V6 --output $H/x3h-day$1-s$2")" || exit 1
+  ondesk && log "CONTAMINATED x3h-day$1-s$2: rustdesk on the GPU after the session"
 }
 case "$1" in
 dayA)
