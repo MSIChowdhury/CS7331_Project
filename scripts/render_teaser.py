@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-X3 = json.loads(Path("experiments/phase_b/2026-11-25-best-baselines/score_x.json").read_text())["X3"]
+X3 = json.loads(Path("experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_results.json").read_text())["X3h"]  # headless rerun (STATUS 2026-12-06)
 CONFIGS = (("pointpillars_kitti", "PointPillars/KITTI"), ("second_kitti", "SECOND"),
            ("pointpillars_nuscenes", "PointPillars/nuScenes"), ("dsvt_kitti", "DSVT"))
 VARIANTS = (("fp4_f3", "FP4 fused", "#fdba74", "\\\\\\\\"),

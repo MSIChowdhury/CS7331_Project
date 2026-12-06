@@ -1825,6 +1825,10 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-06 RESULTS: PP KITTI INT8 fine-tuning seeds 7332-7334 (full training split)
+- Car AP_R11 moderate: 7331 76.68, 7332 77.14, 7333 77.08, 7334 77.21; mean 77.03 +- 0.24 (sd). Packed FP4 76.60 +- 0.15: INT8 0.43 points above on cars (report previously said tied, from seed 7331). B2 P4 was scored against seed 7331 as registered.
+- Report: latency now from the headless X3h/Y1b/Y1c/A2/G1/G2 reruns; A3, A6, A7, B2 findings added; F12/F13 rendered but not in the body (page limit).
+
 ### 2026-12-06 RESULTS: A4 X3h final (day A + clean day B, 3 + 3 sessions)
 - Day-B s3 rerun 15:30-17:50Z: no rustdesk on the GPU before or after (gate passed). rustdesk --server/--tray restarted at 17:09Z with no connection manager (no remote session) and no GPU context; disclosed, not excluded.
 - Every pre-registered X3 claim holds with the same sign on both days (packed < production 4/4; packed < TRT-FP16 chain and < fp16_best on DSVT). int8_best faster than packed on 4/4 (packed - int8, day A / day B: 0.212/0.198, 0.213/0.200, 0.229/0.186, 1.044/1.045 ms). Not registered but observed: packed < TRT-FP16 chain and < fp16_best now hold on all 4 configs.

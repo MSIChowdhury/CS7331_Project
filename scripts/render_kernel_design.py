@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-Y1B = json.loads(Path("experiments/phase_b/2026-12-02-controlled/score_y.json").read_text())["Y1b"]
+Y1B = json.loads(Path("experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_results.json").read_text())["Y1b"]  # headless rerun (STATUS 2026-12-06)
 CONFIGS = (("pointpillars_kitti", "PointPillars/KITTI"), ("second_kitti", "SECOND"),
            ("pointpillars_nuscenes", "PointPillars/nuScenes"), ("dsvt_kitti", "DSVT"))
 KERNELS = (("trt_fp16", "TensorRT FP16", "#94a3b8", ""), ("trt_int8", "TensorRT INT8", "#475569", "///"),
