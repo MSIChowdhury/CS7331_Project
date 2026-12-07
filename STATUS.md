@@ -1825,6 +1825,15 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-07 Review response (user: "Yes do that and show me"; items 1-6 of the five-review assessment)
+1. Slowdown convention: now added latency (speedup 0.81 = 23% slower). Part I restated: FP4 frame 9-23% slower (was "8-19%" under 1 - speedup), backbone 22-59% (was "18-37%"); from speedups 0.81-0.92 and 0.63-0.82 (2026-11-15-speedup-evidence/output.txt).
+2. Controller formalized in Section 7: r = -t - 50 d [d >= 1] - 100 [t > 100] (src/autotuner/env.py), d = moderate-mAP drop against cpu@0.5 from the training-frame lookup, safe = d < 1 and typical latency within the deadline, safety violation = unsafe action taken; the fixed setting is 3.03-4.21 mAP below OpenPCDet's default; KITTI validation frames are not sequences (seeded random order); oracle = per-frame best safe setting over all six joint placement x threshold settings; the 11 cells listed.
+3. Learned-prediction claims narrowed to the tested k-NN family and features (abstract, contribution 3, Part II).
+4. CUTLASS packed-output bound (r1_bound.py -> r1_bound.json, existing headless data): packed chains are 2.4-13.3% of a packed-FP4 frame; to match TensorRT INT8 on the chains a packed-output CUTLASS epilogue may add at most 0.105/0.195/0.131/0.747 ms per frame (44-78% of today's separate packing, 0.22/0.25/0.30/0.96 ms); a free epilogue shortens frames by at most 1.5-9.4%.
+5. Table 7b gains three-class AP_R40 / NDS rows (deltas vs best FP16). PP KITTI INT8 over four seeds: car AP_R11 77.03 (table now uses the mean), AP_R40 62.83 +- 1.74 vs packed FP4 61.96 +- 0.40: the earlier "reversal" came from seed 7331 (60.25; other seeds 63.39-63.91). Fine-tuned INT8 is within 0.34 (was 0.61) of production on car/mAP.
+6. Frame rule stated (200 frames drawn with seed 7331 before measurement, first 100 in fixed order for the final comparison); new Table rep (scripts/render_replication.py): per-day and per-session packed FP4 - best FP16 and - best INT8; all six sessions keep both signs (PP KITTI -0.02 to -0.06 ms).
+- Space: F2 (Amdahl scatter) removed from the body, its numbers stay in Table 2 (file kept); Reproducibility section folded into Setup; H1 text shortened. Body ends on page 10.
+
 ### 2026-12-07 RESULTS: L1-L3 learned prediction and prediction-driven control (experiments/phase_c/2026-12-07-learned/)
 - Features: 1000 frames, extraction 1.07 ms median (1.16 p95) per frame on one core.
 - L1a HOLDS: k-NN test MAE below the constant on all 5 PP KITTI precisions (FP16 0.52 vs 0.77 ms, BF16 0.25/0.37, FP8 0.30/0.42, INT8 0.24/0.40, FP4 0.23/0.35; 26-40% lower). L1b FAILS: OLS on the same features is at least as good on 4 of 5 (FP16 0.51, FP8 0.27, INT8 0.23, FP4 0.22). L1c FAILS: SECOND FP4 holds (0.110 vs 0.143), DSVT FP4 does not (k-NN 1.59, OLS 1.60, constant 1.42; the constant's MAE exceeds the test sd 1.16, so the latency level shifted between the train and test trace sessions).

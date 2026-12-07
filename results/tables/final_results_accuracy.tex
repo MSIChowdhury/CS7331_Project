@@ -4,9 +4,14 @@
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){8-10}\cmidrule(lr){11-12}
 Configuration & Metric & Prod. & Best & PTQ & fine-tuned & FP4 recipe & unequal. & equal. & fine-tuned (4 seeds) & INT8 & FP4 \\
 \midrule
-PointPillars / KITTI & Car AP$_{R11}$ & 77.29 & 77.33 & 0.00 & 76.68 & 76.38 & 71.35 & 71.35 & 76.60 $\pm$ 0.15 & -0.61 & -0.69 \\
+PointPillars / KITTI & Car AP$_{R11}$ & 77.29 & 77.33 & 0.00 & 77.03 & 76.38 & 71.35 & 71.35 & 76.60 $\pm$ 0.15 & -0.26 & -0.69 \\
 SECOND / KITTI & Car AP$_{R11}$ & 78.60 & 78.62 & 78.40 & 78.55 & 72.85 & 69.51 & 69.26 & 72.81 $\pm$ 0.08 & -0.05 & -5.79 \\
 PointPillars / nuScenes & mAP & 44.67 & 44.67 & 28.50 & 44.62 & 39.24 & 35.53 & 38.35 & 43.34 $\pm$ 0.05 & -0.05 & -1.33 \\
 DSVT / KITTI & Car AP$_{R11}$ & 77.22 & 77.23 & 77.13 & 77.56 & 75.67 & 77.20 & 76.79 & 76.88 $\pm$ 0.13 & +0.34 & -0.34 \\
+\midrule
+PointPillars / KITTI & 3-class AP$_{R40}$ & -- & 64.27 & -- & 62.83 $\pm$ 1.74 & -- & -- & -- & 61.96 $\pm$ 0.40 & -1.44$^\dagger$ & -2.31$^\dagger$ \\
+SECOND / KITTI & 3-class AP$_{R40}$ & -- & 66.47 & -- & 65.33 & -- & -- & -- & 57.42 $\pm$ 0.59 & -1.14$^\dagger$ & -9.05$^\dagger$ \\
+PointPillars / nuScenes & NDS & -- & 58.27 & -- & 58.18 & -- & -- & -- & 57.24 $\pm$ 0.05 & -0.09$^\dagger$ & -1.04$^\dagger$ \\
+DSVT / KITTI & 3-class AP$_{R40}$ & -- & 68.25 & -- & 67.69 & -- & -- & -- & 66.89 $\pm$ 0.15 & -0.56$^\dagger$ & -1.36$^\dagger$ \\
 \bottomrule
 \end{tabular}

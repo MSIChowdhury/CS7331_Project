@@ -17,6 +17,7 @@ KITTI: Car 3D AP_R11 at moderate difficulty; nuScenes: mAP. bmq:latest, CPU.
 import csv
 import json
 import re
+import numpy as np
 from pathlib import Path
 
 ROOT = Path("experiments/phase_b/2026-11-22-implicit-conv")
@@ -106,6 +107,32 @@ PAIR_REF = {"packed_minus_production": "production_fp16", "packed_minus_trt_chai
             "trt_chain_minus_fp16_best": "fp16_best"}
 
 
+
+def r40_rows():
+    """Review response (2026-12-07): three-class AP_R40 (KITTI, moderate) or NDS (nuScenes) for best FP16, fine-tuned INT8
+    and fine-tuned packed FP4 (mean +- sd over seeds where several exist), deltas against best FP16."""
+    import statistics as st
+    H, IMPL = Path("experiments/phase_b/2026-12-03-iiswc"), ROOT
+    get = lambda p, k: json.loads(Path(p).read_text())[k]
+    ms = lambda v: (st.mean(v), st.stdev(v) if len(v) > 1 else None)
+    fmt = lambda m: f"{m[0]:.2f}" + (f" $\\pm$ {m[1]:.2f}" if m[1] is not None else "")
+    out = []
+    for config, name, backend, pipeline, dataset in CONFIGS:
+        if dataset == "nuscenes":
+            k, metric = "nds", "NDS"
+            f16 = get(BEST / "accuracy-fp16_best" / config / "accuracy.json", k)
+            i8 = ms([get(BEST / "accuracy-int8_best" / config / "accuracy.json", k)])
+            f4 = ms([get(IMPL / d / config / "accuracy.json", k) for d in ("accuracy-qat", "accuracy-qat-seed7332", "accuracy-qat-seed7333", "accuracy-qat-seed7334")])
+        else:
+            k, metric = "map_moderate_r40", "3-class AP$_{R40}$"
+            f16 = get(BEST / "accuracy-fp16_best" / config / "accuracy.json", k)
+            seeds = [H / "accuracy-int8-full" / config / "accuracy.json"] + [H / f"accuracy-int8-full-seed{s}" / config / "accuracy.json" for s in (7332, 7333, 7334)]
+            i8 = ms([get(p, k) for p in seeds if p.exists()])
+            f4 = ms([get(H / f"accuracy-qat-full-seed{s}" / config / "accuracy.json", k) for s in (7331, 7332, 7333, 7334)])
+        out.append(f"{name} & {metric} & -- & {f16:.2f} & -- & {fmt(i8)} & -- & -- & -- & {fmt(f4)} & "
+                   f"{i8[0] - f16:+.2f}$^\\dagger$ & {f4[0] - f16:+.2f}$^\\dagger$ \\\\")
+    return out
+
 def main():
     sx = score_x()
     x3, x12, x4 = sx["X3"], sx["X1_X2"], sx["X4"]
@@ -126,6 +153,9 @@ def main():
         seeds = x4[config] if "pending" not in x4 else None
         if config in b1:  # B1: KITTI fine-tuning on the full training split replaces the 250-frame recipe
             acc["int8_best"] = b1[config]["int8_full"]
+            extra = [Path(f"experiments/phase_b/2026-12-03-iiswc/accuracy-int8-full-seed{s}/{config}/accuracy.json") for s in (7332, 7333, 7334)]
+            if all(p.exists() for p in extra):  # 2026-12-06: four INT8 seeds on PP KITTI
+                acc["int8_best"] = float(np.mean([acc["int8_best"]] + [json.loads(p.read_text())["car_moderate_ap_r11"] for p in extra]))
             seeds = {"mean": b1[config]["fp4_full_mean"], "sd": b1[config]["fp4_full_sd"]}
         rows.append({"config": config, "frame_ms": ms, "pairs": {k: f[k] for k in f if k not in ("ms", "ms_by_day")},
                      "energy_ratio_ci95": [r, rlo, rhi], "accuracy": acc,
@@ -148,6 +178,7 @@ def main():
         r"Configuration & Production & Prod. & Best & Best & Fused & FP4 + TRT & Packed & vs prod. & vs best & vs best & Packed / \\",
         r" & FP16 backend & FP16 & FP16 & INT8 & FP4 & chains & FP4 & FP16 & FP16 & INT8 & prod. [CI] \\",
         r"\midrule", *perf, r"\bottomrule", r"\end{tabular}", ""])
+    accu += [r"\midrule"] + r40_rows()
     b = "\n".join([
         r"\begin{tabular}{llrrrrrrrrrr}", r"\toprule",
         r" & & \multicolumn{2}{c}{FP16} & \multicolumn{2}{c}{Best INT8} & & \multicolumn{3}{c}{Packed FP4} & "
@@ -159,7 +190,7 @@ def main():
     Path("results/tables/final_results_table.tex").write_text(a)
     Path("results/tables/final_results_accuracy.tex").write_text(b)
     Path("results/csvs/final_results.json").write_text(json.dumps(rows, indent=2) + "\n")
-    assert len(rows) == 4 and all(re.match(r"^[A-Z]", line) for line in perf + accu)
+    assert len(rows) == 4 and all(re.match(r"^[A-Z]", line) for line in perf + accu if not line.startswith("\\"))
     print(a); print(b)
 
 
