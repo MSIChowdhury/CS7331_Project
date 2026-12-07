@@ -20,10 +20,10 @@ step() {  # name, done-marker, command [image]
 }
 ondesk() { docker run --rm --gpus all --pid=host --entrypoint nvidia-smi bmq:sparse-int8 2>/dev/null | grep -q rustdesk; }
 session() {  # day, n, seed. Day-B rerun (2026-12-06): wait until rustdesk is off the GPU; flag a session if it appears
-  while ondesk; do log "rustdesk on the GPU; waiting"; sleep 60; done
+  [ "$1" = C ] || while ondesk; do log "rustdesk on the GPU; waiting"; sleep 60; done  # no gate on day C (user 2026-12-07)
   step x3h-day$1-s$2 $H/x3h-day$1-s$2/summary.json "$(locked 2715 "python $I/e2e.py measure --qat --monitor --frames 100 --seed $3 \
     --variants $V6 --output $H/x3h-day$1-s$2")" || exit 1
-  ondesk && log "CONTAMINATED x3h-day$1-s$2: rustdesk on the GPU after the session"
+  [ "$1" = C ] || { ondesk && log "CONTAMINATED x3h-day$1-s$2: rustdesk on the GPU after the session"; }
 }
 case "$1" in
 dayA)
@@ -33,6 +33,8 @@ dayB)
   wait_s=$(( $(cat $H/x3h-dayA.start) + 86400 - $(date -u +%s) ))
   [ $wait_s -gt 0 ] && { log "waiting $wait_s s for day B"; sleep $wait_s; }
   for n in 1 2 3; do session B $n $((5303 + 101 * n)); [ $n -lt 3 ] && { log "idle 600"; sleep 600; }; done ;;
+dayC)  # review response (2026-12-07): a third day, seeds 5707/5808/5909, same gate as the day-B rerun was dropped by the user
+  for n in 1 2 3; do session C $n $((5606 + 101 * n)); [ $n -lt 3 ] && { log "idle 600"; sleep 600; }; done ;;
 mid)
   for n in 1 2 3; do step y1b-run$n $H/y1b-run$n/bench.json "$(locked 2715 "python $Y/y1_bench.py --seed $((6000 + n)) --output $H/y1b-run$n")" || exit 1; done
   step a2-y1b $H/a2/y1b-same/bench.json "mkdir -p $H/a2 && $(locked 2715 "python $Y/y1_bench.py --seed 7331 --output $H/a2/y1b-same")" || exit 1
@@ -47,6 +49,6 @@ mid)
   step g1-cold $H/g1-cold/summary.json "$(locked 2715 "python $I/e2e.py measure --qat --monitor --frames 100 --seed 6026 --cold 20 --variants $V4 --output $H/g1-cold")" || exit 1
   log "idle 300"; sleep 300
   step g2-1500mhz $H/g2-1500mhz/summary.json "$(locked 1500 "python $I/e2e.py measure --qat --monitor --frames 100 --seed 6027 --variants $V4 --output $H/g2-1500mhz")" || exit 1 ;;
-*) echo "usage: $0 dayA|mid|dayB"; exit 2 ;;
+*) echo "usage: $0 dayA|mid|dayB|dayC"; exit 2 ;;
 esac
 log "$1 done"

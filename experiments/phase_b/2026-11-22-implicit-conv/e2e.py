@@ -294,6 +294,8 @@ def run_measure(args):
     if args.stages:  # E2 (2026-11-24): every stage ablation and the isolated NMS call
         conditions += [(f"ablation_{s}", "ablation", s) for s in ("preprocess", "encode", "head_nms")]
         conditions.append(("isolated_nms", "isolated", "nms"))
+    if args.direct_stages:  # review response (2026-12-07): each stage timed alone on its cached input
+        conditions += [(f"direct_{s}", "direct", s) for s in ("preprocess", "encode", "backbone", "head_nms")]
     if args.roundtrip:  # ablation: packed-chain kernel with an FP32 round trip and separate packing between convs
         variants.append(("fp4_roundtrip", "roundtrip"))
     from contextlib import nullcontext
@@ -371,7 +373,11 @@ def run_measure(args):
                     detections = count(h.run(raw))  # outside timing; NMS work depends on the detections
                     if mode in ("trt", *BEST_MODES) and name not in trt_errors:
                         trt_errors[name] = trt_check(h, raw)
-                    calls = {key: h.condition(raw, k, s, cached, hb) for key, k, s in conditions}
+                    def direct(h=h, s=None, raw=raw, cached=cached):
+                        prev = {"preprocess": None, "encode": "preprocess", "backbone": "encode", "head_nms": "backbone"}[s]
+                        inp = raw if prev is None else cached[prev]
+                        return lambda: getattr(h, s)(dict(inp))
+                    calls = {key: direct(s=s) if k == "direct" else h.condition(raw, k, s, cached, hb) for key, k, s in conditions}
                     # the closures read the module state at call time, so bind each variant's glue around its calls
                     prepared[name] = (mode, calls, detections)
                 order = [(n, k) for n in prepared for k, _, _ in conditions]
@@ -452,6 +458,7 @@ if __name__ == "__main__":
                    help="fp4_trt_chain: E1 TensorRT FP16 chains in the FP4 path (2026-11-24); fp16_best / int8_best: "
                         "X1/X2 matched FP16 family, fused FP16 glue, TensorRT FP16 / INT8 chains (2026-11-25)")
     m.add_argument("--stages", action="store_true", help="E2: time every stage ablation and isolated NMS (2026-11-24)")
+    m.add_argument("--direct-stages", action="store_true", help="review response (2026-12-07): also time each stage alone on its cached input")
     m.add_argument("--mixed", nargs="+", default=[], help="B2: extra fp4_mixed variants, each a '+'-joined list of "
                    "submodule paths taken from the matched FP16 family (backbone_2d blocks as TensorRT FP16 chains)")
     m.add_argument("--frame-offset", type=int, default=0, help="A3: start at this sweep frame (2026-12-04)")
