@@ -148,3 +148,29 @@ text are macros from `results/tables/x3_numbers.tex`, so they cannot drift from 
 | Repaired width model confirmed, both packers | model vs measured | kernel | 36 new shapes x 3 runs | `x6_check.txt` | OK |
 | F9 kernel categories | 4 variants | GPU kernel time | torch profiler, 1 session, not clock-locked | `score_x.json` X7 | OK (disclosed as single-session) |
 
+
+## 2026-12-07 headless reruns (A4) and IISWC additions
+
+All latency claims of Sec. 5 now come from the A4 reruns with no remote desktop on the GPU (STATUS 2026-12-04 to
+2026-12-06), scored by the original scorers through `experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_score.py` into
+`a4_results.json`. `scripts/render_final_results.py`, `render_teaser.py` and `render_kernel_design.py` read it, so the
+`\xv` macros, T7a, F10 and the teaser cannot drift from it. Rows of the 2026-11-26 section citing `score_x.json` X3,
+`score_y.json` Y1b/Y1c and the A2 CUTLASS totals are superseded by these.
+
+| Claim | Impl. vs baseline | Scope | Set | Source | Status |
+|---|---|---|---|---|---|
+| PC beats prod on 4/4 | PC vs prod | frame | 100 sweep frames x 2 days x 3 sessions, three-level bootstrap | `a4_results.json` X3h | OK (4.7/5.0/1.7/15.5%, all CIs < 0, both days) |
+| PC beats best FP16 (registered on DSVT) | PC vs fp16_best | frame | same | same | OK (DSVT -0.55 ms; also < 0 on the other three) |
+| Best FP16 delivers half or more of PC's gain (53-88%) | fp16_best vs prod | frame | same | same | OK (0.30/0.25/0.31/3.22 of 0.34/0.47/0.51/3.77 ms) |
+| INT8 faster than PC on every config | int8_best vs PC | frame | same | same | OK (+0.20 to +1.04 ms, all CIs > 0) |
+| Non-chain FP4 saves at most 0.20 ms (SECOND) | fp4_trt_chain vs fp16_best | frame | same | same | OK (nuScenes CI includes zero) |
+| Cold caches 1.8-15.2%, 1500 MHz 1.8-16.3%, frames 1.21-1.37x | PC vs prod | frame | 100 frames, 1 session each | `a4_results.json` G1, G2 | OK |
+| Chain times F10; our INT8 1.10-1.42x our FP4; TRT INT8 0.40-0.53x our INT8 | 4 kernels | chain | 3 runs | `a4_results.json` Y1b | OK |
+| PC faster than packed INT8 by 1.1-6.1%; TRT INT8 than packed INT8 by 1.5-11.0% | int8_packed vs PC, int8_best | frame | 3 sessions x 100 frames | `a4_results.json` Y1c | OK |
+| CUTLASS FP4 conv 0.27/0.26/0.29/0.80 ms; +packing 0.49/0.51/0.59/1.77; beats ours 9/10 chains | CUTLASS vs PC, TRT INT8 | chain | same session as Y1b rerun | `a4_results.json` A2 | OK |
+| Tuned INT8 twin 1.34-1.51x faster (0.51/0.71/0.60/2.57 ms); TRT INT8 still faster 4/4; CUTLASS FP8 0.45/0.73/0.56/2.64 ms | A6 | chain | 1 clock-locked run | `a6-int8/a6_results.json` | OK (P1-P3 hold) |
+| Batch up to 16: TRT INT8 < PC in 16/16 cells; per-frame B16/B1 0.79-1.15 | A7 | chain | 16 stacked frames | `a7-batch/a7_results.json` | OK (P3 failed, stated) |
+| FP16 encoder/head: prediction within 1.8% in 16/16; dominant stage unchanged; share fell in 12/16 by up to 4.8 pts; accuracy within 0.22; nuScenes head+NMS 13.2 -> 6.5 ms | A3 | frame, stages | 10 + 30 frames, full val | `a3-fp16/{a3_prediction,a3_results}.json` | OK (R3 failed, stated) |
+| SECOND first sparse convs in FP16 recover 95% (78.33 vs 78.62), +0.07 ms, 0.13 ms below best FP16, 0.29 above INT8; PP KITTI upsampling mix +0.28 pts over INT8 seed 7331 for 0.31 ms | B2 | accuracy, frame | full val, 20 frames | `b2-mixed/b2_results.json` | OK (P2, P3 failed, stated) |
+| PP KITTI INT8 4 seeds 77.03 +- 0.24 vs PC 76.60 +- 0.15 | int8_best vs PC | accuracy | full val | `accuracy-int8-full{,-seed7332,-seed7333,-seed7334}/` | OK |
+| Remote desktop shortened frames by 1.3-6.9% when removed, no comparison changed | X3h vs X3 | frame | as above | `a4_results.json` X3h minus_x3_pct | OK |

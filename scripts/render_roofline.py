@@ -21,7 +21,7 @@ peaks = {"FP4": implied(("packed_fp4", "cutlass_conv")), "INT8": implied(("trt_i
          "FP16": float(np.max([m["tflops"] / m["tensor_pct"] * 100 for ch in A5.values() for k, m in ch.items() if k == "trt_fp16"]))}
 bw = float(np.median([m["dram_bytes"] / m["conv_ns"] / m["dram_pct"] * 100 for ch in A5.values() for m in ch.values()
                       if isinstance(m, dict) and "conv_ns" in m]))  # GB/s
-fig, ax = plt.subplots(figsize=(3.4, 2.3))
+fig, ax = plt.subplots(figsize=(3.4, 2.0))
 x = np.logspace(1.5, 3.7, 200)
 for name, p in peaks.items():
     ax.plot(x, np.minimum(p, bw * x / 1e3), color="#334155", lw=0.7)

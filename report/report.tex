@@ -89,22 +89,15 @@ We study four detector and dataset configurations at five backbone precisions on
 ablation and hardware counters. Each research question gives one contribution:
 \begin{enumerate}
 \item \textbf{Stage-level characterization (Section~\ref{sec:char}).} No precision changes the dominant stage on any
-configuration. Moving it would need a backbone 1.5 to 12 times faster, while no precision exceeded 1.31 times. The other
-stages do not change with precision, so the backbone's own speedup sets the frame result to within 1.02\%.
+configuration, because none made a backbone more than 1.31 times faster.
 \item \textbf{A data-movement explanation and a packed NVFP4 convolution (Section~\ref{sec:why}).} FP4 slows every
-detector because packing its inputs costs more than narrow layers save. A kernel model with one packing cost predicts the
-output width where this reverses. Our packed convolution makes FP4 faster than production FP16, but the code around the
-convolutions delivers half or more of that gain.
-\item \textbf{Consequences for control (Section~\ref{sec:control}).} Because NMS takes a small share of the frame, a hindsight oracle bounds per-frame NMS placement and threshold control at 1.33\% of a frame, and its per-frame choices do
-not survive a repeat measurement. Rule-based, binned and kernel tabular Q-learning controllers never beat the best fixed
-setting, also with accuracy-aware rewards and per-frame point budgets. For NMS control, the best setting does not
-depend on the precision beyond measurement noise.
+detector because packing its inputs costs more than narrow layers save. Our packed convolution removes this cost, but
+the code around the convolutions delivers half or more of the gain, and TensorRT INT8 stays faster.
+\item \textbf{Consequences for control (Section~\ref{sec:control}).} A hindsight oracle bounds per-frame NMS control at
+1.33\% of a frame, and rule-based and tabular Q-learning controllers never beat the best fixed setting.
 \end{enumerate}
 Every hypothesis was committed to the project repository before its measurement, and we report the predictions that
-failed. The lesson for practitioners is to build the same-code FP16 baseline first. In our measurements it delivered half
-or more of packed FP4's gain, and lower bits helped only after it. Section~\ref{sec:background} introduces the
-pipelines and the FP4 format, Section~\ref{sec:related} places this study among related work, and
-Section~\ref{sec:method} describes the setup.
+failed. The lesson for practitioners is to build the same-code FP16 baseline first.
 
 \section{Background}\label{sec:background}
 \textbf{LiDAR detection pipelines.} Preprocessing groups the points into pillars or voxels, the encoder turns each
@@ -124,8 +117,8 @@ computes a convolution as a GEMM without materializing the expanded input matrix
 
 \textbf{Performance models.} Amdahl's law~\cite{amdahl} predicts the end-to-end speedup $S=1/((1-f)+f/s)$ from the
 backbone's share $f$ of the frame and its own speedup $s$. The roofline model~\cite{roofline} bounds a kernel's time by
-the slower of its data movement and its arithmetic. Therefore, a faster arithmetic unit shortens a frame only if the backbone dominates the frame and its kernels are
-limited by arithmetic. Part~I (Section~\ref{sec:char}) tests the first condition and Section~\ref{sec:why} the second.
+the slower of its data movement and its arithmetic. A faster arithmetic unit thus helps only if the backbone dominates the frame (Section~\ref{sec:char}) and its kernels
+are limited by arithmetic (Section~\ref{sec:why}).
 
 \section{Related Work}\label{sec:related}
 \textbf{Low-bit LiDAR detection.} LiDAR-PTQ~\cite{lidarptq} quantizes 3D detectors to INT8 after training and runs about
@@ -138,14 +131,14 @@ differs across workloads and GPUs. These works report accuracy or whole-model sp
 \textbf{Low-bit kernels and data movement.} For language models, NVIDIA notes that an unfused activation cast erodes FP4
 speedups on small layers~\cite{nvfp4blog}, MR-GPTQ fuses activation quantization~\cite{mrgptq}, the NVFP4 benefit grows
 with hidden size~\cite{normfp4}, and QServe~\cite{qserve} serves W4A8 rather than W4A4 because dequantization erases
-the W4A4 gain. Data movement bounds transformer training~\cite{datamovement}, and IO-aware kernels such as
-FlashAttention~\cite{flashattention} gain by avoiding memory round trips. These layers are thousands of channels wide. We locate the width at which FP4 pays off and show that most LiDAR
+the W4A4 gain. IO-aware kernels~\cite{datamovement,flashattention} gain by avoiding memory round trips. These layers are thousands of
+channels wide. We locate the width at which FP4 pays off and show that most LiDAR
 layers lie below it.
 
 \textbf{Precision selection and adaptive control.} HAQ~\cite{haq} and HAWQ-V3~\cite{hawqv3} choose per-layer bit widths,
-whereas our precision is fixed from outside and the controller reacts to it. Anytime-Lidar~\cite{anytimelidar} and
-VALO~\cite{valo} trade detector work for deadlines, and Agile3D~\cite{agile3d} learns which LiDAR detector branch to run, and DNN-SAM~\cite{dnnsam} splits detection by criticality to meet
-deadlines. These systems change how much work the backbone does. Our controllers keep the backbone fixed and act on NMS
+whereas our precision is fixed from outside and the controller reacts to it. Anytime-Lidar~\cite{anytimelidar},
+VALO~\cite{valo}, Agile3D~\cite{agile3d} and DNN-SAM~\cite{dnnsam} meet deadlines by changing how much work the
+backbone does. Our controllers keep the backbone fixed and act on NMS
 and on the number of input points. Kernel-based reinforcement learning~\cite{kernelrl} and episodic control~\cite{mfec} estimate values from nearby stored experience, which we apply to stage-level control with
 Q-learning~\cite{qlearning}. Table~\ref{tab:t6} summarizes the comparison.
 
@@ -229,7 +222,7 @@ precisions: FP16, BF16, FP8, INT8 and FP4. The key checks are repeated on the op
 
 \begin{figure*}[t]
 \centering\includegraphics[width=0.86\textwidth]{../results/figures/stage_share_by_precision.pdf}
-\caption{Share of frame latency per stage at each backbone precision, on the original code (200 sweep frames; mean
+\caption{Share of frame latency per stage at each backbone precision, on the original code (200 sweep frames, mean
 frame latency in ms above each bar, backbone share inside it). FP16 is production FP16 and \fpstar\ the matched FP16 of
 the precisions to its right. No precision shrinks the backbone enough to change the dominant stage, and FP4 makes every
 detector slower}
@@ -325,14 +318,11 @@ t = c + \max\left(\mathrm{bytes}/B,\ \mathrm{flops}/P\right),
 with $2MK+2NK+2MN$ bytes for the FP16 GEMM, $0.5625(MK+NK)+2MN$ for the FP4 GEMM and $b\,MK$ for packing ($b=4.5625$ from
 FP32 input), $2MNK$ flops, and the fixed cost $c$, bandwidth $B$ and throughput $P$ fitted per kernel on log time.
 
-We fitted the model on the first sweep and tested it on 36 unmeasured shapes, where it passed all three registered
-criteria: the sign of the FP4 speedup was right on all 30 shapes that were not near-ties, the median error was 16\%
-(bound 25\%), and the measured crossover of 436 to 859 output channels lay within 1.5$\times$ of the prediction. The
-model failed a harder registered test with a packer that reads FP16 input. One registered repair, a per-element packing
-cost, then passed every criterion on 36 further shapes for both packers, with crossovers at 339 to 430 output channels
-(FP32 packer) and 265 to 324 (FP16 packer). These crossovers are lower because the second set of shapes had deeper
-reductions ($K$ of 512 and 2,048 against 256 and 1,152), which give FP4 more arithmetic per packed value. A model of the
-fused path failed its registered sign test on 3 of 24 shapes, so we quote no fused crossover.
+Fitted on the first sweep, the model passed all three registered criteria on 36 unmeasured shapes: the sign of the
+FP4 speedup on all 30 non-ties, a median error of 16\% (bound 25\%), and a measured crossover of 436 to 859 output
+channels within 1.5$\times$ of the prediction. After one registered repair, a per-element packing cost, it passed again
+on 36 deeper shapes for FP32 and FP16 packers, with crossovers at 265 to 430 channels. A model of the fused path failed
+its sign test on 3 of 24 shapes, so we quote no fused crossover.
 % Sources: experiments/phase_b/2026-11-16-fp4-breakeven/{prediction.json,summary.txt,confirmation.txt}; 2026-11-24-reviewer-revision/p16_check.txt; 2026-11-25-best-baselines/{x6_prediction.json,x6_check.txt}.
 
 \begin{figure}[t]
@@ -417,7 +407,7 @@ operands directly. No such FP4 convolution existed for this GPU in our pinned st
 \caption{Dataflow of the FP4 paths. (a) Unfused and fused FP4 write FP32 activations after every layer and pack them
 again for the next. (b) The packed convolution packs a chain's input once, keeps activations packed between its
 convolutions and converts back to FP32 only at the chain's end. (c) The original packer's 16-value scale groups run
-along the kernel window across channel boundaries; the packed convolution groups 16 channels of one pixel, so channels
+along the kernel window across channel boundaries, while the packed convolution groups 16 channels of one pixel, so channels
 of different magnitude share a scale}
 \Description{Three-part diagram. Part a is a row of boxes: FP32 activation, build operand, pack to FP4 as a separate
 pass, packed operand, FP4 GEMM, epilogue, FP32 activation, and a note that the next layer repeats all steps; a brace
@@ -515,6 +505,19 @@ faster on all four. Thus equal design favours the format it was tuned for, and T
 width, set the lead. No TensorRT FP4 convolution exists to compare with.
 % Sources: experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_results.json Y1b Y1c; 2026-12-02-controlled/{accuracy-int8_packed/,score_y.json Y1d}; 2026-12-03-iiswc/a6-int8/a6_results.json.
 
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{../results/figures/roofline.pdf}
+\caption{Roofline of the backbone chain convolutions (Nsight Compute, one call per chain and kernel). Ceilings are the
+peaks that Nsight Compute's percent-of-peak implies. Our packed FP4 lies far below its ceiling, CUTLASS FP4 closer, and
+TensorRT INT8 closest to its own}
+\Description{Log-log scatter of achieved TFLOP/s against FLOP per DRAM byte for five kernel families, with roofline
+ceilings for FP4, INT8 and FP16 tensor throughput and DRAM bandwidth. All points lie right of the ridge, in the
+compute-bound region, and below their ceilings: our packed FP4 lowest relative to its ceiling, CUTLASS FP4 higher,
+TensorRT INT8 nearest its INT8 ceiling.}
+\label{fig:f12}
+\end{figure}
+% Source: experiments/phase_b/2026-12-03-iiswc/a5-kernel/headless/a5_results.json, scripts/render_roofline.py.
+
 \textbf{A mature FP4 convolution beats ours, but packing still costs it the lead.} We timed the block-scaled FP4
 convolution of CUTLASS 4.9 on every layer of the same chains, with the fastest of three tile shapes per layer and bias
 and ReLU fused, after each layer passed its reference check. Its convolutions alone took 0.27, 0.26, 0.29 and 0.80\,ms
@@ -524,7 +527,7 @@ kernels they took 0.49, 0.51, 0.59 and 1.77\,ms: faster than ours on 9 of 10 cha
 every configuration. Its FP8 convolution needs no such pass, because it writes FP8 with one scale per tensor. With one
 quantization pass at the chain input it took 0.45, 0.73, 0.56 and 2.64\,ms, below our FP4 on all four chains but above
 TensorRT INT8. Batching does not change the order: up to 16 frames per call, TensorRT INT8 stayed below our FP4 in all
-16 cells, while per-frame chain time at batch 16 was only 0.79 to 1.15$\times$ that at batch 1, against a registered 0.8. Nsight Compute shows why its main loop is faster. Ours keeps the FP4 tensor pipe 12 to 23\% busy
+16 cells, while per-frame chain time at batch 16 was only 0.79 to 1.15$\times$ that at batch 1, against a registered 0.8. Nsight Compute shows why its main loop is faster (Figure~\ref{fig:f12}). Ours keeps the FP4 tensor pipe 12 to 23\% busy
 and DRAM at most 15\% busy, and its warps wait on fixed-latency dependencies and on the shared-memory queue that feeds
 the tensor cores. CUTLASS keeps the tensor pipe 25 to 69\% busy with a warp-specialized pipeline of asynchronous
 copies, and TensorRT INT8 41 to 86\%. Thus our kernel is not the fastest FP4 convolution, and INT8 keeps its lead
@@ -569,18 +572,31 @@ correction, this cost 5.03, 3.34 and 3.71 points against the original FP4 recipe
 PointPillars/nuScenes. A registered quantization-aware fine-tuning~\cite{jacob2018}, after per-channel
 equalization~\cite{dfq}, trains the chain weights and biases so that each block's output matches full precision, as in
 block reconstruction~\cite{brecq}. It ran 2000 Adam steps on 1000 training frames drawn from the full KITTI (3,712) or nuScenes training split, with no validation data. On the three CNN
-configurations it recovered the layout's loss and matched the original FP4 recipe (within 0.15 points on SECOND, where two of four seeds fell below it); on DSVT, where the layout cost nothing, it cost 0.32 points. The same recipe brought INT8 to within 0.55 points of matched FP16 on every configuration,
+configurations it recovered the layout's loss and matched the original FP4 recipe (within 0.15 points on SECOND, where two of four seeds fell below it). On DSVT, where the layout cost nothing, it cost 0.32 points. The same recipe brought INT8 to within 0.55 points of matched FP16 on every configuration,
 where post-training INT8 had collapsed on PointPillars/KITTI and lost 16.2 mAP on nuScenes.
 
 Against production FP16, fine-tuned INT8 is within 0.61 points everywhere, while packed FP4 is 0.34 to 1.33 points below on three configurations and 5.79 below on SECOND. On PointPillars/KITTI, INT8 over four seeds (77.03 $\pm$ 0.24) is 0.43 points above packed FP4 (76.60 $\pm$ 0.15). Three-class AP$_{R40}$ reverses it there (INT8 4.02 and FP4 1.99 points below best FP16), and on nuScenes NDS drops by 0.09 for INT8 and 0.98 for FP4. The SECOND loss is already present in our original FP4 recipe,
 where BF16 and FP8 lose at most 0.08, and it sits in the first two sparse 3D convolutions. Keeping only those in FP16
 recovers 95\% of the gap (78.33 against 78.62) for 0.07\,ms per frame, still 0.13\,ms faster than best FP16 but
-0.29\,ms slower than best INT8. A registered sweep that returned one layer group at a time to FP16 found no such fix
-elsewhere: the best group differed by configuration, and best INT8 was at least as accurate as and faster than every FP4
+0.29\,ms slower than best INT8. A registered sweep that returned one layer group at a time to FP16 (Figure~\ref{fig:f13})
+found no such fix elsewhere: the best group differed by configuration, and best INT8 was at least as accurate as and faster than every FP4
 mix on three of four configurations. On PointPillars/KITTI, FP16 upsampling gained 0.28 points over best INT8 (seed 7331) for
 0.31\,ms. Thus fine-tuned INT8 is faster than packed FP4 on all four configurations and at least as accurate on cars. This answers RQ2: data movement, not arithmetic, limits the FP4 speedup. Removing it makes FP4 faster
 than production FP16, but FP16 in the same code shares most of the gain, and mature INT8 kernels stay ahead.
 % Sources: experiments/phase_b/2026-11-22-implicit-conv/{accuracy*/,qat*/}; 2026-11-25-best-baselines/{int8/,accuracy-int8_*/,score_x.json}; 2026-12-02-controlled/{y3/,score_y.json Y3}; 2026-12-03-iiswc/b2-mixed/b2_results.json; a3-fp16/a3_results.json.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{../results/figures/precision_pareto.pdf}
+\caption{Frame latency against accuracy (B2, 20 frames per configuration in one session, full validation accuracy).
+Returning one layer group of packed FP4 to FP16 rescues SECOND (3d-in) but nowhere else beats TensorRT INT8. DSVT's
+3D backbone in FP16 has accuracy only}
+\Description{Four scatter panels, one per configuration, of frame latency in ms against Car AP R11 or mAP. Each panel
+has TensorRT FP16, TensorRT INT8, packed FP4 and packed FP4 with one layer group in FP16, labelled b0, b1, b2, up or
+3d-in. TensorRT INT8 sits leftmost in every panel and highest on SECOND, nuScenes and DSVT; on SECOND the 3d-in mix
+reaches 78.3 against INT8's 78.6.}
+\label{fig:f13}
+\end{figure}
+% Source: experiments/phase_b/2026-12-03-iiswc/b2-mixed/b2_results.json, scripts/render_pareto.py.
 
 \section{Part II: Bottleneck-Aware Control}\label{sec:control}
 Sections~\ref{sec:char} and~\ref{sec:why} changed only the backbone. This section answers RQ3: with the backbone
@@ -602,7 +618,7 @@ hyperparameters are chosen on the validation frames.
 \begin{table}[t]
 \caption{Control policies on PointPillars/KITTI on the original code: mean latency change against the fixed policy (CPU
 NMS at threshold 0.5) over 500 held-out test frames and 5 seeds, including the controller's own time (Ctrl.). Default is OpenPCDet's GPU NMS at threshold 0.1, 3.03 to 4.21 mAP points more accurate. Seed standard deviations are at
-most 0.048\,ms. INT8 is the post-training model whose detections collapsed; re-traced with tuned INT8, its fixed policy
+most 0.048\,ms. INT8 is the post-training model whose detections collapsed. Re-traced with tuned INT8, its fixed policy
 took 6.76\,ms and the ranking was unchanged. Every policy met the 100\,ms deadline on every frame}
 \label{tab:t3}
 \footnotesize\centering\setlength{\tabcolsep}{3pt}
@@ -612,38 +628,31 @@ took 6.76\,ms and the ranking was unchanged. Every policy met the 100\,ms deadli
 \textbf{There is almost nothing to recover.} Table~\ref{tab:t3} gives the results on PointPillars/KITTI. The hindsight oracle, which knows
 every latency in advance, gains only 0.006 to 0.089\,ms over the fixed CPU NMS at threshold 0.5. The rule never acts, because of this small NMS share. Both learners are slower than the fixed policy, binned TQL by 0.062 to
 0.116\,ms and kernel TQL by 0.350 to 0.376\,ms, of which 0.042 and 0.296\,ms are their own decision and update time.
- Both learners are 1.10 to 1.87 points
-more accurate outside INT8, because they sometimes choose threshold 0.3, which the reward does not count. The three registered ablations of kernel TQL, without discounting ($\gamma=0$), with uniform instead of distance
-weights, and without the stage-timing and bottleneck features, were also slower than the fixed policy, by 0.196 to
-0.415\,ms. No policy caused a safety violation, an accuracy violation or a deadline miss in 25 seed and precision runs,
-also with fused FP4 traces and when transferred without retraining to the other three configurations, including the
-transfer from CNNs to the DSVT transformer.
+Three registered ablations of kernel TQL (no discounting, uniform weights, no stage-timing features) were also slower,
+by 0.196 to 0.415\,ms. No policy caused a safety violation, an accuracy violation or a deadline miss in 25 seed and precision runs,
+also with fused FP4 traces and when transferred without retraining to the other three configurations, DSVT included.
 % Sources: results/tables/{autotuner_effectiveness_table,qlearning_robustness_table}.tex; experiments/phase_c/2026-11-21-f3-controller-evaluation/; 2026-11-19-transfer/; 2026-11-21-f3-transfer/.
 
-\textbf{The oracle bound is small and partly noise.} The oracle result above holds beyond PointPillars/KITTI. Across 11
-configuration and precision cells, the oracle bounds the gain of any controller of these settings at 1.33\% of a frame
-(95\% upper limit 1.67\%; measured before its claim was registered), always below the NMS share. This bound is inflated
-by measurement noise: remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.10\%, and per-frame choices made on one
-measurement were 0.04\% slower than the fixed setting on the other.
+\textbf{The oracle bound is small and partly noise.} Across 11 configuration and precision cells, the oracle bounds
+any controller of these settings at 1.33\% of a frame (95\% upper limit 1.67\%, measured before its claim was
+registered). Remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.10\%, and per-frame choices made on one
+measurement lost to the fixed setting on the other.
 
 Kernel TQL varied by only 0.075\,ms over 27 hyperparameter settings, but a 0.1\,ms gap is one Q-value unit against a
 standard deviation of 3.9 between equal actions.
 % Sources: experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md; 2026-11-22-headroom-bound/{bound.txt,README.md}.
 
-\textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} (i) Cheaper decisions (0.005\,ms
-from a frozen grid) still leave the chosen settings 0.041 to 0.064\,ms per frame slower. (ii) Rewarding true positives
-leaves at most 0.10\,ms of oracle headroom, and no learner beats the best fixed threshold. (iii) A per-frame point
-budget acts on every stage: half the points saves 22\% of an FP16 frame (1.5\,ms) but costs 14.8 mAP. Where 75\% or all
-points are the best fixed budget (exploratory $\lambda$ of 5 and 10), the oracle gains 1.5 to 2.4\,ms, yet both learners
-lose 0.05 to 1.6\,ms to it, because the oracle knows which frames hold objects and the point count does not. Under GPU
+\textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} Decisions from a frozen grid
+(0.005\,ms) still choose settings 0.041 to 0.064\,ms slower, and rewarding true positives leaves at most 0.10\,ms of
+oracle headroom. A per-frame point budget acts on every stage: half the points saves 1.5\,ms but costs 14.8 mAP, and
+where the oracle gains 1.5 to 2.4\,ms both learners lose 0.05 to 1.6\,ms to it, because the point count does not show
+which frames hold objects. Under GPU
 contention from a second process, frames ran 4 to 5 times slower, yet CPU NMS at threshold 0.5 stayed best and the
 oracle headroom stayed below 0.53\%. 
 
 \textbf{Precision does not change what to control, because there is little to control.} The best per-frame NMS
-setting at BF16 and FP4 matches FP16's on 75 to 80\% of test frames, about as often as two FP16 measurements agree
-(78\%), while FP8 (67\%) missed our registered margin. NMS controllers trained only at FP16 lost no time at FP4 on all
-four configurations. The point budget is the counterexample: its reward depends on accuracy, which differs by
-precision, and binned TQL trained only at FP16 lost 1.14\,ms at FP4 for $\lambda=1$. Thus the
+setting at BF16 and FP4 matches FP16's about as often as two FP16 measurements agree (75 to 80 against 78\% of
+frames), and NMS controllers trained at FP16 lost no time at FP4. Thus the
 answer to RQ3 is no for the knobs we tested: they act on small stages, and the one knob with real headroom, the point
 budget, could not be learned from point-count state.
 % Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-03-point-budget/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
@@ -654,10 +663,10 @@ The three research questions give four lessons for deploying low-bit LiDAR detec
 \item \emph{Build a same-code FP16 baseline before crediting lower precision.} Here it delivered 53 to 88\% of packed
 FP4's gain over production FP16.
 \item \emph{Compare layer widths with the crossover before porting to FP4.} With a separate packing pass, FP4 pays off
-on the RTX~5080 only above 265 to 859 output channels, fewer for deeper reductions, while the layers of these four
-detectors have 16 to 256. Removing the packing pass is necessary but not sufficient: our packed convolution still lost to TensorRT INT8, and so did the faster CUTLASS FP4 convolution once packing was added between its layers.
-\item \emph{Bound a controller, and check the bound against a repeat measurement, before building one.} The oracle left
-at most 1.33\% of a frame for NMS control, and its per-frame choices lost to the fixed setting on a second measurement.
+only above 265 to 859 output channels, while these detectors have 16 to 256, and even without that pass TensorRT INT8
+stayed faster.
+\item \emph{Bound a controller against a repeat measurement before building one.} The oracle left at most 1.33\% of a
+frame for NMS control.
 
 \item \emph{Measure co-tenancy before tuning precision.} A second GPU process slowed frames 4 to 5 times.
 \end{enumerate}
@@ -665,18 +674,17 @@ at most 1.33\% of a frame for NMS control, and its per-frame choices lost to the
 \section{Limitations}\label{sec:limitations}
 These lessons have the following limits:
 \begin{enumerate}
-\item \emph{One GPU and four configurations.} All results come from one RTX~5080. Scaled by published bandwidth and tensor
-throughput~\cite{rtxblackwell}, the width model predicts crossovers of 279 to 564 channels from the RTX~5070 to the
-5090, above most LiDAR layers; measuring those GPUs is the test that could falsify the model. Data-centre
-and embedded Blackwell and wider backbones are untested.
+\item \emph{One GPU and four configurations.} All results come from one RTX~5080. Scaled by published
+specifications~\cite{rtxblackwell}, the width model predicts crossovers of 279 to 564 channels from the RTX~5070 to the
+5090, which those GPUs could falsify.
 \item \emph{Kernel coverage.} The packed convolution covers only dense 3$\times$3 chains whose channels are multiples
 of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. Its main loop is 2.3 to 3.4 times slower than that of CUTLASS 4.9. We did not build a packed FP8 kernel, and we tuned the tiles of our INT8 twin but not those of our FP4 kernel.
 \item \emph{Model development.} The width crossover was found after the first sweep and needed one registered repair. Fine-tuning used 1000 training frames, and INT8 used four seeds only on PointPillars/KITTI.
 \item \emph{Control evaluation.} Only NMS placement and threshold and per-frame point budgets with point-count state were
-tested; knobs that act on the backbone, such as frame skipping or branch routing~\cite{agile3d,valo}, were not. The
+tested, not knobs that act on the backbone, such as frame skipping or branch routing~\cite{agile3d,valo}. The
 controllers replay measured traces rather than running live, which holds while frames of 6.5 to 32\,ms leave a
 100\,ms deadline idle.
-\item \emph{Measurement.} Each frame's latency is the median of 100 repeats of that frame, which measures warm caches; flushing the GPU L2 and CPU L3 before every call added 0.21 to 0.39\,ms per frame on the KITTI configurations and none on nuScenes; every ordering held. 
+\item \emph{Measurement.} Medians of 100 repeats measure warm caches. Flushing caches before every call added at most 0.39\,ms per frame, and every ordering held. 
 \item \emph{Shared GPU.} The local desktop (about 1.6\,GB) stayed on the GPU throughout. A remote-desktop process,
 which the in-container monitor cannot see, also shared it during our first final comparison, the point-budget and
 repeat-measurement traces of Section~\ref{sec:control} and the kernel profiles. Every latency in
@@ -690,8 +698,7 @@ index maps each figure, table and claim to its raw data and scoring script.
 % Sources: ARTIFACT.md; STATUS.md (Decisions Log); Dockerfile; README.md.
 
 \section{Conclusion}\label{sec:conclusion}
-We asked whether backbone quantization speeds up LiDAR 3D detection on a Blackwell GPU. For RQ1, it does not move
-the bottleneck, because no precision made a backbone fast enough to do so. For RQ2, data movement limits the FP4 speedup: a packed NVFP4 convolution made FP4 faster than production, but the
+For RQ1, backbone quantization does not move the bottleneck on a Blackwell GPU, because no precision made a backbone fast enough to do so. For RQ2, data movement limits the FP4 speedup: a packed NVFP4 convolution made FP4 faster than production, but the
 code around the convolutions delivered half or more of that gain, and fine-tuned INT8 TensorRT stayed faster and, on
 cars, at least as accurate. For RQ3, per-frame control of NMS and of a point budget does not make up the difference. On these pipelines, the
 code around the convolutions matters as much as their bit width, and it should be optimized first.

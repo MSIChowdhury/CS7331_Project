@@ -14,7 +14,7 @@ CONFIGS = (("pointpillars_kitti", "PointPillars/KITTI"), ("second_kitti", "SECON
            ("pointpillars_nuscenes", "PointPillars/nuScenes"), ("dsvt_kitti", "DSVT"))
 SHORT = {"backbone_2d.blocks.0": "b0", "backbone_2d.blocks.1": "b1", "backbone_2d.blocks.2": "b2",
          "backbone_2d.deblocks": "up", "backbone_3d": "3d", "backbone_3d.conv_input+backbone_3d.conv1": "3d-in"}
-fig, axes = plt.subplots(2, 2, figsize=(3.4, 2.8))
+fig, axes = plt.subplots(2, 2, figsize=(3.4, 2.4))
 for ax, (c, title) in zip(axes.flat, CONFIGS):
     r = B2[c]
     for key, label, color, marker in (("fp16_best", "TensorRT FP16", "#94a3b8", "o"), ("int8_best", "TensorRT INT8", "#475569", "s"),

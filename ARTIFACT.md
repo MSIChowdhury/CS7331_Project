@@ -36,7 +36,9 @@ SHA-256 of the fine-tuned weights:
 
 | Report | Data and scoring code |
 |---|---|
-| Opening figure (F11, teaser): frame latency relative to production FP16 | `experiments/phase_b/2026-11-25-best-baselines/score_x.json` (X3), `scripts/render_teaser.py` |
+| Opening figure (F11, teaser): frame latency relative to production FP16 | `experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_results.json` (X3h), `scripts/render_teaser.py` |
+| Sec. 5 latency (T7a, macros), G1/G2, F10 chain times, Y1c, CUTLASS comparison: headless reruns | `experiments/phase_b/2026-12-03-iiswc/a4-headless/` (`run_a4.sh`, `run_a4.log`, `x3h-day{A,B}-s{1,2,3}/`, `y1b-run*/`, `y1c-s*/`, `a2/`, `g1-cold/`, `g2-1500mhz/`), scored by `a4_score.py` -> `a4_results.json`; contaminated sessions kept as `x3h-dayB-rustdesk*` |
+| IISWC additions: FP16 encoder/head (A3), INT8 tuning and CUTLASS FP8 (A6), batch sweep (A7), per-group precision (B2), kernel profiles (A5) | `experiments/phase_b/2026-12-03-iiswc/{a3-fp16,a6-int8,a7-batch,b2-mixed,a5-kernel}/`, each with its scorer and `*_results.json`; `run_rest.sh`; F12/F13 by `scripts/render_{roofline,pareto}.py` |
 | Part II follow-ups (accuracy reward, point budget, precision invariance), review of related work | `experiments/phase_c/2026-12-03-{accuracy-reward,point-budget,precision-invariance,lit-review}/` |
 | Sec. 3.1 unfused FP4, Fig. 1-2, Table 3 | `results/csvs/`, `scripts/render_*`, Phase B sweeps under `experiments/phase_b/` |
 | Sec. 3.3 width crossover, Fig. 3 (model fits, held-out check) | `experiments/phase_b/2026-11-16-fp4-breakeven/{prediction.json,confirmation.txt}`, `scripts/fp4_breakeven_model.py` |
@@ -48,7 +50,7 @@ SHA-256 of the fine-tuned weights:
 | Sec. 5.3 accuracy (Table 5b), weight-set rule (E4) | `results/csvs/final_results.json`, `scripts/render_final_results.py`, `experiments/phase_b/2026-11-24-reviewer-revision/e4_select.json` |
 | Sec. 5.4 energy | `experiments/phase_b/2026-11-22-implicit-conv/energy-qat/summary.json` |
 | Sec. 5.5 control (Table 6) and its robustness (not in the report) | `results/tables/autotuner_effectiveness_table.tex`, `results/tables/qlearning_robustness_table.tex`, `results/figures/qlearning_robustness_summary.pdf`, `experiments/phase_c/` |
-| T7a/T7b, abstract/Sec. 5 latency macros (X3, 2 days x 3 sessions), X1/X2/X2b/X4 accuracy, F9 kernel categories (X7), X6 width-model confirmation | `experiments/phase_b/2026-11-25-best-baselines/` (`run_x.sh`, `run_x.log`, `x3-day{A,B}-s{1,2,3}/`, `x7/`, `x6*`), scored by `score_x.py` -> `score_x.json`; `scripts/render_final_results.py` -> `results/tables/{final_results_table,final_results_accuracy,x3_numbers}.tex`; `scripts/render_kernel_categories.py` -> `results/figures/kernel_categories.pdf` |
+| T7b, X1/X2/X2b/X4 accuracy (T7a and latency macros now from X3h above; X3 kept as the first campaign), F9 kernel categories (X7), X6 width-model confirmation | `experiments/phase_b/2026-11-25-best-baselines/` (`run_x.sh`, `run_x.log`, `x3-day{A,B}-s{1,2,3}/`, `x7/`, `x6*`), scored by `score_x.py` -> `score_x.json`; `scripts/render_final_results.py` -> `results/tables/{final_results_table,final_results_accuracy,x3_numbers}.tex`; `scripts/render_kernel_categories.py` -> `results/figures/kernel_categories.pdf` |
 | Controller tables T3/F4 (artifact only since the 2026-11-25 rewrite) | `results/tables/autotuner_effectiveness_table.tex`, `results/figures/qlearning_robustness_summary.pdf` |
 | Hindsight-oracle bound (1.33%) | `experiments/phase_c/2026-11-22-headroom-bound/{bound.py,bound.txt}` |
 
