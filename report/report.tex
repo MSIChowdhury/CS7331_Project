@@ -185,7 +185,8 @@ a TensorRT FP16 engine, or as a fine-tuned INT8 TensorRT engine with per-tensor 
 \textbf{Setup.} All experiments ran in Docker on one NVIDIA RTX~5080 (Blackwell, compute capability 12.0, 16\,GB, driver
 580.178.04) with an AMD Ryzen~7 9800X3D, using CUDA 12.8.1, PyTorch 2.7.1, TensorRT 10.9.0, CUTLASS 3.9.2 and OpenPCDet
 commit 233f849. Our CUDA kernels are compiled by nvcc for the
-\texttt{sm\_120a} target at \texttt{-O3} for the packed convolutions and \texttt{-O2} otherwise, and TensorRT engines are built with the FP16 flag, plus INT8 for best INT8, and TF32 disabled. Code, scripts
+\texttt{sm\_120a} target at \texttt{-O3} for the packed convolutions and \texttt{-O2} otherwise, and TensorRT engines are built with the FP16 flag, plus INT8 for best INT8, and TF32 disabled. As on a workstation, the local desktop (about 1.6\,GB) stayed idle on the GPU for
+every measurement, baselines included. Code, scripts
 and every raw measurement are in the project repository.\footnote{\url{https://github.com/MSIChowdhury/CS7331_Project}}
 % Sources: Dockerfile; src/pipeline/{implicit_conv,native_fp4,trt_chain}.py.
 
@@ -635,17 +636,17 @@ also with fused FP4 traces and when transferred without retraining to the other 
 
 \textbf{The oracle bound is small and partly noise.} Across 11 configuration and precision cells, the oracle bounds
 any controller of these settings at 1.33\% of a frame (95\% upper limit 1.67\%, measured before its claim was
-registered). Remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.10\%, and per-frame choices made on one
-measurement lost to the fixed setting on the other.
+registered). Remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.07\%, and per-frame choices made on one
+measurement gained at most 0.04\% on the other.
 
 Kernel TQL varied by only 0.075\,ms over 27 hyperparameter settings, but a 0.1\,ms gap is one Q-value unit against a
 standard deviation of 3.9 between equal actions.
-% Sources: experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md; 2026-11-22-headroom-bound/{bound.txt,README.md}.
+% Sources: experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md; 2026-11-22-headroom-bound/{bound.txt,README.md}; 2026-12-07-precision-invariance-clean/{n2_results,r4_b0_clean}.json.
 
 \textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} Decisions from a frozen grid
 (0.005\,ms) still choose settings 0.041 to 0.064\,ms slower, and rewarding true positives leaves at most 0.10\,ms of
 oracle headroom. A per-frame point budget acts on every stage: half the points saves 1.5\,ms but costs 14.8 mAP, and
-where the oracle gains 1.5 to 2.4\,ms both learners lose 0.05 to 1.6\,ms to it, because the point count does not show
+where the oracle gains 1.5 to 2.5\,ms both learners lose 0.3 to 1.4\,ms to it, because the point count does not show
 which frames hold objects. Under GPU
 contention from a second process, frames ran 4 to 5 times slower, yet CPU NMS at threshold 0.5 stayed best and the
 oracle headroom stayed below 0.53\%. 
@@ -655,7 +656,7 @@ setting at BF16 and FP4 matches FP16's about as often as two FP16 measurements a
 frames), and NMS controllers trained at FP16 lost no time at FP4. Thus the
 answer to RQ3 is no for the knobs we tested: they act on small stages, and the one knob with real headroom, the point
 budget, could not be learned from point-count state.
-% Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-03-point-budget/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
+% Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-07-point-budget-clean/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
 
 \section{Takeaways}\label{sec:takeaways}
 The three research questions give four lessons for deploying low-bit LiDAR detectors:
@@ -685,10 +686,6 @@ tested, not knobs that act on the backbone, such as frame skipping or branch rou
 controllers replay measured traces rather than running live, which holds while frames of 6.5 to 32\,ms leave a
 100\,ms deadline idle.
 \item \emph{Measurement.} Medians of 100 repeats measure warm caches. Flushing caches before every call added at most 0.39\,ms per frame, and every ordering held. 
-\item \emph{Shared GPU.} The local desktop (about 1.6\,GB) stayed on the GPU throughout. A remote-desktop process,
-which the in-container monitor cannot see, also shared it during our first final comparison, the point-budget and
-repeat-measurement traces of Section~\ref{sec:control}. Every latency and kernel profile in
-Section~\ref{sec:why} comes from a rerun without it, which shortened frames by 1.3 to 6.9\% and changed no comparison.
 \end{enumerate}
 
 \section{Reproducibility}\label{sec:repro}

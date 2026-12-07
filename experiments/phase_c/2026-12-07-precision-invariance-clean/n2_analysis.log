@@ -1,0 +1,30 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+N2a {"frames": 100, "R_rep": {"agreement": 0.79, "null_mean": 0.62477, "p": 0.0}, "R_x_bf16": {"agreement": 0.76, "null_mean": 0.61143, "p": 0.0}, "R_x_fp8": {"agreement": 0.67, "null_mean": 0.57261, "p": 0.001}, "R_x_int8": {"agreement": 0.49, "null_mean": 0.47485, "p": 0.393}, "R_x_fp4": {"agreement": 0.75, "null_mean": 0.60194, "p": 0.0}, "verdict_tiers_within_0.05": ["bf16", "fp4"], "median_abs_repeat_diff_ms": {"cpu@0.3": 0.019699537006090395, "cpu@0.5": 0.017795030544220936, "cpu@0.7": 0.015466517652384937, "gpu@0.3": 0.016639571185805835, "gpu@0.5": 0.020467794456635602, "gpu@0.7": 0.02088000201183604}, "mean_repeat_diff_ms": {"cpu@0.3": -0.1393805718544172, "cpu@0.5": -0.15152421246966696, "cpu@0.7": -0.1588692124460067, "gpu@0.3": -0.15463945443116245, "gpu@0.5": -0.1565651881355734, "gpu@0.7": -0.16467213792566326}, "headroom_pct_original": 0.3638991276721948, "headroom_pct_repeat": 0.06527179251142512, "backend_original": "TRT-level1-blocks/matched-float-GEMM-deblocks", "backend_repeat": "TRT-level1-blocks/matched-float-GEMM-deblocks"}
+N2b second_kitti {'agreement': 0.55, 'null_mean': 0.425, 'p': 0.001, 'share_reference_best_fp16': 0.62}
+N2c second_kitti table -0.0399
+N2c second_kitti kernel -0.0144
+N2b pointpillars_nuscenes {'agreement': 0.58, 'null_mean': 0.501, 'p': 0.01, 'share_reference_best_fp16': 0.12}
+N2c pointpillars_nuscenes table -0.1678
+N2c pointpillars_nuscenes kernel 0.0238
+N2b dsvt_kitti {'agreement': 0.43, 'null_mean': 0.39, 'p': 0.109, 'share_reference_best_fp16': 0.84}
+N2c dsvt_kitti table -0.0613
+N2c dsvt_kitti kernel -0.193
+{"N2a_tiers_within_0.05_of_repeat": ["bf16", "fp4"], "N2b_configs_above_null": ["second_kitti", "pointpillars_nuscenes"], "N2c_table_configs_within_0.05": ["second_kitti", "pointpillars_nuscenes", "dsvt_kitti"], "N2c_kernel_configs_within_0.05": ["second_kitti", "pointpillars_nuscenes", "dsvt_kitti"]}

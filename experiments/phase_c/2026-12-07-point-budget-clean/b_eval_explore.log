@@ -1,0 +1,47 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+5.0 fp16 {'best_static': 0.75, 'static_reward': 4.868, 'oracle_reward': 6.557, 'static_latency': 5.982, 'static_tp': 1085, 'oracle_gain': 1.69} {'table': {'reward': 4.472, 'overhead_ms': 0.034, 'latency_ms': 5.764, 'tp': 1023.6, 'share_1.0': 0.368, 'share_0.75': 0.168, 'share_0.5': 0.307, 'share_0.25': 0.156, 'net_minus_static': -0.429}, 'kernel': {'reward': 4.084, 'overhead_ms': 0.143, 'latency_ms': 5.222, 'tp': 930.6, 'share_1.0': 0.006, 'share_0.75': 0.391, 'share_0.5': 0.213, 'share_0.25': 0.391, 'net_minus_static': -0.927}}
+5.0 int8 {'best_static': 0.5, 'static_reward': -3.624, 'oracle_reward': -2.174, 'static_latency': 4.904, 'static_tp': 128, 'oracle_gain': 1.45} {'table': {'reward': -3.846, 'overhead_ms': 0.034, 'latency_ms': 5.216, 'tp': 137, 'share_1.0': 0.27, 'share_0.75': 0.19, 'share_0.5': 0.238, 'share_0.25': 0.302, 'net_minus_static': -0.256}, 'kernel': {'reward': -3.766, 'overhead_ms': 0.151, 'latency_ms': 5.004, 'tp': 123.8, 'share_1.0': 0.051, 'share_0.75': 0.388, 'share_0.5': 0.202, 'share_0.25': 0.36, 'net_minus_static': -0.293}}
+5.0 fp4 {'best_static': 0.75, 'static_reward': 3.826, 'oracle_reward': 5.436, 'static_latency': 6.884, 'static_tp': 1071, 'oracle_gain': 1.61} {'table': {'reward': 3.19, 'overhead_ms': 0.034, 'latency_ms': 6.614, 'tp': 980.4, 'share_1.0': 0.256, 'share_0.75': 0.313, 'share_0.5': 0.276, 'share_0.25': 0.155, 'net_minus_static': -0.671}, 'kernel': {'reward': 2.807, 'overhead_ms': 0.151, 'latency_ms': 6.145, 'tp': 895.2, 'share_1.0': 0.023, 'share_0.75': 0.397, 'share_0.5': 0.204, 'share_0.25': 0.376, 'net_minus_static': -1.171}}
+10.0 fp16 {'best_static': 0.75, 'static_reward': 15.718, 'oracle_reward': 18.227, 'static_latency': 5.982, 'static_tp': 1085, 'oracle_gain': 2.51} {'table': {'reward': 14.844, 'overhead_ms': 0.034, 'latency_ms': 5.896, 'tp': 1037, 'share_1.0': 0.401, 'share_0.75': 0.237, 'share_0.5': 0.247, 'share_0.25': 0.114, 'net_minus_static': -0.907}, 'kernel': {'reward': 15.118, 'overhead_ms': 0.144, 'latency_ms': 5.786, 'tp': 1045.2, 'share_1.0': 0.162, 'share_0.75': 0.526, 'share_0.5': 0.221, 'share_0.25': 0.091, 'net_minus_static': -0.744}}
+10.0 int8 {'best_static': 0.75, 'static_reward': -2.053, 'oracle_reward': 0.326, 'static_latency': 5.673, 'static_tp': 181, 'oracle_gain': 2.378} {'table': {'reward': -2.322, 'overhead_ms': 0.034, 'latency_ms': 5.422, 'tp': 155, 'share_1.0': 0.326, 'share_0.75': 0.239, 'share_0.5': 0.241, 'share_0.25': 0.194, 'net_minus_static': -0.303}, 'kernel': {'reward': -2.419, 'overhead_ms': 0.151, 'latency_ms': 5.251, 'tp': 141.6, 'share_1.0': 0.14, 'share_0.75': 0.413, 'share_0.5': 0.207, 'share_0.25': 0.24, 'net_minus_static': -0.518}}
+10.0 fp4 {'best_static': 0.75, 'static_reward': 14.536, 'oracle_reward': 16.926, 'static_latency': 6.884, 'static_tp': 1071, 'oracle_gain': 2.39} {'table': {'reward': 13.201, 'overhead_ms': 0.034, 'latency_ms': 6.675, 'tp': 993.8, 'share_1.0': 0.266, 'share_0.75': 0.348, 'share_0.5': 0.252, 'share_0.25': 0.134, 'net_minus_static': -1.37}, 'kernel': {'reward': 13.985, 'overhead_ms': 0.15, 'latency_ms': 6.855, 'tp': 1042, 'share_1.0': 0.201, 'share_0.75': 0.586, 'share_0.5': 0.197, 'share_0.25': 0.017, 'net_minus_static': -0.702}}
+{
+ "5.0": {
+  "B1_oracle_gain_ms": [
+   1.6895906954817477,
+   1.4496107769943776,
+   1.6100101098138841
+  ],
+  "B1_holds": true,
+  "B2_kernel_tiers_won": 0,
+  "B2_table_tiers_won": 0
+ },
+ "10.0": {
+  "B1_oracle_gain_ms": [
+   2.509590695481748,
+   2.3782994061429052,
+   2.3900101098138844
+  ],
+  "B1_holds": true,
+  "B2_kernel_tiers_won": 0,
+  "B2_table_tiers_won": 0
+ }
+}

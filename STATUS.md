@@ -1825,6 +1825,13 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-07 RESULTS: B and N2 clean rerun
+- 13/13 trace runs exit 0 (18:02-21:38Z), scorers exit 0. No rustdesk gate (user request); the run log lists GPU processes around each run.
+- B: every verdict as on 2026-12-03. B0 mAP identical (same seeds and predictions); FP16 test latency at b = 1.0/0.75/0.5/0.25: 6.67/5.98/5.21/4.44 ms (was 6.79/6.05/5.26/4.47), half the points saves 1.46 ms. B1 holds only at lambda 1 (FP16, FP4). B2 fails: no learner beats the best static budget at any lambda. Exploratory lambda 5/10: oracle gain 1.45-2.51 ms (was 1.45-2.41), learners lose 0.26-1.37 ms to the best static (was 0.21-1.56).
+- N2: repeat agreement on the best per-frame NMS setting 79% (was 78%); headroom on the repeat 0.065% (was 0.10%); median per-frame repeat difference 0.02 ms (was ~0.07 ms with rustdesk). N2-a/b/c verdicts unchanged.
+- R4 on the clean repeat (r4_b0_clean.py): held-out headroom -0.078% (choose original, score repeat) and +0.044% (reverse), was -0.045/-0.042%. The registered expectation (<= 0.10%) holds; "lost to the fixed setting both ways" no longer holds and the report now says "gained at most 0.04%".
+- Report: Section 7 numbers from the clean traces; limitation 6 removed; the local desktop stated in Setup as the workstation condition shared by every measurement.
+
 ### 2026-12-07 B and N2 clean rerun PRE-REGISTERED (user: "Part 1: Do that")
 - Why: the B point-budget traces (9 runs) and the N2 traces (4 runs) of 2026-12-03 ran with rustdesk (~556 MiB) on the GPU. Rerun with the same recorders, flags, frames and seeds into experiments/phase_c/2026-12-07-{point-budget,precision-invariance}-clean/, GPU process list logged around each run (no rustdesk gate: user, 2026-12-07, "Do not flag the runs even if its turned on, It is not in use now"; the first attempt was stopped and its unfinished fp16 controller_train run discarded); then the original scorers (b_accuracy tp, b_eval, b_eval 5 10, b_accuracy policies, n2_analysis), unchanged apart from their folder. Driver run_clean.sh, about 3.7 h, no single experiment over 4 h. The contaminated folders stay as they are.
 - Rules unchanged from 2026-12-03 (B0-B2, N2-a to N2-c). Expectations, as for every A4 rerun: absolute latencies shift by a few percent, every verdict (B1 holds only at lambda 1, B2 fails 0 of 3 at every lambda, learners below the static frontier, N2-a held-out headroom <= 0.10% and per-frame choices losing to the fixed setting on the repeat) keeps its sign. If a verdict flips, the report states the clean result and the flip.

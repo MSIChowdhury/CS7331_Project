@@ -175,3 +175,4 @@ All latency claims of Sec. 5 now come from the A4 reruns with no remote desktop 
 | PP KITTI INT8 4 seeds 77.03 +- 0.24 vs PC 76.60 +- 0.15 | int8_best vs PC | accuracy | full val | `accuracy-int8-full{,-seed7332,-seed7333,-seed7334}/` | OK |
 | Remote desktop shortened frames by 1.3-6.9% when removed, no comparison changed | X3h vs X3 | frame | as above | `a4_results.json` X3h minus_x3_pct | OK |
 | Packed FP4 tensor pipe 12-23%, DRAM <= 14%; CUTLASS 24-69%; TRT INT8 45-86% | A5 | conv kernels | Nsight Compute, one call per chain, headless | `a5-kernel/headless/a5_results.json` | OK (P1 holds) |
+| Point budget: half the points saves 1.5 ms (1.46), oracle 1.5-2.5 ms, learners lose 0.3-1.4 ms; N2 repeat headroom 0.36 -> 0.07%, held-out per-frame choices gain at most 0.04% | B, N2, R4 | frame | PP KITTI controller traces, clean rerun | `phase_c/2026-12-07-{point-budget,precision-invariance}-clean/` (`b_results*.json`, `n2_results.json`, `r4_b0_clean.json`) | OK |
