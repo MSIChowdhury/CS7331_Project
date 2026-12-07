@@ -9,7 +9,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-B2 = json.loads(Path("experiments/phase_b/2026-12-03-iiswc/b2-mixed/b2_results.json").read_text())["configs"]
+import sys
+SRC = sys.argv[1] if len(sys.argv) > 1 else "experiments/phase_b/2026-12-03-iiswc/b2-mixed/b2_results.json"  # or 2026-12-07-open/frontier_results.json
+B2 = json.loads(Path(SRC).read_text())["configs"]
 CONFIGS = (("pointpillars_kitti", "PointPillars/KITTI"), ("second_kitti", "SECOND"),
            ("pointpillars_nuscenes", "PointPillars/nuScenes"), ("dsvt_kitti", "DSVT"))
 SHORT = {"backbone_2d.blocks.0": "b0", "backbone_2d.blocks.1": "b1", "backbone_2d.blocks.2": "b2",

@@ -29,7 +29,7 @@ X3_OLD = json.loads((PB / "2026-11-25-best-baselines/score_x.json").read_text())
 
 
 def x3h():
-    days = {d: [s for s in (1, 2, 3) if (HERE / f"x3h-day{d}-s{s}" / "summary.json").exists()] for d in "AB"}
+    days = {d: [s for s in (1, 2, 3) if (HERE / f"x3h-day{d}-s{s}" / "summary.json").exists()] for d in "ABC"}  # C: 2026-12-07
     days = {d: ss for d, ss in days.items() if ss}
     if not days:
         raise FileNotFoundError("no x3h session")
