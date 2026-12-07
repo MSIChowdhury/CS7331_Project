@@ -2,11 +2,11 @@
 DRAM % of peak, achieved occupancy, registers, shared memory, waves, top stall reasons; analytic FLOPs from
 a2-cutlass/shapes.json give TFLOP/s and FLOP/byte. P1: our packed FP4 conv kernels below 25% tensor and 50% DRAM on every
 chain. Writes a5_results.json."""
-import csv, json
+import csv, json, sys
 from pathlib import Path
 
-K = Path(__file__).parent
-SHAPES = json.loads((K.parent / "a2-cutlass/shapes.json").read_text())
+K = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent  # headless/ rerun (2026-12-07)
+SHAPES = json.loads((Path(__file__).parent.parent / "a2-cutlass/shapes.json").read_text())
 CONFIGS = ["pointpillars_kitti", "second_kitti", "pointpillars_nuscenes", "dsvt_kitti"]
 KERNELS = ["packed_fp4", "packed_int8", "trt_int8", "trt_fp16"]
 TENSOR = "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed"

@@ -1825,6 +1825,9 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-07 A5 headless rerun (user: "Do all those smaller items")
+- Same Nsight Compute commands and P1 rule as A5 (2026-12-03), output to a5-kernel/headless/, each profile gated on rustdesk being off the GPU, flagged if it is on at the end. a5_analysis.py takes the directory. The report and F12 switch to the headless profiles; the original stays committed.
+
 ### 2026-12-06 RESULTS: PP KITTI INT8 fine-tuning seeds 7332-7334 (full training split)
 - Car AP_R11 moderate: 7331 76.68, 7332 77.14, 7333 77.08, 7334 77.21; mean 77.03 +- 0.24 (sd). Packed FP4 76.60 +- 0.15: INT8 0.43 points above on cars (report previously said tied, from seed 7331). B2 P4 was scored against seed 7331 as registered.
 - Report: latency now from the headless X3h/Y1b/Y1c/A2/G1/G2 reruns; A3, A6, A7, B2 findings added; F12/F13 rendered but not in the body (page limit).
