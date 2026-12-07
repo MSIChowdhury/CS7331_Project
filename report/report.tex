@@ -528,12 +528,12 @@ every configuration. Its FP8 convolution needs no such pass, because it writes F
 quantization pass at the chain input it took 0.45, 0.73, 0.56 and 2.64\,ms, below our FP4 on all four chains but above
 TensorRT INT8. Batching does not change the order: up to 16 frames per call, TensorRT INT8 stayed below our FP4 in all
 16 cells, while per-frame chain time at batch 16 was only 0.79 to 1.15$\times$ that at batch 1, against a registered 0.8. Nsight Compute shows why its main loop is faster (Figure~\ref{fig:f12}). Ours keeps the FP4 tensor pipe 12 to 23\% busy
-and DRAM at most 15\% busy, and its warps wait on fixed-latency dependencies and on the shared-memory queue that feeds
-the tensor cores. CUTLASS keeps the tensor pipe 25 to 69\% busy with a warp-specialized pipeline of asynchronous
-copies, and TensorRT INT8 41 to 86\%. Thus our kernel is not the fastest FP4 convolution, and INT8 keeps its lead
+and DRAM at most 14\% busy, and its warps wait on fixed-latency dependencies and on the shared-memory queue that feeds
+the tensor cores. CUTLASS keeps the tensor pipe 24 to 69\% busy with a warp-specialized pipeline of asynchronous
+copies, and TensorRT INT8 45 to 86\%. Thus our kernel is not the fastest FP4 convolution, and INT8 keeps its lead
 because of the packing pass. A convolution with the CUTLASS main loop that packed its output in the epilogue, as ours
 does, would beat TensorRT INT8 on these chains if that epilogue stays as cheap as ours, which we did not test.
-% Sources: experiments/phase_b/2026-12-03-iiswc/{a4-headless/a4_results.json A2,a2-cutlass/pack.json,a5-kernel/a5_results.json,a6-int8/a6_results.json,a7-batch/a7_results.json}.
+% Sources: experiments/phase_b/2026-12-03-iiswc/{a4-headless/a4_results.json A2,a2-cutlass/pack.json,a5-kernel/headless/a5_results.json,a6-int8/a6_results.json,a7-batch/a7_results.json}.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{../results/figures/kernel_categories.pdf}
@@ -687,7 +687,7 @@ controllers replay measured traces rather than running live, which holds while f
 \item \emph{Measurement.} Medians of 100 repeats measure warm caches. Flushing caches before every call added at most 0.39\,ms per frame, and every ordering held. 
 \item \emph{Shared GPU.} The local desktop (about 1.6\,GB) stayed on the GPU throughout. A remote-desktop process,
 which the in-container monitor cannot see, also shared it during our first final comparison, the point-budget and
-repeat-measurement traces of Section~\ref{sec:control} and the kernel profiles. Every latency in
+repeat-measurement traces of Section~\ref{sec:control}. Every latency and kernel profile in
 Section~\ref{sec:why} comes from a rerun without it, which shortened frames by 1.3 to 6.9\% and changed no comparison.
 \end{enumerate}
 

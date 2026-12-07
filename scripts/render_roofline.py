@@ -1,7 +1,7 @@
 """Render F12 (results/figures/roofline.{pdf,png}): A5 roofline of the backbone_2d chain convolutions (STATUS 2026-12-04).
 One point per (chain, kernel): achieved TFLOP/s against FLOP per DRAM byte, from Nsight Compute (conv kernels only,
 duration-weighted). Ceilings are the ones Nsight Compute's percent-of-peak implies (achieved / fraction of peak, median
-over chains), so no datasheet number enters. Reads experiments/phase_b/2026-12-03-iiswc/a5-kernel/a5_results.json.
+over chains), so no datasheet number enters. Reads experiments/phase_b/2026-12-03-iiswc/a5-kernel/headless/a5_results.json.
 bmq:latest, CPU.  python -m scripts.render_roofline"""
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-A5 = json.loads(Path("experiments/phase_b/2026-12-03-iiswc/a5-kernel/a5_results.json").read_text())["chains"]
+A5 = json.loads(Path("experiments/phase_b/2026-12-03-iiswc/a5-kernel/headless/a5_results.json").read_text())["chains"]  # headless rerun (2026-12-07)
 KERNELS = (("trt_fp16", "TensorRT FP16", "#94a3b8", "o"), ("trt_int8", "TensorRT INT8", "#475569", "s"),
            ("packed_int8", "our packed INT8", "#eab308", "D"), ("packed_fp4", "our packed FP4", "#d97706", "^"),
            ("cutlass_conv", "CUTLASS 4.9 FP4", "#2563eb", "v"))
@@ -34,7 +34,7 @@ ax.set_xlim(x[0], x[-1]); ax.set_ylim(40, 1300)
 ax.set_xlabel("FLOP per DRAM byte", fontsize=7); ax.set_ylabel("achieved TFLOP/s", fontsize=7)
 ax.tick_params(labelsize=6.5)
 ax.spines[["top", "right"]].set_visible(False)
-ax.legend(fontsize=5.6, frameon=False, ncol=2, loc="lower right", handletextpad=0.3, columnspacing=0.8)
+ax.legend(fontsize=5.6, frameon=False, ncol=1, loc="lower left", handletextpad=0.3, columnspacing=0.8)
 fig.tight_layout(pad=0.3)
 for ext in ("pdf", "png"):
     fig.savefig(f"results/figures/roofline.{ext}", dpi=200)

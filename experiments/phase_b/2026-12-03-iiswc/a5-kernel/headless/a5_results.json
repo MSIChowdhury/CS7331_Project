@@ -1,0 +1,1663 @@
+{
+ "P1_holds": true,
+ "chains": {
+  "pointpillars_kitti/0": {
+   "packed_fp4": {
+    "all_ns": 211392.0,
+    "conv_ns": 143008.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 11.878153949429402,
+    "dram_pct": 14.063703289326472,
+    "sm_pct": 41.05298724546879,
+    "achieved_occupancy_pct": 42.78963302752293,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 1.6599999999999997,
+    "dram_bytes": 19019264.0,
+    "tflops": 110.46826762139182,
+    "flop_per_byte": 830.6234150806256,
+    "top_stalls": [
+     [
+      "wait",
+      2.312508391138958
+     ],
+     [
+      "mio_throttle",
+      2.0454575967778026
+     ],
+     [
+      "long_scoreboard",
+      1.5963168494070263
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 260128.0,
+    "conv_ns": 183712.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 18.647143354816233,
+    "dram_pct": 17.124509667305347,
+    "sm_pct": 31.813818150148055,
+    "achieved_occupancy_pct": 29.96628461940428,
+    "theoretical_occupancy_pct": 33.32999999999999,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 2.49,
+    "dram_bytes": 29748992.0,
+    "tflops": 85.99245566974395,
+    "flop_per_byte": 531.0380269691154,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      4.559874586309005
+     ],
+     [
+      "wait",
+      2.25994426058178
+     ],
+     [
+      "mio_throttle",
+      2.1486187075422403
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 144832.0,
+    "conv_ns": 78496.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 45.14352629433347,
+    "dram_pct": 33.84407256420709,
+    "sm_pct": 45.14352629433347,
+    "achieved_occupancy_pct": 16.93343253159397,
+    "theoretical_occupancy_pct": 19.030110069302896,
+    "registers": 228.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 1.9817570322054627,
+    "dram_bytes": 25069056.0,
+    "tflops": 201.25670118222584,
+    "flop_per_byte": 630.1731511549538,
+    "top_stalls": [
+     [
+      "wait",
+      2.5662331838565025
+     ],
+     [
+      "long_scoreboard",
+      1.812841418671015
+     ],
+     [
+      "math_pipe_throttle",
+      1.3955197717081125
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 256064.0,
+    "conv_ns": 177792.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 78.12000899928005,
+    "dram_pct": 30.603923686105112,
+    "sm_pct": 78.12000899928005,
+    "achieved_occupancy_pct": 26.973542116630668,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 118.0,
+    "smem_per_block": 13312.0,
+    "waves_per_sm": 1.25,
+    "dram_bytes": 51459328.0,
+    "tflops": 88.85577537796976,
+    "flop_per_byte": 306.9967415042808,
+    "top_stalls": [
+     [
+      "math_pipe_throttle",
+      6.190572354211663
+     ],
+     [
+      "wait",
+      3.547318214542836
+     ],
+     [
+      "barrier",
+      1.7455813534917204
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 140256.0,
+    "conv_ns": 140256.0,
+    "conv_kernels": 4,
+    "other_kernels": [],
+    "tensor_pct": 24.324373716632444,
+    "dram_pct": 13.678644763860365,
+    "sm_pct": 24.324373716632444,
+    "achieved_occupancy_pct": 30.03829568788501,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 128.0,
+    "smem_per_block": 89856.0,
+    "waves_per_sm": 4.99,
+    "dram_bytes": 18135040.0,
+    "tflops": 112.63579466119097,
+    "flop_per_byte": 871.1227555053642,
+    "top_stalls": [
+     [
+      "sleeping",
+      9.85482546201232
+     ],
+     [
+      "long_scoreboard",
+      3.1708418891170433
+     ],
+     [
+      "wait",
+      2.1723408624229976
+     ]
+    ]
+   }
+  },
+  "pointpillars_kitti/1": {
+   "packed_fp4": {
+    "all_ns": 204224.0,
+    "conv_ns": 183840.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 13.488497824194951,
+    "dram_pct": 5.982226283724978,
+    "sm_pct": 38.94699042645779,
+    "achieved_occupancy_pct": 38.735674499564844,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 0.8300000000000001,
+    "dram_bytes": 10386944.0,
+    "tflops": 118.15730130548302,
+    "flop_per_byte": 2091.282890521023,
+    "top_stalls": [
+     [
+      "wait",
+      2.4272480417754574
+     ],
+     [
+      "mio_throttle",
+      1.6605221932114884
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 241984.0,
+    "conv_ns": 224864.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 21.123906361178314,
+    "dram_pct": 7.669059342535933,
+    "sm_pct": 32.046204639248614,
+    "achieved_occupancy_pct": 29.512873203358478,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 1.25,
+    "dram_bytes": 16297984.0,
+    "tflops": 96.60078212608511,
+    "flop_per_byte": 1332.8052274440815,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      2.8096072292585745
+     ],
+     [
+      "mio_throttle",
+      2.4114999288458803
+     ],
+     [
+      "wait",
+      2.3344030169346808
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 112224.0,
+    "conv_ns": 93760.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 52.524491467576794,
+    "dram_pct": 15.616511945392492,
+    "sm_pct": 52.524491467576794,
+    "achieved_occupancy_pct": 14.560911262798635,
+    "theoretical_occupancy_pct": 16.67,
+    "registers": 212.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 1.2476109215017066,
+    "dram_bytes": 13808128.0,
+    "tflops": 231.67702935153582,
+    "flop_per_byte": 1573.1341911083096,
+    "top_stalls": [
+     [
+      "wait",
+      3.2615187713310587
+     ],
+     [
+      "math_pipe_throttle",
+      1.9249283276450513
+     ],
+     [
+      "long_scoreboard",
+      1.013112627986348
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 255968.0,
+    "conv_ns": 230560.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 83.39392366412213,
+    "dram_pct": 13.776306731436504,
+    "sm_pct": 83.39392366412213,
+    "achieved_occupancy_pct": 22.02984594031922,
+    "theoretical_occupancy_pct": 25.872886884108258,
+    "registers": 144.0,
+    "smem_per_block": 18432.0,
+    "waves_per_sm": 1.6259888965995835,
+    "dram_bytes": 30018304.0,
+    "tflops": 94.2142534351145,
+    "flop_per_byte": 723.6264337918625,
+    "top_stalls": [
+     [
+      "math_pipe_throttle",
+      4.810337265787647
+     ],
+     [
+      "wait",
+      3.397786259541985
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 82016.0,
+    "conv_ns": 82016.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 31.215914943425673,
+    "dram_pct": 10.40700741318767,
+    "sm_pct": 31.215914943425673,
+    "achieved_occupancy_pct": 27.377050331642607,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 128.0,
+    "smem_per_block": 90368.0,
+    "waves_per_sm": 2.2449278189621538,
+    "dram_bytes": 8046848.0,
+    "tflops": 264.85122746781116,
+    "flop_per_byte": 2699.446823402157,
+    "top_stalls": [
+     [
+      "sleeping",
+      4.579680062426843
+     ],
+     [
+      "wait",
+      2.318556379243075
+     ],
+     [
+      "long_scoreboard",
+      1.5459188451033947
+     ]
+    ]
+   }
+  },
+  "pointpillars_kitti/2": {
+   "packed_fp4": {
+    "all_ns": 203328.0,
+    "conv_ns": 191200.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 12.614045188284518,
+    "dram_pct": 5.344369874476987,
+    "sm_pct": 31.879255230125526,
+    "achieved_occupancy_pct": 21.76284016736402,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 0.42999999999999994,
+    "dram_bytes": 9654016.0,
+    "tflops": 113.60898677824267,
+    "flop_per_byte": 2250.0520272599506,
+    "top_stalls": [
+     [
+      "wait",
+      2.327278661087866
+     ],
+     [
+      "selected",
+      1.0
+     ],
+     [
+      "long_scoreboard",
+      0.7230175732217574
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 222880.0,
+    "conv_ns": 213312.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 22.836539153915393,
+    "dram_pct": 6.260238523852386,
+    "sm_pct": 32.07627212721272,
+    "achieved_occupancy_pct": 21.602868286828684,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 0.64,
+    "dram_bytes": 12619520.0,
+    "tflops": 101.83223762376238,
+    "flop_per_byte": 1721.3046353585557,
+    "top_stalls": [
+     [
+      "wait",
+      2.3573477347734775
+     ],
+     [
+      "long_scoreboard",
+      1.2937233723372337
+     ],
+     [
+      "mio_throttle",
+      1.2067986798679868
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 106784.0,
+    "conv_ns": 95936.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 55.430273515677115,
+    "dram_pct": 12.42751834556371,
+    "sm_pct": 55.430273515677115,
+    "achieved_occupancy_pct": 8.831377585056705,
+    "theoretical_occupancy_pct": 16.67,
+    "registers": 214.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 0.5156504336224149,
+    "dram_bytes": 11258368.0,
+    "tflops": 226.42218012008004,
+    "flop_per_byte": 1929.4127063531766,
+    "top_stalls": [
+     [
+      "wait",
+      2.8281854569713145
+     ],
+     [
+      "selected",
+      1.0
+     ],
+     [
+      "long_scoreboard",
+      0.47517011340893933
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 279968.0,
+    "conv_ns": 262048.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void cuInt8::nchwTonhwc<float, 32, 32, 2>(const T1 *, __half",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 71.99631701062401,
+    "dram_pct": 9.217154719746,
+    "sm_pct": 71.99631701062401,
+    "achieved_occupancy_pct": 17.83081572841617,
+    "theoretical_occupancy_pct": 25.0,
+    "registers": 144.0,
+    "smem_per_block": 17408.0,
+    "waves_per_sm": 0.8400000000000001,
+    "dram_bytes": 22843648.0,
+    "tflops": 82.89335645377946,
+    "flop_per_byte": 950.900586106037,
+    "top_stalls": [
+     [
+      "math_pipe_throttle",
+      4.0296605202100375
+     ],
+     [
+      "wait",
+      3.67791671754793
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 71616.0,
+    "conv_ns": 71616.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 33.40452189454871,
+    "dram_pct": 10.150956210902592,
+    "sm_pct": 33.40452189454871,
+    "achieved_occupancy_pct": 22.066836461126005,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 128.0,
+    "smem_per_block": 90368.0,
+    "waves_per_sm": 0.6400000000000001,
+    "dram_bytes": 6862336.0,
+    "tflops": 303.3126434316354,
+    "flop_per_byte": 3165.399985077968,
+    "top_stalls": [
+     [
+      "sleeping",
+      4.394530831099196
+     ],
+     [
+      "wait",
+      3.166586237712243
+     ],
+     [
+      "long_scoreboard",
+      1.0525469168900803
+     ]
+    ]
+   }
+  },
+  "second_kitti/0": {
+   "packed_fp4": {
+    "all_ns": 483168.0,
+    "conv_ns": 438688.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 18.429369757093877,
+    "dram_pct": 8.679727915967613,
+    "sm_pct": 50.225581734626886,
+    "achieved_occupancy_pct": 44.71456050769568,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 2.18,
+    "dram_bytes": 36033536.0,
+    "tflops": 165.64464220585018,
+    "flop_per_byte": 2016.6301969365427,
+    "top_stalls": [
+     [
+      "wait",
+      2.436052228463054
+     ],
+     [
+      "mio_throttle",
+      1.7144372310161209
+     ],
+     [
+      "barrier",
+      1.2284046976438834
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 628480.0,
+    "conv_ns": 586944.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 26.826434958019842,
+    "dram_pct": 8.17340148293534,
+    "sm_pct": 39.446975248064554,
+    "achieved_occupancy_pct": 31.02465325482499,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 3.27,
+    "dram_bytes": 45384192.0,
+    "tflops": 123.80451422963691,
+    "flop_per_byte": 1601.137171286425,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      2.842206956711373
+     ],
+     [
+      "wait",
+      2.3519817904263443
+     ],
+     [
+      "mio_throttle",
+      2.1917762512266927
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 257632.0,
+    "conv_ns": 213120.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 74.74149399399401,
+    "dram_pct": 18.16575075075075,
+    "sm_pct": 74.74149399399401,
+    "achieved_occupancy_pct": 15.806021021021019,
+    "theoretical_occupancy_pct": 16.67,
+    "registers": 180.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 3.27,
+    "dram_bytes": 36596736.0,
+    "tflops": 340.9643243243243,
+    "flop_per_byte": 1985.595567867036,
+    "top_stalls": [
+     [
+      "wait",
+      3.7905900900900904
+     ],
+     [
+      "math_pipe_throttle",
+      2.697009009009009
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 666080.0,
+    "conv_ns": 608224.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 52.616257694533594,
+    "dram_pct": 12.809735886778554,
+    "sm_pct": 52.616257694533594,
+    "achieved_occupancy_pct": 10.133196716998999,
+    "theoretical_occupancy_pct": 10.124633556058294,
+    "registers": 192.0,
+    "smem_per_block": 78848.0,
+    "waves_per_sm": 10.63399273951702,
+    "dram_bytes": 73712128.0,
+    "tflops": 119.47295207028989,
+    "flop_per_byte": 985.8122234647736,
+    "top_stalls": [
+     [
+      "wait",
+      2.5964507812911033
+     ],
+     [
+      "long_scoreboard",
+      1.0145972536433945
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 159808.0,
+    "conv_ns": 159808.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 51.04660792951541,
+    "dram_pct": 12.388538245895074,
+    "sm_pct": 51.04660792951541,
+    "achieved_occupancy_pct": 28.420164197036442,
+    "theoretical_occupancy_pct": 33.330000000000005,
+    "registers": 128.0,
+    "smem_per_block": 90368.0,
+    "waves_per_sm": 3.27,
+    "dram_bytes": 18700032.0,
+    "tflops": 454.7101321585903,
+    "flop_per_byte": 3885.892644461785,
+    "top_stalls": [
+     [
+      "sleeping",
+      6.057709251101321
+     ],
+     [
+      "wait",
+      2.9565598718462156
+     ],
+     [
+      "long_scoreboard",
+      1.4800000000000002
+     ]
+    ]
+   }
+  },
+  "second_kitti/1": {
+   "packed_fp4": {
+    "all_ns": 393280.0,
+    "conv_ns": 368768.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 17.07810395695939,
+    "dram_pct": 5.013097882679626,
+    "sm_pct": 43.16728826796251,
+    "achieved_occupancy_pct": 42.900905935439084,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 1.0999999999999999,
+    "dram_bytes": 17488640.0,
+    "tflops": 154.82624088858037,
+    "flop_per_byte": 3264.6885749835324,
+    "top_stalls": [
+     [
+      "wait",
+      2.440589205137105
+     ],
+     [
+      "mio_throttle",
+      2.1268465810482473
+     ],
+     [
+      "barrier",
+      1.406443075321069
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 475072.0,
+    "conv_ns": 452768.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 27.840390133578346,
+    "dram_pct": 6.037368718637359,
+    "sm_pct": 39.16749028199873,
+    "achieved_occupancy_pct": 29.050499681956325,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 1.6399999999999997,
+    "dram_bytes": 25677568.0,
+    "tflops": 126.1020284119019,
+    "flop_per_byte": 2223.5346898896346,
+    "top_stalls": [
+     [
+      "wait",
+      2.3894635663297756
+     ],
+     [
+      "long_scoreboard",
+      2.0369375927627393
+     ],
+     [
+      "mio_throttle",
+      1.742472259523641
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 212768.0,
+    "conv_ns": 189632.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 72.45490550118124,
+    "dram_pct": 11.986439419507258,
+    "sm_pct": 72.45490550118124,
+    "achieved_occupancy_pct": 15.868300708741138,
+    "theoretical_occupancy_pct": 17.580874114073573,
+    "registers": 180.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 1.7701518731015862,
+    "dram_bytes": 21483008.0,
+    "tflops": 301.08295646304424,
+    "flop_per_byte": 2657.680116304011,
+    "top_stalls": [
+     [
+      "wait",
+      3.7774350320620997
+     ],
+     [
+      "math_pipe_throttle",
+      2.8444228822139723
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 439296.0,
+    "conv_ns": 407392.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 67.17120257638835,
+    "dram_pct": 11.27215929620611,
+    "sm_pct": 67.17120257638835,
+    "achieved_occupancy_pct": 10.262782185217187,
+    "theoretical_occupancy_pct": 10.646332574031891,
+    "registers": 216.0,
+    "smem_per_block": 99328.0,
+    "waves_per_sm": 1.7164236902050114,
+    "dram_bytes": 43427840.0,
+    "tflops": 140.14748252297542,
+    "flop_per_byte": 1314.7087950954963,
+    "top_stalls": [
+     [
+      "wait",
+      3.972186788154897
+     ],
+     [
+      "selected",
+      1.0
+     ],
+     [
+      "math_pipe_throttle",
+      0.7005922551252847
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 126080.0,
+    "conv_ns": 126080.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 49.757309644670045,
+    "dram_pct": 11.078121827411168,
+    "sm_pct": 49.757309644670045,
+    "achieved_occupancy_pct": 28.78162436548223,
+    "theoretical_occupancy_pct": 33.330000000000005,
+    "registers": 128.0,
+    "smem_per_block": 91264.0,
+    "waves_per_sm": 0.8200000000000001,
+    "dram_bytes": 13197824.0,
+    "tflops": 452.8471065989848,
+    "flop_per_byte": 4326.089149241572,
+    "top_stalls": [
+     [
+      "sleeping",
+      7.291218274111674
+     ],
+     [
+      "wait",
+      3.42248730964467
+     ],
+     [
+      "math_pipe_throttle",
+      2.441015228426396
+     ]
+    ]
+   }
+  },
+  "pointpillars_nuscenes/0": {
+   "packed_fp4": {
+    "all_ns": 265184.0,
+    "conv_ns": 180128.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 11.756230236276426,
+    "dram_pct": 14.331255995736365,
+    "sm_pct": 41.259689109966246,
+    "achieved_occupancy_pct": 45.08444128619648,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 2.03,
+    "dram_bytes": 24412672.0,
+    "tflops": 107.29788168413573,
+    "flop_per_byte": 791.6934628048908,
+    "top_stalls": [
+     [
+      "wait",
+      2.3387102504885418
+     ],
+     [
+      "mio_throttle",
+      2.0831799609166817
+     ],
+     [
+      "long_scoreboard",
+      1.3792360987742052
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 315040.0,
+    "conv_ns": 222208.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 19.172992511520736,
+    "dram_pct": 17.601911002304146,
+    "sm_pct": 32.71823300691244,
+    "achieved_occupancy_pct": 30.85684331797235,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 3.0499999999999994,
+    "dram_bytes": 36993536.0,
+    "tflops": 86.97865437788019,
+    "flop_per_byte": 522.4521611559381,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      4.768459101382488
+     ],
+     [
+      "mio_throttle",
+      2.3031754032258065
+     ],
+     [
+      "wait",
+      2.2643836405529956
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 171904.0,
+    "conv_ns": 92160.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 46.52646527777778,
+    "dram_pct": 35.73647916666667,
+    "sm_pct": 46.52646527777778,
+    "achieved_occupancy_pct": 18.238878472222222,
+    "theoretical_occupancy_pct": 19.024381944444446,
+    "registers": 180.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 2.9539027777777775,
+    "dram_bytes": 31097856.0,
+    "tflops": 209.7152,
+    "flop_per_byte": 621.5011360268695,
+    "top_stalls": [
+     [
+      "wait",
+      2.3316180555555555
+     ],
+     [
+      "long_scoreboard",
+      1.7361319444444443
+     ],
+     [
+      "math_pipe_throttle",
+      1.2597708333333333
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 316704.0,
+    "conv_ns": 222368.0,
+    "conv_kernels": 4,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 37.24908188228522,
+    "dram_pct": 29.14537775219456,
+    "sm_pct": 37.24908188228522,
+    "achieved_occupancy_pct": 16.206402360051808,
+    "theoretical_occupancy_pct": 16.67,
+    "registers": 92.0,
+    "smem_per_block": 41984.0,
+    "waves_per_sm": 6.099999999999999,
+    "dram_bytes": 61318144.0,
+    "tflops": 86.91607080155417,
+    "flop_per_byte": 315.19794258612916,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      4.477917685997985
+     ],
+     [
+      "wait",
+      1.5100000000000002
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 156224.0,
+    "conv_ns": 156224.0,
+    "conv_kernels": 4,
+    "other_kernels": [],
+    "tensor_pct": 26.480979106923392,
+    "dram_pct": 11.541544448996312,
+    "sm_pct": 26.480979106923392,
+    "achieved_occupancy_pct": 30.085940188447356,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 128.0,
+    "smem_per_block": 89856.0,
+    "waves_per_sm": 6.1,
+    "dram_bytes": 17039872.0,
+    "tflops": 123.71564440802949,
+    "flop_per_byte": 1134.2428412607794,
+    "top_stalls": [
+     [
+      "sleeping",
+      8.777361736993036
+     ],
+     [
+      "long_scoreboard",
+      3.0552765260139285
+     ],
+     [
+      "wait",
+      2.17
+     ]
+    ]
+   }
+  },
+  "pointpillars_nuscenes/1": {
+   "packed_fp4": {
+    "all_ns": 255936.0,
+    "conv_ns": 232544.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 12.518256501995321,
+    "dram_pct": 6.332386129076647,
+    "sm_pct": 36.24106784092473,
+    "achieved_occupancy_pct": 44.48888674831429,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 1.02,
+    "dram_bytes": 13922048.0,
+    "tflops": 114.27992183844778,
+    "flop_per_byte": 1908.8506334700182,
+    "top_stalls": [
+     [
+      "wait",
+      2.4357534058070733
+     ],
+     [
+      "mio_throttle",
+      2.124447502408146
+     ],
+     [
+      "barrier",
+      1.2846718040456861
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 283520.0,
+    "conv_ns": 262912.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 21.79738437195716,
+    "dram_pct": 8.091398490749757,
+    "sm_pct": 33.08296859785784,
+    "achieved_occupancy_pct": 28.43023369036027,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 1.52,
+    "dram_bytes": 20116736.0,
+    "tflops": 101.07986757546252,
+    "flop_per_byte": 1321.0448327203776,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      2.9753517526777027
+     ],
+     [
+      "wait",
+      2.326264605647517
+     ],
+     [
+      "mio_throttle",
+      2.1993877799415777
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 131456.0,
+    "conv_ns": 109984.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 52.22682862961885,
+    "dram_pct": 16.508664533022984,
+    "sm_pct": 52.22682862961885,
+    "achieved_occupancy_pct": 14.27681117253419,
+    "theoretical_occupancy_pct": 17.641873727087578,
+    "registers": 228.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 1.01419842886238,
+    "dram_bytes": 17130240.0,
+    "tflops": 241.62705615362233,
+    "flop_per_byte": 1551.3565568258239,
+    "top_stalls": [
+     [
+      "wait",
+      3.6803287750945595
+     ],
+     [
+      "math_pipe_throttle",
+      2.132074483561245
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 319136.0,
+    "conv_ns": 289440.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 43.61293864013267,
+    "dram_pct": 12.803251520176891,
+    "sm_pct": 43.61293864013267,
+    "achieved_occupancy_pct": 17.70839358761747,
+    "theoretical_occupancy_pct": 18.46217025981205,
+    "registers": 116.0,
+    "smem_per_block": 41984.0,
+    "waves_per_sm": 2.8854129353233833,
+    "dram_bytes": 35045632.0,
+    "tflops": 91.81560995024876,
+    "flop_per_byte": 758.3002111076211,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      4.6899226091763415
+     ],
+     [
+      "wait",
+      1.7621945826423437
+     ],
+     [
+      "barrier",
+      1.0187296849087895
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 87392.0,
+    "conv_ns": 87392.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 35.030893445624315,
+    "dram_pct": 13.10355547418528,
+    "sm_pct": 35.030893445624315,
+    "achieved_occupancy_pct": 24.97138044672281,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 128.0,
+    "smem_per_block": 90368.0,
+    "waves_per_sm": 1.5200000000000002,
+    "dram_bytes": 10790144.0,
+    "tflops": 304.0908795313072,
+    "flop_per_byte": 2462.905976416997,
+    "top_stalls": [
+     [
+      "sleeping",
+      5.869967045038448
+     ],
+     [
+      "wait",
+      2.8441669718051994
+     ],
+     [
+      "long_scoreboard",
+      1.3602746246796045
+     ]
+    ]
+   }
+  },
+  "pointpillars_nuscenes/2": {
+   "packed_fp4": {
+    "all_ns": 208128.0,
+    "conv_ns": 193504.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 14.831751281627254,
+    "dram_pct": 4.305015710269555,
+    "sm_pct": 37.49461716553663,
+    "achieved_occupancy_pct": 25.4083082520258,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 0.51,
+    "dram_bytes": 7873024.0,
+    "tflops": 137.33623151976187,
+    "flop_per_byte": 3375.4641347466995,
+    "top_stalls": [
+     [
+      "wait",
+      2.3659980155448985
+     ],
+     [
+      "selected",
+      1.0
+     ],
+     [
+      "mio_throttle",
+      0.8043889531999339
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 227904.0,
+    "conv_ns": 216448.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 26.540168539325844,
+    "dram_pct": 6.4025887049083385,
+    "sm_pct": 37.355400650502666,
+    "achieved_occupancy_pct": 24.973917800118272,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 0.7599999999999999,
+    "dram_bytes": 13098752.0,
+    "tflops": 122.77826611472501,
+    "flop_per_byte": 2028.8276428166591,
+    "top_stalls": [
+     [
+      "wait",
+      2.3979420461265524
+     ],
+     [
+      "long_scoreboard",
+      1.383163808397398
+     ],
+     [
+      "mio_throttle",
+      1.3693450620934358
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 116256.0,
+    "conv_ns": 104384.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 54.98089209074187,
+    "dram_pct": 12.943264868179032,
+    "sm_pct": 54.98089209074187,
+    "achieved_occupancy_pct": 13.112618025751074,
+    "theoretical_occupancy_pct": 17.71444206008584,
+    "registers": 180.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 0.7499693439607603,
+    "dram_bytes": 12761600.0,
+    "tflops": 254.58988105456777,
+    "flop_per_byte": 2082.4277632898697,
+    "top_stalls": [
+     [
+      "wait",
+      3.7298773758430412
+     ],
+     [
+      "math_pipe_throttle",
+      1.9246934396076028
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 335712.0,
+    "conv_ns": 316960.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void cuInt8::nchwTonhwc<float, 32, 32, 2>(const T1 *, __half",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 35.75489550731954,
+    "dram_pct": 8.028620898536094,
+    "sm_pct": 35.75489550731954,
+    "achieved_occupancy_pct": 16.189232710752147,
+    "theoretical_occupancy_pct": 16.67,
+    "registers": 92.0,
+    "smem_per_block": 41984.0,
+    "waves_per_sm": 1.5200000000000002,
+    "dram_bytes": 24066816.0,
+    "tflops": 83.84373467945483,
+    "flop_per_byte": 1104.2221016689537,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      4.628438162544169
+     ],
+     [
+      "wait",
+      1.7588278647147904
+     ],
+     [
+      "barrier",
+      1.2505835436648158
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 72864.0,
+    "conv_ns": 72864.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 39.00045234958279,
+    "dram_pct": 11.206403162055336,
+    "sm_pct": 39.00045234958279,
+    "achieved_occupancy_pct": 22.15550285463329,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 128.0,
+    "smem_per_block": 90368.0,
+    "waves_per_sm": 0.76,
+    "dram_bytes": 7697408.0,
+    "tflops": 364.7220869565217,
+    "flop_per_byte": 3452.4751895703075,
+    "top_stalls": [
+     [
+      "sleeping",
+      4.37554677206851
+     ],
+     [
+      "wait",
+      3.1928238910847604
+     ],
+     [
+      "long_scoreboard",
+      1.0087834870443566
+     ]
+    ]
+   }
+  },
+  "dsvt_kitti/0": {
+   "packed_fp4": {
+    "all_ns": 1532352.0,
+    "conv_ns": 1379392.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 21.393814782164895,
+    "dram_pct": 12.695840254256948,
+    "sm_pct": 59.13694891662414,
+    "achieved_occupancy_pct": 47.49015079107317,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 8.73,
+    "dram_bytes": 165701120.0,
+    "tflops": 195.66842666914118,
+    "flop_per_byte": 1628.8572002410122,
+    "top_stalls": [
+     [
+      "wait",
+      2.4144123787871754
+     ],
+     [
+      "mio_throttle",
+      1.5207001345520346
+     ],
+     [
+      "barrier",
+      1.1733788799703058
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 2164224.0,
+    "conv_ns": 1946560.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 30.08618609238862,
+    "dram_pct": 11.89616981752425,
+    "sm_pct": 44.64395331251028,
+    "achieved_occupancy_pct": 31.591303468683215,
+    "theoretical_occupancy_pct": 33.330000000000005,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 13.1,
+    "dram_bytes": 219114752.0,
+    "tflops": 138.65663652802894,
+    "flop_per_byte": 1231.790465664311,
+    "top_stalls": [
+     [
+      "long_scoreboard",
+      3.423609403254973
+     ],
+     [
+      "wait",
+      2.3301887226697353
+     ],
+     [
+      "mio_throttle",
+      1.7668637185599212
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 835168.0,
+    "conv_ns": 707456.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 83.28963904468971,
+    "dram_pct": 26.673931608467523,
+    "sm_pct": 83.28963904468971,
+    "achieved_occupancy_pct": 16.29894382124118,
+    "theoretical_occupancy_pct": 16.67,
+    "registers": 180.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 13.099999999999996,
+    "dram_bytes": 178512128.0,
+    "tflops": 381.5127193776009,
+    "flop_per_byte": 1511.9614864486966,
+    "top_stalls": [
+     [
+      "wait",
+      3.738811290030758
+     ],
+     [
+      "math_pipe_throttle",
+      2.675787950063325
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 1743232.0,
+    "conv_ns": 1504640.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME",
+     "void cuInt8::nhwcTonchw<float, 32, 32, 2>(const __half *, T1"
+    ],
+    "tensor_pct": 78.60895236069757,
+    "dram_pct": 22.49164929817099,
+    "sm_pct": 78.60895236069757,
+    "achieved_occupancy_pct": 16.634678434708633,
+    "theoretical_occupancy_pct": 16.67,
+    "registers": 192.0,
+    "smem_per_block": 78848.0,
+    "waves_per_sm": 6.55,
+    "dram_bytes": 320235520.0,
+    "tflops": 179.38075712462782,
+    "flop_per_byte": 842.8279985930355,
+    "top_stalls": [
+     [
+      "math_pipe_throttle",
+      3.337250319013186
+     ],
+     [
+      "wait",
+      3.0841031475967675
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 480352.0,
+    "conv_ns": 480352.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 66.50437012857238,
+    "dram_pct": 29.892925854373466,
+    "sm_pct": 66.50437012857238,
+    "achieved_occupancy_pct": 30.481525547931525,
+    "theoretical_occupancy_pct": 33.33,
+    "registers": 128.0,
+    "smem_per_block": 90368.0,
+    "waves_per_sm": 13.099999999999998,
+    "dram_bytes": 135803904.0,
+    "tflops": 561.8868296582507,
+    "flop_per_byte": 1987.4499513651683,
+    "top_stalls": [
+     [
+      "sleeping",
+      5.725454666577843
+     ],
+     [
+      "wait",
+      2.9976277396575846
+     ],
+     [
+      "long_scoreboard",
+      1.6053034441409635
+     ]
+    ]
+   }
+  },
+  "dsvt_kitti/1": {
+   "packed_fp4": {
+    "all_ns": 1179808.0,
+    "conv_ns": 1091040.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw(const float *, int, int, int, float, const flo"
+    ],
+    "tensor_pct": 22.962079190497143,
+    "dram_pct": 8.839345358556972,
+    "sm_pct": 58.05813843672093,
+    "achieved_occupancy_pct": 46.90853438920663,
+    "theoretical_occupancy_pct": 50.0,
+    "registers": 79.0,
+    "smem_per_block": 21760.0,
+    "waves_per_sm": 4.370000000000001,
+    "dram_bytes": 91269888.0,
+    "tflops": 209.32307963044434,
+    "flop_per_byte": 2502.247540831868,
+    "top_stalls": [
+     [
+      "wait",
+      2.46006364569585
+     ],
+     [
+      "mio_throttle",
+      1.6836609473529842
+     ],
+     [
+      "barrier",
+      1.3352720340225839
+     ]
+    ]
+   },
+   "packed_int8": {
+    "all_ns": 1646080.0,
+    "conv_ns": 1543968.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "quantize_nchw_i8(const float *, int, int, int, float, signed"
+    ],
+    "tensor_pct": 31.974797819643932,
+    "dram_pct": 8.355749549213456,
+    "sm_pct": 45.003686294016454,
+    "achieved_occupancy_pct": 31.48749797923273,
+    "theoretical_occupancy_pct": 33.32999999999999,
+    "registers": 80.0,
+    "smem_per_block": 37888.0,
+    "waves_per_sm": 6.55,
+    "dram_bytes": 122072832.0,
+    "tflops": 147.9174780824473,
+    "flop_per_byte": 1870.8491402902819,
+    "top_stalls": [
+     [
+      "wait",
+      2.3826941491015363
+     ],
+     [
+      "long_scoreboard",
+      2.3618412816845944
+     ],
+     [
+      "mio_throttle",
+      1.8619699890153165
+     ]
+    ]
+   },
+   "trt_int8": {
+    "all_ns": 680128.0,
+    "conv_ns": 594144.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 86.12555717132548,
+    "dram_pct": 16.45074056121075,
+    "sm_pct": 86.12555717132548,
+    "achieved_occupancy_pct": 16.117790703937093,
+    "theoretical_occupancy_pct": 16.670000000000005,
+    "registers": 228.0,
+    "smem_per_block": 50176.0,
+    "waves_per_sm": 4.1665287876339745,
+    "dram_bytes": 92451328.0,
+    "tflops": 384.38468250121184,
+    "flop_per_byte": 2470.2711982676983,
+    "top_stalls": [
+     [
+      "wait",
+      4.3180190660849895
+     ],
+     [
+      "math_pipe_throttle",
+      3.6338541498357295
+     ],
+     [
+      "selected",
+      1.0
+     ]
+    ]
+   },
+   "trt_fp16": {
+    "all_ns": 1388384.0,
+    "conv_ns": 1276544.0,
+    "conv_kernels": 6,
+    "other_kernels": [
+     "void CUTENSOR_NAMESPACE::permutationKernelPLC3<CUTENSOR_NAME"
+    ],
+    "tensor_pct": 79.06644013837361,
+    "dram_pct": 12.452995838764666,
+    "sm_pct": 79.06644013837361,
+    "achieved_occupancy_pct": 8.328756893612754,
+    "theoretical_occupancy_pct": 8.33,
+    "registers": 166.0,
+    "smem_per_block": 68608.0,
+    "waves_per_sm": 6.55,
+    "dram_bytes": 150382080.0,
+    "tflops": 178.90480296801363,
+    "flop_per_byte": 1518.6640110311016,
+    "top_stalls": [
+     [
+      "wait",
+      3.1407532838664394
+     ],
+     [
+      "selected",
+      1.0
+     ],
+     [
+      "short_scoreboard",
+      0.21202597011932214
+     ]
+    ]
+   },
+   "cutlass_conv": {
+    "all_ns": 364288.0,
+    "conv_ns": 364288.0,
+    "conv_kernels": 6,
+    "other_kernels": [],
+    "tensor_pct": 68.77455288123683,
+    "dram_pct": 13.492008081517923,
+    "sm_pct": 68.77455288123683,
+    "achieved_occupancy_pct": 29.880740513000696,
+    "theoretical_occupancy_pct": 33.32999999999999,
+    "registers": 128.0,
+    "smem_per_block": 90368.0,
+    "waves_per_sm": 6.550000000000001,
+    "dram_bytes": 46460416.0,
+    "tflops": 626.9211524947295,
+    "flop_per_byte": 4915.57916313104,
+    "top_stalls": [
+     [
+      "sleeping",
+      6.005453267744203
+     ],
+     [
+      "wait",
+      3.2189757554462397
+     ],
+     [
+      "long_scoreboard",
+      1.5067612438510187
+     ]
+    ]
+   }
+  }
+ }
+}

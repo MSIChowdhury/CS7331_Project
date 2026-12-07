@@ -1825,6 +1825,9 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-07 RESULTS: A5 headless rerun
+- 17/17 profiles exit 0, rustdesk never on the GPU. P1 holds again. Tensor-pipe busy: packed FP4 11.8-23.0% (was 11.7-23.1), CUTLASS 24.3-68.8% (24.8-68.6), TRT INT8 45.1-86.1% (41.4-86.2); packed FP4 DRAM at most 14.3% (15.1). Implied peaks FP4 907, INT8 457, FP16 234 TFLOP/s, DRAM 945 GB/s. Report and F12 now use headless/a5_results.json; F12 and F13 are in the body, which still ends on page 10.
+
 ### 2026-12-07 A5 headless rerun (user: "Do all those smaller items")
 - Same Nsight Compute commands and P1 rule as A5 (2026-12-03), output to a5-kernel/headless/, each profile gated on rustdesk being off the GPU, flagged if it is on at the end. a5_analysis.py takes the directory. The report and F12 switch to the headless profiles; the original stays committed.
 

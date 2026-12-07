@@ -174,3 +174,4 @@ All latency claims of Sec. 5 now come from the A4 reruns with no remote desktop 
 | SECOND first sparse convs in FP16 recover 95% (78.33 vs 78.62), +0.07 ms, 0.13 ms below best FP16, 0.29 above INT8; PP KITTI upsampling mix +0.28 pts over INT8 seed 7331 for 0.31 ms | B2 | accuracy, frame | full val, 20 frames | `b2-mixed/b2_results.json` | OK (P2, P3 failed, stated) |
 | PP KITTI INT8 4 seeds 77.03 +- 0.24 vs PC 76.60 +- 0.15 | int8_best vs PC | accuracy | full val | `accuracy-int8-full{,-seed7332,-seed7333,-seed7334}/` | OK |
 | Remote desktop shortened frames by 1.3-6.9% when removed, no comparison changed | X3h vs X3 | frame | as above | `a4_results.json` X3h minus_x3_pct | OK |
+| Packed FP4 tensor pipe 12-23%, DRAM <= 14%; CUTLASS 24-69%; TRT INT8 45-86% | A5 | conv kernels | Nsight Compute, one call per chain, headless | `a5-kernel/headless/a5_results.json` | OK (P1 holds) |
