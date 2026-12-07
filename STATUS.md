@@ -1825,6 +1825,11 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-07 B and N2 clean rerun PRE-REGISTERED (user: "Part 1: Do that")
+- Why: the B point-budget traces (9 runs) and the N2 traces (4 runs) of 2026-12-03 ran with rustdesk (~556 MiB) on the GPU. Rerun with the same recorders, flags, frames and seeds into experiments/phase_c/2026-12-07-{point-budget,precision-invariance}-clean/, each run gated on rustdesk being off the GPU and flagged CONTAMINATED otherwise; then the original scorers (b_accuracy tp, b_eval, b_eval 5 10, b_accuracy policies, n2_analysis), unchanged apart from their folder. Driver run_clean.sh, about 3.7 h, no single experiment over 4 h. The contaminated folders stay as they are.
+- Rules unchanged from 2026-12-03 (B0-B2, N2-a to N2-c). Expectations, as for every A4 rerun: absolute latencies shift by a few percent, every verdict (B1 holds only at lambda 1, B2 fails 0 of 3 at every lambda, learners below the static frontier, N2-a held-out headroom <= 0.10% and per-frame choices losing to the fixed setting on the repeat) keeps its sign. If a verdict flips, the report states the clean result and the flip.
+- Report: the local desktop (Xorg, gnome-shell, ~1.6 GB) is reframed as the setup condition of a workstation (every implementation and baseline shared it), not a limitation. Limitation 6 is removed once the clean B and N2 results are in.
+
 ### 2026-12-07 RESULTS: A5 headless rerun
 - 17/17 profiles exit 0, rustdesk never on the GPU. P1 holds again. Tensor-pipe busy: packed FP4 11.8-23.0% (was 11.7-23.1), CUTLASS 24.3-68.8% (24.8-68.6), TRT INT8 45.1-86.1% (41.4-86.2); packed FP4 DRAM at most 14.3% (15.1). Implied peaks FP4 907, INT8 457, FP16 234 TFLOP/s, DRAM 945 GB/s. Report and F12 now use headless/a5_results.json; F12 and F13 are in the body, which still ends on page 10.
 
