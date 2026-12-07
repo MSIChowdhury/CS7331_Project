@@ -38,13 +38,14 @@ backbones save. Our packed NVFP4 convolution removes this conversion and makes F
 FP16, also with cold caches and at a lower clock. However, FP16 with the same surrounding code recovers half or more of
 that gain, and fine-tuned INT8 TensorRT kernels stay faster and, on car detection, at least as accurate. Third, per-frame control of NMS and of a
 point budget does not make up the difference. A hindsight oracle bounds NMS control at 1.33\% of a frame (95\% upper
-limit 1.67\%), its per-frame choices do not survive a repeat measurement, and tabular Q-learning controllers never beat
-the best fixed setting. Thus, on these pipelines, the code around the convolutions matters as much as their bit width,
+limit 1.67\%), its per-frame gains shrink to at most 0.04\% on a repeat measurement, and tabular Q-learning controllers
+never beat the best fixed setting. Learned predictors of latency and kernel speedup do not beat our analytical models or
+make a point budget learnable. Thus, on these pipelines, the code around the convolutions matters as much as their bit width,
 and it should be optimized first.
 \end{abstract}
 
 \keywords{LiDAR 3D object detection, quantization, bottleneck analysis, Amdahl's law, NVFP4, INT8, Blackwell GPU,
-tabular Q-learning}
+tabular Q-learning, learned performance prediction}
 
 \maketitle
 
@@ -82,7 +83,8 @@ fine-tuned INT8 is faster still. We reach these conclusions by answering three r
 \item[\textbf{RQ1}] Does backbone quantization accelerate the entire pipeline, and does its bottleneck migrate to
 another stage?
 \item[\textbf{RQ2}] What limits the end-to-end speedup of low-bit backbones, and can it be removed?
-\item[\textbf{RQ3}] With the backbone precision fixed, can control of the later stages recover additional time?
+\item[\textbf{RQ3}] With the backbone precision fixed, can learned prediction and control of the later stages recover
+additional time?
 \end{enumerate}
 
 We study four detector and dataset configurations at five backbone precisions on one RTX~5080, with stage-level
@@ -94,7 +96,8 @@ configuration, because none made a backbone more than 1.31 times faster.
 detector because packing its inputs costs more than narrow layers save. Our packed convolution removes this cost, but
 the code around the convolutions delivers half or more of the gain, and TensorRT INT8 stays faster.
 \item \textbf{Consequences for control (Section~\ref{sec:control}).} A hindsight oracle bounds per-frame NMS control at
-1.33\% of a frame, and rule-based and tabular Q-learning controllers never beat the best fixed setting.
+1.33\% of a frame, rule-based and tabular Q-learning controllers never beat the best fixed setting, and learned
+predictors do not change this.
 \end{enumerate}
 Every hypothesis was committed to the project repository before its measurement, and we report the predictions that
 failed. The lesson for practitioners is to build the same-code FP16 baseline first.
@@ -140,7 +143,8 @@ whereas our precision is fixed from outside and the controller reacts to it. Any
 VALO~\cite{valo}, Agile3D~\cite{agile3d} and DNN-SAM~\cite{dnnsam} meet deadlines by changing how much work the
 backbone does. Our controllers keep the backbone fixed and act on NMS
 and on the number of input points. Kernel-based reinforcement learning~\cite{kernelrl} and episodic control~\cite{mfec} estimate values from nearby stored experience, which we apply to stage-level control with
-Q-learning~\cite{qlearning}. Table~\ref{tab:t6} summarizes the comparison.
+Q-learning~\cite{qlearning}. Learned predictors estimate model latency~\cite{nnmeter} and kernel cost~\cite{tlp}, and
+we test such prediction against our analytical models. Table~\ref{tab:t6} summarizes the comparison.
 
 \begin{table}[t]
 \caption{Related work compared with this study. Y: yes. --: no or not reported. P: partial, a width or batch sweep
@@ -605,15 +609,13 @@ precision fixed, can control of the stages after it recover time? Part~I already
 PointPillars/KITTI, where the controllers are trained, NMS never exceeds 9.6\% of the frame.
 
 \textbf{Formulation.} After each frame, a controller sets the next frame's NMS placement (CPU or GPU) or score
-threshold (0.3, 0.5 or 0.7), one knob at a time. Its state holds the completed frame's stage timings, the bottleneck
-stage, the workload density, the precision and the current settings. Its reward is the negative frame latency, with
-penalties for losing 1 accuracy point or more and for missing the 100\,ms deadline, and a training-only accuracy lookup
-masks unsafe actions. We compare a rule that moves NMS when the head and NMS dominate, binned tabular Q-learning
+threshold (0.3, 0.5 or 0.7), one knob at a time. Its state holds the last frame's stage timings, bottleneck, density,
+precision and settings, and its reward is the negative frame latency with penalties for accuracy loss and deadline
+misses. We compare a rule that moves NMS when the head and NMS dominate, binned tabular Q-learning
 (TQL)~\cite{qlearning}, and kernel TQL, which estimates each value from the $k$ nearest stored same-action transitions
 with Gaussian weights~\cite{kernelrl,mfec}, with no neural network.
-Every frame was measured at every setting beforehand, on 250 training, 250 validation and 500 test frames per precision
-on PointPillars/KITTI. Each policy replays these traces over 5 seeds, so all policies see the same workload, and
-hyperparameters are chosen on the validation frames.
+Policies replay traces of every setting on 250 training, 250 validation and 500 test PointPillars/KITTI frames per
+precision, over 5 seeds.
 % Sources: experiments/phase_c/2026-11-15-calibration/summary.txt; 2026-11-17-controller-evaluation/.
 
 \begin{table}[t]
@@ -639,8 +641,7 @@ any controller of these settings at 1.33\% of a frame (95\% upper limit 1.67\%, 
 registered). Remeasuring 100 frames cut the FP16 headroom from 0.36 to 0.07\%, and per-frame choices made on one
 measurement gained at most 0.04\% on the other.
 
-Kernel TQL varied by only 0.075\,ms over 27 hyperparameter settings, but a 0.1\,ms gap is one Q-value unit against a
-standard deviation of 3.9 between equal actions.
+
 % Sources: experiments/phase_c/2026-11-17-fp4-controller-diagnosis/README.md; 2026-11-22-headroom-bound/{bound.txt,README.md}; 2026-12-07-precision-invariance-clean/{n2_results,r4_b0_clean}.json.
 
 \textbf{Cheaper decisions, accuracy rewards and point budgets do not change this.} Decisions from a frozen grid
@@ -651,15 +652,29 @@ which frames hold objects. Under GPU
 contention from a second process, frames ran 4 to 5 times slower, yet CPU NMS at threshold 0.5 stayed best and the
 oracle headroom stayed below 0.53\%. 
 
-\textbf{Precision does not change what to control, because there is little to control.} The best per-frame NMS
-setting at BF16 and FP4 matches FP16's about as often as two FP16 measurements agree (75 to 80 against 78\% of
-frames), and NMS controllers trained at FP16 lost no time at FP4. Thus the
-answer to RQ3 is no for the knobs we tested: they act on small stages, and the one knob with real headroom, the point
-budget, could not be learned from point-count state.
+\textbf{Precision does not change what to control.} The best per-frame NMS setting at BF16 and FP4 matches FP16's
+about as often as two FP16 measurements agree (75 to 80 against 79\% of frames).
+
+\textbf{Learned prediction does not change this.} We registered three tests of learned prediction with a
+Gaussian-weighted $k$-NN regressor, the family of kernel TQL, on five cheap features of the raw point cloud (points in
+range, above the ground and within 30\,m, occupied pillars, total points), which take 1.1\,ms per frame on one core:
+\begin{enumerate}
+\item \emph{Frame latency.} On held-out frames it cut the error of a constant per-setting predictor by 26 to 40\% at
+every PointPillars/KITTI precision, but a linear model on the same features did as well. On DSVT both lost to the
+constant, because the latency level shifted between trace sessions.
+\item \emph{Kernel speedup.} Trained on the 403 GEMM shapes that fit our width model, a kernel regressor passed one of
+the three registered criteria on each held-out set, against three for the analytical model, and misplaced the crossover
+width by up to 2.9 times, because it cannot extrapolate in $K$.
+\item \emph{Control.} Choosing each frame's point budget by predicted reward lost 0.9 to 1.3\,ms to the best fixed
+budget in all six cells with over 1\,ms of oracle headroom, and without the feature cost it recovered at most 8\%.
+\end{enumerate}
+Thus learned prediction helps only where an analytical model also works, and the answer to RQ3 is no for the knobs we
+tested: they act on small stages, or, for the point budget, on headroom that cheap features cannot predict.
+% Sources: experiments/phase_c/2026-12-07-learned/{features,l1_results,l2_results,l3_results}.json, l2_check_A.txt.
 % Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-07-point-budget-clean/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
 
 \section{Takeaways}\label{sec:takeaways}
-The three research questions give four lessons for deploying low-bit LiDAR detectors:
+The three research questions give three lessons for deploying low-bit LiDAR detectors:
 \begin{enumerate}
 \item \emph{Build a same-code FP16 baseline before crediting lower precision.} Here it delivered 53 to 88\% of packed
 FP4's gain over production FP16.
@@ -669,7 +684,6 @@ stayed faster.
 \item \emph{Bound a controller against a repeat measurement before building one.} The oracle left at most 1.33\% of a
 frame for NMS control.
 
-\item \emph{Measure co-tenancy before tuning precision.} A second GPU process slowed frames 4 to 5 times.
 \end{enumerate}
 
 \section{Limitations}\label{sec:limitations}
@@ -679,25 +693,22 @@ These lessons have the following limits:
 specifications~\cite{rtxblackwell}, the width model predicts crossovers of 279 to 564 channels from the RTX~5070 to the
 5090, which those GPUs could falsify.
 \item \emph{Kernel coverage.} The packed convolution covers only dense 3$\times$3 chains whose channels are multiples
-of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. Its main loop is 2.3 to 3.4 times slower than that of CUTLASS 4.9. We did not build a packed FP8 kernel, and we tuned the tiles of our INT8 twin but not those of our FP4 kernel.
-\item \emph{Model development.} The width crossover was found after the first sweep and needed one registered repair. Fine-tuning used 1000 training frames, and INT8 used four seeds only on PointPillars/KITTI.
-\item \emph{Control evaluation.} Only NMS placement and threshold and per-frame point budgets with point-count state were
-tested, not knobs that act on the backbone, such as frame skipping or branch routing~\cite{agile3d,valo}. The
-controllers replay measured traces rather than running live, which holds while frames of 6.5 to 32\,ms leave a
-100\,ms deadline idle.
+of 64, so SECOND's sparse 3D layers and DSVT's attention layers run fused FP4. We did not build a packed FP8 kernel, and we tuned the tiles of our INT8 twin but not those of our FP4 kernel.
+\item \emph{Model development.} The width crossover was found after the first sweep and needed one registered repair, and INT8 used four seeds only on PointPillars/KITTI.
+\item \emph{Control evaluation.} Knobs that act on the backbone, such as frame skipping or branch
+routing~\cite{agile3d,valo}, were not tested, and the controllers replay measured traces rather than running live.
 \item \emph{Measurement.} Medians of 100 repeats measure warm caches. Flushing caches before every call added at most 0.39\,ms per frame, and every ordering held. 
 \end{enumerate}
 
 \section{Reproducibility}\label{sec:repro}
-Every experiment ran in Docker images built from the repository's Dockerfile. Each hypothesis is a dated entry in the
-repository's decisions log, written before its measurement, with every failed prediction and deviation. An artifact
-index maps each figure, table and claim to its raw data and scoring script.
+Every experiment ran in Docker. A dated decisions log holds each hypothesis before its measurement, and an artifact
+index maps each claim to its data and scoring script.
 % Sources: ARTIFACT.md; STATUS.md (Decisions Log); Dockerfile; README.md.
 
 \section{Conclusion}\label{sec:conclusion}
 For RQ1, backbone quantization does not move the bottleneck on a Blackwell GPU, because no precision made a backbone fast enough to do so. For RQ2, data movement limits the FP4 speedup: a packed NVFP4 convolution made FP4 faster than production, but the
 code around the convolutions delivered half or more of that gain, and fine-tuned INT8 TensorRT stayed faster and, on
-cars, at least as accurate. For RQ3, per-frame control of NMS and of a point budget does not make up the difference. On these pipelines, the
+cars, at least as accurate. For RQ3, per-frame control of NMS and of a point budget does not make up the difference, even with learned prediction. On these pipelines, the
 code around the convolutions matters as much as their bit width, and it should be optimized first.
 
 \FloatBarrier
