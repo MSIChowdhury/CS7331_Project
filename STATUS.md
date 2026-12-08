@@ -1825,6 +1825,16 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-08 SHELVED (user: "No need shelve this idea for now but save it"): follow-up ideas after the final report
+Not started; nothing pre-registered. Re-check the literature and the AGENTS.md scope rule before reviving any of them.
+1. CUTLASS packed-output conv in the full detector (closes the paper's open estimate: packed FP4 ahead of best INT8 on SECOND/DSVT). Kernel exists (experiments/phase_b/2026-12-07-open/cutlass-port/, gate passed on synthetic operands). Needs one image with CUTLASS 4.9 + the pipeline, real fine-tuned weights/scales in CUTLASS layout, an e2e.py variant, full-val accuracy, 2 sessions x 4 configs. Estimate 2-3 days, ~10-12 GPU-hours. Recommended first.
+2. Low-precision (FP8/FP4) head + NMS. FP16 head alone cut the nuScenes frame 24% (A3), more than any backbone precision. LiDAR-PTQ covers INT8 only. Precision stays exogenous. Risks: TensorRT 10.9 FP8 conv on sm_120 unknown (may need own kernel), accuracy may need fine-tuning. Estimate 4-6 days.
+3. Keep FP4 across chain boundaries (upsampling, concat, head). Cap: chains are 2-13% of the frame.
+4. Channel reordering so similar-magnitude channels share a scale (packed layout cost 3.3-5.0 pts before fine-tuning); LLM precedent, not seen for LiDAR (unverified).
+5. FP4 sparse 3D conv (SECOND) and DSVT attention: new kernels, large.
+6. Test the break-even width prediction (279-564 channels, RTX 5070-5090) on other GPUs: blocked by the one-GPU rule.
+Rejected: per-frame adaptive FP8/FP4 choice (violates the exogenous-precision rule; HAQ/HAWQ-V3; best setting barely changes with precision, 75-80% vs 79%), backbone-work control (Agile3D, VALO), richer learned prediction.
+
 ### 2026-12-08 Report rewritten in plain language (user: adapt to Au, "Contingency Formation Planning", plain and sparse; "Make sure to keep it all within the page budget. Go")
 Structure and voice follow the Au paper: plain abstract, intro with italic challenges, contributions list and roadmap; narrative related work (comparison table removed); Definitions for stage cost/dominant stage, packing and the control problem; Algorithm 1 for the packed chain; Summary and Future Work replaces Takeaways, Limitations and Conclusion. Fewer numbers in prose (tables carry them); captions simplified; no result or failed prediction dropped. Body ends on page 9 (limit 10). Pre-rewrite copy is in git history (624dcea).
 
