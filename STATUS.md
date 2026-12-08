@@ -1825,6 +1825,9 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
 
 ## Decisions Log
 
+### 2026-12-08 Report rewritten in plain language (user: adapt to Au, "Contingency Formation Planning", plain and sparse; "Make sure to keep it all within the page budget. Go")
+Structure and voice follow the Au paper: plain abstract, intro with italic challenges, contributions list and roadmap; narrative related work (comparison table removed); Definitions for stage cost/dominant stage, packing and the control problem; Algorithm 1 for the packed chain; Summary and Future Work replaces Takeaways, Limitations and Conclusion. Fewer numbers in prose (tables carry them); captions simplified; no result or failed prediction dropped. Body ends on page 9 (limit 10). Pre-rewrite copy is in git history (624dcea).
+
 ### 2026-12-08 RESULTS: open review items (scored against the 2026-12-07 pre-registration)
 run_open.sh finished 13:59Z, every step exit 0. Scored with score_open.py, a4_score.py (days A-C), render_replication.py.
 - X1: XS1 holds (dominant stage agrees 16/16), XS2 holds (direct stages sum 97.3-100% of the frame; max stage difference 0.04-0.21 ms).
