@@ -28,20 +28,16 @@ Object Detection Pipelines on Blackwell GPUs}
 \affiliation{\department{Department of Computer Science}\institution{Texas State University}\country{USA}}
 
 \begin{abstract}
-Blackwell GPUs multiply 4-bit floating-point (NVFP4) matrices several times faster than FP16. This suggests that
-quantizing the backbone of a LiDAR 3D object detector should shorten the whole pipeline. We test this on an RTX~5080
-with four detector and dataset configurations, five backbone precisions and hypotheses registered before each
-measurement. First, no precision moved the bottleneck. Moving it would have needed a backbone 1.5 to 12 times faster,
-and no precision made a backbone more than 1.31 times faster. Second, FP4 with a separate packing pass made every
-detector 9 to 23\% slower, because converting each layer's input to FP4 costs more than the narrow layers of LiDAR
-backbones save. Our packed NVFP4 convolution removes this conversion and makes FP4 1.7 to 15.5\% faster than production
-FP16, also with cold caches and at a lower clock. However, FP16 with the same surrounding code recovers half or more of
-that gain, and fine-tuned INT8 TensorRT kernels stay faster and, on car detection, at least as accurate. Third, per-frame control of NMS and of a
-point budget does not make up the difference. A hindsight oracle bounds NMS control at 1.33\% of a frame (95\% upper
-limit 1.67\%), its per-frame gains shrink to at most 0.04\% on a repeat measurement, and tabular Q-learning controllers
-never beat the best fixed setting. A $k$-NN predictor of latency and kernel speedup did not beat our analytical models or
-make a point budget learnable. Thus, on these pipelines, the code around the convolutions matters as much as their bit width,
-and it should be optimized first.
+New GPUs can multiply 4-bit numbers several times faster than 16-bit numbers. This suggests that running the backbone
+of a LiDAR 3D object detector at low precision should make the whole detector faster. In this paper, we test this idea
+on an NVIDIA RTX~5080 with four detectors, five backbone precisions and predictions written down before each
+measurement. We find that the backbone never becomes fast enough to change which stage dominates the frame. With 4-bit
+numbers (FP4), every detector even becomes slower, because the data must be converted before each layer, and these
+layers are too narrow to repay the cost. We build a convolution that keeps the data in FP4 between layers, which makes
+FP4 up to 16\% faster than the original detectors. However, an FP16 version of the same code gains half or more of
+this, and 8-bit integer (INT8) kernels remain faster and as accurate. Finally, controllers that adjust the later stages
+on every frame, including tabular Q-learning and learned predictors, never beat the best fixed setting. On these
+detectors, the code around the convolutions matters as much as their bit width.
 \end{abstract}
 
 \keywords{LiDAR 3D object detection, quantization, bottleneck analysis, Amdahl's law, NVFP4, INT8, Blackwell GPU,
@@ -50,21 +46,19 @@ tabular Q-learning, learned performance prediction}
 \maketitle
 
 \section{Introduction}
-A LiDAR sensor that spins at 10\,Hz, such as the one used to record KITTI~\cite{kitti}, leaves about 100\,ms to process
-each frame. A 3D object detector spends that time in stages: it preprocesses the points, encodes them into features,
-runs a backbone network, and applies a detection head followed by non-maximum suppression (NMS). Quantizing the
-backbone, that is, running it with fewer bits per number, is the usual way to shorten this pipeline. NVIDIA's Blackwell
-GPUs add native 4-bit floating-point (NVFP4, written FP4 below) matrix multiplication with several times the throughput
-of FP16, and 4-bit LiDAR detectors keep most of their accuracy~\cite{point4bit}. However, whether fewer bits make the whole detector faster has not been measured
-stage by stage.
-
+A LiDAR sensor that spins at 10\,Hz leaves about 100\,ms to process each frame. A 3D object detector spends this time
+in stages. It first \emph{preprocesses} the points, then \emph{encodes} them into features, runs a \emph{backbone}
+network, and finally applies a detection \emph{head} followed by non-maximum suppression (NMS). A common way to speed
+up a detector is to run its backbone with fewer bits per number. NVIDIA's Blackwell GPUs can multiply 4-bit
+floating-point numbers (NVFP4, or FP4 below) several times faster than 16-bit ones (FP16), and 4-bit LiDAR detectors
+keep most of their accuracy~\cite{point4bit}. However, to our knowledge, no study has measured, stage by stage, whether fewer bits make the
+whole detector faster.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{../results/figures/teaser_frame_latency.pdf}
-\caption{Frame latency of four backbone implementations relative to production FP16 (mean of 3 days $\times$ 3
-clock-locked sessions $\times$ 100 sweep frames, no remote desktop). Fused FP4 is 4 to 12\% slower. Our packed NVFP4 convolution makes
-FP4 2 to 16\% faster than production, but FP16 with the same surrounding code recovers half or more of that gain, and
-fine-tuned INT8 TensorRT is the fastest on every configuration, while staying within 0.34 accuracy points of production FP16 against 0.34 to 5.79 points lost by packed FP4}
+\caption{Frame latency of four backbone versions, relative to the original FP16 detector (labels in ms). FP4 with
+a separate conversion pass is slower. Our packed FP4 convolution is faster, but FP16 with the same code is nearly as
+fast, and INT8 TensorRT is the fastest on every detector}
 \label{fig:teaser}
 \Description{Grouped horizontal bars for four configurations, four bars each, relative to production FP16 with labels
 in ms. PointPillars/KITTI: fused FP4 8.22, FP16 same code 7.08, packed FP4 7.04, INT8 TensorRT 6.83 (production 7.38).
@@ -73,34 +67,32 @@ SECOND: 10.35, 9.20, 8.99, 8.78 (9.46). PointPillars/nuScenes: 31.59, 29.98, 29.
 \end{figure}
 % Source: experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_results.json (X3h), scripts/render_teaser.py.
 
-We find that fewer bits alone do little, for two reasons. First, no precision makes the backbone fast enough to change which stage
-dominates the frame. Second, FP4 needs each layer's input converted, or \emph{packed}, before it can be multiplied, and
-with a separate packing pass this pays off only above an output width that the layers of these detectors do not reach
-(Figure~\ref{fig:f7}). Figure~\ref{fig:teaser} summarizes what happens once packing is removed. Our packed convolution
-makes FP4 faster than production FP16, but FP16 with the same surrounding code recovers half or more of that gain, and
-fine-tuned INT8 is faster still. We reach these conclusions by answering three research questions:
+This question raises two challenges. The first is \emph{Amdahl's law}: the backbone is only part of the frame, so a
+faster backbone helps only if the other stages stay small. The second is \emph{packing}: before an FP4 layer can
+multiply, its input must be converted to FP4, and this costs time. This paper attempts to answer three research
+questions:
 \begin{enumerate}
-\item[\textbf{RQ1}] Does backbone quantization accelerate the entire pipeline, and does its bottleneck migrate to
-another stage?
-\item[\textbf{RQ2}] What limits the end-to-end speedup of low-bit backbones, and can it be removed?
-\item[\textbf{RQ3}] With the backbone precision fixed, can learned prediction and control of the later stages recover
-additional time?
+\item[\textbf{RQ1}] Does a low-precision backbone speed up the whole detector, and does the bottleneck move to another
+stage?
+\item[\textbf{RQ2}] What limits the speedup, and can it be removed?
+\item[\textbf{RQ3}] With the precision fixed, can learned prediction and control of the later stages save more time?
 \end{enumerate}
 
-We study four detector and dataset configurations at five backbone precisions on one RTX~5080, with stage-level
-ablation and hardware counters. Each research question gives one contribution:
-\begin{enumerate}
-\item \textbf{Stage-level characterization (Section~\ref{sec:char}).} No precision changes the dominant stage on any
-configuration, because none made a backbone more than 1.31 times faster.
-\item \textbf{A data-movement explanation and a packed NVFP4 convolution (Section~\ref{sec:why}).} FP4 slows every
-detector because packing its inputs costs more than narrow layers save. Our packed convolution removes this cost, but
-the code around the convolutions delivers half or more of the gain, and TensorRT INT8 stays faster.
-\item \textbf{Consequences for control (Section~\ref{sec:control}).} A hindsight oracle bounds per-frame NMS control at
-1.33\% of a frame, rule-based and tabular Q-learning controllers never beat the best fixed setting, and our learned
-predictors did not change this.
-\end{enumerate}
-Every hypothesis was committed to the project repository before its measurement, and we report the predictions that
-failed. The lesson for practitioners is to build the same-code FP16 baseline first.
+In summary, the contributions of this paper are:
+\begin{itemize}
+\item We measure four detectors at five precisions stage by stage, and show that no precision moves the bottleneck
+(Section~\ref{sec:char}).
+\item We show that packing, not arithmetic, limits FP4, and we build a convolution that keeps data packed between
+layers. FP4 then beats the original detectors, but FP16 in the same code shares most of the gain, and INT8 stays
+faster (Section~\ref{sec:why}, Figure~\ref{fig:teaser}).
+\item We formulate per-frame control of the later stages and show that neither tabular Q-learning nor learned
+predictors beat the best fixed setting (Section~\ref{sec:control}).
+\end{itemize}
+We wrote down every prediction before its measurement, and we report the ones that failed.
+
+This paper is organized as follows. Section~\ref{sec:background} gives the background and Section~\ref{sec:related}
+the related work. Section~\ref{sec:method} describes our setup. Sections~\ref{sec:char}, \ref{sec:why} and
+\ref{sec:control} answer RQ1, RQ2 and RQ3, and Section~\ref{sec:conclusion} concludes.
 
 \section{Background}\label{sec:background}
 \textbf{LiDAR detection pipelines.} Preprocessing groups the points into pillars or voxels, the encoder turns each
