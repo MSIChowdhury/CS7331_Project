@@ -3,7 +3,7 @@
 Panel (a) performance, panel (b) accuracy; two files: final_results_table.tex (a), final_results_accuracy.tex (b).
 Reads committed records only:
   latency   experiments/phase_b/2026-11-25-best-baselines/score_x.json (X3: six variants interleaved per frame,
-            2 days x 3 clock-locked sessions x 100 sweep frames, three-level day/session/frame bootstrap 95% CI;
+            3 days x 3 clock-locked sessions x 100 sweep frames, three-level day/session/frame bootstrap 95% CI;
             change as % of the reference variant's frame)
   accuracy  best FP16, INT8 PTQ, INT8 fine-tuned, packed FP4 mean +- sd over 4 seeds: score_x.json (X1, X2, X4)
   energy    experiments/phase_b/2026-11-22-implicit-conv/energy-qat/summary.json (50 sweep frames, fine-tuned weights)
@@ -172,7 +172,7 @@ def main():
                     f"{acc['int8_best'] - acc['production_fp16']:+.2f} & {ref - acc['production_fp16']:+.2f} \\\\")
     a = "\n".join([
         r"\begin{tabular}{llrrrrrrrrrr}", r"\toprule",
-        r" & & \multicolumn{6}{c}{Frame latency (ms), 2 days $\times$ 3 sessions $\times$ 100 sweep frames} & "
+        r" & & \multicolumn{6}{c}{Frame latency (ms), 3 days $\times$ 3 sessions $\times$ 100 sweep frames} & "
         r"\multicolumn{3}{c}{Packed FP4 change (\%) [95\% CI]} & Energy \\",
         r"\cmidrule(lr){3-8}\cmidrule(lr){9-11}\cmidrule(lr){12-12}",
         r"Configuration & Production & Prod. & Best & Best & Fused & FP4 + TRT & Packed & vs prod. & vs best & vs best & Packed / \\",

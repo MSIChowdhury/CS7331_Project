@@ -61,7 +61,7 @@ stage by stage.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{../results/figures/teaser_frame_latency.pdf}
-\caption{Frame latency of four backbone implementations relative to production FP16 (mean of 2 days $\times$ 3
+\caption{Frame latency of four backbone implementations relative to production FP16 (mean of 3 days $\times$ 3
 clock-locked sessions $\times$ 100 sweep frames, no remote desktop). Fused FP4 is 4 to 12\% slower. Our packed NVFP4 convolution makes
 FP4 2 to 16\% faster than production, but FP16 with the same surrounding code recovers half or more of that gain, and
 fine-tuned INT8 TensorRT is the fastest on every configuration, while staying within 0.34 accuracy points of production FP16 against 0.34 to 5.79 points lost by packed FP4}
@@ -280,7 +280,8 @@ keeps head and NMS dominant.
 The same held after every optimization in Section~\ref{sec:why}. With packed FP4, the backbone of SECOND and DSVT still
 takes longer than all other stages together. The only change of dominant stage came from fusion, not precision: it
 moved PointPillars/KITTI's bottleneck from the backbone to preprocessing (38 to 40\% of the frame), for FP16 and FP4
-alike.
+alike. On PointPillars/nuScenes, preprocessing and the head with NMS are nearly tied (13.8 against 13.0 to
+13.3\,ms in the final implementations), so the lead passes between them with implementation, never with precision.
 
 \textbf{An FP16 encoder and head do not move it either.} From a 10-frame calibration of each stage's FP16 saving,
 we registered the frame and its dominant stage for every implementation, then measured 30 other frames. The
@@ -434,7 +435,7 @@ moved 2.9\,GB.
 
 \subsection{Detector Latency and Energy}\label{sec:eval}
 \begin{table*}[t]
-\caption{Latency, energy and accuracy of every implementation. (a) Frame latency: mean over 2 days $\times$ 3
+\caption{Latency, energy and accuracy of every implementation. (a) Frame latency: mean over 3 days $\times$ 3
 clock-locked sessions of the mean per-frame median over the first 100 sweep frames, with all six implementations
 interleaved per frame in shuffled order. Changes of packed FP4 are given as \% of the named implementation's frame,
 with 95\% intervals from a three-level bootstrap over days, sessions and frames. Energy: packed FP4 over production

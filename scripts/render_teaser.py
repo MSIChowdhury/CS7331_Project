@@ -1,6 +1,6 @@
 """Render F11 (results/figures/teaser_frame_latency.{pdf,png}), the report's opening figure (approved 2026-12-03):
 frame latency of four implementations relative to production FP16, per configuration. Same records as T7a:
-experiments/phase_b/2026-11-25-best-baselines/score_x.json ("X3": 2 days x 3 clock-locked sessions x 100 sweep frames,
+experiments/phase_b/2026-11-25-best-baselines/score_x.json ("X3": 3 days x 3 clock-locked sessions x 100 sweep frames,
 six variants interleaved per frame). bmq:latest, CPU.
   python -m scripts.render_teaser"""
 import json
