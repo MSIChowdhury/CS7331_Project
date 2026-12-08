@@ -53,10 +53,11 @@ def quant_ref(d, inv_g):
 
 def self_test():
     """Nibble order of the FP4 storage: element 0 in the low nibble."""
-    src = torch.tensor([[[[[0.5, 6.0]]]]], device="cuda").float()
+    ref = [0.5, 6.0, -1.0, 3.0] * 8  # 32 values: the convert copies whole vectors
+    src = torch.tensor(ref, device="cuda").float().reshape(1, 1, 1, 1, 32)
     t, st = H.create_cute_tensor(src, cutlass.Float4E2M1FN, leading_dim=4)
-    vals, _ = decode_fp4(st, (2,))
-    assert vals.tolist() == [0.5, 6.0], vals.tolist()
+    vals, _ = decode_fp4(st, (32,))
+    assert vals.tolist() == ref, vals.tolist()
 
 
 COMPILED = {}
@@ -147,13 +148,16 @@ def main():
             # gate run: every layer with D stored, global scales from this run's D (calibration, outside timing)
             alphas, inv_gs, gate = [1.0] * len(L), [1.0] * len(L), []
             for i, e in enumerate(L):
+                l, (P_, Q_) = e["l"], e["PQ"]
+                xin, wf = dequant_input(e), dequant_filter(e)
+                ref = F.conv2d(xin.permute(0, 3, 1, 2), wf.permute(0, 3, 1, 2), stride=l["stride"], padding=l["pad"])
+                # synthetic operands overflow FP16; alpha (a runtime scalar, which would also carry the previous layer's
+                # global scale) normalizes the accumulator so max |D| is about 8
+                alphas[i] = 8.0 / max(float(ref.abs().max()), 1e-12)
                 run_layer(e, True, alphas[i], 1.0, stream); torch.cuda.synchronize()
                 dmax = float(e["d_st"].float().abs().max())
                 inv_gs[i] = 6 * 448 / max(dmax, 1e-12)  # scale so the largest block uses the top of E4M3
                 run_layer(e, True, alphas[i], inv_gs[i], stream); torch.cuda.synchronize()
-                l, (P_, Q_) = e["l"], e["PQ"]
-                xin, wf = dequant_input(e), dequant_filter(e)
-                ref = F.conv2d(xin.permute(0, 3, 1, 2), wf.permute(0, 3, 1, 2), stride=l["stride"], padding=l["pad"])
                 ref = torch.relu(alphas[i] * ref + e["bias_st"][None, :, None, None]).permute(0, 2, 3, 1).reshape(-1, l["k"])
                 d = e["d_st"].float().reshape(-1, l["k"])
                 scale = max(float(ref.abs().max()), 1e-12)
@@ -165,10 +169,10 @@ def main():
                     rcodes, rsf = quant_ref(e["d_st"].reshape(-1, l["k"]), inv_gs[i])
                     sf_eq = float((sfo_st.view(torch.uint8).reshape(-1) == rsf.view(torch.uint8).reshape(-1)).float().mean())
                     q_eq = float((codes.reshape(-1) == rcodes.reshape(-1)).float().mean())
-                    row.update(fp4_codes_equal=q_eq, scales_equal=sf_eq)
-                    alphas[i + 1] = 1.0 / inv_gs[i]
+                    row.update(fp4_codes_equal=q_eq, scales_equal=sf_eq, nonzero_codes=float(((codes & 7) > 0).float().mean()),
+                               d_nonzero=float((d != 0).float().mean()))
                 gate.append(row)
-            ok = all(r["d_matches_reference"] and r.get("fp4_codes_equal", 1) >= 0.999 and r.get("scales_equal", 1) >= 0.999
+            ok = all(r.get("nonzero_codes", 1) > 0.1 for r in gate) and all(r["d_matches_reference"] and r.get("fp4_codes_equal", 1) >= 0.999 and r.get("scales_equal", 1) >= 0.999
                      for r in gate)
             # timing run: FP4 handoff only, D not stored except the last layer
             def chain():

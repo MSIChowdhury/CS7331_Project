@@ -1,0 +1,92 @@
+{
+  "pointpillars_kitti": {
+    "frames": 100,
+    "seed": 7202,
+    "qat": true,
+    "fp16_encoder_head": false,
+    "frame_offset": 0,
+    "mean_detections": {
+      "production_fp16": 16.91,
+      "fp4_implicit": 15.58,
+      "int8_best": 16.38,
+      "fp16_best": 16.76,
+      "fp4_mixed:backbone_2d.blocks.0": 15.85,
+      "fp4_mixed:backbone_2d.blocks.1": 20.37,
+      "fp4_mixed:backbone_2d.blocks.2": 15.45,
+      "fp4_mixed:backbone_2d.deblocks": 15.49
+    },
+    "frame_ms": {
+      "production_fp16": 7.4002501694485545,
+      "fp4_implicit": 7.024436724605039,
+      "int8_best": 6.824943626997992,
+      "fp16_best": 7.072187864687294,
+      "fp4_mixed:backbone_2d.blocks.0": 7.043458597036079,
+      "fp4_mixed:backbone_2d.blocks.1": 7.055951049551368,
+      "fp4_mixed:backbone_2d.blocks.2": 7.004271753830835,
+      "fp4_mixed:backbone_2d.deblocks": 7.109558385564014
+    },
+    "backbone_ms": {
+      "production_fp16": 1.6037665400654078,
+      "fp4_implicit": 1.263740062713623,
+      "int8_best": 1.0598168103024364,
+      "fp16_best": 1.3100540544837713,
+      "fp4_mixed:backbone_2d.blocks.0": 1.2838912708684802,
+      "fp4_mixed:backbone_2d.blocks.1": 1.2764518451876938,
+      "fp4_mixed:backbone_2d.blocks.2": 1.2436418933793902,
+      "fp4_mixed:backbone_2d.deblocks": 1.3567401061300188
+    },
+    "implicit_minus_production_ms": -0.37581344484351575,
+    "ci95": [
+      -0.38946067629149184,
+      -0.36290244248812087
+    ],
+    "condition_ms": {
+      "production_fp16": {
+        "full": 7.4002501694485545,
+        "ablation": 5.796483629383147
+      },
+      "fp4_implicit": {
+        "full": 7.024436724605039,
+        "ablation": 5.760696661891416
+      },
+      "int8_best": {
+        "full": 6.824943626997992,
+        "ablation": 5.765126816695556
+      },
+      "fp16_best": {
+        "full": 7.072187864687294,
+        "ablation": 5.762133810203522
+      },
+      "fp4_mixed:backbone_2d.blocks.0": {
+        "full": 7.043458597036079,
+        "ablation": 5.759567326167598
+      },
+      "fp4_mixed:backbone_2d.blocks.1": {
+        "full": 7.055951049551368,
+        "ablation": 5.779499204363674
+      },
+      "fp4_mixed:backbone_2d.blocks.2": {
+        "full": 7.004271753830835,
+        "ablation": 5.760629860451445
+      },
+      "fp4_mixed:backbone_2d.deblocks": {
+        "full": 7.109558385564014,
+        "ablation": 5.7528182794339955
+      }
+    },
+    "trt_chain_rel_l2_error": null,
+    "trt_rel_l2_error": {
+      "int8_best": [
+        0.09367992728948593,
+        0.24230070412158966,
+        0.09615787863731384
+      ],
+      "fp16_best": [
+        0.0043785362504422665,
+        0.0020213352981954813,
+        0.002049613744020462
+      ]
+    },
+    "A2_below_zero": true
+  }
+}

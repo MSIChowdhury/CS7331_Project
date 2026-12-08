@@ -1,0 +1,38 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/usr/local/lib/python3.10/dist-packages/pcdet/utils/loss_utils.py:152: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float16)
+/usr/local/lib/python3.10/dist-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py:838: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.10/dist-packages/torch/utils/checkpoint.py:86: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+dsvt_kitti frame 10
+dsvt_kitti frame 20
+dsvt_kitti frame 30
+dsvt_kitti frame 40
+dsvt_kitti frame 50
+dsvt_kitti frame 60
+dsvt_kitti frame 70
+dsvt_kitti frame 80
+dsvt_kitti frame 90
+dsvt_kitti frame 100
+dsvt_kitti {"frames": 100, "seed": 7202, "qat": true, "fp16_encoder_head": false, "frame_offset": 0, "mean_detections": {"production_fp16": 14.65, "fp4_implicit": 13.6, "int8_best": 14.57, "fp16_best": 14.71, "fp4_mixed:backbone_2d.blocks.0": 13.39, "fp4_mixed:backbone_2d.blocks.1": 14.33, "fp4_mixed:backbone_2d.deblocks": 13.84}, "frame_ms": {"production_fp16": 24.237356261583045, "fp4_implicit": 20.45573972282, "int8_best": 19.427008447237313, "fp16_best": 21.014251664746553, "fp4_mixed:backbone_2d.blocks.0": 20.6699046632275, "fp4_mixed:backbone_2d.blocks.1": 20.62638140283525, "fp4_mixed:backbone_2d.deblocks": 21.06209971359931}, "backbone_ms": {"production_fp16": 16.5053672879003, "fp4_implicit": 13.310587713494897, "int8_best": 12.262010225094855, "fp16_best": 13.842520889593288, "fp4_mixed:backbone_2d.blocks.0": 13.52283617015928, "fp4_mixed:backbone_2d.blocks.1": 13.477813015924767, "fp4_mixed:backbone_2d.deblocks": 13.9118912210688}, "implicit_minus_production_ms": -3.7816165387630463, "ci95": [-3.816032197646564, -3.748554097226588], "condition_ms": {"production_fp16": {"full": 24.237356261583045, "ablation": 7.731988973682746}, "fp4_implicit": {"full": 20.45573972282, "ablation": 7.145152009325102}, "int8_best": {"full": 19.427008447237313, "ablation": 7.164998222142458}, "fp16_best": {"full": 21.014251664746553, "ablation": 7.171730775153264}, "fp4_mixed:backbone_2d.blocks.0": {"full": 20.6699046632275, "ablation": 7.147068493068218}, "fp4_mixed:backbone_2d.blocks.1": {"full": 20.62638140283525, "ablation": 7.148568386910483}, "fp4_mixed:backbone_2d.deblocks": {"full": 21.06209971359931, "ablation": 7.15020849253051}}, "trt_chain_rel_l2_error": null, "trt_rel_l2_error": {"int8_best": [0.11608916521072388, 0.15783077478408813], "fp16_best": [0.006175941321998835, 0.0025963846128433943]}, "A2_below_zero": true}

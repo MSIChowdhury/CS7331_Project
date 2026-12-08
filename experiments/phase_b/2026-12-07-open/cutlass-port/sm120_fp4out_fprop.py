@@ -1467,9 +1467,9 @@ class Sm120BlockScaledDenseImplicitGemmFpropKernel:
         epi_tile_m, epi_tile_n = self.epi_tile
         vec = self.sf_vec_size
         n_groups = epi_tile_n // vec
-        gQ_sub = cute.zipped_divide(gQ_tile, self.epi_tile)[(None, epi_coord)]
-        gS_sub = cute.zipped_divide(gSF_tile, self.epi_tile)[(None, epi_coord)]
-        cQ_sub = cute.zipped_divide(cQ_tile, self.epi_tile)[(None, epi_coord)]
+        gQ_sub = cute.local_tile(gQ_tile, self.epi_tile, epi_coord)
+        gS_sub = cute.local_tile(gSF_tile, self.epi_tile, epi_coord)
+        cQ_sub = cute.local_tile(cQ_tile, self.epi_tile, epi_coord)
         rcp6 = cutlass.Float32(1.0 / 6.0)
         fp32_max = cutlass.Float32(3.40282346638528859812e38)
         for it in cutlass.range_constexpr((epi_tile_m * n_groups + 127) // 128):
@@ -1491,7 +1491,9 @@ class Sm120BlockScaledDenseImplicitGemmFpropKernel:
                     rq = cute.make_rmem_tensor((vec,), gQ_sub.element_type)
                     rq.store((v * scale).to(gQ_sub.element_type))
                     dst = cute.local_tile(gQ_sub[(r, None)], (vec,), (gi,))
-                    cute.autovec_copy(rq, dst)
+                    # 16 E2M1 values = one 8-byte word; rows are 8-byte aligned since K % 16 == 0
+                    dst64 = cute.make_tensor(cute.make_ptr(cutlass.Uint64, dst.iterator.toint(), cute.AddressSpace.gmem, assumed_align=8), cute.make_layout(1))
+                    dst64[0] = cute.recast_tensor(rq, cutlass.Uint64)[0]
                     gS_sub[(r, gi * vec)] = rsf[0]
 
     def epilog_gmem_copy_and_partition(

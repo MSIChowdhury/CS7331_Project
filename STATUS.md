@@ -3,7 +3,7 @@
 Update this file after every session. `AGENTS.md` stays static.
 
 **Current phase:** Five-native-tier backend engineering; 20 active cells; W1–W5 done, **20/20 registered** (execution); DSVT on the fixed-order encoder; W6 done: 20/20 contracts evidence-complete (0 study-ready); W7 A5 package done; **A5 passed 2026-11-01** (all four decisions as recommended); Phase B started 2026-11-01: **PointPillars KITTI sweep complete (56/56 shards), E1–E3 reviewed and accepted**; **SECOND KITTI complete and accepted**; **PP nuScenes complete and accepted**; **DSVT KITTI complete and accepted**; all four sweeps done; **E4 accepted**; Phase B figures rendered; T5 complete 2026-11-08 (66/66 runs); **Phase B reviewed and closed 2026-11-15** (F1/F2/T2/T5 accepted with four changes); **Phase C started 2026-11-15: knobs + rule-based built; calibration done (FP4 ceiling 0.39%); paused for Sameer**; **headline: FP4 width break-even confirmed, F7 rendered 2026-11-16**; **Phase C closed 2026-11-17 (PP KITTI controller results accepted; replay and transfer dropped)**
-**Last updated:** 2026-11-26 (X campaign complete; report rewritten, not submitted)
+**Last updated:** 2026-12-08 (open review items scored); earlier: 2026-11-26 (X campaign complete; report rewritten, not submitted)
 **Phase transition (2026-09-29):** Sameer confirmed proposal submission and
 requested slow, phase-by-phase progress. The Phase A gate is satisfied.
 Submission date/artifact receipt was not independently checked; this records
@@ -1824,6 +1824,14 @@ by ≥50% relative to no-autotuner, at FP4. **Met?** —
       triggers in any config (max 9.6%), so recalibrating it changes nothing on these data
 
 ## Decisions Log
+
+### 2026-12-08 RESULTS: open review items (scored against the 2026-12-07 pre-registration)
+run_open.sh finished 13:59Z, every step exit 0. Scored with score_open.py, a4_score.py (days A-C), render_replication.py.
+- X1: XS1 holds (dominant stage agrees 16/16), XS2 holds (direct stages sum 97.3-100% of the frame; max stage difference 0.04-0.21 ms).
+- X2: XR holds. Every X3h claim keeps its verdict pooled over three days; day C signs match A and B. Smallest effect PP KITTI packed - best FP16, sessions -0.07 to -0.02 ms.
+- X3: XF holds. P3 fails (4/15 mixes slower than best FP16: PP KITTI up, nuScenes b1/b2, DSVT up); P4 holds 3/4 (not PP KITTI). F13 redrawn from frontier_results.json.
+- X4: port debugged (subtile views via local_tile; FP4 store as one aligned 64-bit word; per-layer alpha normalizes the synthetic accumulator so FP16 D does not overflow). Gate passed on all 56 layers. Chains 0.451/0.355/0.532/1.098 ms vs TRT INT8 0.371/0.452/0.425/1.549 (A2 totals). XC1 FAILS (2/4: SECOND, DSVT). Added epilogue 0.185/0.098/0.239/0.295 ms vs budget 0.105/0.195/0.131/0.747: the bound predicted all 4 outcomes. Frame estimate (packed chains swapped for X4, not timed): within 0.03 ms of best INT8 on both PointPillars, 0.29/0.60 ms ahead on SECOND/DSVT.
+- Report updated (setup, Table rep, Sec. 5 CUTLASS paragraph, F13 caption and numbers, takeaways); body still ends on page 10.
 
 ### 2026-12-07 Open review items PRE-REGISTERED (user: "Do the ones that are allowed and update the report")
 Allowed and run (the second GPU is excluded by the one-GPU rule). One driver, experiments/phase_b/2026-12-07-open/run_open.sh, clock locked at 2715 MHz, GPU process list logged, no rustdesk gate (user request).

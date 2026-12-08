@@ -6,6 +6,9 @@
      frame-bootstrap 95% interval per point; B2 P3 (every timed mix faster than best FP16) and P4 (best INT8 at least as
      accurate as and faster than every FP4 point, on >= 3 of 4) rescored; writes frontier_results.json in the
      b2_results.json format (configs -> {fp16_best, int8_best, fp4_implicit, groups}) for scripts/render_pareto.py.
+  X4 (cutlass-port/x4_results.json): CUTLASS chain with the ported NVFP4-output epilogue vs A2's TensorRT INT8 chain
+     total; XC1: faster on >= 3 of 4. Added epilogue cost = X4 total - A2 CUTLASS conv chain (FP16 out, no packing),
+     checked against the r1_bound.json budget; frame_estimate swaps our packed chains for X4 in the packed-FP4 frame.
   python experiments/phase_b/2026-12-07-open/score_open.py"""
 import csv
 import json
@@ -16,6 +19,26 @@ HERE = Path(__file__).parent
 B2 = json.loads((HERE.parent / "2026-12-03-iiswc/b2-mixed/b2_results.json").read_text())["configs"]
 CONFIGS = ("pointpillars_kitti", "second_kitti", "pointpillars_nuscenes", "dsvt_kitti")
 STAGES = ("preprocess", "encode", "backbone", "head_nms")
+
+
+def x4():
+    x = json.loads((HERE / "cutlass-port/x4_results.json").read_text())
+    a4 = json.loads((HERE.parent / "2026-12-03-iiswc/a4-headless/a4_results.json").read_text())
+    bound = json.loads((HERE.parent / "2026-12-03-iiswc/r1_bound.json").read_text())
+    out, wins = {}, 0
+    for c in CONFIGS:
+        t, f = a4["A2"]["totals_ms"][c], a4["X3h"][c]["frame"]["ms"]
+        tot = x[c]["total_ms"]
+        added = tot - t["cutlass_conv"]
+        r = {"x4_ms": tot, "trt_int8_ms": t["trt_int8"], "ours_packed_fp4_ms": t["ours"], "gate_passed": x[c]["gate_passed"],
+             "beats_trt_int8": tot < t["trt_int8"], "added_epilogue_ms": added, "budget_ms": bound[c]["epilogue_vs_trt"],
+             "bound_predicts_win": added < bound[c]["epilogue_vs_trt"],
+             "frame_estimate_ms": f["fp4_implicit"] - t["ours"] + tot, "int8_best_frame_ms": f["int8_best"]}
+        r["bound_correct"] = r["bound_predicts_win"] == r["beats_trt_int8"]
+        wins += r["beats_trt_int8"] and r["gate_passed"]
+        out[c] = r
+    out.update(XC1_holds=wins >= 3, XC1_configs=wins)
+    return out
 
 
 def x1():
@@ -83,7 +106,7 @@ def x3():
 
 if __name__ == "__main__":
     res = {}
-    for name, fn in (("X1", x1), ("X3", x3)):
+    for name, fn in (("X1", x1), ("X3", x3), ("X4", x4)):
         try:
             res[name] = fn()
         except FileNotFoundError as e:

@@ -1,0 +1,83 @@
+{
+  "dsvt_kitti": {
+    "frames": 100,
+    "seed": 7202,
+    "qat": true,
+    "fp16_encoder_head": false,
+    "frame_offset": 0,
+    "mean_detections": {
+      "production_fp16": 14.65,
+      "fp4_implicit": 13.6,
+      "int8_best": 14.57,
+      "fp16_best": 14.71,
+      "fp4_mixed:backbone_2d.blocks.0": 13.39,
+      "fp4_mixed:backbone_2d.blocks.1": 14.33,
+      "fp4_mixed:backbone_2d.deblocks": 13.84
+    },
+    "frame_ms": {
+      "production_fp16": 24.237356261583045,
+      "fp4_implicit": 20.45573972282,
+      "int8_best": 19.427008447237313,
+      "fp16_best": 21.014251664746553,
+      "fp4_mixed:backbone_2d.blocks.0": 20.6699046632275,
+      "fp4_mixed:backbone_2d.blocks.1": 20.62638140283525,
+      "fp4_mixed:backbone_2d.deblocks": 21.06209971359931
+    },
+    "backbone_ms": {
+      "production_fp16": 16.5053672879003,
+      "fp4_implicit": 13.310587713494897,
+      "int8_best": 12.262010225094855,
+      "fp16_best": 13.842520889593288,
+      "fp4_mixed:backbone_2d.blocks.0": 13.52283617015928,
+      "fp4_mixed:backbone_2d.blocks.1": 13.477813015924767,
+      "fp4_mixed:backbone_2d.deblocks": 13.9118912210688
+    },
+    "implicit_minus_production_ms": -3.7816165387630463,
+    "ci95": [
+      -3.816032197646564,
+      -3.748554097226588
+    ],
+    "condition_ms": {
+      "production_fp16": {
+        "full": 24.237356261583045,
+        "ablation": 7.731988973682746
+      },
+      "fp4_implicit": {
+        "full": 20.45573972282,
+        "ablation": 7.145152009325102
+      },
+      "int8_best": {
+        "full": 19.427008447237313,
+        "ablation": 7.164998222142458
+      },
+      "fp16_best": {
+        "full": 21.014251664746553,
+        "ablation": 7.171730775153264
+      },
+      "fp4_mixed:backbone_2d.blocks.0": {
+        "full": 20.6699046632275,
+        "ablation": 7.147068493068218
+      },
+      "fp4_mixed:backbone_2d.blocks.1": {
+        "full": 20.62638140283525,
+        "ablation": 7.148568386910483
+      },
+      "fp4_mixed:backbone_2d.deblocks": {
+        "full": 21.06209971359931,
+        "ablation": 7.15020849253051
+      }
+    },
+    "trt_chain_rel_l2_error": null,
+    "trt_rel_l2_error": {
+      "int8_best": [
+        0.11608916521072388,
+        0.15783077478408813
+      ],
+      "fp16_best": [
+        0.006175941321998835,
+        0.0025963846128433943
+      ]
+    },
+    "A2_below_zero": true
+  }
+}
