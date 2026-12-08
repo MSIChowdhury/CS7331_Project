@@ -95,56 +95,57 @@ the related work. Section~\ref{sec:method} describes our setup. Sections~\ref{se
 \ref{sec:control} answer RQ1, RQ2 and RQ3, and Section~\ref{sec:conclusion} concludes.
 
 \section{Background}\label{sec:background}
-\textbf{LiDAR detection pipelines.} Preprocessing groups the points into pillars or voxels, the encoder turns each
-group into a feature vector on a grid, the backbone extracts features from that grid, and the head predicts boxes that
-NMS filters. PointPillars~\cite{pointpillars} runs a dense 2D convolutional neural network (CNN) backbone,
-SECOND~\cite{second} a sparse 3D CNN followed by a 2D CNN, and DSVT~\cite{dsvt} a sparse voxel transformer followed by
-a 2D CNN.
+\textbf{LiDAR detectors.} A detector processes each frame in four stages. Preprocessing groups the points into pillars
+or voxels. The encoder turns each group into a feature vector on a grid. The backbone extracts features from this grid,
+and the head predicts boxes that NMS then filters. We study three backbones. PointPillars~\cite{pointpillars} uses a
+dense 2D convolutional neural network (CNN), SECOND~\cite{second} a sparse 3D CNN, and DSVT~\cite{dsvt} a sparse
+transformer. Both SECOND and DSVT end with a 2D CNN.
 
-\textbf{NVFP4 and packing.} NVFP4 stores each value in 4 bits (E2M1). Every 16 consecutive values share an 8-bit scale
-(E4M3), and each tensor has one FP32 scale. A backbone layer is computed as a matrix multiplication (GEMM) of an
-$M\times K$ activation matrix with a $K\times N$ weight matrix, where $M$ is the number of output positions, $N$ the
-number of output channels, which we call the \emph{output width}, and $K$ the reduction depth. Before an FP4 GEMM, the
-activations must be converted to FP4 and written with their scales, a step we call \emph{packing}. Unfused, packing is
-a separate pass through GPU memory. \emph{Fusion} merges operations to remove such passes, and the \emph{epilogue} is
-the work done on a GEMM's output before it is written, such as bias and ReLU. An \emph{implicit-GEMM convolution}
-computes a convolution as a GEMM without materializing the expanded input matrix.
+\begin{definition}\label{def:stage}
+The \emph{cost} of a stage is the frame time minus the frame time when that stage is replaced by its saved output. The
+\emph{dominant stage} of a frame is the stage with the largest cost.
+\end{definition}
 
-\textbf{Performance models.} Amdahl's law~\cite{amdahl} predicts the end-to-end speedup $S=1/((1-f)+f/s)$ from the
-backbone's share $f$ of the frame and its own speedup $s$. The roofline model~\cite{roofline} bounds a kernel's time by
-the slower of its data movement and its arithmetic. A faster arithmetic unit thus helps only if the backbone dominates the frame (Section~\ref{sec:char}) and its kernels
-are limited by arithmetic (Section~\ref{sec:why}).
+\textbf{FP4 and packing.} NVFP4 stores each value in 4 bits. Every 16 values share an 8-bit scale, and each tensor has
+one more scale. A backbone layer is a matrix multiplication (GEMM) of an $M\times K$ input with a $K\times N$ weight
+matrix. Here $M$ is the number of output positions, $N$ the number of output channels, which we call the \emph{output
+width}, and $K$ the depth of the sum. An \emph{implicit-GEMM convolution} computes a convolution as a GEMM without
+building the expanded input matrix. The \emph{epilogue} is the work done on a GEMM's output before it is written, such
+as adding the bias.
+
+\begin{definition}\label{def:pack}
+\emph{Packing} converts a layer's input to FP4 values and their scales. A packing pass is \emph{separate} if it reads
+and writes GPU memory on its own, and \emph{fused} if it is merged into another kernel.
+\end{definition}
+
+\textbf{Performance models.} Amdahl's law~\cite{amdahl} gives the speedup of the whole frame as $S=1/((1-f)+f/s)$, where
+$f$ is the backbone's share of the frame and $s$ its own speedup. The roofline model~\cite{roofline} says that a kernel
+is limited either by its data movement or by its arithmetic. Faster arithmetic therefore helps only if the backbone
+dominates the frame and its kernels are limited by arithmetic. Section~\ref{sec:char} tests the first condition and
+Section~\ref{sec:why} the second.
 
 \section{Related Work}\label{sec:related}
-\textbf{Low-bit LiDAR detection.} LiDAR-PTQ~\cite{lidarptq} quantizes 3D detectors to INT8 after training and runs about
-3$\times$ faster on a Jetson AGX Orin. Point4bit~\cite{point4bit} keeps 4-bit weight and activation accuracy within
-about 1.6 mAP on nuScenes, but its authors report that 4-bit acceleration has not been realized. Mixed FP16 and INT8
-PointPillars engines slow down when FP16 layers are added, which their authors attribute to conversion
-layers~\cite{mppillars}, and TorchSparse++~\cite{torchsparsepp} shows that the fastest sparse-convolution dataflow
-differs across workloads and GPUs. These works report accuracy or whole-model speed, but none breaks the frame down by stage.
+Some works have already quantized LiDAR detectors. Zhou et al.\ quantized 3D detectors to INT8 after training and ran
+them about 3$\times$ faster on a Jetson AGX Orin~\cite{lidarptq}. Wang et al.\ kept 4-bit detectors within about 1.6
+mAP on nuScenes, but reported that 4-bit speedups had not yet been realized~\cite{point4bit}. Fuengfusin et al.\ found
+that mixed FP16 and INT8 PointPillars engines slow down because of conversion layers~\cite{mppillars}, and Tang et al.\
+showed that the fastest sparse convolution differs across workloads and GPUs~\cite{torchsparsepp}. However, these works
+report accuracy or whole-model speed. By contrast, our work breaks the frame down by stage.
 
-\textbf{Low-bit kernels and data movement.} For language models, NVIDIA notes that an unfused activation cast erodes FP4
-speedups on small layers~\cite{nvfp4blog}, MR-GPTQ fuses activation quantization~\cite{mrgptq}, the NVFP4 benefit grows
-with hidden size~\cite{normfp4}, and QServe~\cite{qserve} serves W4A8 rather than W4A4 because dequantization erases
-the W4A4 gain. IO-aware kernels~\cite{datamovement,flashattention} gain by avoiding memory round trips. These layers are thousands of
-channels wide. We locate the width at which FP4 pays off and show that most LiDAR
-layers lie below it.
+Other works study low-bit kernels for language models. NVIDIA notes that converting activations erodes FP4 speedups on
+small layers~\cite{nvfp4blog}. Egiazarian et al.\ fuse this conversion into the kernel~\cite{mrgptq}, Fishman et al.\
+show that the FP4 benefit grows with layer width~\cite{normfp4}, and Lin et al.\ keep activations in 8 bits because
+4-bit conversion costs too much~\cite{qserve}. Kernels that avoid memory round trips are faster for the same
+reason~\cite{datamovement,flashattention}. These layers are thousands of channels wide. By contrast, we find the width
+at which FP4 pays off and show that most LiDAR layers are narrower.
 
-\textbf{Precision selection and adaptive control.} HAQ~\cite{haq} and HAWQ-V3~\cite{hawqv3} choose per-layer bit widths,
-whereas our precision is fixed from outside and the controller reacts to it. Anytime-Lidar~\cite{anytimelidar},
-VALO~\cite{valo}, Agile3D~\cite{agile3d} and DNN-SAM~\cite{dnnsam} meet deadlines by changing how much work the
-backbone does. Our controllers keep the backbone fixed and act on NMS
-and on the number of input points. Kernel-based reinforcement learning~\cite{kernelrl} and episodic control~\cite{mfec} estimate values from nearby stored experience, which we apply to stage-level control with
-Q-learning~\cite{qlearning}. Learned predictors estimate model latency~\cite{nnmeter} and kernel cost~\cite{tlp}, and
-we test such prediction against our analytical models. Table~\ref{tab:t6} summarizes the comparison.
-
-\begin{table}[t]
-\caption{Related work compared with this study. Y: yes. --: no or not reported. P: partial, a width or batch sweep
-without a stated crossover}
-\label{tab:t6}
-\small
-\resizebox{\columnwidth}{!}{\input{../results/tables/related_work_comparison.tex}}
-\end{table}
+Finally, some works adapt a detector at run time. HAQ~\cite{haq} and HAWQ-V3~\cite{hawqv3} choose a bit width for each
+layer, whereas in our study the precision is given. Anytime-Lidar~\cite{anytimelidar}, VALO~\cite{valo},
+Agile3D~\cite{agile3d} and DNN-SAM~\cite{dnnsam} meet deadlines by changing how much work the backbone does. By
+contrast, our controllers keep the backbone fixed and act on NMS and on the number of input points. They use
+Q-learning~\cite{qlearning} with values estimated from nearby stored experience, as in kernel-based reinforcement
+learning~\cite{kernelrl} and episodic control~\cite{mfec}. We also test learned predictors of model
+latency~\cite{nnmeter} and kernel cost~\cite{tlp} against our analytical models.
 
 \section{Methodology}\label{sec:method}
 \textbf{Configurations.} We use the OpenPCDet~\cite{openpcdet} implementations of PointPillars on KITTI~\cite{kitti} and
@@ -194,8 +195,7 @@ measurement, and the final comparison uses its first 100 in that fixed order. Ac
 split (3,769 KITTI or 6,019 nuScenes frames), and calibration and fine-tuning use training frames only.
 \item \emph{Latency.} Each frame is warmed up 10 times and timed over 100 runs with synchronized wall-clock time. We
 report the mean over frames of the per-frame median.
-\item \emph{Stages.} A stage's cost is the full-frame time minus the time with that stage replaced by its cached output.
-Timing each stage alone on its cached input names the same dominant stage in all 16 configuration and implementation
+\item \emph{Stages.} Stage costs follow Definition~\ref{def:stage}. Timing each stage alone on its cached input names the same dominant stage in all 16 configuration and implementation
 cells, and those times sum to 97 to 100\% of the frame.
 \item \emph{Final comparison.} Six implementations are interleaved frame by frame in shuffled order, in three sessions
 on each of three days, with the graphics clock locked at 2,715\,MHz and no remote-desktop process on the GPU. A 95\% interval comes from a bootstrap over days,
