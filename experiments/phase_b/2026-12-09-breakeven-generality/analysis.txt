@@ -10,6 +10,7 @@ A1 closed form N_inf = b_pack / (2 B_pack (1/P16 - 1/Plow)), large M and K
   E1 e1b-both: N_inf 331; full model 65536,1152 357, 262144,256 553, 262144,1152 351
   E2 int8 : N_inf 240; full model 16384,256 796, 16384,1152 268, 65536,256 614, 65536,1152 247
   E2 fp8  : N_inf 312; full model 16384,256 530, 16384,1152 360, 65536,256 366, 65536,1152 324
+R1 packer runs at 609 GB/s = 77% of copy (793 GB/s). Scaling the fitted N_inf (355) to an ideal packer at copy bandwidth: FP32 input 273, FP16 input 153 (bytes-only; X6 measured the FP16-input packer at 265-324)
 A3 model to frame (per backbone forward; FP16* backbone from Phase B)
   pointpillars_kitti     GEMMs 1.13 of 4.81 ms backbone (23%); backbone speedup with packing 0.79x, free packing 1.20x; needed to move the bottleneck 1.51x
   second_kitti           GEMMs 2.27 of 10.54 ms backbone (22%); backbone speedup with packing 0.77x, free packing 1.19x; needed to move the bottleneck 4.74x
@@ -25,4 +26,12 @@ A4 measured break-even N per (M, K), each confirmation run (predicted in bracket
   confirm-2.json: 16384,256 860 [698]; 65536,256 612 [555]; 16384,1152 445 [388]; 65536,1152 436 [365]
   confirm-3.json: 16384,256 797 [698]; 65536,256 611 [555]; 16384,1152 445 [388]; 65536,1152 436 [365]
   'clear' = predicted speedup at least 0.15 away from 1x; 6 of 36 points are not: 65536,320,1152; 16384,384,1152; 65536,384,1152; 16384,640,256; 65536,640,256; 16384,768,256
+R4 work-weighted widths
+  pointpillars_kitti     95.4% of FP16 GEMM time is on calls where FP4 pack+GEMM is slower
+  second_kitti           97.1% of FP16 GEMM time is on calls where FP4 pack+GEMM is slower
+  pointpillars_nuscenes  100.0% of FP16 GEMM time is on calls where FP4 pack+GEMM is slower
+  dsvt_kitti             97.1% of FP16 GEMM time is on calls where FP4 pack+GEMM is slower
+  census: 92.8% of weights in layers with out <= 256 (1399 layers, 43 detectors)
+  census: 93.3% of weights in layers with out <= 435 (1399 layers, 43 detectors)
+  census per detector, weight share out <= 256: min 29%, median 100%
 A5 batching: at the largest M swept for each (N, K) with N <= 512, FP4 pack+GEMM is 0.28-0.80x FP16* over 24 (N, K) pairs (M up to 2097152)

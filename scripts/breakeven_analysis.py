@@ -8,6 +8,11 @@ A1 closed form. For large M and K both GEMMs are compute-bound, the fixed costs 
 A3 model to frame. Per detector, from the recorded GEMM calls and the 2026-11-16 timings: the backbone speedup the
    GEMMs allow with packing, with a free packer (GEMM alone), and the speedup needed to change the dominant stage.
 A4 uncertainty. Measured break-even N per (M, K) in each of the three confirmation runs; points inside the sign margin.
+R1 packer. The packer's achieved bandwidth against a plain copy (cal-none.json), and N_inf for an ideal packer that
+   runs at copy bandwidth, reading FP32 (4.5625 B/value) or FP16 (2.5625 B/value).
+R4 work-weighted widths. Our four detectors: the share of FP16 GEMM time (recorded calls x measured medians) on calls
+   where measured FP4 pack+GEMM is slower than FP16. All census detectors: the share of weights (in x out x kernel
+   area, a proxy for work per output position) in layers with out <= 256 and below the measured break-even 436.
 A5 batching. Batching only grows M; the FP4 speedup at the largest M swept, for N <= 512.
 
   python -m scripts.breakeven_analysis --output experiments/phase_b/2026-12-09-breakeven-generality/analysis.txt
@@ -116,6 +121,37 @@ def a4(lines):
                  f"{len(unclear)} of {len(pred['predicted_speedup'])} points are not: " + "; ".join(unclear))
 
 
+def r1(lines):
+    out = Path("experiments/phase_b/2026-12-09-breakeven-generality")
+    cal = json.loads((out / "cal-none.json").read_text())
+    copy, pack, p16, p4 = (cal[k] for k in ("copy_bytes_per_ms", "pack_bytes_per_ms", "fp16_flops_per_ms", "fp4_flops_per_ms"))
+    ratio = pack / copy
+    n_inf_fit = n_inf(json.loads((D / "prediction.json").read_text())["parameters_log"], "fp4_gemm", "fp4_pack", 4.5625)
+    lines.append(f"R1 packer runs at {pack / 1e6:.0f} GB/s = {100 * ratio:.0f}% of copy ({copy / 1e6:.0f} GB/s). Scaling the fitted "
+                 f"N_inf ({n_inf_fit:.0f}) to an ideal packer at copy bandwidth: FP32 input {n_inf_fit * ratio:.0f}, FP16 input "
+                 f"{n_inf_fit * ratio * 2.5625 / 4.5625:.0f} (bytes-only; X6 measured the FP16-input packer at 265-324)")
+
+
+def r4(lines):
+    data = medians(sorted(glob.glob(str(D / "confirm-*.json"))))
+    t = lambda s, key: statistics.median(data[s][key])
+    lines.append("R4 work-weighted widths")
+    for config in CONFIGS:
+        calls = collections.Counter(tuple(c) for f in json.loads((D / f"shapes-{config}.json").read_text())["frames"] for c in f["calls"])
+        total = sum(c * t(s, "fp16_mm") for s, c in calls.items())
+        lose = sum(c * t(s, "fp16_mm") for s, c in calls.items() if t(s, "fp4_pack_gemm") > t(s, "fp16_mm"))
+        lines.append(f"  {config:22s} {100 * lose / total:.1f}% of FP16 GEMM time is on calls where FP4 pack+GEMM is slower")
+    census = json.loads(Path("experiments/phase_b/2026-12-09-breakeven-generality/width_census.json").read_text())["layers"]
+    conv = [r for rows in census.values() for r in rows if "Transpose" not in r["kind"] and "Inverse" not in r["kind"]]
+    w = lambda r: r["in"] * r["out"] * r["area"]
+    total = sum(map(w, conv))
+    for cut in (256, 435):
+        lines.append(f"  census: {100 * sum(w(r) for r in conv if r['out'] <= cut) / total:.1f}% of weights in layers with out <= {cut} "
+                     f"({len(conv)} layers, {len(census)} detectors)")
+    per = [sum(w(r) for r in rows if r["out"] <= 256 and "Transpose" not in r["kind"]) / max(1, sum(w(r) for r in rows if "Transpose" not in r["kind"])) for rows in census.values()]
+    lines.append(f"  census per detector, weight share out <= 256: min {100 * min(per):.0f}%, median {100 * statistics.median(per):.0f}%")
+
+
 def a5(lines):
     rows = json.loads((D / "sweep.json").read_text())["rows"]
     top = {}
@@ -133,7 +169,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     lines = []
-    for step in (a1, a3, e3, a4, a5):
+    for step in (a1, r1, a3, e3, a4, r4, a5):
         step(lines)
     text = "\n".join(lines)
     print(text)

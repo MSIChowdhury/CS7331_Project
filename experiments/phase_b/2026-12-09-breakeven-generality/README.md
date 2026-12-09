@@ -28,7 +28,7 @@ Held-out points: the 36 of 2026-11-16 plus N = 96, 160, 4096, 6144 (52 points, u
 - **E1b FAILED** the pre-declared criteria at every setting (absolute error 1.28-1.33 > 1.25, and the K = 256 shift).
   The shift of N* held where K = 1152: memory 7001 MHz x2.30 / x2.40 measured vs x2.26 / x2.27 predicted; SM 1500 MHz
   x0.95 vs x0.91; both x0.98-1.01 vs x0.97-0.98. At K = 256 the rule overshoots (x5.05 predicted, x1.74 measured).
-  Closed form (A1): measured N* at K = 1152 is 1.23-1.31x N_inf at all four balances (435/355, 1000-1051/796,
+  Closed form (A1): measured N* at K = 1152 is 1.23-1.33x N_inf at all four balances (435/355, 1000-1051/796,
   415/326, 426-441/331).
 - **E2 FAILED** the model criteria (INT8 sign right on 24/33, FP8 on 30/32). The pre-declared width claim **held**:
   measured break-even N with a separate quantize pass is above 256 everywhere (INT8 391-469, never at K = 256 up to
@@ -40,3 +40,14 @@ Held-out points: the 36 of 2026-11-16 plus N = 96, 160, 4096, 6144 (52 points, u
   needs 1.51x / 4.74x / 12.25x, and is impossible by the backbone on PointPillars/nuScenes.
 - **E3 (post hoc)**: with packing removed, CUTLASS FP4 chain convolutions run at 69-108% of the model's speed, ours at
   36-39%.
+
+## Reviewer follow-up (2026-12-09, no GPU timing; post hoc, existing data)
+- **R1 packer efficiency** (`analysis.txt` R1): the FP32-input packer runs at 609 GB/s = 77% of a plain copy (793 GB/s).
+  An ideal packer at copy bandwidth would lower N_inf from 355 to ~273 (FP32 input); a bytes-only scaling for an ideal
+  FP16-input packer gives ~153. The measured FP16-input packer (X6, 2026-11-25) broke even at 265-324.
+- **R4 work-weighted widths**: 95.4-100% of each detector's FP16 GEMM time is on calls where FP4 pack+GEMM is slower.
+  Census (re-run with input channels; camera configs CaDDN, voxel_rcnn_car_focal_multimodal, bevfusion excluded by name,
+  same 43 detectors and summary as before): 92.8% of weights (in x out x kernel area) are in layers with <= 256 output
+  channels; exceptions are PointRCNN (384/512, 29% of its weights <= 256) and the PV-RCNN++ keypoint encoder (864).
+- **Consistency fix**: the paper's "16 to 33% optimistic" is replaced by what the checks show: for K = 1152 the measured
+  break-even widths are 1.15-1.28x the predicted ones; median time errors 16% (default fit) and 28-33% (E1b).

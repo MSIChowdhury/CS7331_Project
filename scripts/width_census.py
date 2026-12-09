@@ -17,6 +17,7 @@ from pcdet.config import cfg_from_yaml_file
 from pcdet.models import build_network
 
 ROOT = Path("/opt/OpenPCDet/tools")
+CAMERA = ("CaDDN", "multimodal", "bevfusion")  # image backbones, not LiDAR layers
 PARTS = ("vfe", "backbone_3d", "map_to_bev_module", "pfe", "backbone_2d")
 
 
@@ -43,11 +44,12 @@ def widths(model):
         for name, layer in module.named_modules():
             kind = type(layer).__name__
             out = getattr(layer, "out_channels", None) or getattr(layer, "out_features", None)
+            inp = getattr(layer, "in_channels", None) or getattr(layer, "in_features", None)
             if out is None or not any(t in kind for t in ("Conv", "Linear")):
                 continue
             ks = getattr(layer, "kernel_size", 1)
             area = int(np.prod(ks)) if not isinstance(ks, int) else ks ** 2
-            rows.append({"part": part, "layer": name, "kind": kind, "out": int(out),
+            rows.append({"part": part, "layer": name, "kind": kind, "out": int(out), "in": int(inp or 0), "area": area,
                          "gemm_n": int(out) * (area if "Transpose" in kind or "Inverse" in kind else 1)})
     return rows
 
@@ -63,6 +65,9 @@ def main():
         if path.parent.name not in ("kitti_models", "nuscenes_models", "waymo_models"):
             continue
         key = f"{path.parent.name}/{path.stem}"
+        if any(t in path.stem for t in CAMERA):
+            skipped[key] = "uses camera images"
+            continue
         try:
             cfg = EasyDict(); cfg.ROOT_DIR = ROOT.parent; cfg.LOCAL_RANK = 0
             cfg_from_yaml_file(str(path), cfg)
