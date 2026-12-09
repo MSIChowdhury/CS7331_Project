@@ -30,20 +30,21 @@ Object Detection Pipelines on Blackwell GPUs}
 \affiliation{\department{Department of Computer Science}\institution{Texas State University}\country{USA}}
 
 \begin{abstract}
-New GPUs can multiply 4-bit numbers several times faster than 16-bit numbers. This suggests that running the backbone
-of a LiDAR 3D object detector at low precision should make the whole detector faster. In this paper, we test this idea
-on an NVIDIA RTX~5080 with four detectors, five backbone precisions and predictions written down before each
-measurement. We find that the backbone never becomes fast enough to change which stage dominates the frame. With 4-bit
-numbers (FP4), every detector even becomes slower, because the data must be converted before each layer, and these
-layers are too narrow to repay the cost. We build a convolution that keeps the data in FP4 between layers, which makes
-FP4 up to 16\% faster than the original detectors. However, an FP16 version of the same code gains half or more of
-this, and 8-bit integer (INT8) kernels remain faster and as accurate. Finally, controllers that adjust the later stages
-on every frame, including tabular Q-learning and learned predictors, never beat the best fixed setting. On these
-detectors, the code around the convolutions matters as much as their bit width.
+New GPUs can multiply 4-bit numbers several times faster than 16-bit numbers. This suggests that a LiDAR 3D object
+detector with a low-precision backbone should run faster. In this paper, we study whether it does, and whether the
+bottleneck then moves to another stage. We devise a simple cost model of when 4-bit numbers (FP4) pay off. Each layer
+must first convert its input to FP4, at a fixed cost per value, while the saving grows with the width of the layer.
+FP4 therefore wins only above a break-even width. On an NVIDIA RTX~5080, this width is 436 to 859 channels, and the
+model predicted the winner on all 30 clear layer shapes it was not fitted on. LiDAR layers have only 16 to 256
+channels. As the model explains, FP4 made four detectors slower, and no precision changed which stage dominates the
+frame. To test the model, we build a convolution that keeps the data in FP4 between layers. FP4 then beats the original
+detectors by up to 16\%, but an FP16 version of the same code gains half or more of this, and 8-bit integer (INT8)
+kernels stay faster and as accurate. Finally, controllers that tune the later stages on every frame, including tabular
+Q-learning, never beat the best fixed setting.
 \end{abstract}
 
-\keywords{LiDAR 3D object detection, quantization, bottleneck analysis, Amdahl's law, NVFP4, INT8, Blackwell GPU,
-tabular Q-learning, learned performance prediction}
+\keywords{LiDAR 3D object detection, quantization, bottleneck analysis, performance modeling, break-even width, Amdahl's
+law, NVFP4, INT8, Blackwell GPU, tabular Q-learning}
 
 \maketitle
 
@@ -56,45 +57,55 @@ floating-point numbers (NVFP4, or FP4 below) several times faster than 16-bit on
 keep most of their accuracy~\cite{point4bit}. However, to our knowledge, no study has measured, stage by stage, whether fewer bits make the
 whole detector faster.
 
+
 \begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{../results/figures/teaser_frame_latency.pdf}
-\caption{Frame latency of four backbone versions, relative to the original FP16 detector (labels in ms). FP4 with
-a separate conversion pass is slower. Our packed FP4 convolution is faster, but FP16 with the same code is nearly as
-fast, and INT8 TensorRT is the fastest on every detector}
-\label{fig:teaser}
-\Description{Grouped horizontal bars for four configurations, four bars each, relative to production FP16 with labels
-in ms. PointPillars/KITTI: fused FP4 8.22, FP16 same code 7.09, packed FP4 7.04, INT8 TensorRT 6.84 (production 7.39).
-SECOND: 10.34, 9.20, 8.98, 8.77 (9.45). PointPillars/nuScenes: 31.58, 29.99, 29.77, 29.58 (30.26). DSVT: 27.30, 21.09,
-20.54, 19.50 (24.32).}
+\centering\includegraphics[width=\columnwidth]{../results/figures/fp4_breakeven_by_width.pdf}
+\caption{The break-even model. Speedup of packing plus FP4 GEMM over FP16 against output width $N$, for every LiDAR
+backbone layer (coloured), new test shapes (black) and our model (grey). FP4 wins only to the right of the break-even
+width. Almost all LiDAR layers lie to its left, where FP4 loses}
+\Description{Log-log scatter of FP4 speedup over matched FP16 against output width N from 16 to 4,096, with a marker
+shape per configuration. LiDAR backbone shapes lie mostly at N of 16 to 512 with speedups of about 0.13 to 0.8, below
+the line of equal speed; only a few layers near N of 1,024 and 2,048 exceed 1. Held-out shapes (filled circles for K of
+1,152, open circles for K of 256) cross the line of equal speed between N of about 436 and 859, and the solid and
+dashed grey model curves follow them.}
+\label{fig:f7}
 \end{figure}
-% Source: experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_results.json (X3h), scripts/render_teaser.py.
 
 This question raises two challenges. The first is \emph{Amdahl's law}: the backbone is only part of the frame, so a
 faster backbone helps only if the other stages stay small. The second is \emph{packing}: before an FP4 layer can
-multiply, its input must be converted to FP4, and this costs time. This paper attempts to answer three research
-questions:
+multiply, its input must be converted to FP4, and this costs time on every layer.
+
+This paper attempts to address these challenges by modeling when packing pays off. Packing costs a fixed amount of
+memory traffic per input value, while the arithmetic that FP4 saves grows with the number of output channels. FP4
+therefore pays off only on layers wider than a \emph{break-even width} (Figure~\ref{fig:f7}). We use this model to
+answer three research questions:
 \begin{enumerate}
 \item[\textbf{RQ1}] Does a low-precision backbone speed up the whole detector, and does the bottleneck move to another
 stage?
 \item[\textbf{RQ2}] What limits the speedup, and can it be removed?
 \item[\textbf{RQ3}] With the precision fixed, can learned prediction and control of the later stages save more time?
 \end{enumerate}
+LiDAR layers lie below the break-even width. The backbone therefore cannot become much faster, so the bottleneck
+cannot move (RQ1). The limit is packing, so removing it should let FP4 win (RQ2). With the backbone fixed, only the
+later stages are left to control (RQ3).
 
 In summary, the contributions of this paper are:
 \begin{itemize}
-\item We measure four detectors at five precisions stage by stage, and show that no precision moves the bottleneck
-(Section~\ref{sec:char}).
-\item We show that packing, not arithmetic, limits FP4, and we build a convolution that keeps data packed between
-layers. FP4 then beats the original detectors, but FP16 in the same code shares most of the gain, and INT8 stays
-faster (Section~\ref{sec:why}, Figure~\ref{fig:teaser}).
+\item We define the break-even width of a low-precision layer and devise a cost model that predicts it. On new layer
+shapes, the model predicted whether FP4 or FP16 wins in all 30 clear cases (Section~\ref{sec:model}).
+\item We measure four detectors at five precisions stage by stage, and show that, as the model explains, no precision
+moves the bottleneck (Section~\ref{sec:char}).
+\item We devise a packed FP4 convolution that removes the cost the model identifies. FP4 then beats the original
+detectors, but FP16 in the same code shares most of the gain, and INT8 stays faster (Section~\ref{sec:why}).
 \item We formulate per-frame control of the later stages and show that neither tabular Q-learning nor learned
 predictors beat the best fixed setting (Section~\ref{sec:control}).
 \end{itemize}
 We wrote down every prediction before its measurement, and we report the ones that failed.
 
 This paper is organized as follows. Section~\ref{sec:background} gives the background and Section~\ref{sec:related}
-the related work. Section~\ref{sec:method} describes our setup. Sections~\ref{sec:char}, \ref{sec:why} and
-\ref{sec:control} answer RQ1, RQ2 and RQ3, and Section~\ref{sec:conclusion} concludes.
+the related work. Section~\ref{sec:method} describes our setup, and Section~\ref{sec:model} presents the break-even
+model. Sections~\ref{sec:char}, \ref{sec:why} and \ref{sec:control} answer RQ1, RQ2 and RQ3, and
+Section~\ref{sec:conclusion} concludes.
 
 \section{Background}\label{sec:background}
 \textbf{LiDAR detectors.} A detector processes each frame in four stages. Preprocessing groups the points into pillars
@@ -120,11 +131,16 @@ as adding the bias.
 and writes GPU memory on its own, and \emph{fused} if it is merged into another kernel.
 \end{definition}
 
+\begin{definition}\label{def:breakeven}
+The \emph{break-even width} of a precision is the output width $N$ at which a layer, including its packing, runs as
+fast as in FP16. Below this width, the lower precision is slower.
+\end{definition}
+
 \textbf{Performance models.} Amdahl's law~\cite{amdahl} gives the speedup of the whole frame as $S=1/((1-f)+f/s)$, where
 $f$ is the backbone's share of the frame and $s$ its own speedup. The roofline model~\cite{roofline} says that a kernel
 is limited either by its data movement or by its arithmetic. Faster arithmetic therefore helps only if the backbone
-dominates the frame and its kernels are limited by arithmetic. Section~\ref{sec:char} tests the first condition and
-Section~\ref{sec:why} the second.
+dominates the frame and its kernels are limited by arithmetic. Section~\ref{sec:model} combines these ideas into a
+model of the break-even width, and Section~\ref{sec:char} tests the first condition on whole frames.
 
 \section{Related Work}\label{sec:related}
 Some works have already quantized LiDAR detectors. Zhou et al.\ quantized 3D detectors to INT8 after training and ran
@@ -138,7 +154,7 @@ Other works study low-bit kernels for language models. NVIDIA notes that convert
 small layers~\cite{nvfp4blog}. Egiazarian et al.\ fuse this conversion into the kernel~\cite{mrgptq}, Fishman et al.\
 show that the FP4 benefit grows with layer width~\cite{normfp4}, and Lin et al.\ keep activations in 8 bits because
 4-bit conversion costs too much~\cite{qserve}. Kernels that avoid memory round trips are faster for the same
-reason~\cite{datamovement,flashattention}. These layers are thousands of channels wide. By contrast, we find the width
+reason~\cite{datamovement,flashattention}. These layers are thousands of channels wide. By contrast, we model the width
 at which FP4 pays off and show that most LiDAR layers are narrower.
 
 Finally, some works adapt a detector at run time. HAQ~\cite{haq} and HAWQ-V3~\cite{hawqv3} choose a bit width for each
@@ -207,9 +223,43 @@ day.
 We wrote down later predictions in the same way, and we mark the three that we set after seeing data. We report a
 slowdown as added time, so 23\% slower means a speedup of 0.81.
 
+\section{When FP4 Pays Off: A Break-Even Model}\label{sec:model}
+This section builds the model that the rest of the paper uses. We first measure what FP4 costs, then model this cost,
+and finally place real LiDAR layers on the model.
+
+\textbf{Packing is the cost.} Nsight Compute shows that the FP4 multiplications themselves are 2.7 to 3.4$\times$
+faster than in FP16. However, packing takes 30 to 37\% of the FP4 backbone's GPU time. The packer is not simply slow.
+It must move at least 4.56 bytes per value, and it runs close to this limit. Even a perfect packer would leave FP4 at
+most 0.61$\times$ as fast as FP16.
+% Sources: results/tables/hpc_counter_summary.tex; experiments/phase_b/2026-11-15-speedup-evidence/output.txt.
+
+\textbf{Output width sets the break-even point.} Packing costs a fixed number of bytes per input value, while the
+work that FP4 speeds up grows with the output width $N$. FP4 should therefore win only above some width. To find it, we
+model the time of each kernel as
+\begin{equation}\label{eq:roofline}
+t = c + \max\left(\mathrm{bytes}/B,\ \mathrm{flops}/P\right),
+\end{equation}
+where $c$ is a fixed cost, $B$ the bandwidth and $P$ the throughput, all fitted per kernel. The FP16 GEMM moves
+$2MK+2NK+2MN$ bytes, the FP4 GEMM $0.5625(MK+NK)+2MN$ and packing $4.5625\,MK$, and each GEMM does $2MNK$ operations.
+
+We fitted the model on the first sweep and tested it on 36 new shapes. It predicted the sign of the FP4 speedup on all
+30 clear cases, with a median error of 16\%. The measured break-even width was 436 to 859 channels, within 1.5$\times$
+of the prediction. After one fix, it also held for faster packers, with break-even widths of 265 to 430 channels. A
+model of fused packing failed, so we give no break-even width for it.
+% Sources: experiments/phase_b/2026-11-16-fp4-breakeven/{prediction.json,summary.txt,confirmation.txt}; 2026-11-24-reviewer-revision/p16_check.txt; 2026-11-25-best-baselines/{x6_prediction.json,x6_check.txt}.
+
+\textbf{LiDAR layers are narrower.} Figure~\ref{fig:f7} places the real layers on the model's curve. Almost all
+LiDAR backbone layers have 16 to 256 output channels, far below the break-even width. On these layers, FP4 with packing
+ran at under half the speed of FP16, and packing took 85 to 88\% of its time. This explains 62 to 97\% of the backbone
+slowdown that Section~\ref{sec:char} measures. The model therefore implies two things, which the next two
+sections check. At these widths, no precision can make the backbone much faster, and removing packing should let FP4
+win.
+% Source: experiments/phase_b/2026-11-16-fp4-breakeven/pipeline_link.txt.
+
 \section{Part I: The Bottleneck Does Not Migrate}\label{sec:char}
-This section answers RQ1. We use the original code, which packs FP4 in a separate pass, and the 200 sweep frames. We
-test five backbone precisions: FP16, BF16, FP8, INT8 and FP4. At the end, we repeat the key checks on the faster code
+This section answers RQ1. The model of Section~\ref{sec:model} implies that the backbone cannot become much faster, so
+the bottleneck should not move. We check this on the original code, which packs FP4 in a separate pass, and on the 200
+sweep frames. We test five backbone precisions: FP16, BF16, FP8, INT8 and FP4. At the end, we repeat the key checks on the faster code
 of Section~\ref{sec:why}.
 
 \begin{figure*}[t]
@@ -225,7 +275,7 @@ and NMS. In every panel the FP4 bar is the tallest latency of its family.}
 
 \textbf{Results.} Figure~\ref{fig:f1} shows the share of each stage. Compared with matched FP16, BF16, FP8 and INT8
 changed the frame time by at most 11\%, and no precision made the backbone more than 1.31$\times$ faster. FP4 made
-every detector slower, by 9 to 23\%, because its backbone became slower (Section~\ref{sec:packing}).
+every detector slower, by 9 to 24\%, because its backbone layers lie below the break-even width (Section~\ref{sec:model}).
 % Sources: experiments/phase_b/*/summary/summary.json; experiments/phase_b/2026-11-15-speedup-evidence/output.txt.
 
 
@@ -259,56 +309,17 @@ cases, and the dominant stage did not change. Accuracy moved by at most 0.22 poi
 share would rise failed: it fell in 12 of 16 cases. The largest gain came outside the backbone. FP16 halved the head
 and NMS of PointPillars/nuScenes and made its frame 24\% shorter, more than any backbone precision did.
 
-Thus, the answer to RQ1 is no. The frame gets only as much faster as the backbone does, and at FP4 the backbone became
-slower. Section~\ref{sec:why} explains why.
+Thus, the answer to RQ1 is no. The frame gets only as much faster as the backbone does, and below the break-even
+width the backbone cannot get much faster. Section~\ref{sec:why} removes packing to test this.
 % Sources: experiments/phase_b/2026-11-19-fused-e2e*/; 2026-11-21-f3-rerun/{README.md,*/summary/summary.txt}.
 
-\section{Why the Speedup Is Small: Data Movement}\label{sec:why}
-Part~I showed that the frame gets only as much faster as the backbone, and that FP4 made the backbone slower. This
-section answers RQ2. We first find what FP4 costs (Section~\ref{sec:packing}) and then remove this cost
-(Section~\ref{sec:packed}). Finally, we compare the result with the fastest FP16 and INT8 baselines in time and energy
-(Section~\ref{sec:eval}) and in accuracy (Section~\ref{sec:accuracy}).
+\section{Removing Packing: A Test of the Model}\label{sec:why}
+This section answers RQ2. Section~\ref{sec:model} found that packing, not arithmetic, limits FP4. If the model is
+right, removing packing should let FP4 win. We first remove it (Section~\ref{sec:packed}), and then compare the result
+with the fastest FP16 and INT8 baselines in time and energy (Section~\ref{sec:eval}) and in accuracy
+(Section~\ref{sec:accuracy}).
 
-\subsection{Packing Outweighs the Arithmetic Savings}\label{sec:packing}
-\textbf{Packing is the cost.} Nsight Compute shows that the FP4 multiplications themselves are 2.7 to 3.4$\times$
-faster than in FP16. However, packing takes 30 to 37\% of the FP4 backbone's GPU time. The packer is not simply slow.
-It must move at least 4.56 bytes per value, and it runs close to this limit. Even a perfect packer would leave FP4 at
-most 0.61$\times$ as fast as FP16.
-% Sources: results/tables/hpc_counter_summary.tex; experiments/phase_b/2026-11-15-speedup-evidence/output.txt.
-
-\textbf{Output width sets the break-even point.} Packing costs a fixed number of bytes per input value, while the
-work that FP4 speeds up grows with the output width $N$. FP4 should therefore win only above some width. To find it, we
-model the time of each kernel as
-\begin{equation}\label{eq:roofline}
-t = c + \max\left(\mathrm{bytes}/B,\ \mathrm{flops}/P\right),
-\end{equation}
-where $c$ is a fixed cost, $B$ the bandwidth and $P$ the throughput, all fitted per kernel. The FP16 GEMM moves
-$2MK+2NK+2MN$ bytes, the FP4 GEMM $0.5625(MK+NK)+2MN$ and packing $4.5625\,MK$, and each GEMM does $2MNK$ operations.
-
-We fitted the model on the first sweep and tested it on 36 new shapes. It predicted the sign of the FP4 speedup on all
-30 clear cases, with a median error of 16\%. The measured break-even width was 436 to 859 channels, within 1.5$\times$
-of the prediction. After one fix, it also held for faster packers, with break-even widths of 265 to 430 channels. A
-model of fused packing failed, so we give no break-even width for it.
-% Sources: experiments/phase_b/2026-11-16-fp4-breakeven/{prediction.json,summary.txt,confirmation.txt}; 2026-11-24-reviewer-revision/p16_check.txt; 2026-11-25-best-baselines/{x6_prediction.json,x6_check.txt}.
-
-\begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{../results/figures/fp4_breakeven_by_width.pdf}
-\caption{Speedup of packing plus FP4 GEMM over FP16 against output width $N$, for every LiDAR backbone layer (coloured), new test shapes (black) and our model (grey). LiDAR layers lie left of the break-even point, where FP4 loses}
-\Description{Log-log scatter of FP4 speedup over matched FP16 against output width N from 16 to 4,096, with a marker
-shape per configuration. LiDAR backbone shapes lie mostly at N of 16 to 512 with speedups of about 0.13 to 0.8, below
-the line of equal speed; only a few layers near N of 1,024 and 2,048 exceed 1. Held-out shapes (filled circles for K of
-1,152, open circles for K of 256) cross the line of equal speed between N of about 436 and 859, and the solid and
-dashed grey model curves follow them.}
-\label{fig:f7}
-\end{figure}
-
-\textbf{LiDAR layers are narrower.} Figure~\ref{fig:f7} places the real layers on the model's curve. Almost all
-LiDAR backbone layers have 16 to 256 output channels, far below the break-even width. On these layers, FP4 with packing
-ran at under half the speed of FP16, and packing took 85 to 88\% of its time. This explains 62 to 97\% of the backbone
-slowdown. Thus, the next step is to remove packing.
-% Source: experiments/phase_b/2026-11-16-fp4-breakeven/pipeline_link.txt.
-
-\subsection{Removing the Data Movement}\label{sec:packed}
+\subsection{The Packed Convolution}\label{sec:packed}
 \textbf{Fusion closes part of the gap.} We first fused packing into the kernel that builds each layer's input, and
 fused the epilogue into each GEMM. The fused code gave the same detections bit for bit. We gave matched FP16 the same
 fused code, which alone made its backbone 30 to 48\% faster. Fused FP4 was then 1.09 to 1.22$\times$ faster than fused
@@ -433,8 +444,21 @@ expanded input would have moved 2.9\,GB.
 \end{table}
 % Source: experiments/phase_b/2026-12-03-iiswc/a4-headless/replication.json, scripts/render_replication.py.
 
-\textbf{Packed FP4 beats production FP16.} Table~\ref{tab:t7}a compares packed FP4 with the baselines. Both of our
-predictions hold. Packed FP4 is faster than production FP16 on all four detectors, by
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{../results/figures/teaser_frame_latency.pdf}
+\caption{Frame latency of four backbone versions, relative to the original FP16 detector (labels in ms). FP4 with
+a separate conversion pass is slower. Our packed FP4 convolution is faster, but FP16 with the same code is nearly as
+fast, and INT8 TensorRT is the fastest on every detector}
+\label{fig:teaser}
+\Description{Grouped horizontal bars for four configurations, four bars each, relative to production FP16 with labels
+in ms. PointPillars/KITTI: fused FP4 8.22, FP16 same code 7.09, packed FP4 7.04, INT8 TensorRT 6.84 (production 7.39).
+SECOND: 10.34, 9.20, 8.98, 8.77 (9.45). PointPillars/nuScenes: 31.58, 29.99, 29.77, 29.58 (30.26). DSVT: 27.30, 21.09,
+20.54, 19.50 (24.32).}
+\end{figure}
+% Source: experiments/phase_b/2026-12-03-iiswc/a4-headless/a4_results.json (X3h), scripts/render_teaser.py.
+
+\textbf{Packed FP4 beats production FP16.} Figure~\ref{fig:teaser} shows that, with packing removed, FP4 wins, as the
+model expects. Table~\ref{tab:t7}a gives the details, and both of our predictions hold. Packed FP4 is faster than production FP16 on all four detectors, by
 \xr{packed_minus_production/abspct}{min} to \xr{packed_minus_production/abspct}{max}\%, and faster than best FP16 on
 DSVT. The largest gain, on DSVT, partly reflects that production DSVT runs plain PyTorch, so best FP16 is the fairer
 baseline there. Every difference holds in all nine sessions on three days, even the smallest one, on
@@ -442,8 +466,9 @@ PointPillars/KITTI (Table~\ref{tab:rep}). The order of the versions also stays t
 cold caches and at a lower GPU clock.
 % Pairs: a4-headless/a4_results.json X3h <config>.frame.packed_minus_{production,fp16_best}; G1, G2.
 
-\textbf{Bit width is not what decides these frames.} Three results from the same sessions show that most of the
-gain does not come from having fewer bits:
+\textbf{Bit width is not what decides these frames.} The memory term of the model applies to every format, so code
+that moves less data should help FP16 as well. Three results from the same sessions show that most of the gain indeed
+does not come from having fewer bits:
 \begin{enumerate}
 \item Best FP16 keeps 16-bit numbers, yet it is faster than production FP16 by half or more of what packed FP4 gains.
 On DSVT, it gains most of it.
@@ -538,8 +563,8 @@ this mix is still 0.29\,ms slower than best INT8. We also returned one layer gro
 (Figure~\ref{fig:f13}). Best INT8 was at least as accurate as and faster than every such mix on three of four
 detectors, and 4 of the 15 mixes were slower than best FP16.
 
-Thus, the answer to RQ2 is that data movement, not arithmetic, limits the FP4 speedup. Removing it makes FP4 faster
-than production FP16, but FP16 in the same code shares most of the gain, and mature INT8 kernels stay ahead in every
+Thus, the answer to RQ2 is that packing, a cost of data movement rather than arithmetic, limits the FP4 speedup, as
+the model says. Removing it makes FP4 faster than production FP16, but FP16 in the same code shares most of the gain, and mature INT8 kernels stay ahead in every
 timed frame.
 % Sources: experiments/phase_b/2026-11-22-implicit-conv/{accuracy*/,qat*/}; 2026-11-25-best-baselines/{int8/,accuracy-int8_*/,score_x.json}; 2026-12-02-controlled/{y3/,score_y.json Y3}; 2026-12-03-iiswc/b2-mixed/b2_results.json; a3-fp16/a3_results.json.
 
@@ -555,7 +580,8 @@ reaches 78.3 against INT8's 78.6.}
 % Source: experiments/phase_b/2026-12-07-open/frontier_results.json (accuracy from b2-mixed/b2_results.json), scripts/render_pareto.py.
 
 \section{Part II: Bottleneck-Aware Control}\label{sec:control}
-Sections~\ref{sec:char} and~\ref{sec:why} changed only the backbone. This section answers RQ3: with the precision
+Sections~\ref{sec:char} and~\ref{sec:why} changed only the backbone, and the model says that at LiDAR widths the
+backbone cannot shrink enough to move the bottleneck. This section answers RQ3: with the precision
 fixed, can control of the later stages save time? Part~I already suggests a small answer, because on
 PointPillars/KITTI, where we train the controllers, NMS never takes more than 9.6\% of the frame.
 
@@ -626,16 +652,17 @@ that these features cannot predict. Richer state or other learners might change 
 % Sources: experiments/phase_c/2026-11-17-controller-speed/; 2026-12-03-accuracy-reward/a_results.json; 2026-12-07-point-budget-clean/{b0_map,b_results,b_results_explore,policy_map,policy_map_explore}.json; 2026-11-19 C2 and 2026-11-21 R5 contention runs (STATUS.md).
 
 \section{Summary and Future Work}\label{sec:conclusion}
-This paper measured whether a low-precision backbone makes a LiDAR 3D object detector faster on a Blackwell GPU. For
-RQ1, no precision made the backbone fast enough to move the bottleneck. For RQ2, data movement, not arithmetic, limits
-FP4. Our packed FP4 convolution made FP4 faster than the original detectors, but FP16 in the same code gained most of
-this, and INT8 TensorRT stayed faster and at least as accurate. For RQ3, per-frame control of NMS and of a point budget,
-with tabular Q-learning or with learned predictors, did not beat the best fixed setting. To our knowledge, this is the
-first stage-by-stage study of low-precision backbones in LiDAR detectors.
+This paper studied whether a low-precision backbone makes a LiDAR 3D object detector faster on a Blackwell GPU. We
+devised a cost model that shows that FP4 pays off only on layers wider than a break-even width, and that LiDAR layers
+lie below it. For RQ1, the backbone therefore never became fast enough to move the bottleneck. For RQ2, packing limits
+FP4. Removing it with our packed convolution made FP4 faster than the original detectors, but FP16 in the same code
+gained most of this, and INT8 TensorRT stayed faster and at least as accurate. For RQ3, per-frame control of NMS and of
+a point budget, with tabular Q-learning or with learned predictors, did not beat the best fixed setting. To our
+knowledge, this is the first stage-by-stage study of low-precision backbones in LiDAR detectors.
 
-Our results suggest three lessons. First, build a same-code FP16 baseline before crediting lower precision. Here it
-gave 54 to 87\% of the gain of packed FP4. Second, compare layer widths with the break-even width before porting to
-FP4. These detectors have 16 to 256 channels, while FP4 with a packing pass pays off only above 265 to 859. Third,
+Our results suggest three lessons. First, compare layer widths with the break-even width before porting to FP4. These
+detectors have 16 to 256 channels, while FP4 with a packing pass pays off only above 265 to 859. Second, build a
+same-code FP16 baseline before crediting lower precision. Here it gave 54 to 87\% of the gain of packed FP4. Third,
 before building a controller, check how much an oracle could save on a repeat measurement.
 
 However, our study has limits. All results come from one RTX~5080. Scaled by published
