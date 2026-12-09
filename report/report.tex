@@ -36,7 +36,9 @@ bottleneck then moves to another stage. We devise a simple cost model of when 4-
 must first convert its input to FP4, at a fixed cost per value, while the saving grows with the width of the layer.
 FP4 therefore wins only above a break-even width. On an NVIDIA RTX~5080, this width is 436 to 859 channels, and the
 model predicted the winner on all 30 clear layer shapes it was not fitted on. LiDAR layers have only 16 to 256
-channels. As the model explains, FP4 made four detectors slower, and no precision changed which stage dominates the
+channels, and so do 96\% of the layers in 43 open-source LiDAR detectors. When we halved the GPU's memory bandwidth,
+the break-even width of deep layers more than doubled, as the model predicted. As the model explains, FP4 made four
+detectors slower, and no precision changed which stage dominates the
 frame. To test the model, we build a convolution that keeps the data in FP4 between layers. FP4 then beats the original
 detectors by up to 16\%, but an FP16 version of the same code gains half or more of this, and 8-bit integer (INT8)
 kernels stay faster and as accurate. Finally, controllers that tune the later stages on every frame, including tabular
@@ -92,7 +94,8 @@ later stages are left to control (RQ3).
 In summary, the contributions of this paper are:
 \begin{itemize}
 \item We define the break-even width of a low-precision layer and devise a cost model that predicts it. On new layer
-shapes, the model predicted whether FP4 or FP16 wins in all 30 clear cases (Section~\ref{sec:model}).
+shapes, the model predicted whether FP4 or FP16 wins in all 30 clear cases. The width moves with the GPU's balance of
+bandwidth and arithmetic, and 96\% of the layers of 43 LiDAR detectors lie below it (Section~\ref{sec:model}).
 \item We measure four detectors at five precisions stage by stage, and show that, as the model explains, no precision
 moves the bottleneck (Section~\ref{sec:char}).
 \item We devise a packed FP4 convolution that removes the cost the model identifies. FP4 then beats the original
@@ -225,7 +228,8 @@ slowdown as added time, so 23\% slower means a speedup of 0.81.
 
 \section{When FP4 Pays Off: A Break-Even Model}\label{sec:model}
 This section builds the model that the rest of the paper uses. We first measure what FP4 costs, then model this cost,
-and finally place real LiDAR layers on the model.
+place real LiDAR layers on the model, and finally test the model beyond our four detectors, our GPU's default clocks
+and FP4.
 
 \textbf{Packing is the cost.} Nsight Compute shows that the FP4 multiplications themselves are 2.7 to 3.4$\times$
 faster than in FP16. However, packing takes 30 to 37\% of the FP4 backbone's GPU time. The packer is not simply slow.
@@ -241,10 +245,20 @@ t = c + \max\left(\mathrm{bytes}/B,\ \mathrm{flops}/P\right),
 \end{equation}
 where $c$ is a fixed cost, $B$ the bandwidth and $P$ the throughput, all fitted per kernel. The FP16 GEMM moves
 $2MK+2NK+2MN$ bytes, the FP4 GEMM $0.5625(MK+NK)+2MN$ and packing $4.5625\,MK$, and each GEMM does $2MNK$ operations.
+For large $M$ and $K$, both GEMMs are limited by their arithmetic and the fixed costs vanish. FP4 then ties FP16 when
+the arithmetic it saves equals the packing traffic, at the width
+\begin{equation}\label{eq:ninf}
+N_\infty = \frac{b}{2B\,(1/P_{16}-1/P_{4})},
+\end{equation}
+where $b$ is the number of bytes packing moves per value and $B$ the packer's bandwidth. $M$ and $K$ cancel, so
+batching frames, which only grows $M$, cannot rescue FP4. A smaller $K$ raises the break-even width, because FP16 is
+then limited by bandwidth and gains less from faster arithmetic. For our fit, $N_\infty$ is 355 channels.
 
-We fitted the model on the first sweep and tested it on 36 new shapes. It predicted the sign of the FP4 speedup on all
-30 clear cases, with a median error of 16\%. The measured break-even width was 436 to 859 channels, within 1.5$\times$
-of the prediction. After one fix, it also held for faster packers, with break-even widths of 265 to 430 channels. A
+We fitted the model on the first sweep and tested it on 36 new shapes. We call a prediction \emph{clear} if its
+speedup is at least 0.15 away from 1$\times$, which held for 30 of the 36. The model predicted the sign of the FP4
+speedup on all 30 clear cases, with a median error of 16\%. The measured break-even width was 436 to 859 channels, within 1.5$\times$
+of the prediction, and it varied by at most 8\% over three runs. At the largest $M$ we swept, two million rows, FP4
+was still 0.28 to 0.80$\times$ as fast as FP16 at every width up to 512. After one fix, it also held for faster packers, with break-even widths of 265 to 430 channels. A
 model of fused packing failed, so we give no break-even width for it.
 % Sources: experiments/phase_b/2026-11-16-fp4-breakeven/{prediction.json,summary.txt,confirmation.txt}; 2026-11-24-reviewer-revision/p16_check.txt; 2026-11-25-best-baselines/{x6_prediction.json,x6_check.txt}.
 
@@ -255,6 +269,47 @@ slowdown that Section~\ref{sec:char} measures. The model therefore implies two t
 sections check. At these widths, no precision can make the backbone much faster, and removing packing should let FP4
 win.
 % Source: experiments/phase_b/2026-11-16-fp4-breakeven/pipeline_link.txt.
+
+\textbf{Other LiDAR detectors are narrow too.} We built all 43 LiDAR detectors in OpenPCDet from their configurations,
+without weights. Of the 1,399 convolution and linear layers in their encoders and backbones, 96\% have at most 256
+output channels and 98\% fewer than 436, and 35 detectors have no layer wider than 256. Only the upsampling layers
+exceed the break-even width often, because a GEMM computes them with $N$ equal to the channels times the kernel area.
+% Source: experiments/phase_b/2026-12-09-breakeven-generality/width_census.json.
+
+\begin{table}[t]
+\caption{The break-even width follows the GPU's balance. Clocks change the bandwidth $B$ and FP16 throughput $P_{16}$;
+$N^*$ is the measured break-even width at $M,K$ = 262144, 1152. Shifts are relative to the default, predicted by the
+rescaled model before measuring / measured}
+\label{tab:balance}
+\footnotesize\centering\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrcc}
+\toprule
+Clocks & $B$ (GB/s) & $P_{16}$ (TF) & $N_\infty$ & $N^*$ & shift, $K$=1152 & shift, $K$=256 \\
+\midrule
+Default & 793 & 111 & 355 & 439 & -- & -- \\
+Memory 7001\,MHz & 374 & 111 & 796 & 1051 & 2.27 / 2.40 & 5.05 / 1.74 \\
+GPU 1500\,MHz & 708 & 62 & 326 & 416 & 0.91 / 0.95 & 0.75 / 0.79 \\
+Both & 375 & 62 & 331 & 441 & 0.97 / 1.01 & 1.06 / 1.47 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The break-even width follows the machine.} We have only one GPU, so we changed its balance instead. Locking
+the memory clock at 7001\,MHz halves the bandwidth, and locking the GPU clock at 1500\,MHz cuts the arithmetic to
+0.56$\times$. Before measuring, we rescaled the model by the bandwidth and throughput measured at each setting, without
+refitting it. Table~\ref{tab:balance} shows that for deep layers ($K$ = 1152) the break-even width moved as predicted:
+halving the bandwidth multiplied it by 2.3 to 2.4, against 2.27 predicted. At all four settings, it stayed 1.23 to
+1.33$\times$ $N_\infty$. However, the model failed our pre-set accuracy test at every setting. It was 28 to 33\%
+optimistic, and for $K$ = 256 it predicted a five-fold shift where we measured 1.7-fold. A first test also failed, for
+two reasons. Where the input fits in the 64\,MB L2 cache, the memory clock hardly matters, and at one width cuBLAS
+chose a slow FP16 kernel.
+
+\textbf{INT8 and FP8 lose on narrow layers too.} With a separate one-pass quantization, which moves 5 bytes per value,
+INT8 and FP8 GEMMs broke even with FP16 at 391 to 469 and 281 to 758 channels, and INT8 never won at $K$ = 256 up to
+4096 channels. Thus, all LiDAR widths lie below their break-even point as well, which fits the small INT8 and FP8
+speedups of Section~\ref{sec:char}. The model fitted to these kernels, however, failed to predict their speedups,
+with 9 of 33 INT8 signs wrong.
+% Sources: experiments/phase_b/2026-12-09-breakeven-generality/{README.md,check-e1b-*.txt,check-formats-*.txt,analysis.txt}.
 
 \section{Part I: The Bottleneck Does Not Migrate}\label{sec:char}
 This section answers RQ1. The model of Section~\ref{sec:model} implies that the backbone cannot become much faster, so
@@ -308,6 +363,13 @@ predicted each frame time and its dominant stage from 10 other frames. The predi
 cases, and the dominant stage did not change. Accuracy moved by at most 0.22 points. Our prediction that the backbone
 share would rise failed: it fell in 12 of 16 cases. The largest gain came outside the backbone. FP16 halved the head
 and NMS of PointPillars/nuScenes and made its frame 24\% shorter, more than any backbone precision did.
+
+\textbf{Why the bottleneck cannot move.} The model also bounds the backbone. In our GEMM code, the GEMMs take only 17
+to 26\% of the matched FP16 backbone time, and the rest builds their inputs. Even with free packing, the model allows
+the backbone to become at most 1.13 to 1.23$\times$ faster. Moving the bottleneck would need 1.51$\times$ on
+PointPillars/KITTI, 4.7$\times$ on SECOND and 12$\times$ on DSVT, and on PointPillars/nuScenes, where the head
+dominates, no backbone speedup can move it.
+% Source: experiments/phase_b/2026-12-09-breakeven-generality/analysis.txt (A3).
 
 Thus, the answer to RQ1 is no. The frame gets only as much faster as the backbone does, and below the break-even
 width the backbone cannot get much faster. Section~\ref{sec:why} removes packing to test this.
@@ -511,7 +573,9 @@ FP4 convolution. On its own, it was 2.3 to 3.4$\times$ faster than ours and fast
 writes FP16, so its chains need a packing pass between layers, and with these passes it was slower than TensorRT INT8
 on every detector. The same held for its FP8 convolution and for batches of up to 16 frames. Nsight Compute shows why
 its main loop is faster (Figure~\ref{fig:f12}). Ours keeps the FP4 tensor cores only 12 to 23\% busy, because its warps
-wait on dependencies and on shared memory. CUTLASS keeps them 24 to 69\% busy, and TensorRT INT8 45 to 86\%.
+wait on dependencies and on shared memory. CUTLASS keeps them 24 to 69\% busy, and TensorRT INT8 45 to 86\%. Without packing, the model of
+Section~\ref{sec:model} sets a speed limit for these chains. Afterwards, we found that the CUTLASS convolutions reach 69
+to 108\% of it and ours 36 to 39\%, so the model predicts a mature kernel, and the rest of our gap is kernel quality.
 
 To remove the packing pass, we ported an FP4-output epilogue to the CUTLASS convolution. CUTLASS has this epilogue only
 for an earlier Blackwell chip. In our port, each thread packs 16 channels of one pixel after the output tile is staged
@@ -669,7 +733,9 @@ However, our study has limits. All results come from one RTX~5080. Scaled by pub
 specifications~\cite{rtxblackwell}, our model predicts break-even widths of 279 to 564 channels from the RTX~5070 to the
 5090, which those GPUs could test. Our packed convolution covers only dense 3$\times$3 chains, so the sparse and
 attention layers of SECOND and DSVT run fused FP4, and we did not tune its tiles. We set the break-even model after the
-first sweep, and we ran four INT8 seeds only on PointPillars/KITTI. Our controllers replay measured traces rather than
+first sweep. It is 16 to 33\% optimistic, and it failed our pre-set accuracy tests at changed clocks and for INT8 and
+FP8, although the shifts for deep layers and the break-even widths held. We ran four INT8 seeds only on
+PointPillars/KITTI. Our controllers replay measured traces rather than
 run live, and we did not test settings that change the backbone, such as frame skipping~\cite{agile3d,valo}.
 
 In the future, we intend to test the break-even model on other GPUs, to time the CUTLASS packed-output convolution
