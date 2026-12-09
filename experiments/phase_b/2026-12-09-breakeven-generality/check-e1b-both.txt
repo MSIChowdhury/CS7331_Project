@@ -1,0 +1,36 @@
+Held-out check: experiments/phase_b/2026-12-09-breakeven-generality/pred-e1b-both.json path fp4_pack_gemm (median over runs, [min-max])
+  M,N,K=65536,192,1152   predicted 0.57x measured 0.50x [0.50-0.50]
+  M,N,K=262144,192,256   predicted 0.48x measured 0.51x [0.51-0.51]
+  M,N,K=262144,192,1152  predicted 0.57x measured 0.57x [0.57-0.58]
+  M,N,K=65536,320,1152   predicted 0.91x measured 0.90x [0.90-0.91]  (inside sign margin)
+  M,N,K=262144,320,256   predicted 0.70x measured 0.81x [0.81-0.81]
+  M,N,K=262144,320,1152  predicted 0.92x measured 0.89x [0.89-0.89]  (inside sign margin)
+  M,N,K=65536,384,1152   predicted 1.07x measured 0.86x [0.86-0.87]  (inside sign margin)
+  M,N,K=262144,384,256   predicted 0.80x measured 0.63x [0.63-0.63]
+  M,N,K=262144,384,1152  predicted 1.08x measured 0.82x [0.82-0.82]  (inside sign margin)
+  M,N,K=65536,640,1152   predicted 1.67x measured 1.53x [1.53-1.53]
+  M,N,K=262144,640,256   predicted 1.09x measured 0.91x [0.91-0.91]  (inside sign margin)
+  M,N,K=262144,640,1152  predicted 1.69x measured 1.47x [1.47-1.47]
+  M,N,K=65536,768,1152   predicted 1.93x measured 1.47x [1.47-1.47]
+  M,N,K=262144,768,256   predicted 1.20x measured 0.91x [0.91-0.91]  SIGN WRONG
+  M,N,K=262144,768,1152  predicted 1.96x measured 1.42x [1.42-1.42]
+  M,N,K=65536,896,1152   predicted 2.16x measured 1.84x [1.84-1.84]
+  M,N,K=262144,896,256   predicted 1.29x measured 0.92x [0.92-0.93]  SIGN WRONG
+  M,N,K=262144,896,1152  predicted 2.19x measured 1.80x [1.80-1.80]
+  M,N,K=65536,1280,1152  predicted 2.75x measured 2.05x [2.04-2.05]
+  M,N,K=262144,1280,256  predicted 1.50x measured 1.08x [1.08-1.08]
+  M,N,K=262144,1280,1152 predicted 2.79x measured 2.02x [2.02-2.02]
+  M,N,K=65536,1536,1152  predicted 3.07x measured 2.26x [2.26-2.26]
+  M,N,K=262144,1536,256  predicted 1.60x measured 1.12x [1.12-1.12]
+  M,N,K=262144,1536,1152 predicted 3.12x measured 2.23x [2.23-2.24]
+  M,N,K=65536,3072,1152  predicted 4.37x measured 3.16x [3.15-3.16]
+  M,N,K=262144,3072,256  predicted 1.93x measured 1.33x [1.33-1.33]
+  M,N,K=262144,3072,1152 predicted 4.41x measured 3.14x [3.14-3.14]
+  M,N,K=65536,4096,1152  predicted 4.88x measured 3.49x [3.49-3.49]
+  M,N,K=262144,4096,256  predicted 2.03x measured 1.39x [1.38-1.39]
+  M,N,K=262144,4096,1152 predicted 4.92x measured 3.49x [3.49-3.49]
+(1) sign right on 23/25 decided points: FAIL
+(2) median ratio error 1.315 (<= 1.25): FAIL
+(3) break-even N predicted vs measured: M,K=65536,1152 357 vs 426; M,K=262144,256 553 vs 1066; M,K=262144,1152 351 vs 441: FAIL
+(4) break-even shift vs default: M,K=65536,1152 predicted x0.98 measured x0.98; M,K=262144,256 predicted x1.06 measured x1.47; M,K=262144,1152 predicted x0.97 measured x1.01: FAIL
+CONFIRMED: False

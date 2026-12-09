@@ -1,0 +1,28 @@
+A1 closed form N_inf = b_pack / (2 B_pack (1/P16 - 1/Plow)), large M and K
+  2026-11-16 fit (default clocks): FP4 N_inf = 355; full model at the held-out (M, K): 16384,256 698, 65536,256 555, 16384,1152 388, 65536,1152 365
+  E1 none    : N_inf 355; full model 16384,256 698, 65536,256 555, 16384,1152 388, 65536,1152 366
+  E1 mem     : N_inf 796; full model 16384,256 3096, 65536,256 2717, 16384,1152 853, 65536,1152 826
+  E1 sm      : N_inf 326; full model 16384,256 539, 65536,256 421, 16384,1152 357, 65536,1152 334
+  E1 both    : N_inf 331; full model 16384,256 751, 65536,256 593, 16384,1152 380, 65536,1152 357
+  E1 e1b-none: N_inf 355; full model 65536,1152 366, 262144,256 520, 262144,1152 360
+  E1 e1b-mem : N_inf 796; full model 65536,1152 826, 262144,256 2623, 262144,1152 819
+  E1 e1b-sm  : N_inf 326; full model 65536,1152 334, 262144,256 392, 262144,1152 328
+  E1 e1b-both: N_inf 331; full model 65536,1152 357, 262144,256 553, 262144,1152 351
+  E2 int8 : N_inf 240; full model 16384,256 796, 16384,1152 268, 65536,256 614, 65536,1152 247
+  E2 fp8  : N_inf 312; full model 16384,256 530, 16384,1152 360, 65536,256 366, 65536,1152 324
+A3 model to frame (per backbone forward; FP16* backbone from Phase B)
+  pointpillars_kitti     GEMMs 1.13 of 4.81 ms backbone (23%); backbone speedup with packing 0.79x, free packing 1.20x; needed to move the bottleneck 1.51x
+  second_kitti           GEMMs 2.27 of 10.54 ms backbone (22%); backbone speedup with packing 0.77x, free packing 1.19x; needed to move the bottleneck 4.74x
+  pointpillars_nuscenes  GEMMs 1.18 of 4.52 ms backbone (26%); backbone speedup with packing 0.73x, free packing 1.23x; needed to move the bottleneck none: head_nms dominates, a faster backbone cannot move it
+  dsvt_kitti             GEMMs 6.42 of 36.82 ms backbone (17%); backbone speedup with packing 0.82x, free packing 1.13x; needed to move the bottleneck 12.25x
+E3 (post hoc) chains with packing removed: model ceiling vs measured conv time (ms; FP16 = TensorRT)
+  pointpillars_kitti     model FP4 0.203 FP16 0.784 (3.86x) | measured ours 0.518 (1.29x vs TRT FP16 0.670), CUTLASS conv 0.294 (2.28x); ours reaches 39% of the model's speed, CUTLASS 69%
+  second_kitti           model FP4 0.294 FP16 1.601 (5.44x) | measured ours 0.807 (1.26x vs TRT FP16 1.016), CUTLASS conv 0.286 (3.55x); ours reaches 36% of the model's speed, CUTLASS 103%
+  pointpillars_nuscenes  model FP4 0.225 FP16 0.941 (4.18x) | measured ours 0.606 (1.37x vs TRT FP16 0.829), CUTLASS conv 0.316 (2.62x); ours reaches 37% of the model's speed, CUTLASS 71%
+  dsvt_kitti             model FP4 0.909 FP16 5.977 (6.58x) | measured ours 2.470 (1.13x vs TRT FP16 2.781), CUTLASS conv 0.845 (3.29x); ours reaches 37% of the model's speed, CUTLASS 108%
+A4 measured break-even N per (M, K), each confirmation run (predicted in brackets)
+  confirm-1.json: 16384,256 859 [698]; 65536,256 612 [555]; 16384,1152 447 [388]; 65536,1152 436 [365]
+  confirm-2.json: 16384,256 860 [698]; 65536,256 612 [555]; 16384,1152 445 [388]; 65536,1152 436 [365]
+  confirm-3.json: 16384,256 797 [698]; 65536,256 611 [555]; 16384,1152 445 [388]; 65536,1152 436 [365]
+  'clear' = predicted speedup at least 0.15 away from 1x; 6 of 36 points are not: 65536,320,1152; 16384,384,1152; 65536,384,1152; 16384,640,256; 65536,640,256; 16384,768,256
+A5 batching: at the largest M swept for each (N, K) with N <= 512, FP4 pack+GEMM is 0.28-0.80x FP16* over 24 (N, K) pairs (M up to 2097152)

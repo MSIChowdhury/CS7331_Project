@@ -23,3 +23,20 @@ Held-out points: the 36 of 2026-11-16 plus N = 96, 160, 4096, 6144 (52 points, u
 - **E1b (new, post hoc in motivation):** the same prediction rule and calibrations on DRAM-resident inputs only
   (M,K = 65536,1152; 262144,256; 262144,1152) at the 2026-11-16 widths plus 4096, all four settings.
 - **E2 held-out points:** the 2026-11-16 widths plus 4096 (N = 96, 160 and 6144 dropped, reason (a) and memory).
+
+## Results (all scored against the pre-declared criteria; `check-*.txt`, `analysis.txt`)
+- **E1b FAILED** the pre-declared criteria at every setting (absolute error 1.28-1.33 > 1.25, and the K = 256 shift).
+  The shift of N* held where K = 1152: memory 7001 MHz x2.30 / x2.40 measured vs x2.26 / x2.27 predicted; SM 1500 MHz
+  x0.95 vs x0.91; both x0.98-1.01 vs x0.97-0.98. At K = 256 the rule overshoots (x5.05 predicted, x1.74 measured).
+  Closed form (A1): measured N* at K = 1152 is 1.23-1.31x N_inf at all four balances (435/355, 1000-1051/796,
+  415/326, 426-441/331).
+- **E2 FAILED** the model criteria (INT8 sign right on 24/33, FP8 on 30/32). The pre-declared width claim **held**:
+  measured break-even N with a separate quantize pass is above 256 everywhere (INT8 391-469, never at K = 256 up to
+  N = 4096; FP8 281-758).
+- **A2 census** (`width_census.json`): 43 OpenPCDet LiDAR configs (3 camera configs skipped), 1399 conv/linear layers
+  in encoders and backbones: 96.4% have <= 256 output channels, 97.7% < 436, max 864 (PV-RCNN++); 35 of 43 configs
+  have none above 256. 57% of the 88 transposed convolutions reach a lowered GEMM width >= 436.
+- **A3**: GEMMs are 17-26% of the FP16* backbone, so even free packing allows 1.13-1.23x; moving the bottleneck
+  needs 1.51x / 4.74x / 12.25x, and is impossible by the backbone on PointPillars/nuScenes.
+- **E3 (post hoc)**: with packing removed, CUTLASS FP4 chain convolutions run at 69-108% of the model's speed, ours at
+  36-39%.
