@@ -1,0 +1,311 @@
+{
+ "kind": "lidar_width_census",
+ "summary": {
+  "nuscenes_models/transfusion_lidar": {
+   "layers": 34,
+   "max_out": 256,
+   "share_out_le_256": 1.0,
+   "transposed_gemm_n": [
+    1024
+   ]
+  }
+ },
+ "layers": {
+  "nuscenes_models/transfusion_lidar": [
+   {
+    "part": "backbone_3d",
+    "layer": "conv_input.0",
+    "kind": "SubMConv3d",
+    "out": 16,
+    "gemm_n": 16
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv1.0.conv1",
+    "kind": "SubMConv3d",
+    "out": 16,
+    "gemm_n": 16
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv1.0.conv2",
+    "kind": "SubMConv3d",
+    "out": 16,
+    "gemm_n": 16
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv1.1.conv1",
+    "kind": "SubMConv3d",
+    "out": 16,
+    "gemm_n": 16
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv1.1.conv2",
+    "kind": "SubMConv3d",
+    "out": 16,
+    "gemm_n": 16
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv2.0.0",
+    "kind": "SparseConv3d",
+    "out": 32,
+    "gemm_n": 32
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv2.1.conv1",
+    "kind": "SubMConv3d",
+    "out": 32,
+    "gemm_n": 32
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv2.1.conv2",
+    "kind": "SubMConv3d",
+    "out": 32,
+    "gemm_n": 32
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv2.2.conv1",
+    "kind": "SubMConv3d",
+    "out": 32,
+    "gemm_n": 32
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv2.2.conv2",
+    "kind": "SubMConv3d",
+    "out": 32,
+    "gemm_n": 32
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv3.0.0",
+    "kind": "SparseConv3d",
+    "out": 64,
+    "gemm_n": 64
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv3.1.conv1",
+    "kind": "SubMConv3d",
+    "out": 64,
+    "gemm_n": 64
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv3.1.conv2",
+    "kind": "SubMConv3d",
+    "out": 64,
+    "gemm_n": 64
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv3.2.conv1",
+    "kind": "SubMConv3d",
+    "out": 64,
+    "gemm_n": 64
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv3.2.conv2",
+    "kind": "SubMConv3d",
+    "out": 64,
+    "gemm_n": 64
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv4.0.0",
+    "kind": "SparseConv3d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv4.1.conv1",
+    "kind": "SubMConv3d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv4.1.conv2",
+    "kind": "SubMConv3d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv4.2.conv1",
+    "kind": "SubMConv3d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv4.2.conv2",
+    "kind": "SubMConv3d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_3d",
+    "layer": "conv_out.0",
+    "kind": "SparseConv3d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.0.1",
+    "kind": "Conv2d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.0.4",
+    "kind": "Conv2d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.0.7",
+    "kind": "Conv2d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.0.10",
+    "kind": "Conv2d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.0.13",
+    "kind": "Conv2d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.0.16",
+    "kind": "Conv2d",
+    "out": 128,
+    "gemm_n": 128
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.1.1",
+    "kind": "Conv2d",
+    "out": 256,
+    "gemm_n": 256
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.1.4",
+    "kind": "Conv2d",
+    "out": 256,
+    "gemm_n": 256
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.1.7",
+    "kind": "Conv2d",
+    "out": 256,
+    "gemm_n": 256
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.1.10",
+    "kind": "Conv2d",
+    "out": 256,
+    "gemm_n": 256
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.1.13",
+    "kind": "Conv2d",
+    "out": 256,
+    "gemm_n": 256
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "blocks.1.16",
+    "kind": "Conv2d",
+    "out": 256,
+    "gemm_n": 256
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "deblocks.0.0",
+    "kind": "Conv2d",
+    "out": 256,
+    "gemm_n": 256
+   },
+   {
+    "part": "backbone_2d",
+    "layer": "deblocks.1.0",
+    "kind": "ConvTranspose2d",
+    "out": 256,
+    "gemm_n": 1024
+   }
+  ]
+ },
+ "skipped": {
+  "kitti_models/CaDDN": "StopIteration: ",
+  "kitti_models/PartA2": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/PartA2_free": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/pillarnet": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/pointpillar": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/pointpillar_newaugs": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/pointpillar_pyramid_aug": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/pointrcnn": "StopIteration: ",
+  "kitti_models/pointrcnn_iou": "StopIteration: ",
+  "kitti_models/pv_rcnn": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/pv_rcnn_plusplus_reproduced_by_community": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/second": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/second_iou": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/second_multihead": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/voxel_rcnn_car": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "kitti_models/voxel_rcnn_car_focal_multimodal": "PermissionError: [Errno 13] Permission denied: '../checkpoints'",
+  "nuscenes_models/bevfusion": "FileNotFoundError: [Errno 2] No such file or directory: 'swint-nuimages-pretrained.pth'",
+  "nuscenes_models/cbgs_dyn_pp_centerpoint": "StopIteration: ",
+  "nuscenes_models/cbgs_pillar0075_res2d_centerpoint": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "nuscenes_models/cbgs_pp_multihead": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "nuscenes_models/cbgs_second_multihead": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "nuscenes_models/cbgs_voxel0075_res3d_centerpoint": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "nuscenes_models/cbgs_voxel0075_voxelnext": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "nuscenes_models/cbgs_voxel0075_voxelnext_doubleflip": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "nuscenes_models/cbgs_voxel01_res3d_centerpoint": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/PartA2": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/centerpoint": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/centerpoint_4frames": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/centerpoint_dyn_pillar_1x": "StopIteration: ",
+  "waymo_models/centerpoint_pillar_1x": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/centerpoint_without_resnet": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/dsvt_pillar": "StopIteration: ",
+  "waymo_models/dsvt_voxel": "StopIteration: ",
+  "waymo_models/mppnet_16frames": "StopIteration: ",
+  "waymo_models/mppnet_4frames": "StopIteration: ",
+  "waymo_models/mppnet_e2e_memorybank_inference": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/pillarnet": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/pointpillar_1x": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/pv_rcnn": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/pv_rcnn_plusplus": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/pv_rcnn_plusplus_resnet": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/pv_rcnn_plusplus_resnet_2frames": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/pv_rcnn_with_centerhead_rpn": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/second": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/voxel_rcnn_with_centerhead_dyn_voxel": "StopIteration: ",
+  "waymo_models/voxelnext2d_ioubranch": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n",
+  "waymo_models/voxelnext_ioubranch_large": "RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.n"
+ }
+}

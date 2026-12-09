@@ -39,6 +39,14 @@ from scripts import fp4_breakeven_model as fm
 BASE = json.loads(Path("experiments/phase_b/2026-11-16-fp4-breakeven/prediction.json").read_text())
 HELD_N = tuple(sorted(fm.HELD_OUT_N + (96, 160, 4096, 6144)))  # extra widths: N* may move outside the old grid
 HELD = [(m, n, k) for n in HELD_N for k in fm.HELD_OUT_K for m in fm.HELD_OUT_M]
+# Amendments after E1 failed (declared before E1b and before any E2 held-out measurement):
+# cuBLAS picks a slow FP16 kernel at N = 160 (0.26 ms vs 0.10 ms at N = 192), a baseline artefact, so E1b and E2 use
+# the 2026-11-16 widths plus 4096 only. E1b also keeps the input in DRAM (>= 288 MB, L2 is 64 MB): in E1 the memory
+# clock moved N* as predicted only at M,K = 65536,1152 (x2.29 vs x2.26) and barely where the input fits L2.
+WIDTHS = tuple(sorted(fm.HELD_OUT_N + (4096,)))
+POINTS = {"e1": HELD,
+          "e1b": [(m, n, k) for n in WIDTHS for m, k in ((65536, 1152), (262144, 256), (262144, 1152))],
+          "e2": [(m, n, k) for n in WIDTHS for k in fm.HELD_OUT_K for m in fm.HELD_OUT_M]}
 FORMAT_KERNELS = {"int8_gemm": lambda m, n, k: (m * k + n * k + 4 * m * n, 2 * m * n * k),
                   "fp8_gemm": lambda m, n, k: (m * k + n * k + 2 * m * n, 2 * m * n * k),
                   "quant": lambda m, n, k: (5 * m * k, 0)}
@@ -116,13 +124,13 @@ def speedup(params, m, n, k, low="fp4_gemm", conv="fp4_pack"):
         fm.model(params[conv], conv, m, n, k) + fm.model(params[low], low, m, n, k))
 
 
-def write_prediction(path, params, extra, low="fp4_gemm", conv="fp4_pack"):
+def write_prediction(path, params, extra, low="fp4_gemm", conv="fp4_pack", points=HELD):
     dense = [n for n in range(32, 8193, 16)]
     record = {"kind": "breakeven_generality_prediction", "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-              "parameters_log": params, "criteria": fm.CRITERIA, "held_out": HELD,
-              "predicted_speedup": {f"{m},{n},{k}": speedup(params, m, n, k, low, conv) for m, n, k in HELD},
+              "parameters_log": params, "criteria": fm.CRITERIA, "held_out": points,
+              "predicted_speedup": {f"{m},{n},{k}": speedup(params, m, n, k, low, conv) for m, n, k in points},
               "predicted_breakeven_n": {f"{m},{k}": fm.breakeven_n([(n, speedup(params, m, n, k, low, conv)) for n in dense])
-                                        for k in fm.HELD_OUT_K for m in fm.HELD_OUT_M}, **extra}
+                                        for m, k in sorted({(m, k) for m, _, k in points})}, **extra}
     if path.exists():
         raise FileExistsError(path)
     path.write_text(json.dumps(record, indent=2) + "\n")
@@ -132,8 +140,9 @@ def write_prediction(path, params, extra, low="fp4_gemm", conv="fp4_pack"):
 def predict_clock(args):
     cal, ref = json.loads(args.calibration.read_text()), json.loads(args.reference.read_text())
     params, ratios = scaled_params(cal, ref)
-    write_prediction(args.output, params, {"setting": cal["setting"], "ratios_vs_reference": ratios,
-                                           "calibration": str(args.calibration), "reference": str(args.reference)})
+    write_prediction(args.output, params, {"setting": cal["setting"], "ratios_vs_reference": ratios, "points": args.points,
+                                           "calibration": str(args.calibration), "reference": str(args.reference)},
+                     points=POINTS[args.points])
 
 
 def operands(m, n, k, gen):
@@ -187,13 +196,14 @@ def run_points(points, output, formats, extra):
 
 
 def heldout(args):
-    run_points(HELD, args.output, args.formats, {"prediction": str(args.prediction)})
+    points = [tuple(p) for p in json.loads(args.prediction.read_text())["held_out"]]
+    run_points(points, args.output, args.formats, {"prediction": str(args.prediction)})
 
 
 def fit_grid():
     sweep = json.loads(Path(BASE["fitted_on"]).read_text())["rows"]
     nk = sorted({(r["n"], r["k"]) for r in sweep})
-    return [(m, n, k) for n, k in nk for m in (2 ** e for e in range(8, 22, 2)) if m * k <= 2 ** 28]
+    return [(m, n, k) for n, k in nk for m in (2 ** e for e in range(8, 22, 2)) if m * k <= 2 ** 28 and m * n <= 2 ** 28]
 
 
 def fit_formats(args):
@@ -210,11 +220,11 @@ def predict_formats(args):
         params[f"quant_{fmt}"], err[f"quant_{fmt}"] = fm.fit(renamed, "quant")
     fm.KERNELS["quant_int8"] = fm.KERNELS["quant_fp8"] = FORMAT_KERNELS["quant"]
     seen = {(r["n"], r["k"]) for r in rows}
-    assert not seen & {(n, k) for _, n, k in HELD}, "held-out (N, K) pairs must be unseen"
+    assert not seen & {(n, k) for _, n, k in POINTS["e2"]}, "held-out (N, K) pairs must be unseen"
     for fmt in ("int8", "fp8"):
         path = args.output.with_name(args.output.stem + f"-{fmt}.json")
         write_prediction(path, params, {"format": fmt, "fitted_on": str(args.fit), "fit_median_time_ratio_error": err},
-                         low=f"{fmt}_gemm", conv=f"quant_{fmt}")
+                         low=f"{fmt}_gemm", conv=f"quant_{fmt}", points=POINTS["e2"])
 
 
 def measured_breakeven(prediction, runs, path):
@@ -279,6 +289,7 @@ def main():
     p = sub.add_parser("calibrate"); p.add_argument("--setting", required=True); p.add_argument("--output", type=Path, required=True)
     p = sub.add_parser("predict-clock"); p.add_argument("--calibration", type=Path, required=True)
     p.add_argument("--reference", type=Path, required=True); p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--points", choices=("e1", "e1b"), default="e1")
     p = sub.add_parser("heldout"); p.add_argument("--prediction", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True); p.add_argument("--formats", action="store_true")
     p = sub.add_parser("fit-formats"); p.add_argument("--output", type=Path, required=True)
