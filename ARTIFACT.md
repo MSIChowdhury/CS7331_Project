@@ -54,7 +54,8 @@ SHA-256 of the fine-tuned weights:
 | Controller tables T3/F4 (artifact only since the 2026-11-25 rewrite) | `results/tables/autotuner_effectiveness_table.tex`, `results/figures/qlearning_robustness_summary.pdf` |
 | Part II learned prediction (L1 latency, L2 kernel speedup vs width model, L3 prediction-driven point budget) | `experiments/phase_c/2026-12-07-learned/` (`features.py`, `knn.py`, `l1_latency.py`, `l2_kernel.py`, `l3_control.py` -> `*_results.json`) |
 | Open review items: stage cross-check (X1), day C (X2), GPU-timed frontier (X3, F13), CUTLASS packed-output port (X4) | `experiments/phase_b/2026-12-07-open/` (`run_open.sh`, `score_open.py` -> `open_results.json`, `frontier_results.json`; `cutlass-port/make_port.py` -> `sm120_fp4out_fprop.py`, `x4_chain.py` -> `x4_results.json`, image `bmq:cutlass49`) |
+| Break-even generality: half-bandwidth and clock tests, INT8/FP8 break-even, 43-detector width census (Sec. 5) | `experiments/phase_b/2026-12-09-breakeven-generality/` (`analysis.txt`, `cal-*.json`, `check-*.txt`, `width_census.json`) |
+| Same-code FP16 comparison, energy of packed FP4 (Y8), other-GPU predictions (Y4) | `experiments/phase_b/2026-12-02-controlled/` (`score_y.json`, `y4_prediction.json`) |
 | Hindsight-oracle bound (1.33%) | `experiments/phase_c/2026-11-22-headroom-bound/{bound.py,bound.txt}` |
 
-Each `.tex` source line in the report is followed by a `% Sources:` comment naming its files; `report/AUDIT.md` maps every
-number in the text to its record.
+Each paragraph of `report/report.tex` that states a number is followed by a `% Sources:` comment naming its files.
